@@ -142,11 +142,18 @@ function IndlaegKort({
     oversaetForumIndlaeg(p.id, minSprog)
       .then((r) => {
         if (sprogRef.current !== bestiltPaa) return; // sproget er skiftet imens
-        if (!r.oversat || r.uaendret) {
-          // Intet reelt at oversætte (allerede på læserens sprog / tomt) - vis original.
-          setOversaetFejl(!r.oversat);
+        if (!r.oversat) {
+          // P45: fejl (fx LT-timeout) - vis "kunne ikke oversætte" og husk INTET,
+          // så næste klik prøver igen (før blev originalen gemt som "oversat", og
+          // knappen viste "Vis original" over den uoversatte tekst).
+          setOversaetFejl(true);
           setVisOversat(false);
-          setOversat(r.oversat || p.body);
+          return;
+        }
+        if (r.uaendret) {
+          // Intet reelt at oversætte (allerede på læserens sprog) - vis original.
+          setVisOversat(false);
+          setOversat(r.oversat);
           setOversatKilde(r.kildesprog);
           return;
         }

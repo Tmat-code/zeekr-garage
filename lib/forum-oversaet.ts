@@ -49,7 +49,11 @@ async function ltForum(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(30000),
+    // P45: 80s (var 30s). da->sv pivoterer i LT via engelsk = to modelpas; en
+    // guide paa ~2.400 tegn tog 14,6s til en og ramte 30s-loftet til sv (maalt
+    // live 28-11: 30,26s). 80s holder os under Cloudflares 100s; svaret caches,
+    // saa kun den foerste laeser venter.
+    signal: AbortSignal.timeout(80000),
   });
   if (!res.ok) throw new Error(`LibreTranslate svarede ${res.status} (auto->${maal})`); // i18n-ok (intern log-fejl)
   const data = (await res.json()) as {
@@ -124,8 +128,11 @@ export async function oversaetIndlaeg(postId: string, maal: string): Promise<For
     oversat = r.oversat;
     kilde = r.kilde;
   } catch (e) {
+    // P45: tom `oversat` = fejl (ikke "allerede paa dit sprog"), saa klienten viser
+    // "kunne ikke oversaette" og knappen kan proeves igen. Foer gav vi body tilbage,
+    // og en timeout saa ud som et stille "intet at oversaette".
     console.error('[forum-oversaet] LT fejlede:', e);
-    return { oversat: body, kildesprog: null, uaendret: true };
+    return { oversat: '', kildesprog: null, uaendret: true };
   }
 
   // Kilde == maal (eller LT gav teksten uaendret tilbage): intet reelt oversat.
