@@ -4,7 +4,7 @@ import { hentOrdbog } from '@/lib/i18n/server';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await hentOrdbog();
-  return { title: t.om.metaTitel };
+  return { title: t.om.metaTitel, alternates: { canonical: '/om' } };
 }
 
 export default async function OmSide() {

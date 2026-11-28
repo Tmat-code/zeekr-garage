@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { getKategori, getTraade, getModelEjerTal } from '@/lib/forum';
+import { metaBeskrivelse, sideMeta } from '@/lib/seo';
 import { getSoftwareHistorikPerModel } from '@/lib/ota';
 import type { ModelEjerTal, OtaModelHistorik } from '@/lib/types';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
@@ -13,9 +15,16 @@ import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
-export async function generateMetadata({ params }: { params: { kategori: string } }) {
-  const kat = await getKategori(params.kategori, await hentSprog());
-  return { title: kat ? kat.name : (await hentOrdbog()).forum.metaTitel };
+// P46: titel + beskrivelse (kategoriens, på læserens sprog) + canonical.
+export async function generateMetadata({ params }: { params: { kategori: string } }): Promise<Metadata> {
+  const [kat, o] = await Promise.all([getKategori(params.kategori, await hentSprog()), hentOrdbog()]);
+  if (!kat) return { title: o.forum.metaTitel, robots: { index: false, follow: true } };
+  return sideMeta({
+    titel: kat.name,
+    beskrivelse: metaBeskrivelse(kat.description) ?? o.forum.metaBeskrivelse,
+    sti: `/forum/${kat.slug}`,
+    ogLocale: o.meta.ogLocale,
+  });
 }
 
 export default async function KategoriSide({ params }: { params: { kategori: string } }) {

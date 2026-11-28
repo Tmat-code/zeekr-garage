@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const t = await hentOrdbog();
-  return { title: t.kontakt.metaTitel };
+  return { title: t.kontakt.metaTitel, alternates: { canonical: '/kontakt' } };
 }
 
 // Privat henvendelses-kanal til staben - IKKE den offentlige feedback (/feedback

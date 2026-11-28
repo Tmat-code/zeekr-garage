@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getTraad, getIndlaeg } from '@/lib/forum';
+import type { Metadata } from 'next';
+import { getTraad, getIndlaeg, getTraadAabningsTekst } from '@/lib/forum';
+import { metaBeskrivelse, sideMeta } from '@/lib/seo';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { DATO_LOCALE } from '@/lib/i18n/format';
 import type { UiSprog } from '@/lib/i18n';
@@ -20,13 +22,24 @@ function dato(iso: string, sprog: UiSprog): string {
   });
 }
 
+// P46: titel + beskrivelse (åbnings-indlægget) + canonical. Canonical bygges
+// på trådens RIGTIGE kategori (siden 404'er alligevel ved forkert kategori).
 export async function generateMetadata({
   params,
 }: {
   params: { kategori: string; traad: string };
-}) {
-  const t = await getTraad(params.traad);
-  return { title: t ? t.title : (await hentOrdbog()).forum.traadMetaFallback };
+}): Promise<Metadata> {
+  const [traad, o] = await Promise.all([getTraad(params.traad), hentOrdbog()]);
+  if (!traad || traad.kategori.slug !== params.kategori) {
+    return { title: o.forum.traadMetaFallback, robots: { index: false, follow: true } };
+  }
+  return sideMeta({
+    titel: traad.title,
+    beskrivelse: metaBeskrivelse(await getTraadAabningsTekst(traad.id)),
+    sti: `/forum/${traad.kategori.slug}/${traad.slug}`,
+    ogLocale: o.meta.ogLocale,
+    type: 'article',
+  });
 }
 
 export default async function TraadSide({

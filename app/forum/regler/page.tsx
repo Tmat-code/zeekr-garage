@@ -6,7 +6,7 @@ import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 
 export async function generateMetadata() {
   const f = (await hentOrdbog()).forum;
-  return { title: f.reglerMetaTitel, description: f.reglerMetaBeskrivelse };
+  return { title: f.reglerMetaTitel, description: f.reglerMetaBeskrivelse, alternates: { canonical: '/forum/regler' } };
 }
 
 export const dynamic = 'force-dynamic';

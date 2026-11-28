@@ -11,7 +11,9 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const [e, o] = await Promise.all([getEvent(params.slug), hentOrdbog()]);
-  return { title: e ? e.title : o.events.metaEvent };
+  return e
+    ? { title: e.title, alternates: { canonical: `/events/${e.slug}` } }
+    : { title: o.events.metaEvent, robots: { index: false, follow: true } };
 }
 
 export default async function EventDetaljeSide({ params }: { params: { slug: string } }) {

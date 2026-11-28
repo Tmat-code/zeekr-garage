@@ -13,6 +13,9 @@ import { titelPaaSprog } from '@/lib/titel-oversaet-kerne';
 // Altid frisk fra databasen (offentlig læsning, ingen statisk caching).
 export const dynamic = 'force-dynamic';
 
+// P46: canonical (titel/beskrivelse/OG kommer fra layoutet).
+export const metadata = { alternates: { canonical: '/' } };
+
 function kortModel(navn: string) {
   return navn.replace(/^Zeekr\s+/i, '');
 }

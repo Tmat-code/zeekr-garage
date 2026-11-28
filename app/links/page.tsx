@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const t = await hentOrdbog();
-  return { title: t.links.titel, description: t.links.metaBeskrivelse };
+  return { title: t.links.titel, description: t.links.metaBeskrivelse, alternates: { canonical: '/links' } };
 }
 
 export default async function LinksSide() {

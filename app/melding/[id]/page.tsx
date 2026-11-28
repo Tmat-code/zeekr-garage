@@ -19,6 +19,8 @@ import { StatusTag, SeverityTag, PlatformSignal } from '@/components/Tags';
 import ConfirmButton from '@/components/ConfirmButton';
 import Kommentarer from '@/components/Kommentarer';
 import BilledeGalleri from '@/components/BilledeGalleri';
+import type { Metadata } from 'next';
+import { metaBeskrivelse, sideMeta } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,6 +30,24 @@ function dato(iso: string, sprog: UiSprog): string {
     month: 'long',
     year: 'numeric',
     timeZone: 'Europe/Copenhagen',
+  });
+}
+
+// P46: titel (på læserens sprog, som h1) + beskrivelse (originalteksten) +
+// canonical. En sammenlagt P43-dublet er kun en henvisning -> noindex, follow
+// (Google følger linket til originalen, som er den der skal indekseres).
+export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+  const [raa, t, sprog] = await Promise.all([getIssueDetalje(params.id), hentOrdbog(), hentSprog()]);
+  if (!raa) return { title: t.ikkeFundet.metaTitel, robots: { index: false, follow: true } };
+  const [issue] = await medTitelOversaettelser([raa]);
+  const titel = titelPaaSprog(issue, sprog) ?? issue.title;
+  if (issue.sammenlagtI) return { title: titel, robots: { index: false, follow: true } };
+  return sideMeta({
+    titel,
+    beskrivelse: metaBeskrivelse(issue.description),
+    sti: `/melding/${issue.id}`,
+    ogLocale: t.meta.ogLocale,
+    type: 'article',
   });
 }
 

@@ -1,0 +1,112 @@
+// P46: ren sitemap-/SEO-logik uden app-imports (testes af scripts/p46-seo-test.mjs).
+
+export type SitemapPost = {
+  url: string;
+  lastModified?: string;
+  changeFrequency?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
+  priority?: number;
+};
+
+export type RaaMelding = { id: string; updated_at?: string | null; created_at?: string | null; sammenlagt_i?: string | null };
+export type RaaKategori = { slug: string; created_at?: string | null };
+export type RaaTraad = {
+  slug: string;
+  last_post_at?: string | null;
+  updated_at?: string | null;
+  is_removed?: boolean | null;
+  kategori?: { slug?: string | null } | null;
+};
+export type RaaEvent = { slug: string; updated_at?: string | null };
+
+// Faste offentlige sider (sti, prioritet, frekvens).
+export const STATISKE_SIDER: { sti: string; priority: number; changeFrequency: SitemapPost['changeFrequency'] }[] = [
+  { sti: '/', priority: 1, changeFrequency: 'daily' },
+  { sti: '/feedback', priority: 0.9, changeFrequency: 'daily' },
+  { sti: '/forum', priority: 0.9, changeFrequency: 'daily' },
+  { sti: '/forum/regler', priority: 0.3, changeFrequency: 'monthly' },
+  { sti: '/software', priority: 0.7, changeFrequency: 'weekly' },
+  { sti: '/links', priority: 0.5, changeFrequency: 'monthly' },
+  { sti: '/om', priority: 0.4, changeFrequency: 'monthly' },
+  { sti: '/events', priority: 0.5, changeFrequency: 'weekly' },
+];
+
+function nyeste(a: string | null | undefined, b: string | null | undefined): string | undefined {
+  if (!a) return b ?? undefined;
+  if (!b) return a;
+  return a > b ? a : b;
+}
+
+// Bygger hele sitemap'en. Værn (dobbelt op med query-filtrene, så en manglende
+// kolonne/fallback aldrig lækker noget): sammenlagte P43-dubletter og fjernede
+// tråde udelades; tråde uden kategori-slug udelades (URL'en ville 404'e).
+export function bygSitemap(
+  origin: string,
+  d: { meldinger: RaaMelding[]; kategorier: RaaKategori[]; traade: RaaTraad[]; events: RaaEvent[] },
+): SitemapPost[] {
+  const ud: SitemapPost[] = STATISKE_SIDER.map((s) => ({
+    url: `${origin}${s.sti === '/' ? '' : s.sti}`,
+    changeFrequency: s.changeFrequency,
+    priority: s.priority,
+  }));
+
+  for (const m of d.meldinger) {
+    if (!m.id || m.sammenlagt_i) continue;
+    ud.push({
+      url: `${origin}/melding/${encodeURIComponent(m.id)}`,
+      lastModified: m.updated_at ?? m.created_at ?? undefined,
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    });
+  }
+
+  // Kategoriens "senest ændret" = nyeste aktivitet i dens synlige tråde.
+  const sidstPrKat = new Map<string, string>();
+  const traadPoster: SitemapPost[] = [];
+  for (const t of d.traade) {
+    const kat = t.kategori?.slug;
+    if (!t.slug || !kat || t.is_removed) continue;
+    const sidst = nyeste(t.last_post_at, t.updated_at);
+    if (sidst) sidstPrKat.set(kat, nyeste(sidstPrKat.get(kat), sidst)!);
+    traadPoster.push({
+      url: `${origin}/forum/${encodeURIComponent(kat)}/${encodeURIComponent(t.slug)}`,
+      lastModified: sidst,
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    });
+  }
+  for (const k of d.kategorier) {
+    if (!k.slug) continue;
+    ud.push({
+      url: `${origin}/forum/${encodeURIComponent(k.slug)}`,
+      lastModified: sidstPrKat.get(k.slug) ?? k.created_at ?? undefined,
+      changeFrequency: 'daily',
+      priority: 0.6,
+    });
+  }
+  ud.push(...traadPoster);
+
+  for (const e of d.events) {
+    if (!e.slug) continue;
+    ud.push({
+      url: `${origin}/events/${encodeURIComponent(e.slug)}`,
+      lastModified: e.updated_at ?? undefined,
+      changeFrequency: 'weekly',
+      priority: 0.4,
+    });
+  }
+
+  // Ingen dubletter (fx to rækker med samme slug).
+  const set = new Set<string>();
+  return ud.filter((p) => (set.has(p.url) ? false : (set.add(p.url), true)));
+}
+
+// Komprimér whitespace og afkort til en meta-beskrivelse (~155 tegn), ved et
+// ordskel og med "..." når der er skåret. Tom/kun-whitespace -> undefined.
+export function metaBeskrivelse(tekst: string | null | undefined, maks = 155): string | undefined {
+  const ren = (tekst ?? '').replace(/\s+/g, ' ').trim();
+  if (!ren) return undefined;
+  if (ren.length <= maks) return ren;
+  const klip = ren.slice(0, maks - 3);
+  const skel = klip.lastIndexOf(' ');
+  return `${(skel > maks * 0.6 ? klip.slice(0, skel) : klip).replace(/[\s.,;:!?-]+$/, '')}...`;
+}

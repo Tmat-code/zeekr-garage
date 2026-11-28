@@ -8,7 +8,7 @@ import type { Ordbog, UiSprog } from '@/lib/i18n';
 
 export async function generateMetadata() {
   const t = (await hentOrdbog()).events;
-  return { title: t.titel, description: t.metaBeskrivelse };
+  return { title: t.titel, description: t.metaBeskrivelse, alternates: { canonical: '/events' } };
 }
 export const dynamic = 'force-dynamic';
 

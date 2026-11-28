@@ -24,7 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s - ${SITE.name}`,
     },
     description: t.meta.beskrivelse,
-    robots: { index: true, follow: true },
+    // P46: intet robots-felt her - index/follow er standard, og et eksplicit
+    // 'index, follow' stod som et ekstra, modstridende tag på 404-sider.
     openGraph: {
       type: 'website',
       locale: t.meta.ogLocale,

@@ -12,7 +12,7 @@ import { medTitelOversaettelser } from '@/lib/titel-oversaet';
 
 export async function generateMetadata() {
   const t = await hentOrdbog();
-  return { title: t.feedback.metaTitel };
+  return { title: t.feedback.metaTitel, alternates: { canonical: '/feedback' } };
 }
 
 // Altid frisk fra databasen (offentlig læsning, ingen statisk caching).

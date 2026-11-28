@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const t = await hentOrdbog();
-  return { title: t.software.titel, description: t.software.metaBeskrivelse };
+  return { title: t.software.titel, description: t.software.metaBeskrivelse, alternates: { canonical: '/software' } };
 }
 
 export default async function SoftwareSide() {

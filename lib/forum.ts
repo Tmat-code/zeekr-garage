@@ -288,6 +288,21 @@ export async function getTraad(traadSlug: string, sprog: UiSprog = 'da'): Promis
   };
 }
 
+// --- P46: åbnings-indlæggets tekst (til trådens meta-beskrivelse) ---
+// Fjernet åbning -> null (fjernet indhold må aldrig nå en søgemaskine).
+export async function getTraadAabningsTekst(threadId: string): Promise<string | null> {
+  const sb = supabaseServer();
+  const { data } = await sb
+    .from('forum_posts')
+    .select('body, is_removed')
+    .eq('thread_id', threadId)
+    .eq('is_opening', true)
+    .limit(1)
+    .maybeSingle();
+  if (!data || (data as any).is_removed) return null;
+  return ((data as any).body as string) ?? null;
+}
+
 // --- Tværgående tråd-søgning (P4) ---
 // Søger på tværs af ALLE kategorier/model-fora, match i trådtitler + indlægs-
 // tekst (åbning + svar). Fjernede tråde/indlæg holdes ude (sker i RPC'en).
