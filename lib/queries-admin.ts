@@ -8,7 +8,10 @@ import { hentSprog } from '@/lib/i18n/server';
 // =========================================================================
 export type AdminStats = {
   meldinger: number;
+  // P47a: SAMLET tal som forsiden (live "mig med" + bugherrer-stemmer).
   bekraeftelser: number;
+  // P47a: heraf live-rækker i `confirmations` ("heraf N på Zeekr Garage").
+  bekraeftelserLive: number;
   perStatus: Record<Status, number>;
 };
 
@@ -19,24 +22,39 @@ function tomStatusMap(): Record<Status, number> {
   }, {} as Record<Status, number>);
 }
 
+type StatsRaekke = {
+  status: Status;
+  legacy_stemmer?: number | null;
+  confirmations?: { count: number }[] | null;
+};
+
+// P47a: samme optælling som forsiden (`getIssues` + `mapIssue` i lib/queries.ts):
+// pr. melding uden sammenlagt_i = live confirmations + legacy_stemmer. Dubletter
+// er ude af BÅDE meldinger og bekræftelser (deres stemmer er flyttet til originalen).
 export async function getAdminStats(): Promise<AdminStats> {
   const sb = supabaseServer();
-  const [{ count: bekraeftelser }, statusSvar] = await Promise.all([
-    sb.from('confirmations').select('*', { count: 'exact', head: true }),
-    // P43: sammenlagte dubletter tæller ikke som meldinger (fallback før migrationen).
-    sb.from('issues').select('status').is('sammenlagt_i', null),
-  ]);
-  let statusRows = statusSvar.data;
-  if (statusSvar.error) statusRows = (await sb.from('issues').select('status')).data;
+  let svar = await sb
+    .from('issues')
+    .select('status, legacy_stemmer, confirmations ( count )')
+    .is('sammenlagt_i', null);
+  // Fallback før P43-migrationen (ingen sammenlagt_i-kolonne).
+  if (svar.error) svar = await sb.from('issues').select('status, legacy_stemmer, confirmations ( count )');
+  let rows = (svar.data ?? []) as StatsRaekke[];
+  if (svar.error) rows = ((await sb.from('issues').select('status')).data ?? []) as StatsRaekke[];
 
   const perStatus = tomStatusMap();
-  for (const r of (statusRows ?? []) as { status: Status }[]) {
+  let live = 0;
+  let legacy = 0;
+  for (const r of rows) {
     if (r.status in perStatus) perStatus[r.status]++;
+    live += Array.isArray(r.confirmations) ? (r.confirmations[0]?.count ?? 0) : 0;
+    legacy += r.legacy_stemmer ?? 0;
   }
 
   return {
-    meldinger: (statusRows ?? []).length,
-    bekraeftelser: bekraeftelser ?? 0,
+    meldinger: rows.length,
+    bekraeftelser: live + legacy,
+    bekraeftelserLive: live,
     perStatus,
   };
 }

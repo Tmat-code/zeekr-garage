@@ -19,17 +19,20 @@ function Tile({ tal, label }: { tal: number; label: string }) {
   );
 }
 
-// 30 dagsøjler: dato-label ved start + hver 7. dag, "i dag" i enden.
+// P47a: kort dato-label "d/m" (læses ens på da/sv/en-GB) med fast afstand:
+// hver 7. dag ved op til 21 dage, ellers hver 10. (30 dage -> 4 labels + "i dag").
+// En label tæt på "i dag" udelades, så de to ikke rammer hinanden.
 function tilSoejler(serie: { dato: string; antal: number }[], iDag: string): Soejle[] {
-  return serie.map((d, i) => ({
-    antal: d.antal,
-    label:
-      i === serie.length - 1
-        ? iDag
-        : i % 7 === 0
-          ? `${d.dato.slice(8, 10)}-${d.dato.slice(5, 7)}`
-          : undefined,
-  }));
+  const n = serie.length;
+  const trin = n > 21 ? 10 : 7;
+  return serie.map((d, i) => {
+    let label: string | undefined;
+    if (i === n - 1) label = iDag;
+    else if (i % trin === 0 && n - 1 - i >= trin / 2) {
+      label = `${Number(d.dato.slice(8, 10))}/${Number(d.dato.slice(5, 7))}`;
+    }
+    return { antal: d.antal, label };
+  });
 }
 
 export default async function AktivitetSide() {

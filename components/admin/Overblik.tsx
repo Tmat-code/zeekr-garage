@@ -2,11 +2,12 @@ import Link from 'next/link';
 import type { AdminStats, ForumOverblik } from '@/lib/queries-admin';
 import type { VOrdbog } from '@/lib/i18n/vaerksted';
 
-function Tile({ tal, label }: { tal: number; label: string }) {
+function Tile({ tal, label, under }: { tal: number; label: string; under?: string }) {
   return (
     <div className="rounded-xl border border-grafit-200 bg-white px-4 py-4 text-center">
       <div className="text-2xl font-semibold tabular-nums text-grafit-900">{tal}</div>
       <div className="mt-0.5 text-xs font-medium text-grafit-500">{label}</div>
+      {under && <div className="mt-0.5 text-[11px] text-grafit-400">{under}</div>}
     </div>
   );
 }
@@ -45,7 +46,11 @@ export default function Overblik({
       />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Tile tal={stats.meldinger} label={o.meldinger} />
-        <Tile tal={stats.bekraeftelser} label={o.bekraeftelser} />
+        <Tile
+          tal={stats.bekraeftelser}
+          label={o.bekraeftelser}
+          under={o.herafLive(stats.bekraeftelserLive)}
+        />
         <Tile tal={aabne} label={o.aabne} />
         <Tile tal={stats.perStatus.loest_i_ota} label={o.loestIOta} />
       </div>

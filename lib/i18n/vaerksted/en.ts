@@ -54,6 +54,7 @@ export const ven: VOrdbog = {
     aabn: (omraade) => `Open ${omraade}`,
     meldinger: 'Issues in total',
     bekraeftelser: 'Confirmations in total',
+    herafLive: (n) => `of which ${n} on Zeekr Garage`,
     aabne: 'Open (new + confirmed)',
     loestIOta: 'Fixed in OTA',
     kategorier: 'Categories',

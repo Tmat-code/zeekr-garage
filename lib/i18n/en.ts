@@ -322,6 +322,9 @@ export const en: Ordbog = {
     billedHjaelpOenske: 'Attach e.g. a sketch or an example of the feature.',
     software: 'Software version (OTA)',
     softwarePh: 'e.g. OS 1.3.0',
+    softwarePaakraevet: '(required)',
+    softwareHjaelp:
+      'Find it in the car under Settings > Software Update (menu names vary slightly by model) or in the Zeekr app under Service > Software Update.',
     kategori: 'Category',
     vaelgKategori: '- choose category -',
     alvor: 'Severity',

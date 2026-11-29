@@ -632,9 +632,12 @@ export default function ForumTraad({
 
       {/* Svar-felt */}
       <div className="mt-5">
-        <h2 className="mb-2 text-sm font-semibold text-grafit-700">
-          {antalSvar === 0 ? f.vaerFoersteSvar : f.svarAntal(antalSvar)}
-        </h2>
+        {/* P47a: en låst tråd uden svar opfordrer ikke til at svare. */}
+        {!(isLocked && antalSvar === 0) && (
+          <h2 className="mb-2 text-sm font-semibold text-grafit-700">
+            {antalSvar === 0 ? f.vaerFoersteSvar : f.svarAntal(antalSvar)}
+          </h2>
+        )}
         {isLocked ? (
           <div className="rounded-xl border border-grafit-200 bg-grafit-50 px-4 py-3 text-sm text-grafit-500">
             {f.traadLaast}

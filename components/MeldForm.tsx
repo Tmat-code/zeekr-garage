@@ -165,15 +165,22 @@ export default function MeldForm({
         <div>
           <label htmlFor="sw" className="label">
             {m.software}{' '}
-            {erOenske && <span className="font-normal text-grafit-400">{t.faellesFejl.valgfri}</span>}
+            {erOenske ? (
+              <span className="font-normal text-grafit-400">{t.faellesFejl.valgfri}</span>
+            ) : (
+              <span className="font-normal text-kobber-700">{m.softwarePaakraevet}</span>
+            )}
           </label>
           <input
             id="sw"
             value={softwareVersion}
             onChange={(e) => setSoftwareVersion(e.target.value)}
             placeholder={m.softwarePh}
+            aria-required={!erOenske}
+            aria-describedby="sw-hjaelp"
             className="input font-mono"
           />
+          <p id="sw-hjaelp" className="mt-1.5 text-xs text-grafit-400">{m.softwareHjaelp}</p>
         </div>
         <div>
           <label htmlFor="kat" className="label">{m.kategori}</label>

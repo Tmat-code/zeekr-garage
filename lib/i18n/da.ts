@@ -343,6 +343,9 @@ export const da = {
     billedHjaelpOenske: 'Vedhæft fx en skitse eller et eksempel på funktionen.',
     software: 'Softwareversion (OTA)',
     softwarePh: 'fx OS 1.3.0',
+    softwarePaakraevet: '(påkrævet)',
+    softwareHjaelp:
+      'Find den i bilen under Indstillinger > Softwareopdatering (menunavnene varierer lidt pr. model) eller i Zeekr-appen under Service > Softwareopdatering.',
     kategori: 'Kategori',
     vaelgKategori: '- vælg kategori -',
     alvor: 'Alvorlighed',

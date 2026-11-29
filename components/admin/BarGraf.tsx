@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 // Simpel søjlegraf - rene divs, ingen chart-lib. Grafit+kobber.
 // visVaerdi: skriv tallet på toppen af hver søjle (aflæseligt), skjult ved 0.
 export type Soejle = { label?: string; antal: number };
@@ -43,12 +45,29 @@ export default function BarGraf({
           );
         })}
       </div>
-      <div className="mt-1 flex gap-[3px]">
-        {soejler.map((s, i) => (
-          <div key={i} className="flex-1 text-center text-[10px] leading-tight text-grafit-400">
-            {s.label ?? ''}
-          </div>
-        ))}
+      {/* P47a: labels ligger absolut over deres søjle og ombrydes aldrig (før fik
+          hver label kun søjlens bredde og brød "28-10" over flere linjer på mobil).
+          Første label venstrestilles og sidste højrestilles, så intet løber ud. */}
+      <div className="relative mt-1 h-3.5">
+        {soejler.map((s, i) => {
+          if (!s.label) return null;
+          const n = soejler.length;
+          const stil: CSSProperties =
+            i === 0
+              ? { left: 0 }
+              : i === n - 1
+                ? { right: 0 }
+                : { left: `${((i + 0.5) / n) * 100}%`, transform: 'translateX(-50%)' };
+          return (
+            <span
+              key={i}
+              className="absolute top-0 whitespace-nowrap text-[10px] leading-none text-grafit-400"
+              style={stil}
+            >
+              {s.label}
+            </span>
+          );
+        })}
       </div>
     </div>
   );

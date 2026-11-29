@@ -323,6 +323,9 @@ export const sv: Ordbog = {
     billedHjaelpOenske: 'Bifoga t.ex. en skiss eller ett exempel på funktionen.',
     software: 'Mjukvaruversion (OTA)',
     softwarePh: 't.ex. OS 1.3.0',
+    softwarePaakraevet: '(obligatorisk)',
+    softwareHjaelp:
+      'Du hittar den i bilen under Inställningar > Programuppdatering (menynamnen varierar lite mellan modellerna) eller i Zeekr-appen under Service > Programuppdatering.',
     kategori: 'Kategori',
     vaelgKategori: '- välj kategori -',
     alvor: 'Allvarlighetsgrad',

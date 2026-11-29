@@ -54,6 +54,7 @@ export const vsv: VOrdbog = {
     aabn: (omraade) => `Öppna ${omraade}`,
     meldinger: 'Ärenden totalt',
     bekraeftelser: 'Bekräftelser totalt',
+    herafLive: (n) => `varav ${n} på Zeekr Garage`,
     aabne: 'Öppna (ny + bekräftad)',
     loestIOta: 'Löst i OTA',
     kategorier: 'Kategorier',

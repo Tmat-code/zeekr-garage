@@ -73,6 +73,7 @@ export const vda = {
     aabn: (omraade: string) => `Åbn ${omraade}`,
     meldinger: 'Meldinger i alt',
     bekraeftelser: 'Bekræftelser i alt',
+    herafLive: (n: number) => `heraf ${n} på Zeekr Garage`,
     aabne: 'Åbne (ny + bekræftet)',
     loestIOta: 'Løst i OTA',
     kategorier: 'Kategorier',
