@@ -73,7 +73,7 @@ const identitet = async (tekster) => {
 };
 
 // --- Version + knap-tekster ----------------------------------------------
-lig('version f3', fe.FORUM_OVERSAET_VERSION, 'f3');
+lig('version f4', fe.FORUM_OVERSAET_VERSION, 'f4');
 // find migMed uanset namespace-navn
 const findMigMed = (o) => {
   for (const v of Object.values(o)) if (v && typeof v === 'object' && typeof v.migMed === 'string') return v.migMed;

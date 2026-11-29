@@ -28,8 +28,8 @@ export type ForumOversaettelse = {
 };
 
 // Versions-praefikset (P42) busted alle aeldre raekker uden migration: en raekke
-// fra foer P42 har en ren sha1 og matcher aldrig `f3:<sha1>` -> gen-oversaettes
-// (P47d bumpede f2 -> f3, saa ogsaa P42-raekkerne gen-oversaettes).
+// fra foer P42 har en ren sha1 og matcher aldrig `f4:<sha1>` -> gen-oversaettes
+// (P47d bumpede f2 -> f3 -> f4, saa ogsaa P42-raekkerne gen-oversaettes).
 function hashKilde(body: string): string {
   return `${FORUM_OVERSAET_VERSION}:${crypto.createHash('sha1').update(body).digest('hex')}`;
 }

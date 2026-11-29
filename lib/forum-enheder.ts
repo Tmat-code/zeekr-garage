@@ -37,8 +37,10 @@ import { harSprogIndhold } from '@/lib/rapport-ordliste';
 
 // Cache-version for `forum_post_translations.kilde_hash`. Foldes ind i hashen, så
 // et bump giver cache-miss på ALLE rækker uden migration. Bump ved enhver ændring
-// af forum-pipelinens output. f3 = P47d (emoji-tokens, BEVAR, listestreger).
-export const FORUM_OVERSAET_VERSION = 'f3';
+// af forum-pipelinens output. f3 = P47d (emoji-tokens, BEVAR, listestreger),
+// f4 = P47d-rettelsen samme dag (ZQXn-tokens i stedet for [[n]]): f3 nåede at
+// cache den svenske 7GT-oversættelse med "miles"/"Me with" under live-testen.
+export const FORUM_OVERSAET_VERSION = 'f4';
 
 export type ForumStykke = { tekst: string; sprog: boolean };
 
