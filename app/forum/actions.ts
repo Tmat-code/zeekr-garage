@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revaliderForumCache } from '@/lib/forum-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erModerator } from '@/lib/admin';
 import { MAKS_ANTAL, FORUM_BUCKET } from '@/lib/billeder';
@@ -99,6 +100,8 @@ function slugify(s: string): string {
 }
 
 function revalider(kategoriSlug: string, traadSlug?: string) {
+  // P49: de cachede forum-opslag (lib/forum-cache.ts) - nyt indhold vises med det samme.
+  revaliderForumCache();
   revalidatePath('/forum');
   revalidatePath(`/forum/${kategoriSlug}`);
   if (traadSlug) revalidatePath(`/forum/${kategoriSlug}/${traadSlug}`);
@@ -162,6 +165,7 @@ export async function opretTraad(
   if (pe || !aabning) {
     // Ryd op, så vi ikke efterlader en tom tråd (RLS: egen tråd).
     await sb.from('forum_threads').delete().eq('id', traad.id);
+    revaliderForumCache(); // P49: hvis tråden nåede at blive cachet i mellemtiden
     return dbFejl(pe);
   }
 

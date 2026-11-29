@@ -1,5 +1,6 @@
 'use client';
 
+import { efterProfilAendring } from '@/app/forum-cache-actions';
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
@@ -113,6 +114,7 @@ export default function AvatarUpload({
         await sb.storage.from(AVATAR_BUCKET).remove([gammel]).catch(() => {});
       }
       setPath(nyPath);
+      await efterProfilAendring(); // P49: forum-cachen (navn/avatar/bil)
       router.refresh();
     } catch (e: any) {
       console.error('Avatar: gem', e?.message ?? e);
@@ -139,6 +141,7 @@ export default function AvatarUpload({
       const gammel = path;
       if (gammel) await sb.storage.from(AVATAR_BUCKET).remove([gammel]).catch(() => {});
       setPath(null);
+      await efterProfilAendring(); // P49: forum-cachen (navn/avatar/bil)
       router.refresh();
     } catch (e: any) {
       console.error('Avatar: fjern', e?.message ?? e);

@@ -1,5 +1,6 @@
 'use client';
 
+import { efterProfilAendring } from '@/app/forum-cache-actions';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
@@ -42,6 +43,7 @@ export default function VisningsnavnForm({ initial }: { initial: string }) {
       if (error) throw error;
       setNavn(renset);
       setGemt(true);
+      await efterProfilAendring(); // P49: forum-cachen (navn/avatar/bil)
       router.refresh();
     } catch (e: any) {
       console.error('Gem visningsnavn:', e?.message ?? e);

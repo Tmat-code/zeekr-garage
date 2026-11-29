@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revaliderForumCache } from '@/lib/forum-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erModerator, erAdmin } from '@/lib/admin';
 import { STATUSES, SEVERITIES, ISSUE_CATEGORIES, type Status, type Severity } from '@/lib/config';
@@ -256,6 +257,7 @@ export async function suspenderBruger(
     p_fritekst: fritekst ?? null,
   });
   if (error) return dbSvar(error);
+  revaliderForumCache(); // P49: navn/avatar/indhold kan ændre sig på forumsiderne
   revalidatePath('/admin/adgange');
   return OK;
 }
@@ -273,6 +275,7 @@ export async function banBruger(userId: string, grund: string, fritekst?: string
     p_fritekst: fritekst ?? null,
   });
   if (error) return dbSvar(error);
+  revaliderForumCache(); // P49: navn/avatar/indhold kan ændre sig på forumsiderne
   revalidatePath('/admin/adgange');
   return OK;
 }
@@ -282,6 +285,7 @@ export async function ophaevBruger(userId: string): Promise<VSvar> {
   const sb = supabaseServer();
   const { error } = await sb.rpc('admin_ophaev', { p_user_id: userId });
   if (error) return dbSvar(error);
+  revaliderForumCache(); // P49: navn/avatar/indhold kan ændre sig på forumsiderne
   revalidatePath('/admin/adgange');
   return OK;
 }
@@ -300,6 +304,7 @@ export async function anonymiserBruger(
     p_fritekst: fritekst ?? null,
   });
   if (error) return dbSvar(error);
+  revaliderForumCache(); // P49: navn/avatar/indhold kan ændre sig på forumsiderne
   revalidatePath('/admin/adgange');
   return OK;
 }

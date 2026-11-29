@@ -8,7 +8,7 @@
 import { cache } from 'react';
 import { cookies, headers } from 'next/headers';
 import type { SupabaseClient, User } from '@supabase/supabase-js';
-import { supabaseServer } from '@/lib/supabase/server';
+import { supabaseServer, hentMinProfil } from '@/lib/supabase/server';
 import { ordbog, type Ordbog } from './index';
 import {
   SPROG_COOKIE,
@@ -34,13 +34,11 @@ async function profilSprog(sb: SupabaseClient, userId: string): Promise<string |
 export const hentSprog = cache(async (): Promise<UiSprog> => {
   const cookie = cookies().get(SPROG_COOKIE)?.value ?? null;
   const header = headers().get('accept-language');
+  // P49: bruger + profil deles med adminKontekst() (ét GoTrue-kald og ét
+  // profil-opslag pr. request i stedet for et sæt pr. hjælper).
   let profil: string | null = null;
   try {
-    const sb = supabaseServer();
-    const {
-      data: { user },
-    } = await sb.auth.getUser();
-    if (user) profil = await profilSprog(sb, user.id);
+    profil = (await hentMinProfil())?.sprog ?? null;
   } catch {
     profil = null;
   }
@@ -51,12 +49,7 @@ export const hentSprog = cache(async (): Promise<UiSprog> => {
 // ikke indlogget, eller kolonnen ikke findes endnu. Til sprog-feltet i Min garage.
 export async function hentProfilSprog(): Promise<UiSprog | null> {
   try {
-    const sb = supabaseServer();
-    const {
-      data: { user },
-    } = await sb.auth.getUser();
-    if (!user) return null;
-    const p = await profilSprog(sb, user.id);
+    const p = (await hentMinProfil())?.sprog ?? null;
     return erUiSprog(p) ? p : null;
   } catch {
     return null;

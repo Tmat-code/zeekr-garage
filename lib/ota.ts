@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseServer } from '@/lib/supabase/server';
 import type { OtaModel, OtaModelHistorik, SoftwareUpdate } from '@/lib/types';
 
@@ -55,8 +56,9 @@ export const OTA_SELECT =
 // Arkiverede modeller (P18) filtreres fra: et opslag der KUN gaelder arkiverede
 // modeller forsvinder fra den offentlige visning (modellen er taget ud af omloeb),
 // men bevares i basen. Kun modeller med >= 1 opslag faar en blok.
-export async function getSoftwareHistorikPerModel(): Promise<OtaModelHistorik[]> {
-  const sb = supabaseServer();
+export async function getSoftwareHistorikPerModel(
+  sb: SupabaseClient = supabaseServer(),
+): Promise<OtaModelHistorik[]> {
   const { data, error } = await sb.from('software_updates').select(OTA_SELECT);
   if (error || !data) return [];
 

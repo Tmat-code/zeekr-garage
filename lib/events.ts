@@ -1,4 +1,4 @@
-import { supabaseServer } from '@/lib/supabase/server';
+import { supabaseServer, hentBruger } from '@/lib/supabase/server';
 import type {
   EventRow,
   EventDetalje,
@@ -85,9 +85,7 @@ export async function getEvent(slug: string): Promise<EventDetalje | null> {
 // Er den aktuelle bruger tilmeldt dette event?
 export async function getMinTilmelding(eventId: string): Promise<MinTilmelding> {
   const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   if (!user) return { tilmeldt: false, note: null };
   const { data } = await sb
     .from('event_signups')

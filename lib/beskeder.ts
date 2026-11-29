@@ -1,4 +1,4 @@
-import { supabaseServer } from '@/lib/supabase/server';
+import { supabaseServer, hentBruger } from '@/lib/supabase/server';
 import { beskedBilledeUrl, avatarUrl } from '@/lib/billeder';
 import { hentOrdbog } from '@/lib/i18n/server';
 import type { SamtaleRow, SamtaleDetalje, AndenPart, Deltager, Besked } from '@/lib/types';
@@ -49,10 +49,7 @@ function gruppeLabel(
 }
 
 async function minId(): Promise<string | null> {
-  const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   return user?.id ?? null;
 }
 

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getForumGrupper, getKategoriListe } from '@/lib/forum';
+import { getForumGrupperCachet, getKategoriListeCachet } from '@/lib/forum-cache';
 import { getCurrentUser } from '@/lib/queries';
 import ForumOversigt from '@/components/forum/ForumOversigt';
 import TraadSoegeForm from '@/components/forum/TraadSoegeForm';
@@ -15,8 +15,8 @@ export const dynamic = 'force-dynamic';
 export default async function ForumSide() {
   const sprog = await hentSprog();
   const [grupper, kategorier, user, t] = await Promise.all([
-    getForumGrupper(sprog),
-    getKategoriListe(sprog),
+    getForumGrupperCachet(sprog),
+    getKategoriListeCachet(sprog),
     getCurrentUser(),
     hentOrdbog(),
   ]);

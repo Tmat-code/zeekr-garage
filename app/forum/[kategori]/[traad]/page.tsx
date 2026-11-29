@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getTraad, getIndlaeg, getTraadAabningsTekst } from '@/lib/forum';
+import { getTraadCachet, getIndlaegCachet, getTraadAabningsTekstCachet } from '@/lib/forum-cache';
 import { metaBeskrivelse, sideMeta } from '@/lib/seo';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { DATO_LOCALE } from '@/lib/i18n/format';
@@ -32,13 +32,13 @@ export async function generateMetadata({
 }: {
   params: { kategori: string; traad: string };
 }): Promise<Metadata> {
-  const [traad, o] = await Promise.all([getTraad(params.traad), hentOrdbog()]);
+  const [traad, o] = await Promise.all([getTraadCachet(params.traad, 'da'), hentOrdbog()]);
   if (!traad || traad.kategori.slug !== params.kategori) {
     return { title: o.forum.traadMetaFallback, robots: { index: false, follow: true } };
   }
   return sideMeta({
     titel: traad.title,
-    beskrivelse: metaBeskrivelse(await getTraadAabningsTekst(traad.id)),
+    beskrivelse: metaBeskrivelse(await getTraadAabningsTekstCachet(traad.id)),
     sti: `/forum/${traad.kategori.slug}/${traad.slug}`,
     ogLocale: o.meta.ogLocale,
     type: 'article',
@@ -52,11 +52,11 @@ export default async function TraadSide({
 }) {
   // U7: kategorinavnet i brødkrummen på læserens sprog.
   const minSprog = await hentSprog();
-  const traad = await getTraad(params.traad, minSprog);
+  const traad = await getTraadCachet(params.traad, minSprog);
   // Tråden skal høre til den kategori URL'en peger på.
   if (!traad || traad.kategori.slug !== params.kategori) notFound();
 
-  const [indlaeg, ctx] = await Promise.all([getIndlaeg(traad.id), adminKontekst()]);
+  const [indlaeg, ctx] = await Promise.all([getIndlaegCachet(traad.id), adminKontekst()]);
   const erModerator = rolleErModerator(ctx.rolle);
   const isLoggedIn = !!ctx.user;
   const naeste = `/forum/${params.kategori}/${traad.slug}`;

@@ -1,4 +1,5 @@
-import { supabaseServer } from '@/lib/supabase/server';
+import { cache } from 'react';
+import { hentBruger, hentMinProfil } from '@/lib/supabase/server';
 
 // Rolle-model: superadmin (Torben alene, DB-only) > admin (formand) = alt >
 // moderator = moderere board'et. null = almindelig.
@@ -24,33 +25,23 @@ export type AdminKontekst = {
 };
 
 async function hentUser() {
-  const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
-  return user;
+  return hentBruger();
 }
 
 // Hent bruger + rolle + visningsnavn i ét kald (bruges af /admin-gaten og headeren).
-export async function adminKontekst(): Promise<AdminKontekst> {
-  const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+// P49: cache() pr. request - headeren og siden deler nu ét opslag (før kaldte
+// de hver for sig getUser() + profiles). Brugeren valideres stadig mod GoTrue
+// (hentBruger), og rollen læses fra profiles som før.
+export const adminKontekst = cache(async (): Promise<AdminKontekst> => {
+  const user = await hentBruger();
   if (!user) return { user: null, rolle: null, displayName: null };
-
-  const { data } = await sb
-    .from('profiles')
-    .select('role, display_name')
-    .eq('id', user.id)
-    .single();
-
+  const p = await hentMinProfil();
   return {
     user,
-    rolle: ((data?.role as Rolle) ?? null),
-    displayName: (data?.display_name as string | null) ?? null,
+    rolle: ((p?.role as Rolle) ?? null),
+    displayName: p?.display_name ?? null,
   };
-}
+});
 
 export async function minRolle(): Promise<Rolle> {
   return (await adminKontekst()).rolle;

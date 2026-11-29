@@ -1,10 +1,15 @@
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getKategori, getTraade, getModelEjerTal } from '@/lib/forum';
+import type { getKategori } from '@/lib/forum';
+import {
+  getKategoriCachet,
+  getModelEjerTalCachet,
+  getNyesteOsPrModelCachet,
+  getTraadeCachet,
+} from '@/lib/forum-cache';
 import { metaBeskrivelse, sideMeta } from '@/lib/seo';
-import { getSoftwareHistorikPerModel } from '@/lib/ota';
-import type { ForumTraadRow, ModelEjerTal, OtaModelHistorik } from '@/lib/types';
+import type { ForumTraadRow, ModelEjerTal } from '@/lib/types';
 import { FORUM_EMNE_SLUGS, erForumEmne, type ForumEmneSlug } from '@/lib/config';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
 import { relativTid } from '@/lib/i18n/format';
@@ -31,7 +36,7 @@ export async function generateMetadata({
   params: { kategori: string };
   searchParams?: SoegParams;
 }): Promise<Metadata> {
-  const [kat, o] = await Promise.all([getKategori(params.kategori, await hentSprog()), hentOrdbog()]);
+  const [kat, o] = await Promise.all([getKategoriCachet(params.kategori, await hentSprog()), hentOrdbog()]);
   if (!kat) return { title: o.forum.metaTitel, robots: { index: false, follow: true } };
   // P50: emnesiden har egen titel + beskrivelse + canonical (inkl. emnet).
   const emne = laesEmne(searchParams);
@@ -60,7 +65,7 @@ export default async function KategoriSide({
   searchParams?: SoegParams;
 }) {
   const sprog = await hentSprog();
-  const kat = await getKategori(params.kategori, sprog);
+  const kat = await getKategoriCachet(params.kategori, sprog);
   if (!kat) notFound();
 
   // P50: ?emne= kun i modelfora og kun med et kendt emne - ellers tilbage til
@@ -72,10 +77,10 @@ export default async function KategoriSide({
   }
 
   const [traade, ctx, ejerTal, otaHistorik, t] = await Promise.all([
-    getTraade(kat.id),
+    getTraadeCachet(kat.id, null),
     adminKontekst(),
-    kat.modelId ? getModelEjerTal() : Promise.resolve({} as Record<string, ModelEjerTal>),
-    kat.modelId ? getSoftwareHistorikPerModel() : Promise.resolve([] as OtaModelHistorik[]),
+    kat.modelId ? getModelEjerTalCachet() : Promise.resolve({} as Record<string, ModelEjerTal>),
+    kat.modelId ? getNyesteOsPrModelCachet() : Promise.resolve({} as Record<string, string | null>),
     hentOrdbog(),
   ]);
   const f = t.forum;
@@ -84,9 +89,7 @@ export default async function KategoriSide({
   // "Nyeste OS"-note (P27 follow-up) - kun model-fora. Model-fora deler slug med
   // deres model (admin_opret_model indsaetter begge med samme slug), saa OTA-
   // gruppen matches paa slug. Vises kun naar modellen har mindst eet OTA-opslag.
-  const nyesteOs = kat.modelId
-    ? otaHistorik.find((m) => m.slug === kat.slug)?.nyesteVersion ?? null
-    : null;
+  const nyesteOs = kat.modelId ? otaHistorik[kat.slug] ?? null : null;
   const erModerator = rolleErModerator(ctx.rolle);
   const isLoggedIn = !!ctx.user;
   const kanOprette = isLoggedIn && (!kat.isLocked || erModerator);
@@ -301,7 +304,7 @@ async function EmneSide({
   emne: ForumEmneSlug;
   sprog: Awaited<ReturnType<typeof hentSprog>>;
 }) {
-  const [traade, ctx, t] = await Promise.all([getTraade(kat.id, emne), adminKontekst(), hentOrdbog()]);
+  const [traade, ctx, t] = await Promise.all([getTraadeCachet(kat.id, emne), adminKontekst(), hentOrdbog()]);
   const f = t.forum;
   const erModerator = rolleErModerator(ctx.rolle);
   const kanOprette = !!ctx.user && (!kat.isLocked || erModerator);

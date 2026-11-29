@@ -27,8 +27,15 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  // Udloeser en evt. token-refresh.
-  await supabase.auth.getUser();
+  // Udloeser en evt. token-refresh (kun naar access-tokenet er udloebet - ellers
+  // ingen netvaerkskald). P49: getSession() i stedet for getUser(): getUser()
+  // kaldte GoTrue (+ et opslag i auth-tabellerne) paa HVER request fra en
+  // indlogget bruger - ogsaa prefetch, API-kald og billeder - selvom svaret
+  // aldrig blev brugt her. Middlewaren traeffer ingen adgangsbeslutninger: dem
+  // traeffer server-siderne/-actions med getUser() (hentBruger) og databasen
+  // med RLS, som begge validerer tokenet. Middlewarens eneste job er at holde
+  // cookien frisk, og det goer getSession() lige saa vel.
+  await supabase.auth.getSession();
   return response;
 }
 

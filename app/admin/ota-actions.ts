@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revaliderForumCache } from '@/lib/forum-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erAdmin } from '@/lib/admin';
 import { planlaegOtaOversaettelse } from '@/lib/ota-oversaet';
@@ -12,6 +13,7 @@ async function kraevAdmin() {
   if (!(await erAdmin())) throw new Error('Kun admin.');
 }
 function revalider() {
+  revaliderForumCache(); // P49: modelforummets "Nyeste OS"-note er cachet
   revalidatePath('/software');
   revalidatePath('/admin/ota');
 }

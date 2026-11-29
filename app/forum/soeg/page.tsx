@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { getForumSoeg, getKategoriListe } from '@/lib/forum';
+import { getForumSoeg } from '@/lib/forum';
+import { getKategoriListeCachet } from '@/lib/forum-cache';
 import { relativTid } from '@/lib/i18n/format';
 import { modelBadge } from '@/lib/model-badge';
 import GarageBadge from '@/components/forum/GarageBadge';
@@ -28,7 +29,7 @@ export default async function ForumSoegSide({
   const kat = (searchParams.kat ?? '').trim();
 
   const sprog = await hentSprog();
-  const [kategorier, t] = await Promise.all([getKategoriListe(sprog), hentOrdbog()]);
+  const [kategorier, t] = await Promise.all([getKategoriListeCachet(sprog), hentOrdbog()]);
   const f = t.forum;
   // Validér scope mod kategori-listen -> send kun en kendt slug til RPC'en
   // (ukendt/manipuleret slug nulstilles til "alle fora").

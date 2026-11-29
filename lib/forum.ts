@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseServer } from '@/lib/supabase/server';
 import { forumBilledeUrl, avatarUrl } from '@/lib/billeder';
 import { foersteUrl, normaliserUrl } from '@/lib/forum-links';
@@ -85,8 +86,7 @@ export async function getKategoriNavnPrSlug(sprog: UiSprog): Promise<Map<string,
 // aggregat-view/RPC den naturlige naeste optimering (SQL'en ligger i HANDOVER).
 // Returnerer model_id -> {ejere, biler, bekraeftelser}; kun modeller med data
 // optraeder i map'et.
-export async function getModelEjerTal(): Promise<Record<string, ModelEjerTal>> {
-  const sb = supabaseServer();
+export async function getModelEjerTal(sb: SupabaseClient = supabaseServer()): Promise<Record<string, ModelEjerTal>> {
   const [{ data: biler }, { data: bekr }] = await Promise.all([
     sb.from('cars').select('owner_id, model_id'),
     sb.from('confirmations').select('model_id'),
@@ -125,8 +125,7 @@ export async function getModelEjerTal(): Promise<Record<string, ModelEjerTal>> {
 
 // --- Forummets forside: kategorier grupperet + optalte tal ---
 // sprog: læserens sprog ('da' = rå danske navne + oversaettelser, til editoren).
-export async function getForumGrupper(sprog: UiSprog = 'da'): Promise<ForumGruppe[]> {
-  const sb = supabaseServer();
+export async function getForumGrupper(sprog: UiSprog = 'da', sb: SupabaseClient = supabaseServer()): Promise<ForumGruppe[]> {
   const [kats, { data: stats }, ejerTal] = await Promise.all([
     medKategoriKolonner<any[]>((cols) =>
       sb
@@ -139,7 +138,7 @@ export async function getForumGrupper(sprog: UiSprog = 'da'): Promise<ForumGrupp
       .from('forum_threads')
       .select('category_id, reply_count, view_count, last_post_at')
       .eq('is_removed', false),
-    getModelEjerTal(),
+    getModelEjerTal(sb),
   ]);
 
   // Saml stats pr. kategori.
@@ -188,8 +187,7 @@ export async function getForumGrupper(sprog: UiSprog = 'da'): Promise<ForumGrupp
 }
 
 // --- Enkelt kategori (slug) ---
-export async function getKategori(slug: string, sprog: UiSprog = 'da'): Promise<ForumKategori | null> {
-  const sb = supabaseServer();
+export async function getKategori(slug: string, sprog: UiSprog = 'da', sb: SupabaseClient = supabaseServer()): Promise<ForumKategori | null> {
   const data = await medKategoriKolonner<any>((cols) =>
     sb.from('forum_categories').select(cols).eq('slug', slug).maybeSingle(),
   );
@@ -197,8 +195,7 @@ export async function getKategori(slug: string, sprog: UiSprog = 'da'): Promise<
 }
 
 // --- Flad, ordnet kategori-liste (til scope-dropdown i søgningen) ---
-export async function getKategoriListe(sprog: UiSprog = 'da'): Promise<ForumKategori[]> {
-  const sb = supabaseServer();
+export async function getKategoriListe(sprog: UiSprog = 'da', sb: SupabaseClient = supabaseServer()): Promise<ForumKategori[]> {
   const data = await medKategoriKolonner<any[]>((cols) =>
     sb
       .from('forum_categories')
@@ -220,8 +217,7 @@ export async function getKategoriListe(sprog: UiSprog = 'da'): Promise<ForumKate
 // --- Tråde i en kategori (fastgjorte først, derefter seneste aktivitet) ---
 // P50: `emne` afgrænser til ét emne i et modelforum (emnesiden). Uden emne
 // hentes alle kategoriens tråde (modelsiden bygger gitteret af dem).
-export async function getTraade(categoryId: string, emne?: string | null): Promise<ForumTraadRow[]> {
-  const sb = supabaseServer();
+export async function getTraade(categoryId: string, emne?: string | null, sb: SupabaseClient = supabaseServer()): Promise<ForumTraadRow[]> {
   const byg = (medEmne: boolean) => {
     let q = sb
       .from('forum_threads')
@@ -262,8 +258,7 @@ export async function getTraade(categoryId: string, emne?: string | null): Promi
 }
 
 // --- Enkelt tråd (slug) med dens kategori ---
-export async function getTraad(traadSlug: string, sprog: UiSprog = 'da'): Promise<ForumTraadDetalje | null> {
-  const sb = supabaseServer();
+export async function getTraad(traadSlug: string, sprog: UiSprog = 'da', sb: SupabaseClient = supabaseServer()): Promise<ForumTraadDetalje | null> {
   const byg = (ekstra: string, emneKol = ', emne') => // i18n-ok (kolonne)
     sb
       .from('forum_threads')
@@ -305,8 +300,7 @@ export async function getTraad(traadSlug: string, sprog: UiSprog = 'da'): Promis
 
 // --- P46: åbnings-indlæggets tekst (til trådens meta-beskrivelse) ---
 // Fjernet åbning -> null (fjernet indhold må aldrig nå en søgemaskine).
-export async function getTraadAabningsTekst(threadId: string): Promise<string | null> {
-  const sb = supabaseServer();
+export async function getTraadAabningsTekst(threadId: string, sb: SupabaseClient = supabaseServer()): Promise<string | null> {
   const { data } = await sb
     .from('forum_posts')
     .select('body, is_removed')
@@ -367,8 +361,7 @@ export async function getForumSoeg(
 }
 
 // --- Indlæg i en tråd (åbning først, derefter kronologisk) ---
-export async function getIndlaeg(threadId: string): Promise<ForumIndlaeg[]> {
-  const sb = supabaseServer();
+export async function getIndlaeg(threadId: string, sb: SupabaseClient = supabaseServer()): Promise<ForumIndlaeg[]> {
   const { data } = await sb
     .from('forum_posts')
     .select(

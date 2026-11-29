@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revaliderForumCache } from '@/lib/forum-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erModerator, erAdmin } from '@/lib/admin';
 import {
@@ -31,6 +32,7 @@ function slugify(s: string): string {
 }
 
 function revalider() {
+  revaliderForumCache(); // P49: kategorier, modeller og regler ligger i forum-cachen
   revalidatePath('/admin/forum');
   revalidatePath('/forum');
 }
@@ -58,6 +60,7 @@ export async function gemForumRegler(
     })
     .eq('id', 1);
   if (error) throw new Error(error.message);
+  revaliderForumCache(); // P49
   revalidatePath('/admin/forum');
   revalidatePath('/forum');
   revalidatePath('/forum/regler');

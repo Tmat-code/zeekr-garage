@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseServer } from '@/lib/supabase/server';
 import { lokaliserTekst } from '@/lib/forum-kategori-i18n';
 import { rensOversaettelser, OVERSAETTELSE_MAKS_REGLER, type Oversaettelser } from '@/lib/i18n/indhold';
@@ -19,8 +20,10 @@ export type ForumRegler = {
 // (tabellen/kolonnen findes ikke) degraderes blødt - uden kolonnen vises dansk,
 // uden tabellen { content: '' }, og visnings-siden falder tilbage til en
 // "reglerne er på vej"-besked.
-export async function getForumRegler(sprog: UiSprog = 'da'): Promise<ForumRegler> {
-  const sb = supabaseServer();
+export async function getForumRegler(
+  sprog: UiSprog = 'da',
+  sb: SupabaseClient = supabaseServer(),
+): Promise<ForumRegler> {
   const hent = (cols: string) => sb.from('forum_rules').select(cols).eq('id', 1).maybeSingle();
   let { data, error } = await hent('content, updated_at, oversaettelser'); // i18n-ok (kolonner)
   if (error && String(error.message ?? '').includes('oversaettelser')) {

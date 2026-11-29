@@ -1,5 +1,6 @@
 'use client';
 
+import { efterProfilAendring } from '@/app/forum-cache-actions';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
@@ -98,6 +99,7 @@ export default function MinGarageForm({
       await synkPrimaer(sb, user.id);
       setBiler(await hentBiler(sb, user.id));
       setNy({ modelId: '', variantId: '', ejerIkke: false });
+      await efterProfilAendring(); // P49: forum-cachen (navn/avatar/bil)
       router.refresh();
     } catch (e: any) {
       console.error('Tilføj bil:', e?.message ?? e);
@@ -123,6 +125,7 @@ export default function MinGarageForm({
       if (error) throw error;
       await synkPrimaer(sb, user.id);
       setBiler(await hentBiler(sb, user.id));
+      await efterProfilAendring(); // P49: forum-cachen (navn/avatar/bil)
       router.refresh();
     } catch (e: any) {
       console.error('Fjern bil:', e?.message ?? e);

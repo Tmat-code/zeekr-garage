@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getForumRegler } from '@/lib/forum-regler';
+import { getForumReglerCachet } from '@/lib/forum-cache';
 import { relativTid } from '@/lib/i18n/format';
 import ReglerIndhold from '@/components/forum/ReglerIndhold';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function ForumReglerSide() {
   const sprog = await hentSprog();
-  const [{ content, updatedAt }, t] = await Promise.all([getForumRegler(sprog), hentOrdbog()]);
+  const [{ content, updatedAt }, t] = await Promise.all([getForumReglerCachet(sprog), hentOrdbog()]);
   const f = t.forum;
   const harIndhold = content.trim().length > 0;
 

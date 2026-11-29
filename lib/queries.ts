@@ -1,4 +1,4 @@
-import { supabaseServer } from '@/lib/supabase/server';
+import { supabaseServer, hentBruger } from '@/lib/supabase/server';
 import { MODEL_FALLBACK, type Severity, type Status, type IssueType } from '@/lib/config';
 import { meldBilledeUrl, avatarUrl } from '@/lib/billeder';
 import { erKildesprog } from '@/lib/kildesprog';
@@ -147,9 +147,7 @@ export async function getIssueDetalje(id: string): Promise<IssueRow | null> {
 // --- Brugerens egen bil (til ét-kliks "mig med") ---
 export async function getMyCar(): Promise<MinBil | null> {
   const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   if (!user) return null;
 
   const { data } = await sb
@@ -172,9 +170,7 @@ export async function getMyCar(): Promise<MinBil | null> {
 // --- Alle brugerens biler (til multi-model "mig med") ---
 export async function getMyCars(): Promise<GarageBil[]> {
   const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   if (!user) return [];
 
   const { data } = await sb
@@ -197,9 +193,7 @@ export async function getMyCars(): Promise<GarageBil[]> {
 // --- Mit visningsnavn (det der vises som forfatter overalt) ---
 export async function getMitNavn(): Promise<string> {
   const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   if (!user) return '';
 
   const { data } = await sb
@@ -214,9 +208,7 @@ export async function getMitNavn(): Promise<string> {
 // --- Mit profilbillede (avatar) - rå storage-path, eller null (P22) ---
 export async function getMitAvatar(): Promise<string | null> {
   const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   if (!user) return null;
 
   const { data } = await sb
@@ -297,9 +289,7 @@ export async function getComments(issueId: string): Promise<Kommentar[]> {
 // man bekraefter/fjerner med flere biler.
 export async function getMyConfirmedCounts(): Promise<Record<string, number>> {
   const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   if (!user) return {};
 
   const { data } = await sb
@@ -316,10 +306,7 @@ export async function getMyConfirmedCounts(): Promise<Record<string, number>> {
 
 // --- Aktuel bruger (login-tilstand i header m.m.) ---
 export async function getCurrentUser() {
-  const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   return user;
 }
 

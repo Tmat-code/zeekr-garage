@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revaliderForumCache } from '@/lib/forum-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erSuperadmin } from '@/lib/admin';
 import {
@@ -62,6 +63,8 @@ export async function fortrydHaendelse(auditId: number): Promise<AuditSvar<strin
       if (!f.endelig) console.error('[audit] superadmin_revert', auditId, error.message);
       return { ok: false, ...f };
     }
+    // P49: et fortryd kan ramme enhver tabel (også forum-tråde/-indlæg/kategorier).
+    revaliderForumCache();
     revalidatePath('/admin/audit');
     revalidatePath('/admin');
     return { ok: true, data: (data as string) ?? 'Fortrudt.' };

@@ -1,4 +1,4 @@
-import { supabaseServer } from '@/lib/supabase/server';
+import { supabaseServer, hentBruger } from '@/lib/supabase/server';
 import type { Notifikation } from '@/lib/types';
 import { NOTIF_KOLONNER } from '@/lib/notif-tekst';
 
@@ -6,9 +6,7 @@ import { NOTIF_KOLONNER } from '@/lib/notif-tekst';
 // saa klokken ikke blinker tom foer klienten har hentet). 0 hvis ikke logget ind.
 export async function getUlaestAntal(): Promise<number> {
   const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   if (!user) return 0;
 
   const { count } = await sb
@@ -23,9 +21,7 @@ export async function getUlaestAntal(): Promise<number> {
 // RLS sikrer "kun egne" - filteret her er bare for tydelighed/indeks.
 export async function getNotifikationer(limit = 15): Promise<Notifikation[]> {
   const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   if (!user) return [];
 
   const { data } = await sb
@@ -58,9 +54,7 @@ export type NotifikationSide = {
 
 export async function getNotifikationerSide(limit = 20): Promise<NotifikationSide> {
   const sb = supabaseServer();
-  const {
-    data: { user },
-  } = await sb.auth.getUser();
+  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
   if (!user) return { items: [], total: 0, ulaest: 0 };
 
   const [{ data, count }, { count: ulaest }] = await Promise.all([

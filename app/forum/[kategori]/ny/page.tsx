@@ -1,6 +1,6 @@
 import { redirect, notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getKategori } from '@/lib/forum';
+import { getKategoriCachet } from '@/lib/forum-cache';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
 import NyTraadForm from '@/components/forum/NyTraadForm';
 import { FORUM_EMNE_SLUGS, erForumEmne } from '@/lib/config';
@@ -9,7 +9,7 @@ import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: { kategori: string } }) {
-  const kat = await getKategori(params.kategori, await hentSprog());
+  const kat = await getKategoriCachet(params.kategori, await hentSprog());
   const f = (await hentOrdbog()).forum;
   return { title: kat ? f.nyTraadMeta(kat.name) : f.nyTraad };
 }
@@ -21,7 +21,7 @@ export default async function NyTraadSide({
   params: { kategori: string };
   searchParams?: { emne?: string | string[] };
 }) {
-  const kat = await getKategori(params.kategori, await hentSprog());
+  const kat = await getKategoriCachet(params.kategori, await hentSprog());
   if (!kat) notFound();
 
   const ctx = await adminKontekst();
