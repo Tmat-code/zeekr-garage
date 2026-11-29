@@ -93,8 +93,14 @@ lig('synk: tom profil, cookie -> profil (første gang)',
   S({ profil: null, cookie: 'sv', metadata: null }), { saetCookie: null, saetProfil: 'sv', saetMetadata: 'sv' });
 lig('synk: tom profil, ingen cookie, signup-metadata -> profil + cookie',
   S({ profil: null, cookie: null, metadata: 'en' }), { saetCookie: 'en', saetProfil: 'en', saetMetadata: null });
-lig('synk: tom profil, cookie vinder over metadata',
-  S({ profil: null, cookie: 'da', metadata: 'sv' }), { saetCookie: null, saetProfil: 'da', saetMetadata: 'da' });
+lig('synk: tom profil, metadata vinder over cookie (P47h: link i anden browser)',
+  S({ profil: null, cookie: 'da', metadata: 'sv' }), { saetCookie: 'sv', saetProfil: 'sv', saetMetadata: null });
+lig('synk: tom profil, metadata = cookie -> kun profil',
+  S({ profil: null, cookie: 'sv', metadata: 'sv' }), { saetCookie: null, saetProfil: 'sv', saetMetadata: null });
+lig('synk: tom profil, ugyldig metadata -> cookie',
+  S({ profil: null, cookie: 'da', metadata: 'nb' }), { saetCookie: null, saetProfil: 'da', saetMetadata: 'da' });
+lig('synk: profil sat slår stadig metadata',
+  S({ profil: 'da', cookie: 'sv', metadata: 'sv' }), { saetCookie: 'da', saetProfil: null, saetMetadata: 'da' });
 lig('synk: intet kendt -> intet',
   S({ profil: null, cookie: null, metadata: null }), { saetCookie: null, saetProfil: null, saetMetadata: null });
 lig('synk: ugyldig cookie ignoreres',

@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     const sb = supabaseServer();
     const { error } = await sb.auth.verifyOtp({ type, token_hash });
     if (!error) {
-      // UI-sprog: profil <-> cookie (+ signup-sproget fra user_metadata). Best-effort.
+      // UI-sprog: profil vinder; tom profil -> signup-sproget fra user_metadata før cookien (P47h). Best-effort.
       await synkSprogEfterLogin(sb);
       return NextResponse.redirect(new URL(next, publicOrigin(request)));
     }

@@ -62,9 +62,14 @@ export function oploesSprog(kilder: {
 }
 
 // Synk ved login: hvad skal skrives hvor? Profilen er sandheden, når den er sat.
-// Er den tom, overtager den cookiens sprog (første gang) - og findes der ingen
-// cookie (fx bekræftelses-link åbnet i en anden browser), sprogets fra signup
-// (user_metadata.sprog). Rent plan-resultat, så det kan testes uden DB.
+// Er den tom (i praksis første login/bekræftelse), vinder user_metadata.sprog
+// over cookien: metadata er brugerens EGET seneste valg (sat ved signup og ved
+// hvert sprogvalg), mens cookien hører til browseren. Ellers kunne et
+// bekræftelses-link åbnet i en anden browser med en gammel cookie omskrive en
+// svensk konto til dansk - også i fremtidige mails (P47h, set live 29-11).
+// Cookien bruges kun, når metadata mangler (fx konti fra før U1). Reglen gælder
+// altid ved tom profil, ikke kun ved første bekræftelse - det er det samme i
+// praksis, og kræver ingen ekstra tilstand. Rent plan-resultat, testbart uden DB.
 export type SynkPlan = {
   saetCookie: UiSprog | null;
   saetProfil: UiSprog | null;
@@ -86,7 +91,7 @@ export function synkPlan(kilder: {
       saetMetadata: meta === p ? null : p,
     };
   }
-  const kilde = cookie ?? meta;
+  const kilde = meta ?? cookie;
   if (!kilde) return { saetCookie: null, saetProfil: null, saetMetadata: null };
   return {
     saetCookie: cookie === kilde ? null : kilde,

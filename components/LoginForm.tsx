@@ -148,7 +148,7 @@ export default function LoginForm({
         const { error } = await sb.auth.signInWithPassword({ email, password: kode });
         if (error) throw error;
       }
-      // Sprog-synk: profilens sprog -> cookien, eller (tom profil) cookien -> profilen.
+      // Sprog-synk: profilens sprog -> cookien, eller (tom profil) signup-sproget (ellers cookien) -> profilen.
       await synkSprogVedLogin().catch(() => {});
       router.push(naeste);
       router.refresh();

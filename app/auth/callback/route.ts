@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
       const fejl = naeste.startsWith('/nulstil') ? 'reset' : 'bekraeft';
       return NextResponse.redirect(new URL(`/login?fejl=${fejl}`, publicOrigin(request)));
     }
-    // UI-sprog: profil <-> cookie (+ signup-sproget fra user_metadata). Best-effort.
+    // UI-sprog: profil vinder; tom profil -> signup-sproget fra user_metadata før cookien (P47h). Best-effort.
     await synkSprogEfterLogin(sb);
   }
   // Offentlig origin fra headers, ikke request.url (= 0.0.0.0:3000).

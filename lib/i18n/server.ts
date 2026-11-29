@@ -98,8 +98,9 @@ export async function gemSprogPaaBruger(
 }
 
 // Synk ved login (password-login, bekræftelses-link, magic-link): profilen er
-// sandheden når den er sat (-> cookien følger den); er den tom, skrives cookiens
-// sprog (eller sprogets fra signup i user_metadata) til profilen første gang.
+// sandheden når den er sat (-> cookien følger den); er den tom, skrives
+// signup-sproget fra user_metadata (eller, hvis det mangler, cookiens sprog) til
+// profilen første gang - se synkPlan (P47h).
 // Kaldes efter at sessionen er etableret. Fejler stille - login må aldrig
 // blokeres af sprog-synken.
 export async function synkSprogEfterLogin(sb: SupabaseClient = supabaseServer()): Promise<void> {
