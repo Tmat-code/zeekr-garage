@@ -65,7 +65,7 @@ const stub = async (tekster) => {
 };
 const skadeStub = async (tekster) => {
   kaldLog.push(tekster);
-  return { oversat: tekster.map((t) => stubOversaet(t).replace(/\[\[(\d+)\]\]/g, '')), kilde: 'da' };
+  return { oversat: tekster.map((t) => stubOversaet(t).replace(/ZQX\d+/g, '')), kilde: 'da' };
 };
 const identitet = async (tekster) => {
   kaldLog.push(tekster);
@@ -123,22 +123,22 @@ lig('del P42 "ombord. 🚗" uændret', fe.delForumIndlaeg('Velkommen ombord. �
 ]);
 
 // --- Beskyttelse -----------------------------------------------------------
-lig('beskyt inner emoji', fe.beskytForum('Tak 👍🏽 vi ses', 'en'), { tekst: 'Tak [[0]] vi ses', erstatninger: ['👍🏽'] });
+lig('beskyt inner emoji', fe.beskytForum('Tak 👍🏽 vi ses', 'en'), { tekst: 'Tak ZQX0 vi ses', erstatninger: ['👍🏽'] });
 lig('beskyt ZWJ-familie som én', fe.beskytForum('Familie 👨‍👩‍👧 klar', 'en').erstatninger, ['👨‍👩‍👧']);
-lig('beskyt "Mig med" (citat) -> en', fe.beskytForum('trykke "Mig med", og', 'en'), { tekst: 'trykke [[0]], og', erstatninger: ['"Me too"'] });
-lig('beskyt "Mig med" (citat) -> sv', fe.beskytForum('trykke "Mig med", og', 'sv').erstatninger, ['"Jag med"']);
-lig('beskyt "mig med"-stemmer -> en', fe.beskytForum('dine "mig med"-stemmer', 'en').erstatninger, ['"me too"']);
-lig('beskyt "me too" -> sv', fe.beskytForum('press "me too". Those', 'sv').erstatninger, ['"jag med"']);
-lig('beskyt "me too" -> da', fe.beskytForum('press "me too".', 'da').erstatninger, ['"mig med"']);
-lig('beskyt tryk Mig med (stort, midt)', fe.beskytForum('tryk Mig med nu', 'en'), { tekst: 'tryk [[0]] nu', erstatninger: ['Me too'] });
+lig('beskyt "Mig med" (citat) -> en', fe.beskytForum('trykke "Mig med", og', 'en'), { tekst: 'trykke "ZQX0", og', erstatninger: ['Me too'] });
+lig('beskyt "Mig med" (citat) -> sv', fe.beskytForum('trykke "Mig med", og', 'sv').erstatninger, ['Jag med']);
+lig('beskyt "mig med"-stemmer -> en', fe.beskytForum('dine "mig med"-stemmer', 'en').erstatninger, ['me too']);
+lig('beskyt "me too" -> sv', fe.beskytForum('press "me too". Those', 'sv').erstatninger, ['jag med']);
+lig('beskyt "me too" -> da', fe.beskytForum('press "me too".', 'da').erstatninger, ['mig med']);
+lig('beskyt tryk Mig med (stort, midt)', fe.beskytForum('tryk Mig med nu', 'en'), { tekst: 'tryk ZQX0 nu', erstatninger: ['Me too'] });
 lig('rør ikke "tag mig med"', fe.beskytForum('tag mig med på tur', 'en'), { tekst: 'tag mig med på tur', erstatninger: [] });
 lig('rør ikke "Mig med" ved sætningsstart', fe.beskytForum('Mig med en Zeekr X', 'en').erstatninger, []);
 lig('rør ikke "me too" uden citat', fe.beskytForum('I want one me too', 'sv').erstatninger, []);
-lig('km/t -> km/h (en)', fe.beskytForum('typisk 60-130 km/t.', 'en'), { tekst: 'typisk 60-130 [[0]].', erstatninger: ['km/h'] });
+lig('km/t -> km/h (en)', fe.beskytForum('typisk 60-130 km/t.', 'en'), { tekst: 'typisk 60-130 ZQX0.', erstatninger: ['km/h'] });
 lig('km/t -> km/h (sv)', fe.beskytForum('60 km/t', 'sv').erstatninger, ['km/h']);
 lig('km/kW/kWh ordret', fe.beskytForum('450 km på 75 kWh med 11 kW', 'en').erstatninger, ['km', 'kWh', 'kW']);
 lig('rør ikke "kmt"/"skm"', fe.beskytForum('kmt skm akm', 'en').erstatninger, []);
-lig('eksisterende [[ -> ingen beskyttelse', fe.beskytForum('Se [[0]] her 👋', 'en').erstatninger, []);
+lig('eksisterende ZQX -> ingen beskyttelse', fe.beskytForum('Se ZQX0 her 👋', 'en').erstatninger, []);
 lig('almindeligt indlæg -> ingen tokens', fe.beskytForum(ALM, 'en'), { tekst: ALM, erstatninger: [] });
 
 // --- Listestreger ----------------------------------------------------------
@@ -178,17 +178,32 @@ lig('tur: kun sprog-stykket sendt', kaldLog, [['Tak']]);
 
 kaldLog = [];
 r = await fe.oversaetForumTekst('Tak 👍 vi ses', skadeStub, 'en');
-lig('tur: skadet token -> nyt kald uden tokens', kaldLog, [['Tak [[0]] vi ses'], ['Tak 👍 vi ses']]);
-sand('tur: skadet token vises aldrig', !/\[\d\]|\[\[/.test(r.oversat));
+lig('tur: skadet token -> nyt kald uden tokens', kaldLog, [['Tak ZQX0 vi ses'], ['Tak 👍 vi ses']]);
+sand('tur: skadet token vises aldrig', !/ZQX/.test(r.oversat));
 
 kaldLog = [];
 r = await fe.oversaetForumTekst('Tak 👍 vi ses', async (t) => {
   kaldLog.push(t);
-  if (kaldLog.length === 1) return { oversat: t.map((x) => x.replace('[[0]]', '')), kilde: 'da' };
+  if (kaldLog.length === 1) return { oversat: t.map((x) => x.replace('ZQX0', '')), kilde: 'da' };
   throw new Error('LT nede');
 }, 'en');
 lig('tur: genforsøg forsøgt', kaldLog.length, 2);
 lig('tur: genforsøg fejler -> original', r.oversat, 'Tak 👍 vi ses');
+
+kaldLog = [];
+r = await fe.oversaetForumTekst('Tak 👍 vi ses', async (t) => ({ oversat: t.map((x) => x.replace('ZQX0', 'zqx 0')), kilde: 'da' }), 'en');
+lig('tur: tolerant genindsæt (zqx 0)', r.oversat, 'Tak 👍 vi ses');
+
+kaldLog = [];
+r = await fe.oversaetForumTekst('Jeg kørte 450 km i går og 300 km i dag', async (t) => {
+  kaldLog.push(t);
+  return { oversat: t.map((x) => (kaldLog.length === 1 ? x.replace(/ i dag$/, '').replace(/ZQX1/, '') : x)), kilde: 'da' };
+}, 'en');
+lig('tur: to ens erstatninger - én tabt -> genforsøg', kaldLog.length, 2);
+
+kaldLog = [];
+r = await fe.oversaetForumTekst('Tryk ZQX9 her 👋 tak', stub, 'en');
+sand('brugerens egen ZQX -> sendt uden tokens', kaldLog[0][0].includes('👋'));
 
 // Uændret adfærd: almindeligt indlæg = samme LT-input som f2 (hele body, én streng)
 kaldLog = [];

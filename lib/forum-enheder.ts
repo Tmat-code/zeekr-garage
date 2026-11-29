@@ -14,8 +14,8 @@
 // P47d (fundet under P45-seedet 28-11, kendte gist-artefakter):
 //  1. Emoji i en sprog-linje faldt ud ("Hej 7GT-ejere 👋" -> "Hi 7GT owners").
 //     Emoji i KANTEN af en enhed pilles af og står ordret uden for LT-inputtet;
-//     emoji INDE i en enhed erstattes af et token ([[n]], samme format som
-//     rapportens term-beskyttelse) og sættes tilbage efter oversættelsen.
+//     emoji INDE i en enhed erstattes af et token og sættes tilbage efter
+//     oversættelsen.
 //  2. Kort BEVAR-liste: "km" blev til "miles", knapnavnet "Mig med" til "Me with".
 //     km/kW/kWh står ordret, km/t får den faste enhed pr. sprog, og knapnavnet
 //     ("mig med"/"jag med"/"me too" i citationstegn, eller "Mig med" med stort
@@ -23,12 +23,17 @@
 //  3. Listestreger tabtes enkelte steder i sv: har oversættelsen samme antal
 //     linjer som originalen, genskabes originalens liste-markør ("- ", "• ", "1. ")
 //     linje for linje.
+// Token-format: ord-lignende "ZQX0", "ZQX1" ... - IKKE rapportens [[n]]. Målt
+// live 29-11 på svensk (LT pivoterer da->en->sv = to modelpas): "[[1]]" og "{1}"
+// forsvandt helt i navneords-position ("hvor mange [[1]] har du kørt" -> "hur
+// många har du kört"), "<1>" blev til "<1 >", mens "ZQX1" overlevede i alle tre
+// udsatte positioner (navneord, efter tal, efter "trykke") på både sv og en.
 // Et token der ikke overlever motoren -> stykket oversættes igen UDEN tokens
 // (P42-adfærd), så et skadet token aldrig vises. Forummet er fortsat RÅ GIST:
 // ingen ordliste, `source=auto`. Et indlæg uden emoji/BEVAR-ord giver præcis samme
 // LT-input som før (kun listestreg-genskabelsen kører på svaret).
 
-import { erTokenSkadet, fletTokens, genindsaetTermer, harSprogIndhold } from '@/lib/rapport-ordliste';
+import { harSprogIndhold } from '@/lib/rapport-ordliste';
 
 // Cache-version for `forum_post_translations.kilde_hash`. Foldes ind i hashen, så
 // et bump giver cache-miss på ALLE rækker uden migration. Bump ved enhver ændring
@@ -114,7 +119,7 @@ const CITAT_AAB = '["“„«»\'‘]';
 const CITAT_LUK = '["”“»«\'’]';
 // (a) knapnavnet i citationstegn, alle tre sprog, alle store/små bogstaver
 //     ('"Mig med"', '"mig med"-stemmer', '"me too"'). Citationstegnene står
-//     uden for tokenet; fletTokens trækker matchende tegn ind i det.
+//     uden for tokenet.
 const KNAP_CITAT_RE = new RegExp(`(?<=${CITAT_AAB})(?:mig med|jag med|me too)(?=${CITAT_LUK})`, 'giu'); // i18n-ok (regex)
 // (b) "Mig med" med STORT M midt i en sætning (efter et bogstav/tal + mellemrum):
 //     "tryk Mig med". Ved sætningsstart eller med lille m er det almindeligt dansk
@@ -124,7 +129,31 @@ const KM_T_RE = /(?<![\p{L}\p{N}])km\/t(?![\p{L}\p{N}])/gu;
 const ENHED_RE = /(?<![\p{L}\p{N}])(?:km|kWh|kW)(?![\p{L}\p{N}])/gu;
 
 function token(i: number): string {
-  return `[[${i}]]`;
+  return `ZQX${i}`;
+}
+// Tolerant: tåler mellemrum ("ZQX 1") og små bogstaver; (?!\d) så ZQX1 ikke tager
+// ZQX10.
+const TOKEN_RE = /ZQX\s?(\d+)(?!\d)/gi;
+
+function genindsaet(tekst: string, erstatninger: string[]): string {
+  return tekst.replace(TOKEN_RE, (m, n: string) => erstatninger[+n] ?? m);
+}
+
+// Skadet = et token står tilbage (ukendt index), eller en erstatning mangler
+// (motoren tabte tokenet). Optælling, så to ens erstatninger (to gange "km") begge
+// skal være der.
+function erSkadet(resultat: string, erstatninger: string[]): boolean {
+  if (/ZQX/i.test(resultat)) return true;
+  const taeller = (hel: string, del: string) => (del ? hel.split(del).length - 1 : 0);
+  const mangler = new Map<string, number>();
+  for (const e of erstatninger) mangler.set(e, (mangler.get(e) ?? 0) + 1);
+  for (const [e, n] of mangler) if (taeller(resultat, e) < n) return true;
+  return false;
+}
+
+// Sprog-indhold uden vores tokens (ZQX er bogstaver, men intet at oversætte).
+function harSprog(tekst: string): boolean {
+  return harSprogIndhold(tekst.replace(TOKEN_RE, ''));
 }
 
 function knapTekst(fundet: string, maal: string): string {
@@ -134,9 +163,9 @@ function knapTekst(fundet: string, maal: string): string {
 }
 
 // Erstat emoji + BEVAR-ord i ét sprog-stykke med tokens. Et stykke der i forvejen
-// indeholder "[[" beskyttes ikke (ingen kollision med brugerens egen tekst).
+// indeholder "ZQX" beskyttes ikke (ingen kollision med brugerens egen tekst).
 export function beskytForum(tekst: string, maal: string): { tekst: string; erstatninger: string[] } {
-  if (tekst.includes('[[')) return { tekst, erstatninger: [] };
+  if (/ZQX/i.test(tekst)) return { tekst, erstatninger: [] };
   const erstatninger: string[] = [];
   const tag = (v: string) => {
     erstatninger.push(v);
@@ -148,7 +177,10 @@ export function beskytForum(tekst: string, maal: string): { tekst: string; ersta
   ud = ud.replace(KM_T_RE, () => tag(KM_T[maal] ?? 'km/t'));
   ud = ud.replace(ENHED_RE, (m) => tag(m));
   if (!erstatninger.length) return { tekst, erstatninger };
-  return fletTokens({ tekst: ud, erstatninger });
+  // Citationstegnene om knapnavnet står uden for tokenet ('"ZQX0"'): ord-tokens
+  // behandles af motoren som et ord, så citationstegn om dem står som om ethvert
+  // andet ord (rapportens fletTokens er til [[n]]-formatet).
+  return { tekst: ud, erstatninger };
 }
 
 // --- Listestreger (P47d) -----------------------------------------------------
@@ -202,8 +234,8 @@ export async function oversaetForumTekst(
   const sendIdx: number[] = [];
   beskyttet.forEach((b, i) => {
     if (!b) return;
-    if (harSprogIndhold(b.tekst)) sendIdx.push(i);
-    else ud[i] = genindsaetTermer(b.tekst, b.erstatninger);
+    if (harSprog(b.tekst)) sendIdx.push(i);
+    else ud[i] = genindsaet(b.tekst, b.erstatninger);
   });
   if (sendIdx.length === 0) {
     const r = ud.join('');
@@ -216,8 +248,8 @@ export async function oversaetForumTekst(
     const o = r.oversat[k];
     if (typeof o !== 'string' || !o.trim()) return; // originalen står
     const b = beskyttet[i]!;
-    const res = genindsaetTermer(o.trim(), b.erstatninger);
-    if (b.erstatninger.length && erTokenSkadet(res, b.erstatninger)) igen.push(i);
+    const res = genindsaet(o.trim(), b.erstatninger);
+    if (b.erstatninger.length && erSkadet(res, b.erstatninger)) igen.push(i);
     else ud[i] = genskabListestreger(stykker[i].tekst, medKanter(stykker[i].tekst, res));
   });
 
