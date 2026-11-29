@@ -299,7 +299,8 @@ export async function GET(req: Request) {
       med_kommentarer: medKommentarer,
     });
 
-  const datoFil = new Date().toISOString().slice(0, 10);
+  // Dansk dato (yyyy-mm-dd) - serveren kører UTC, så toISOString gav gårsdagens dato mellem 00 og 01 dansk tid (P47k).
+  const datoFil = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Copenhagen' }).format(new Date());
   return new NextResponse(new Uint8Array(pdfBytes), {
     headers: {
       'Content-Type': 'application/pdf',

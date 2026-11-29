@@ -97,7 +97,8 @@ export async function GET(req: Request) {
       med_kommentarer: medKommentarer,
     });
 
-  const dato = new Date().toISOString().slice(0, 10);
+  // Dansk dato (yyyy-mm-dd) - serveren kører UTC, så toISOString gav gårsdagens dato mellem 00 og 01 dansk tid (P47k).
+  const dato = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Copenhagen' }).format(new Date());
   return new NextResponse(csv, {
     headers: {
       'Content-Type': 'text/csv; charset=utf-8',
