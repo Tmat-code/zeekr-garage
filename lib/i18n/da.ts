@@ -9,7 +9,7 @@
 // NB: ingen runtime-import af lib/config her (config importerer denne fil);
 // kun typer.
 
-import type { IssueCategorySlug, IssueType, Severity, Status } from '@/lib/config';
+import type { ForumEmneSlug, IssueCategorySlug, IssueType, Severity, Status } from '@/lib/config';
 import type { Kildesprog } from '@/lib/kildesprog';
 import type { ModGrund } from '@/lib/moderering';
 import type { GotrueFejl } from '@/lib/gotrue-fejl';
@@ -493,7 +493,6 @@ export const da = {
     logIndForAtSkrive: 'Log ind for at skrive',
     ejereIGaragen: (n: number) => `${n} ${n === 1 ? 'ejer' : 'ejere'} i Garagen`,
     biler: (n: number) => `${n} ${n === 1 ? 'bil' : 'biler'}`,
-    bekraeftelser: (n: number) => `${n} ${n === 1 ? 'bekræftelse' : 'bekræftelser'}`,
     nyesteOs: 'Nyeste OS:',
     seHistorik: 'se historik →',
     ingenTraade: 'Ingen tråde endnu.',
@@ -642,6 +641,42 @@ export const da = {
     logIndRapporter: 'Log ind for at rapportere.',
     ingenReference: 'Ingen reference at rapportere.',
     ugyldigGrund: 'Ugyldig grund.',
+    // P50: emner i modelfora (samme 10 for alle modeller; FORUM_EMNE_SLUGS)
+    emne: {
+      'opladning-raekkevidde': 'Opladning & rækkevidde',
+      'skaerm-infotainment': 'Skærm, stemme & infotainment',
+      'koerehjaelp-adas': 'Kørehjælp & ADAS',
+      'levering-udstyr-ejerskab': 'Levering, udstyr & ejerskab',
+      'app-laas-forbindelse': 'App, lås & forbindelse',
+      'klima-saeder-kabine': 'Klima, sæder & kabine',
+      'koersel-bremser-understel': 'Kørsel, bremser & understel',
+      'hjul-daek-tpms': 'Hjul, dæk & TPMS',
+      'lys-ruder-udsyn': 'Lys, ruder & udsyn',
+      andet: 'Andet',
+    } as Record<ForumEmneSlug, string>,
+    antalEmner: (n: number) => `${n} emner`,
+    emnerOverskrift: 'Emner',
+    emneTraade: (n: number) => `${n} ${n === 1 ? 'tråd' : 'tråde'}`,
+    emneSeneste: (tid: string) => `Seneste: ${tid}`,
+    tommeEmner: 'Endnu ingen tråde:',
+    emneMetaTitel: (emne: string, model: string) => `${emne} - ${model}`,
+    emneMetaBeskrivelse: (emne: string, model: string) =>
+      `${model}: ${emne} - spørgsmål, erfaringer og tips fra ejerne i Zeekr Garages forum.`,
+    emneIngenTraade: 'Ingen tråde i dette emne endnu.',
+    emneFejlFoer: 'Har du fundet en fejl ved bilen? Meld den på',
+    emneFejlLink: 'fejl-boardet',
+    emneFejlEfter: ', så tæller den med i rapporten til Zeekr.',
+    emneLabel: 'Emne',
+    emnePaakraevet: 'Emne (påkrævet)',
+    vaelgEmne: 'Vælg et emne…',
+    emneHjaelp: 'Vælg det emne, tråden passer bedst under.',
+    flytEmne: 'Flyt',
+    flytterEmne: 'Flytter…',
+    // Server-fejl (P50)
+    emneMangler: 'Vælg et emne til tråden.',
+    emneUgyldigt: 'Ugyldigt emne.',
+    emneKunModelfora: 'Emner findes kun i modelforaene.',
+    emneKunForfatterEllerMod: 'Kun trådens forfatter eller en moderator kan skifte emne.',
   },
 
   // U2: moderings-grunde (lib/moderering.ts - bruges af rapportér-knappen og

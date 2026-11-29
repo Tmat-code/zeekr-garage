@@ -3,6 +3,7 @@ import { relativTid } from '@/lib/i18n/format';
 import ModelBadge from '@/components/forum/ModelBadge';
 import type { ForumGruppe } from '@/lib/types';
 import { ordbog, type UiSprog } from '@/lib/i18n';
+import { FORUM_EMNE_SLUGS } from '@/lib/config';
 
 // Kort undertekst pr. gruppe (Polestar har gruppe-overskrift + undertekst) -
 // bor i ordbogen (forum.gruppeTekst), keyet på gruppens danske DB-navn
@@ -66,11 +67,15 @@ function KategoriRaekke({
         {description && (
           <p className="mt-0.5 line-clamp-1 text-sm text-grafit-500">{description}</p>
         )}
-        {visEjere && (
-          <div className="mt-1.5">
-            <span className="chip bg-kobber-100 text-kobber-800">
-              {f.ejere(ejere)}
-            </span>
+        {/* P50: modelrækkerne får underteksten "10 emner" (+ ejer-chippen). */}
+        {modelId && (
+          <div className="mt-1.5 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-grafit-500">{f.antalEmner(FORUM_EMNE_SLUGS.length)}</span>
+            {visEjere && (
+              <span className="chip bg-kobber-100 text-kobber-800">
+                {f.ejere(ejere)}
+              </span>
+            )}
           </div>
         )}
       </div>

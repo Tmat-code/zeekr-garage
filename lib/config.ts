@@ -111,3 +111,29 @@ export function kategoriLabelPaa(
   if (!slug) return null;
   return (labels as Record<string, string>)[slug] ?? slug;
 }
+
+// --- Forum-emner i modelfora (P50) ---
+// De 10 faste emner under HVERT modelforum (samme for alle modeller, også
+// fremtidige). Lagres som slug i forum_threads.emne. Bevidst IKKE koblet til
+// ISSUE_CATEGORY_SLUGS (forum og feedback holdes adskilt i data), selv om
+// flere slugs ligner hinanden. Rækkefølgen er visnings-rækkefølgen i dropdown.
+// Samme liste som check'en i 20261129120000_p50_forum_emner.sql - nyt eller
+// omdøbt emne = ny migration. Labels: t.forum.emne[slug] (da/sv/en).
+export const FORUM_EMNE_SLUGS = [
+  'opladning-raekkevidde',
+  'skaerm-infotainment',
+  'koerehjaelp-adas',
+  'levering-udstyr-ejerskab',
+  'app-laas-forbindelse',
+  'klima-saeder-kabine',
+  'koersel-bremser-understel',
+  'hjul-daek-tpms',
+  'lys-ruder-udsyn',
+  'andet',
+] as const;
+
+export type ForumEmneSlug = (typeof FORUM_EMNE_SLUGS)[number];
+
+export function erForumEmne(s: unknown): s is ForumEmneSlug {
+  return typeof s === 'string' && (FORUM_EMNE_SLUGS as readonly string[]).includes(s);
+}

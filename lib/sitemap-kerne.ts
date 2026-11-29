@@ -14,6 +14,7 @@ export type RaaTraad = {
   last_post_at?: string | null;
   updated_at?: string | null;
   is_removed?: boolean | null;
+  emne?: string | null; // P50: emne i et modelforum (null i generelle rum)
   kategori?: { slug?: string | null } | null;
 };
 export type RaaEvent = { slug: string; updated_at?: string | null };
@@ -60,13 +61,21 @@ export function bygSitemap(
   }
 
   // Kategoriens "senest ændret" = nyeste aktivitet i dens synlige tråde.
+  // P50: det samme pr. emne - en emneside er kun med, når emnet har mindst én
+  // synlig tråd (tomme emnesider er tynde sider uden indhold).
   const sidstPrKat = new Map<string, string>();
+  const sidstPrEmne = new Map<string, Map<string, string | undefined>>();
   const traadPoster: SitemapPost[] = [];
   for (const t of d.traade) {
     const kat = t.kategori?.slug;
     if (!t.slug || !kat || t.is_removed) continue;
     const sidst = nyeste(t.last_post_at, t.updated_at);
     if (sidst) sidstPrKat.set(kat, nyeste(sidstPrKat.get(kat), sidst)!);
+    if (t.emne) {
+      const pr = sidstPrEmne.get(kat) ?? new Map<string, string | undefined>();
+      pr.set(t.emne, nyeste(pr.get(t.emne), sidst));
+      sidstPrEmne.set(kat, pr);
+    }
     traadPoster.push({
       url: `${origin}/forum/${encodeURIComponent(kat)}/${encodeURIComponent(t.slug)}`,
       lastModified: sidst,
@@ -82,6 +91,14 @@ export function bygSitemap(
       changeFrequency: 'daily',
       priority: 0.6,
     });
+    for (const [emne, sidst] of sidstPrEmne.get(k.slug) ?? []) {
+      ud.push({
+        url: `${origin}/forum/${encodeURIComponent(k.slug)}?emne=${encodeURIComponent(emne)}`,
+        lastModified: sidst,
+        changeFrequency: 'daily',
+        priority: 0.5,
+      });
+    }
   }
   ud.push(...traadPoster);
 

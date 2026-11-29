@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { getKategori } from '@/lib/forum';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
 import NyTraadForm from '@/components/forum/NyTraadForm';
+import { FORUM_EMNE_SLUGS, erForumEmne } from '@/lib/config';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
@@ -13,7 +14,13 @@ export async function generateMetadata({ params }: { params: { kategori: string 
   return { title: kat ? f.nyTraadMeta(kat.name) : f.nyTraad };
 }
 
-export default async function NyTraadSide({ params }: { params: { kategori: string } }) {
+export default async function NyTraadSide({
+  params,
+  searchParams,
+}: {
+  params: { kategori: string };
+  searchParams?: { emne?: string | string[] };
+}) {
   const kat = await getKategori(params.kategori, await hentSprog());
   if (!kat) notFound();
 
@@ -21,14 +28,20 @@ export default async function NyTraadSide({ params }: { params: { kategori: stri
   const erModerator = rolleErModerator(ctx.rolle);
   const f = (await hentOrdbog()).forum;
 
-  if (!ctx.user) redirect(`/login?naeste=${encodeURIComponent(`/forum/${kat.slug}/ny`)}`);
+  // P50: forudvalgt emne fra ?emne= (kun i modelfora og kun et kendt emne).
+  const raa = Array.isArray(searchParams?.emne) ? searchParams?.emne[0] : searchParams?.emne;
+  const forudvalgt = kat.modelId && erForumEmne(raa) ? raa : null;
+  const selv = `/forum/${kat.slug}/ny${forudvalgt ? `?emne=${forudvalgt}` : ''}`;
+  const tilbage = forudvalgt ? `/forum/${kat.slug}?emne=${forudvalgt}` : `/forum/${kat.slug}`;
+
+  if (!ctx.user) redirect(`/login?naeste=${encodeURIComponent(selv)}`);
   // Låste kategorier (fx regler): kun moderatorer kan starte tråde.
   if (kat.isLocked && !erModerator) redirect(`/forum/${kat.slug}`);
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <Link href={`/forum/${kat.slug}`} className="text-sm text-grafit-500 hover:text-kobber-700">
-        ← {kat.name}
+      <Link href={tilbage} className="text-sm text-grafit-500 hover:text-kobber-700">
+        ← {forudvalgt ? `${kat.name} › ${f.emne[forudvalgt]}` : kat.name}
       </Link>
       <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-grafit-900">
         {f.nyTraadTitel(kat.name)}
@@ -36,7 +49,12 @@ export default async function NyTraadSide({ params }: { params: { kategori: stri
       <p className="mt-1 text-sm text-grafit-500">
         {f.nyTraadIntro}
       </p>
-      <NyTraadForm kategoriSlug={kat.slug} kategoriNavn={kat.name} />
+      <NyTraadForm
+        kategoriSlug={kat.slug}
+        kategoriNavn={kat.name}
+        emner={kat.modelId ? FORUM_EMNE_SLUGS.map((e) => ({ slug: e, label: f.emne[e] })) : null}
+        forudvalgtEmne={forudvalgt}
+      />
     </div>
   );
 }

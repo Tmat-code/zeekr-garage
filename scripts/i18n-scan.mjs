@@ -230,6 +230,19 @@ const SKIVER = {
   // U8: notifikationer (klokke + /notifikationer renderer fra type + params),
   // mail-skift-mailen (GoTrue) og event-mailen pr. modtagerens sprog. Selve
   // trigger-teksterne bor i SQL (dansk fallback) - ikke i koden.
+  // P50: emner i modelfora (modelside, emneside, ny tråd, flyt emne, forside).
+  P50: [
+    'app/forum/[kategori]/page.tsx',
+    'app/forum/[kategori]/ny/page.tsx',
+    'app/forum/[kategori]/[traad]/page.tsx',
+    'app/forum/actions.ts',
+    'components/forum/EmneSkift.tsx',
+    'components/forum/TraadRaekke.tsx',
+    'components/forum/NyTraadForm.tsx',
+    'components/forum/TraadModeration.tsx',
+    'components/forum/ForumOversigt.tsx',
+    'lib/sitemap-kerne.ts',
+  ],
   U8: [
     'lib/notif-tekst.ts',
     'lib/notifikationer.ts',

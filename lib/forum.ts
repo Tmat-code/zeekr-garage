@@ -218,18 +218,28 @@ export async function getKategoriListe(sprog: UiSprog = 'da'): Promise<ForumKate
 }
 
 // --- Tråde i en kategori (fastgjorte først, derefter seneste aktivitet) ---
-export async function getTraade(categoryId: string): Promise<ForumTraadRow[]> {
+// P50: `emne` afgrænser til ét emne i et modelforum (emnesiden). Uden emne
+// hentes alle kategoriens tråde (modelsiden bygger gitteret af dem).
+export async function getTraade(categoryId: string, emne?: string | null): Promise<ForumTraadRow[]> {
   const sb = supabaseServer();
-  const { data } = await sb
-    .from('forum_threads')
-    .select(
-      `id, slug, title, created_at, last_post_at, reply_count, view_count, is_pinned, is_locked,
+  const byg = (medEmne: boolean) => {
+    let q = sb
+      .from('forum_threads')
+      .select(
+        `id, slug, title, created_at, last_post_at, reply_count, view_count, is_pinned, is_locked,${medEmne ? ' emne,' : ''}
        ${authorSelect('forum_threads_author_id_fkey')}`,
-    )
-    .eq('category_id', categoryId)
-    .eq('is_removed', false)
-    .order('is_pinned', { ascending: false })
-    .order('last_post_at', { ascending: false });
+      )
+      .eq('category_id', categoryId)
+      .eq('is_removed', false);
+    if (medEmne && emne) q = q.eq('emne', emne);
+    return q.order('is_pinned', { ascending: false }).order('last_post_at', { ascending: false });
+  };
+  let { data, error } = await byg(true);
+  // P50: før migrationen findes kolonnen ikke -> hent uden (ingen emner).
+  if (error && String(error.message ?? '').includes('emne')) {
+    if (emne) return [];
+    ({ data } = await byg(false));
+  }
 
   return ((data ?? []) as any[]).map((r) => {
     const { navn, bil, avatar } = mapAuthor(r.author);
@@ -246,6 +256,7 @@ export async function getTraade(categoryId: string): Promise<ForumTraadRow[]> {
       viewCount: r.view_count ?? 0,
       isPinned: r.is_pinned ?? false,
       isLocked: r.is_locked ?? false,
+      emne: r.emne ?? null,
     };
   });
 }
@@ -253,11 +264,11 @@ export async function getTraade(categoryId: string): Promise<ForumTraadRow[]> {
 // --- Enkelt tråd (slug) med dens kategori ---
 export async function getTraad(traadSlug: string, sprog: UiSprog = 'da'): Promise<ForumTraadDetalje | null> {
   const sb = supabaseServer();
-  const byg = (ekstra: string) =>
+  const byg = (ekstra: string, emneKol = ', emne') => // i18n-ok (kolonne)
     sb
       .from('forum_threads')
       .select(
-        `id, slug, title, created_at, is_pinned, is_locked, view_count, reply_count, is_removed,
+        `id, slug, title, created_at, is_pinned, is_locked, view_count, reply_count, is_removed, author_id${emneKol},
        kategori:forum_categories ( slug, name, icon, is_locked, model_id${ekstra} )`,
       )
       .eq('slug', traadSlug)
@@ -265,7 +276,9 @@ export async function getTraad(traadSlug: string, sprog: UiSprog = 'da'): Promis
       .maybeSingle();
   let { data, error } = await byg(', oversaettelser'); // i18n-ok (kolonne)
   // U7: før migrationen findes kolonnen ikke -> hent uden (dansk navn).
-  if (error && String(error.message ?? '').includes('oversaettelser')) ({ data } = await byg(''));
+  if (error && String(error.message ?? '').includes('oversaettelser')) ({ data, error } = await byg(''));
+  // P50: før migrationen findes emne-kolonnen ikke -> hent uden.
+  if (error && String(error.message ?? '').includes('emne')) ({ data } = await byg(', oversaettelser', '')); // i18n-ok (kolonne)
 
   if (!data || (data as any).is_removed) return null;
   const k = (data as any).kategori;
@@ -278,6 +291,8 @@ export async function getTraad(traadSlug: string, sprog: UiSprog = 'da'): Promis
     isLocked: (data as any).is_locked ?? false,
     viewCount: (data as any).view_count ?? 0,
     replyCount: (data as any).reply_count ?? 0,
+    emne: (data as any).emne ?? null,
+    authorId: (data as any).author_id ?? null,
     kategori: {
       slug: k?.slug ?? '',
       name: oversatFelt(k?.name ?? '', laesKategoriOversaettelser(k?.oversaettelser), sprog, 'name') ?? '',

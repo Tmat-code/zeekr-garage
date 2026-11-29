@@ -143,6 +143,7 @@ export type ForumTraadRow = {
   viewCount: number;
   isPinned: boolean;
   isLocked: boolean;
+  emne: string | null;      // P50: emne-slug i modelfora (FORUM_EMNE_SLUGS), null i generelle rum
 };
 
 // Et indlaeg i en traad.
@@ -203,6 +204,8 @@ export type ForumTraadDetalje = {
   isLocked: boolean;
   viewCount: number;
   replyCount: number;
+  emne: string | null;      // P50: emne-slug i modelfora, null i generelle rum
+  authorId: string | null;  // P50: forfatteren må skifte emne
   kategori: { slug: string; name: string; icon: string | null; modelId: string | null; isLocked: boolean };
 };
 

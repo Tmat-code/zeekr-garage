@@ -11,6 +11,8 @@ import { modelBadge } from '@/lib/model-badge';
 import ForumTraad from '@/components/forum/ForumTraad';
 import TraadModeration from '@/components/forum/TraadModeration';
 import VisningPing from '@/components/forum/VisningPing';
+import EmneSkift from '@/components/forum/EmneSkift';
+import { erForumEmne } from '@/lib/config';
 
 export const dynamic = 'force-dynamic';
 
@@ -91,6 +93,15 @@ export default async function TraadSide({
           )}
           {traad.kategori.name}
         </Link>
+        {/* P50: emnet i modelforummet (tråd-URL'en er uændret). */}
+        {traad.kategori.modelId && erForumEmne(traad.emne) && (
+          <>
+            <span aria-hidden="true">/</span>
+            <Link href={`/forum/${traad.kategori.slug}?emne=${traad.emne}`} className="hover:text-kobber-700">
+              {f.emne[traad.emne]}
+            </Link>
+          </>
+        )}
       </nav>
 
       {/* Titel + meta */}
@@ -111,6 +122,18 @@ export default async function TraadSide({
           isPinned={traad.isPinned}
           isLocked={traad.isLocked}
           feedbackUrl={feedbackUrl}
+          emne={traad.emne}
+          erModelforum={!!traad.kategori.modelId}
+        />
+      )}
+
+      {/* P50: forfatteren må selv flytte sin tråd til et andet emne. */}
+      {!erModerator && traad.kategori.modelId && ctx.user && ctx.user.id === traad.authorId && (
+        <EmneSkift
+          threadId={traad.id}
+          kategoriSlug={traad.kategori.slug}
+          traadSlug={traad.slug}
+          emne={traad.emne}
         />
       )}
 

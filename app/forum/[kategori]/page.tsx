@@ -1,24 +1,49 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getKategori, getTraade, getModelEjerTal } from '@/lib/forum';
 import { metaBeskrivelse, sideMeta } from '@/lib/seo';
 import { getSoftwareHistorikPerModel } from '@/lib/ota';
-import type { ModelEjerTal, OtaModelHistorik } from '@/lib/types';
+import type { ForumTraadRow, ModelEjerTal, OtaModelHistorik } from '@/lib/types';
+import { FORUM_EMNE_SLUGS, erForumEmne, type ForumEmneSlug } from '@/lib/config';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
 import { relativTid } from '@/lib/i18n/format';
 import ModelBadge from '@/components/forum/ModelBadge';
-import GarageBadge from '@/components/forum/GarageBadge';
-import Avatar from '@/components/forum/Avatar';
+import { TraadListe, TraadRaekke } from '@/components/forum/TraadRaekke';
 import TraadSoegeForm from '@/components/forum/TraadSoegeForm';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
 
 // P46: titel + beskrivelse (kategoriens, på læserens sprog) + canonical.
-export async function generateMetadata({ params }: { params: { kategori: string } }): Promise<Metadata> {
+type SoegParams = { emne?: string | string[] };
+
+// P50: ?emne=<slug> -> gyldigt emne-slug (kun i modelfora), ellers null.
+function laesEmne(sp: SoegParams | undefined): string | null {
+  const v = sp?.emne;
+  return (Array.isArray(v) ? v[0] : v) ?? null;
+}
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: { kategori: string };
+  searchParams?: SoegParams;
+}): Promise<Metadata> {
   const [kat, o] = await Promise.all([getKategori(params.kategori, await hentSprog()), hentOrdbog()]);
   if (!kat) return { title: o.forum.metaTitel, robots: { index: false, follow: true } };
+  // P50: emnesiden har egen titel + beskrivelse + canonical (inkl. emnet).
+  const emne = laesEmne(searchParams);
+  if (kat.modelId && erForumEmne(emne)) {
+    const navn = o.forum.emne[emne];
+    return sideMeta({
+      titel: o.forum.emneMetaTitel(navn, kat.name),
+      beskrivelse: o.forum.emneMetaBeskrivelse(navn, kat.name),
+      sti: `/forum/${kat.slug}?emne=${emne}`,
+      ogLocale: o.meta.ogLocale,
+    });
+  }
   return sideMeta({
     titel: kat.name,
     beskrivelse: metaBeskrivelse(kat.description) ?? o.forum.metaBeskrivelse,
@@ -27,10 +52,24 @@ export async function generateMetadata({ params }: { params: { kategori: string 
   });
 }
 
-export default async function KategoriSide({ params }: { params: { kategori: string } }) {
+export default async function KategoriSide({
+  params,
+  searchParams,
+}: {
+  params: { kategori: string };
+  searchParams?: SoegParams;
+}) {
   const sprog = await hentSprog();
   const kat = await getKategori(params.kategori, sprog);
   if (!kat) notFound();
+
+  // P50: ?emne= kun i modelfora og kun med et kendt emne - ellers tilbage til
+  // rummets egen side (generelle rum har ingen emner).
+  const emneParam = laesEmne(searchParams);
+  if (emneParam !== null && !(kat.modelId && erForumEmne(emneParam))) redirect(`/forum/${kat.slug}`);
+  if (kat.modelId && erForumEmne(emneParam)) {
+    return <EmneSide kat={kat} emne={emneParam} sprog={sprog} />;
+  }
 
   const [traade, ctx, ejerTal, otaHistorik, t] = await Promise.all([
     getTraade(kat.id),
@@ -94,8 +133,9 @@ export default async function KategoriSide({ params }: { params: { kategori: str
       </div>
 
       {/* Ejer-graf (P6): social proof fra Min garage - vises kun på model-fora
-          og kun når der faktisk er ejere/biler/bekræftelser bag modellen. */}
-      {et && (et.ejere > 0 || et.biler > 0 || et.bekraeftelser > 0) && (
+          og kun når der faktisk er ejere/biler bag modellen. */}
+      {/* P50: bekræftelser-chippen er fjernet - forum og feedback holdes adskilt i data. */}
+      {et && (et.ejere > 0 || et.biler > 0) && (
         <div className="mt-4 flex flex-wrap items-center gap-1.5">
           {et.ejere > 0 && (
             <span className="chip bg-kobber-100 text-kobber-800">
@@ -105,11 +145,6 @@ export default async function KategoriSide({ params }: { params: { kategori: str
           {et.biler > 0 && (
             <span className="chip bg-grafit-100 text-grafit-700">
               {f.biler(et.biler)}
-            </span>
-          )}
-          {et.bekraeftelser > 0 && (
-            <span className="chip bg-grafit-100 text-grafit-700">
-              {f.bekraeftelser(et.bekraeftelser)}
             </span>
           )}
         </div>
@@ -136,11 +171,191 @@ export default async function KategoriSide({ params }: { params: { kategori: str
         <TraadSoegeForm scopeSlug={kat.slug} scopeNavn={kat.name} sprog={sprog} />
       </div>
 
-      {/* Trådliste */}
-      <div className="mt-6">
+      {kat.modelId ? (
+        <ModelEmner traade={traade} kategoriSlug={kat.slug} sprog={sprog} f={f} />
+      ) : (
+        /* Trådliste (generelle rum - uændret) */
+        <div className="mt-6">
+          {traade.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-grafit-300 bg-white px-6 py-12 text-center">
+              <p className="text-grafit-500">{f.ingenTraade}</p>
+              {kanOprette && (
+                <Link href={nyUrl} className="mt-3 inline-block font-medium text-kobber-700 hover:underline">
+                  {f.vaerFoersteTraad}
+                </Link>
+              )}
+            </div>
+          ) : (
+            <TraadListe>
+              {traade.map((tr) => (
+                <TraadRaekke key={tr.id} tr={tr} kategoriSlug={kat.slug} sprog={sprog} f={f} />
+              ))}
+            </TraadListe>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+type Ordbog = Awaited<ReturnType<typeof hentOrdbog>>;
+
+// P50: modelsidens indhold - fastgjorte tråde øverst (så samletrådene ikke
+// forsvinder ind i "Andet"), derunder gitteret med emnerne sorteret efter
+// seneste aktivitet. Tomme emner står diskret samlet nederst som små links,
+// så siden ikke ser død ud mens der er få tråde.
+function ModelEmner({
+  traade,
+  kategoriSlug,
+  sprog,
+  f,
+}: {
+  traade: ForumTraadRow[];
+  kategoriSlug: string;
+  sprog: Awaited<ReturnType<typeof hentSprog>>;
+  f: Ordbog['forum'];
+}) {
+  const fastgjorte = traade.filter((tr) => tr.isPinned);
+  const stat = new Map<ForumEmneSlug, { antal: number; sidst: string | null }>();
+  for (const tr of traade) {
+    const e: ForumEmneSlug = erForumEmne(tr.emne) ? tr.emne : 'andet';
+    const s = stat.get(e) ?? { antal: 0, sidst: null };
+    s.antal += 1;
+    if (!s.sidst || tr.lastPostAt > s.sidst) s.sidst = tr.lastPostAt;
+    stat.set(e, s);
+  }
+  const aktive = FORUM_EMNE_SLUGS.filter((e) => stat.has(e)).sort((a, b) =>
+    (stat.get(b)!.sidst ?? '').localeCompare(stat.get(a)!.sidst ?? ''),
+  );
+  const tomme = FORUM_EMNE_SLUGS.filter((e) => !stat.has(e));
+  const emneUrl = (e: string) => `/forum/${kategoriSlug}?emne=${e}`;
+
+  return (
+    <>
+      {fastgjorte.length > 0 && (
+        <div className="mt-6">
+          <TraadListe>
+            {fastgjorte.map((tr) => (
+              <TraadRaekke
+                key={tr.id}
+                tr={tr}
+                kategoriSlug={kategoriSlug}
+                sprog={sprog}
+                f={f}
+                emneLabel={erForumEmne(tr.emne) ? f.emne[tr.emne] : null}
+              />
+            ))}
+          </TraadListe>
+        </div>
+      )}
+
+      <h2 className="mt-8 font-display text-sm font-semibold uppercase tracking-wider text-grafit-500">
+        {f.emnerOverskrift}
+      </h2>
+      {aktive.length > 0 && (
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {aktive.map((e) => {
+            const s = stat.get(e)!;
+            return (
+              <Link
+                key={e}
+                href={emneUrl(e)}
+                className="group rounded-2xl border border-grafit-200 bg-white px-4 py-3.5 transition-colors hover:border-kobber-300 hover:bg-kobber-50"
+              >
+                <div className="font-semibold text-grafit-900 group-hover:text-kobber-800">{f.emne[e]}</div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-grafit-500">
+                  <span className="font-medium tabular-nums text-grafit-700">{f.emneTraade(s.antal)}</span>
+                  {s.sidst && <span>· {f.emneSeneste(relativTid(s.sidst, sprog))}</span>}
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+      {tomme.length > 0 && (
+        <div className={`${aktive.length > 0 ? 'mt-4' : 'mt-3'} flex flex-wrap items-center gap-x-1.5 gap-y-2 text-sm`}>
+          <span className="mr-1 text-grafit-400">{f.tommeEmner}</span>
+          {tomme.map((e) => (
+            <Link
+              key={e}
+              href={emneUrl(e)}
+              className="rounded-full border border-grafit-200 bg-white px-2.5 py-1 text-xs text-grafit-600 transition-colors hover:border-kobber-300 hover:text-kobber-700"
+            >
+              {f.emne[e]}
+            </Link>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+// P50: emnesiden /forum/<model>?emne=<slug> - trådliste filtreret på emnet,
+// samme rækkedesign og sortering som før (fastgjort først, så seneste aktivitet).
+async function EmneSide({
+  kat,
+  emne,
+  sprog,
+}: {
+  kat: NonNullable<Awaited<ReturnType<typeof getKategori>>>;
+  emne: ForumEmneSlug;
+  sprog: Awaited<ReturnType<typeof hentSprog>>;
+}) {
+  const [traade, ctx, t] = await Promise.all([getTraade(kat.id, emne), adminKontekst(), hentOrdbog()]);
+  const f = t.forum;
+  const erModerator = rolleErModerator(ctx.rolle);
+  const kanOprette = !!ctx.user && (!kat.isLocked || erModerator);
+  const nyUrl = `/forum/${kat.slug}/ny?emne=${emne}`;
+  const navn = f.emne[emne];
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-8">
+      <nav className="flex flex-wrap items-center gap-1.5 text-sm text-grafit-500">
+        <Link href="/forum" className="hover:text-kobber-700">
+          {f.titel}
+        </Link>
+        <span aria-hidden="true">›</span>
+        <Link href={`/forum/${kat.slug}`} className="hover:text-kobber-700">
+          {kat.name}
+        </Link>
+        <span aria-hidden="true">›</span>
+        <span className="text-grafit-700">{navn}</span>
+      </nav>
+
+      <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <ModelBadge slug={kat.slug} size="lg" />
+          <div className="min-w-0">
+            <h1 className="font-display text-2xl font-bold tracking-tight text-grafit-900">{navn}</h1>
+            <p className="mt-0.5 text-sm text-grafit-500">{kat.name}</p>
+          </div>
+        </div>
+        {kanOprette ? (
+          <Link href={nyUrl} className="btn-primary shrink-0">
+            {f.nyTraad}
+          </Link>
+        ) : kat.isLocked ? (
+          <span className="shrink-0 self-center text-sm text-grafit-400">{f.kunModeratorer}</span>
+        ) : (
+          <Link href={`/login?naeste=${encodeURIComponent(nyUrl)}`} className="btn-ghost shrink-0">
+            {f.logIndForAtSkrive}
+          </Link>
+        )}
+      </div>
+
+      {/* Broen til feedback: fejl hører hjemme på fejl-boardet (rapporten til Zeekr). */}
+      <p className="mt-4 text-sm text-grafit-500">
+        {f.emneFejlFoer}{' '}
+        <Link href="/feedback" className="font-medium text-kobber-700 hover:underline">
+          {f.emneFejlLink}
+        </Link>
+        {f.emneFejlEfter}
+      </p>
+
+      <div className="mt-5">
         {traade.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-grafit-300 bg-white px-6 py-12 text-center">
-            <p className="text-grafit-500">{f.ingenTraade}</p>
+            <p className="text-grafit-500">{f.emneIngenTraade}</p>
             {kanOprette && (
               <Link href={nyUrl} className="mt-3 inline-block font-medium text-kobber-700 hover:underline">
                 {f.vaerFoersteTraad}
@@ -148,42 +363,11 @@ export default async function KategoriSide({ params }: { params: { kategori: str
             )}
           </div>
         ) : (
-          <div className="divide-y divide-grafit-100 overflow-hidden rounded-2xl border border-grafit-200 bg-white">
+          <TraadListe>
             {traade.map((tr) => (
-              <Link
-                key={tr.id}
-                href={`/forum/${kat.slug}/${tr.slug}`}
-                className="flex items-center gap-4 px-4 py-3.5 transition-colors hover:bg-grafit-50"
-              >
-                <Avatar url={tr.avatar} navn={tr.forfatter} px={36} />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    {tr.isPinned && <span className="shrink-0 text-xs" title={f.fastgjort}>📌</span>}
-                    {tr.isLocked && <span className="shrink-0 text-xs" title={f.laast}>🔒</span>}
-                    <span className="truncate font-semibold text-grafit-900">{tr.title}</span>
-                  </div>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-grafit-400">
-                    <span>{tr.forfatter || f.ejer}</span>
-                    <GarageBadge bil={tr.bil} />
-                    <span>· {relativTid(tr.lastPostAt, sprog)}</span>
-                  </div>
-                </div>
-                <div className="hidden shrink-0 items-center gap-6 text-right text-sm sm:flex">
-                  <div className="w-12">
-                    <div className="font-semibold tabular-nums text-grafit-800">{tr.replyCount}</div>
-                    <div className="text-xs text-grafit-400">{f.svarLabel(tr.replyCount)}</div>
-                  </div>
-                  <div className="w-14">
-                    <div className="font-semibold tabular-nums text-grafit-800">{tr.viewCount}</div>
-                    <div className="text-xs text-grafit-400">{f.visningerLabel}</div>
-                  </div>
-                </div>
-                <div className="shrink-0 text-right text-xs text-grafit-400 sm:hidden">
-                  💬 {tr.replyCount}
-                </div>
-              </Link>
+              <TraadRaekke key={tr.id} tr={tr} kategoriSlug={kat.slug} sprog={sprog} f={f} />
             ))}
-          </div>
+          </TraadListe>
         )}
       </div>
     </div>

@@ -8,6 +8,7 @@ import { MOD_GRUND_VALUES } from '@/lib/moderering';
 import { foersteUrl, normaliserUrl } from '@/lib/forum-links';
 import { hentLinkPreview } from '@/lib/link-preview';
 import { hentOrdbog } from '@/lib/i18n/server';
+import { erForumEmne } from '@/lib/config';
 import {
   oversaetIndlaeg as _oversaetIndlaeg,
   sletIndlaegOversaettelser,
@@ -112,6 +113,7 @@ export async function opretTraad(
   title: string,
   body: string,
   billeder: string[] = [],
+  emne: string | null = null,
 ): Promise<string> {
   const sb = supabaseServer();
   const {
@@ -129,16 +131,25 @@ export async function opretTraad(
 
   const { data: kat } = await sb
     .from('forum_categories')
-    .select('id, is_locked')
+    .select('id, is_locked, model_id')
     .eq('slug', kategoriSlug)
     .single();
   if (!kat) throw new Error(f.kategoriFindesIkke);
+
+  // P50: i et modelforum er emnet påkrævet og skal være et af de 10; i et
+  // generelt rum gemmes intet emne. (DB-triggeren håndhæver det samme.)
+  let emneVaerdi: string | null = null;
+  if (kat.model_id) {
+    if (!emne) throw new Error(f.emneMangler);
+    if (!erForumEmne(emne)) throw new Error(f.emneUgyldigt);
+    emneVaerdi = emne;
+  }
 
   const slug = `${slugify(t)}-${Math.random().toString(36).slice(2, 8)}`;
 
   const { data: traad, error } = await sb
     .from('forum_threads')
-    .insert({ category_id: kat.id, author_id: user.id, title: t, slug })
+    .insert({ category_id: kat.id, author_id: user.id, title: t, slug, emne: emneVaerdi })
     .select('id, slug')
     .single();
   if (error || !traad) return dbFejl(error);
@@ -342,6 +353,43 @@ export async function saetLaast(
   const sb = supabaseServer();
   const { error } = await sb.from('forum_threads').update({ is_locked: vaerd }).eq('id', threadId);
   if (error) return dbFejl(error);
+  revalider(kategoriSlug, traadSlug);
+}
+
+// P50: skift emne på en tråd i et modelforum. Moderator eller trådens forfatter.
+// Emnet kan kun skiftes til et andet af de 10 - aldrig fjernes (DB-triggeren
+// afviser også null, så forfatteren heller ikke kan gøre det direkte).
+export async function saetEmne(
+  threadId: string,
+  kategoriSlug: string,
+  traadSlug: string,
+  emne: string,
+): Promise<void> {
+  const sb = supabaseServer();
+  const {
+    data: { user },
+  } = await sb.auth.getUser();
+  const f = await ft();
+  if (!user) throw new Error(f.emneKunForfatterEllerMod);
+  if (!erForumEmne(emne)) throw new Error(f.emneUgyldigt);
+
+  const { data: traad } = await sb
+    .from('forum_threads')
+    .select('id, author_id, is_removed, kategori:forum_categories ( model_id )')
+    .eq('id', threadId)
+    .maybeSingle();
+  if (!traad || (traad as any).is_removed) throw new Error(f.emneKunForfatterEllerMod);
+  if (!(traad as any).kategori?.model_id) throw new Error(f.emneKunModelfora);
+  const erForfatter = (traad as any).author_id === user.id;
+  if (!erForfatter && !(await erModerator())) throw new Error(f.emneKunForfatterEllerMod);
+
+  const { data: rettet, error } = await sb
+    .from('forum_threads')
+    .update({ emne })
+    .eq('id', threadId)
+    .select('id');
+  if (error) return dbFejl(error);
+  if (!rettet || rettet.length === 0) throw new Error(f.emneKunForfatterEllerMod);
   revalider(kategoriSlug, traadSlug);
 }
 

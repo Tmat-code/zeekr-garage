@@ -9,12 +9,18 @@ import { useOrdbog } from '@/lib/i18n/klient';
 export default function NyTraadForm({
   kategoriSlug,
   kategoriNavn,
+  emner = null,
+  forudvalgtEmne = null,
 }: {
   kategoriSlug: string;
   kategoriNavn: string;
+  // P50: emnerne i et modelforum (label på læserens sprog); null = generelt rum.
+  emner?: { slug: string; label: string }[] | null;
+  forudvalgtEmne?: string | null;
 }) {
   const f = useOrdbog().forum;
   const router = useRouter();
+  const [emne, setEmne] = useState<string>(forudvalgtEmne ?? '');
   const [titel, setTitel] = useState('');
   const [body, setBody] = useState('');
   const [billeder, setBilleder] = useState<string[]>([]);
@@ -25,7 +31,7 @@ export default function NyTraadForm({
     setFejl(null);
     start(async () => {
       try {
-        const url = await opretTraad(kategoriSlug, titel, body, billeder);
+        const url = await opretTraad(kategoriSlug, titel, body, billeder, emner ? emne || null : null);
         router.push(url);
       } catch (e: any) {
         setFejl(e?.message ?? f.kunneIkkeOprette);
@@ -35,6 +41,30 @@ export default function NyTraadForm({
 
   return (
     <div className="mt-6 space-y-4">
+      {emner && (
+        <div>
+          <label className="label" htmlFor="emne">
+            {f.emnePaakraevet}
+          </label>
+          <select
+            id="emne"
+            className="input"
+            value={emne}
+            onChange={(e) => setEmne(e.target.value)}
+            required
+          >
+            <option value="" disabled>
+              {f.vaelgEmne}
+            </option>
+            {emner.map((e) => (
+              <option key={e.slug} value={e.slug}>
+                {e.label}
+              </option>
+            ))}
+          </select>
+          <p className="mt-1 text-xs text-grafit-500">{f.emneHjaelp}</p>
+        </div>
+      )}
       <div>
         <label className="label" htmlFor="titel">
           {f.titelLabel}
@@ -67,7 +97,7 @@ export default function NyTraadForm({
       <div className="flex items-center gap-3">
         <button
           className="btn-primary"
-          disabled={pending || titel.trim().length < 3 || !body.trim()}
+          disabled={pending || titel.trim().length < 3 || !body.trim() || (!!emner && !emne)}
           onClick={send}
         >
           {pending ? f.opretter : f.opretTraad}

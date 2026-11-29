@@ -93,6 +93,30 @@ const tom = bygSitemap(O, { meldinger: [], kategorier: [], traade: [], events: [
 lig('tom DB -> kun statiske', tom.length, STATISKE_SIDER.length);
 lig('slug kodes', bygSitemap(O, { meldinger: [], kategorier: [{ slug: 'a b' }], traade: [], events: [] }).some((p) => p.url.endsWith('/forum/a%20b')), true);
 
+// --- P50: emnesider i sitemap'en (kun emner med mindst én synlig tråd) ---
+const sm50 = bygSitemap(O, {
+  meldinger: [],
+  kategorier: [{ slug: 'zeekr-7gt' }, { slug: 'praesenter-dig' }],
+  traade: [
+    { slug: 'a', last_post_at: '2026-11-25T00:00:00Z', emne: 'hjul-daek-tpms', kategori: { slug: 'zeekr-7gt' } },
+    { slug: 'b', last_post_at: '2026-11-27T00:00:00Z', updated_at: '2026-11-28T00:00:00Z', emne: 'hjul-daek-tpms', kategori: { slug: 'zeekr-7gt' } },
+    { slug: 'c', last_post_at: '2026-11-26T00:00:00Z', emne: 'andet', kategori: { slug: 'zeekr-7gt' } },
+    { slug: 'd', last_post_at: '2026-11-29T00:00:00Z', emne: 'lys-ruder-udsyn', is_removed: true, kategori: { slug: 'zeekr-7gt' } },
+    { slug: 'e', last_post_at: '2026-11-29T00:00:00Z', emne: null, kategori: { slug: 'praesenter-dig' } },
+  ],
+  events: [],
+});
+const u50 = sm50.map((p) => p.url);
+const emneUrls = u50.filter((u) => u.includes('?emne='));
+lig('P50: to emnesider (kun emner med tråde)', emneUrls.sort(), [`${O}/forum/zeekr-7gt?emne=andet`, `${O}/forum/zeekr-7gt?emne=hjul-daek-tpms`]);
+lig('P50: emne med kun fjernet tråd udeladt', u50.some((u) => u.includes('lys-ruder-udsyn')), false);
+lig('P50: generelt rum uden emnesider', u50.some((u) => u.includes('praesenter-dig?')), false);
+lig('P50: emneside lastModified = nyeste tråd i emnet', sm50.find((p) => p.url.endsWith('?emne=hjul-daek-tpms')).lastModified, '2026-11-28T00:00:00Z');
+lig('P50: emnesider står efter modelforummet', u50.indexOf(`${O}/forum/zeekr-7gt?emne=andet`) > u50.indexOf(`${O}/forum/zeekr-7gt`), true);
+lig('P50: tråd-URLer uændrede', u50.includes(`${O}/forum/zeekr-7gt/a`), true);
+lig('P50: emnesider tilladt af robots', emneUrls.every((u) => tilladt(u.slice(O.length))), true);
+lig('P50: ny tråd med emne spærret', tilladt('/forum/zeekr-7gt/ny?emne=andet'), false);
+
 // --- metaBeskrivelse ---
 lig('beskrivelse null', metaBeskrivelse(null), undefined);
 lig('beskrivelse kun whitespace', metaBeskrivelse('  \n '), undefined);

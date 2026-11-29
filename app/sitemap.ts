@@ -48,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     alle<RaaTraad>((fra, til) =>
       sb
         .from('forum_threads')
-        .select('slug, last_post_at, updated_at, is_removed, kategori:forum_categories ( slug )')
+        .select('slug, last_post_at, updated_at, is_removed, emne, kategori:forum_categories ( slug )')
         .eq('is_removed', false)
         .order('last_post_at', { ascending: false })
         .range(fra, til),

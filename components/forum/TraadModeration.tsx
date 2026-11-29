@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { saetFastgjort, saetLaast, modFjernTraad } from '@/app/forum/actions';
 import GrundVaelger from './GrundVaelger';
+import EmneSkift from './EmneSkift';
 import { useOrdbog } from '@/lib/i18n/klient';
 
 export default function TraadModeration({
@@ -14,6 +15,8 @@ export default function TraadModeration({
   isPinned,
   isLocked,
   feedbackUrl,
+  emne,
+  erModelforum = false,
 }: {
   threadId: string;
   kategoriSlug: string;
@@ -21,6 +24,8 @@ export default function TraadModeration({
   isPinned: boolean;
   isLocked: boolean;
   feedbackUrl?: string;
+  emne?: string | null; // P50
+  erModelforum?: boolean; // P50: kun modelfora har emner
 }) {
   const t = useOrdbog();
   const f = t.forum;
@@ -76,6 +81,11 @@ export default function TraadModeration({
         </button>
         {fejl && <span className="text-kobber-700">{fejl}</span>}
       </div>
+
+      {/* P50: flyt tråden til et andet emne i modelforummet. */}
+      {erModelforum && (
+        <EmneSkift threadId={threadId} kategoriSlug={kategoriSlug} traadSlug={traadSlug} emne={emne ?? null} />
+      )}
 
       {/* Fjern tråd kræver nu en grund - forfatteren får en officiel notifikation. */}
       {fjerner && (

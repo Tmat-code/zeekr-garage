@@ -836,5 +836,30 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   }
 }
 
+// --- P50: emner i modelfora ---
+{
+  const cfg = fs.readFileSync(path.join(ROD, 'lib/config.ts'), 'utf8');
+  const slugs = [...cfg.match(/FORUM_EMNE_SLUGS = \[([\s\S]*?)\] as const/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  lig('P50 10 emner', slugs.length, 10);
+  lig('P50 ingen dubletter', new Set(slugs).size, 10);
+  const sql = fs.readFileSync(path.join(ROD, 'supabase/migrations/20261129120000_p50_forum_emner.sql'), 'utf8');
+  const sqlSlugs = [...sql.match(/emne in \(([\s\S]*?)\)\n\)/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  lig('P50 SQL-check == FORUM_EMNE_SLUGS', sqlSlugs, slugs);
+  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+    lig(`P50 ${navn}: label til alle emner`, slugs.every((e) => typeof o.forum.emne[e] === 'string' && o.forum.emne[e].length > 1), true);
+    lig(`P50 ${navn}: ingen overskydende emner`, Object.keys(o.forum.emne).sort(), [...slugs].sort());
+    const ud = JSON.stringify(o.forum.emne) + o.forum.antalEmner(10) + o.forum.emneTraade(1) + o.forum.emneTraade(2)
+      + o.forum.emneSeneste('x') + o.forum.emneMetaTitel('A', 'B') + o.forum.emneMetaBeskrivelse('A', 'B')
+      + o.forum.emneFejlFoer + o.forum.emneFejlLink + o.forum.emneFejlEfter + o.forum.emnePaakraevet + o.forum.vaelgEmne
+      + o.forum.emneMangler + o.forum.emneUgyldigt + o.forum.emneKunModelfora + o.forum.emneKunForfatterEllerMod;
+    lig(`P50 ${navn}: ingen lange tankestreger`, /[–—]/.test(ud), false);
+  }
+  lig('P50 flertal da', [da.forum.emneTraade(1), da.forum.emneTraade(3)], ['1 tråd', '3 tråde']);
+  lig('P50 flertal sv', [sv.forum.emneTraade(1), sv.forum.emneTraade(3)], ['1 tråd', '3 trådar']);
+  lig('P50 flertal en', [en.forum.emneTraade(1), en.forum.emneTraade(3)], ['1 thread', '3 threads']);
+  lig('P50 antal emner', [da.forum.antalEmner(10), sv.forum.antalEmner(10), en.forum.antalEmner(10)], ['10 emner', '10 ämnen', '10 topics']);
+  lig('P50 bekræftelser-chippen er væk fra forum', 'bekraeftelser' in da.forum, false);
+}
+
 console.log(`\n${ok}/${ok + fejl} assertioner grønne.`);
 process.exit(fejl ? 1 : 0);
