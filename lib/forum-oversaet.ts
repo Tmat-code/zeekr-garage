@@ -28,7 +28,8 @@ export type ForumOversaettelse = {
 };
 
 // Versions-praefikset (P42) busted alle aeldre raekker uden migration: en raekke
-// fra foer P42 har en ren sha1 og matcher aldrig `f2:<sha1>` -> gen-oversaettes.
+// fra foer P42 har en ren sha1 og matcher aldrig `f3:<sha1>` -> gen-oversaettes
+// (P47d bumpede f2 -> f3, saa ogsaa P42-raekkerne gen-oversaettes).
 function hashKilde(body: string): string {
   return `${FORUM_OVERSAET_VERSION}:${crypto.createHash('sha1').update(body).digest('hex')}`;
 }
@@ -120,11 +121,13 @@ export async function oversaetIndlaeg(postId: string, maal: string): Promise<For
 
   // 3) Oversaet (raa gist, LT auto-detekt). Sprog-loese enheder (emoji, tal,
   //    tegn) sendes aldrig til LT men staar ordret (P42) - ellers hallucinerer
-  //    Argos fx "PACKAGE LEAFLET" for en "🚗" sidst i indlaegget.
+  //    Argos fx "PACKAGE LEAFLET" for en "🚗" sidst i indlaegget. P47d: emoji i
+  //    en sprog-linje, km/kW/kWh og knapnavnet "Mig med" beskyttes som tokens,
+  //    og listestreger genskabes fra originalen (se lib/forum-enheder.ts).
   let oversat: string;
   let kilde: string | null;
   try {
-    const r = await oversaetForumTekst(body, (tekster) => ltForum(tekster, maal));
+    const r = await oversaetForumTekst(body, (tekster) => ltForum(tekster, maal), maal);
     oversat = r.oversat;
     kilde = r.kilde;
   } catch (e) {

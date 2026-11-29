@@ -1,27 +1,39 @@
-// Sprog-løs-værn for FORUM-oversættelsen (P42, 27-11-2026). REN: ingen HTTP,
-// ingen node-moduler - LT-kaldet injiceres, så kernen kan testes isoleret.
+// Sprog-løs-værn for FORUM-oversættelsen (P42, 27-11-2026) + gist-værn (P47d,
+// 29-11-2026). REN: ingen HTTP, ingen node-moduler - LT-kaldet injiceres, så
+// kernen kan testes isoleret (scripts/p47d-forum-test.mjs).
 //
-// Fundet (U1-live-tjek 27-11): velkomst-tråden i Præsentér dig slutter med
+// P42. Fundet (U1-live-tjek 27-11): velkomst-tråden i Præsentér dig slutter med
 // "... ombord. 🚗" og kom ud på engelsk som "... Welcome aboard. PACKAGE LEAFLET".
 // Samme hallucination som trin 2.9 løste i RAPPORTEN: LibreTranslate/Argos
 // sætnings-splitter selv inputtet, og en sætning UDEN sprog (emoji, tal, tegn)
-// får modellen til at gengive sit træningskorpus (EU-indlægssedler). Forummet
-// sendte hele indlægget som én streng og havde derfor ingen beskyttelse.
+// får modellen til at gengive sit træningskorpus (EU-indlægssedler). Fix: split
+// indlægget i enheder (linjer + sætningsgrænser), lad enheder uden ét bogstav stå
+// ORDRET og send kun sprog-stykkerne til LT. Sammenhængende sprog-enheder flettes
+// til ÉT stykke med deres originale skilletegn, så LT beholder konteksten.
 //
-// Fix: split indlægget i enheder (linjer + sætningsgrænser), lad enheder uden
-// ét bogstav stå ORDRET (genbruger `harSprogIndhold` fra trin 2.9), og send kun
-// sprog-stykkerne til LT. Sammenhængende sprog-enheder flettes tilbage til ÉT
-// stykke med deres originale skilletegn, så LT beholder konteksten; et indlæg
-// uden sprog-løse enheder giver præcis ét stykke = hele body = samme LT-input som
-// før. Forummet er fortsat RÅ GIST: ingen ordliste, ingen term-beskyttelse,
-// `source=auto` - kun opdelingen er ny.
+// P47d (fundet under P45-seedet 28-11, kendte gist-artefakter):
+//  1. Emoji i en sprog-linje faldt ud ("Hej 7GT-ejere 👋" -> "Hi 7GT owners").
+//     Emoji i KANTEN af en enhed pilles af og står ordret uden for LT-inputtet;
+//     emoji INDE i en enhed erstattes af et token ([[n]], samme format som
+//     rapportens term-beskyttelse) og sættes tilbage efter oversættelsen.
+//  2. Kort BEVAR-liste: "km" blev til "miles", knapnavnet "Mig med" til "Me with".
+//     km/kW/kWh står ordret, km/t får den faste enhed pr. sprog, og knapnavnet
+//     ("mig med"/"jag med"/"me too" i citationstegn, eller "Mig med" med stort
+//     midt i en sætning) får ordbogens knap-tekst på målsproget.
+//  3. Listestreger tabtes enkelte steder i sv: har oversættelsen samme antal
+//     linjer som originalen, genskabes originalens liste-markør ("- ", "• ", "1. ")
+//     linje for linje.
+// Et token der ikke overlever motoren -> stykket oversættes igen UDEN tokens
+// (P42-adfærd), så et skadet token aldrig vises. Forummet er fortsat RÅ GIST:
+// ingen ordliste, `source=auto`. Et indlæg uden emoji/BEVAR-ord giver præcis samme
+// LT-input som før (kun listestreg-genskabelsen kører på svaret).
 
-import { harSprogIndhold } from '@/lib/rapport-ordliste';
+import { erTokenSkadet, fletTokens, genindsaetTermer, harSprogIndhold } from '@/lib/rapport-ordliste';
 
 // Cache-version for `forum_post_translations.kilde_hash`. Foldes ind i hashen, så
-// et bump giver cache-miss på ALLE rækker (bl.a. de cachede LEAFLET-svar) uden
-// migration. Bump ved enhver ændring af forum-pipelinens output.
-export const FORUM_OVERSAET_VERSION = 'f2';
+// et bump giver cache-miss på ALLE rækker uden migration. Bump ved enhver ændring
+// af forum-pipelinens output. f3 = P47d (emoji-tokens, BEVAR, listestreger).
+export const FORUM_OVERSAET_VERSION = 'f3';
 
 export type ForumStykke = { tekst: string; sprog: boolean };
 
@@ -30,9 +42,27 @@ export type ForumStykke = { tekst: string; sprog: boolean };
 // 2.5 kW ikke knækkes.
 const GRAENSE_RE = /(?<=[.!?…:;])[^\S\n]+|[^\S\n]*\n\s*/g;
 
+// Én emoji-klynge: flag (to regionale indikatorer), keycap (1️⃣), eller et
+// piktogram med variant-selektor/hudfarve og evt. ZWJ-sekvens (👨‍👩‍👧, 👍🏽).
+const EMOJI =
+  '(?:\\p{Regional_Indicator}{2}|[0-9#*]\\uFE0F?\\u20E3|\\p{Extended_Pictographic}(?:\\uFE0F|\\p{Emoji_Modifier})*(?:\\u200D\\p{Extended_Pictographic}(?:\\uFE0F|\\p{Emoji_Modifier})*)*)';
+const EMOJI_RE = new RegExp(EMOJI, 'gu');
+const KANT_FOR_RE = new RegExp(`^(?:\\s*${EMOJI})+\\s*`, 'u'); // i18n-ok (regex)
+const KANT_BAG_RE = new RegExp(`\\s*(?:${EMOJI}\\s*)+$`, 'u'); // i18n-ok (regex)
+
+// Pil emoji af kanterne: enhed = foran + kerne + bag. Kun for sprog-enheder
+// (foran/bag indeholder aldrig bogstaver, så kernen har stadig sprog).
+function pilKanter(e: string): { foran: string; kerne: string; bag: string } {
+  const foran = e.match(KANT_FOR_RE)?.[0] ?? '';
+  const rest = e.slice(foran.length);
+  const bag = rest.match(KANT_BAG_RE)?.[0] ?? '';
+  return { foran, kerne: rest.slice(0, rest.length - bag.length), bag };
+}
+
 // Del body i stykker: sprog-stykker (sammenhængende enheder med bogstaver, inkl.
-// deres indre skilletegn) og ordrette stykker (sprog-løse enheder + skilletegnene
-// omkring dem). Invariant: stykkerne.map(s => s.tekst).join('') === body.
+// deres indre skilletegn) og ordrette stykker (sprog-løse enheder, emoji i kanten
+// af en enhed, og skilletegnene omkring dem).
+// Invariant: stykkerne.map(s => s.tekst).join('') === body.
 export function delForumIndlaeg(body: string): ForumStykke[] {
   if (!body) return [];
   // 1) Enheder + skilletegn: body = e0 + s0 + e1 + s1 + ... + en
@@ -47,8 +77,12 @@ export function delForumIndlaeg(body: string): ForumStykke[] {
   }
   enheder.push(body.slice(sidst));
 
-  // 2) Flet: sprog-enheder + skilletegn MELLEM to sprog-enheder bliver ét stykke;
-  //    alt andet (sprog-løse enheder og skilletegn der grænser op til dem) ordret.
+  const dele = enheder.map((e) =>
+    harSprogIndhold(e) ? { sprog: true, ...pilKanter(e) } : { sprog: false, foran: '', kerne: e, bag: '' },
+  );
+
+  // 2) Flet: et skilletegn bliver en del af sprog-stykket KUN når begge naboer
+  //    er sprog-kerner der rører det direkte (ingen afpillet emoji imellem).
   const ud: ForumStykke[] = [];
   const tilfoej = (tekst: string, sprog: boolean) => {
     if (!tekst) return;
@@ -56,42 +90,149 @@ export function delForumIndlaeg(body: string): ForumStykke[] {
     if (forrige && forrige.sprog === sprog) forrige.tekst += tekst;
     else ud.push({ tekst, sprog });
   };
-  enheder.forEach((e, i) => {
-    const sprog = harSprogIndhold(e);
-    tilfoej(e, sprog);
+  dele.forEach((d, i) => {
+    tilfoej(d.foran, false);
+    tilfoej(d.kerne, d.sprog);
+    tilfoej(d.bag, false);
     if (i < skille.length) {
-      const naesteSprog = harSprogIndhold(enheder[i + 1] ?? '');
-      tilfoej(skille[i], sprog && naesteSprog);
+      const n = dele[i + 1];
+      const binder = d.sprog && !d.bag && !!n && n.sprog && !n.foran;
+      tilfoej(skille[i], binder);
     }
   });
   return ud;
+}
+
+// --- BEVAR-listen (P47d) -----------------------------------------------------
+// "Mig med"-knappens tekst pr. sprog = `migMed` i lib/i18n/{da,sv,en}.ts (testet
+// i scripts/p47d-forum-test.mjs, så de ikke glider fra hinanden).
+export const MIG_MED: Record<string, string> = { da: 'mig med', sv: 'jag med', en: 'me too' }; // i18n-ok (spejl af ordbogen, testet)
+// km/t er dansk; sv og en skriver km/h.
+const KM_T: Record<string, string> = { da: 'km/t', sv: 'km/h', en: 'km/h' };
+
+const CITAT_AAB = '["“„«»\'‘]';
+const CITAT_LUK = '["”“»«\'’]';
+// (a) knapnavnet i citationstegn, alle tre sprog, alle store/små bogstaver
+//     ('"Mig med"', '"mig med"-stemmer', '"me too"'). Citationstegnene står
+//     uden for tokenet; fletTokens trækker matchende tegn ind i det.
+const KNAP_CITAT_RE = new RegExp(`(?<=${CITAT_AAB})(?:mig med|jag med|me too)(?=${CITAT_LUK})`, 'giu'); // i18n-ok (regex)
+// (b) "Mig med" med STORT M midt i en sætning (efter et bogstav/tal + mellemrum):
+//     "tryk Mig med". Ved sætningsstart eller med lille m er det almindeligt dansk
+//     ("Mig med en Zeekr", "tag mig med") og røres ikke.
+const KNAP_STOR_RE = /(?<=[\p{L}\p{N},][^\S\n]+)Mig med(?![\p{L}\p{N}])/gu;
+const KM_T_RE = /(?<![\p{L}\p{N}])km\/t(?![\p{L}\p{N}])/gu;
+const ENHED_RE = /(?<![\p{L}\p{N}])(?:km|kWh|kW)(?![\p{L}\p{N}])/gu;
+
+function token(i: number): string {
+  return `[[${i}]]`;
+}
+
+function knapTekst(fundet: string, maal: string): string {
+  const t = MIG_MED[maal] ?? fundet;
+  if (fundet === fundet.toUpperCase()) return t.toUpperCase();
+  return /^\p{Lu}/u.test(fundet) ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+}
+
+// Erstat emoji + BEVAR-ord i ét sprog-stykke med tokens. Et stykke der i forvejen
+// indeholder "[[" beskyttes ikke (ingen kollision med brugerens egen tekst).
+export function beskytForum(tekst: string, maal: string): { tekst: string; erstatninger: string[] } {
+  if (tekst.includes('[[')) return { tekst, erstatninger: [] };
+  const erstatninger: string[] = [];
+  const tag = (v: string) => {
+    erstatninger.push(v);
+    return token(erstatninger.length - 1);
+  };
+  let ud = tekst.replace(EMOJI_RE, (m) => tag(m));
+  ud = ud.replace(KNAP_CITAT_RE, (m) => tag(knapTekst(m, maal)));
+  ud = ud.replace(KNAP_STOR_RE, (m) => tag(knapTekst(m, maal)));
+  ud = ud.replace(KM_T_RE, () => tag(KM_T[maal] ?? 'km/t'));
+  ud = ud.replace(ENHED_RE, (m) => tag(m));
+  if (!erstatninger.length) return { tekst, erstatninger };
+  return fletTokens({ tekst: ud, erstatninger });
+}
+
+// --- Listestreger (P47d) -----------------------------------------------------
+const LISTE_ORIG_RE = /^[^\S\n]*(?:[-•*\u2013]|\d{1,2}[.)])[^\S\n]+/;
+// I oversættelsen: en markør tæller kun med efterfølgende mellemrum, så "3.0.4"
+// eller "60-130" i starten af en linje ikke spises.
+const LISTE_OVERSAT_RE = /^[^\S\n]*(?:(?:[-•*\u2013\u2014]|\d{1,2}[.)])[^\S\n]+)?/;
+
+// Samme antal linjer -> originalens markør linje for linje. Ellers (motoren har
+// slået linjer sammen/delt dem) står oversættelsen som den er.
+export function genskabListestreger(original: string, oversat: string): string {
+  if (!original.includes('\n') && !LISTE_ORIG_RE.test(original)) return oversat;
+  const o = original.split('\n');
+  const t = oversat.split('\n');
+  if (o.length !== t.length) return oversat;
+  return t
+    .map((linje, i) => {
+      const m = o[i].match(LISTE_ORIG_RE);
+      if (!m) return linje;
+      return m[0] + linje.replace(LISTE_OVERSAT_RE, '');
+    })
+    .join('\n');
 }
 
 // Motor-kald: får KUN sprog-stykkerne (mindst ét), returnerer dem oversat i samme
 // rækkefølge + LT's detekterede kildesprog.
 export type ForumKald = (tekster: string[]) => Promise<{ oversat: string[]; kilde: string | null }>;
 
-// Oversæt et forum-indlæg med værnet. Ingen sprog-stykker -> intet kald, body
+function medKanter(original: string, o: string): string {
+  // LT trimmer; bevar stykkets egne kant-mellemrum (defensivt).
+  const foran = original.match(/^\s*/)?.[0] ?? '';
+  const bag = original.match(/\s*$/)?.[0] ?? '';
+  return foran + o.trim() + bag;
+}
+
+// Oversæt et forum-indlæg med værnene. Ingen sprog-stykker -> intet kald, body
 // returneres uændret. En motor der taber et element -> originalen på den plads
-// (gist: hellere uoversat end tomt).
+// (gist: hellere uoversat end tomt). Et skadet token -> stykket oversættes igen
+// uden tokens i ét ekstra kald (fejler det, står originalen).
 export async function oversaetForumTekst(
   body: string,
   kald: ForumKald,
+  maal: string,
 ): Promise<{ oversat: string; kilde: string | null; kaldt: boolean }> {
   const stykker = delForumIndlaeg(body);
-  const sprogIdx = stykker.flatMap((s, i) => (s.sprog ? [i] : []));
-  if (sprogIdx.length === 0) return { oversat: body, kilde: null, kaldt: false };
-  const r = await kald(sprogIdx.map((i) => stykker[i].tekst));
   const ud = stykker.map((s) => s.tekst);
-  sprogIdx.forEach((i, k) => {
-    const o = r.oversat[k];
-    if (typeof o === 'string' && o.trim()) {
-      // LT trimmer; bevar stykkets egne kant-mellemrum (sprog-stykker har ingen,
-      // men defensivt).
-      const foran = stykker[i].tekst.match(/^\s*/)?.[0] ?? '';
-      const bag = stykker[i].tekst.match(/\s*$/)?.[0] ?? '';
-      ud[i] = foran + o.trim() + bag;
-    }
+  const beskyttet = stykker.map((s) => (s.sprog ? beskytForum(s.tekst, maal) : null));
+
+  // Et sprog-stykke der KUN bestod af BEVAR-ord/emoji ("Mig med.") har intet
+  // sprog tilbage efter beskyttelsen -> løses lokalt, uden motoren.
+  const sendIdx: number[] = [];
+  beskyttet.forEach((b, i) => {
+    if (!b) return;
+    if (harSprogIndhold(b.tekst)) sendIdx.push(i);
+    else ud[i] = genindsaetTermer(b.tekst, b.erstatninger);
   });
+  if (sendIdx.length === 0) {
+    const r = ud.join('');
+    return { oversat: r, kilde: null, kaldt: false };
+  }
+
+  const r = await kald(sendIdx.map((i) => beskyttet[i]!.tekst));
+  const igen: number[] = [];
+  sendIdx.forEach((i, k) => {
+    const o = r.oversat[k];
+    if (typeof o !== 'string' || !o.trim()) return; // originalen står
+    const b = beskyttet[i]!;
+    const res = genindsaetTermer(o.trim(), b.erstatninger);
+    if (b.erstatninger.length && erTokenSkadet(res, b.erstatninger)) igen.push(i);
+    else ud[i] = genskabListestreger(stykker[i].tekst, medKanter(stykker[i].tekst, res));
+  });
+
+  if (igen.length) {
+    try {
+      const r2 = await kald(igen.map((i) => stykker[i].tekst));
+      igen.forEach((i, k) => {
+        const o = r2.oversat[k];
+        if (typeof o === 'string' && o.trim()) {
+          ud[i] = genskabListestreger(stykker[i].tekst, medKanter(stykker[i].tekst, o));
+        }
+      });
+    } catch {
+      // originalen står for de skadede stykker
+    }
+  }
   return { oversat: ud.join(''), kilde: r.kilde, kaldt: true };
 }
