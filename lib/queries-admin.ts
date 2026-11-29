@@ -740,6 +740,9 @@ export type AuditHaendelse = {
   aktoer?: string | null;
   aktoerNavn?: string | null;
   kanFortrydes: boolean;
+  // P48: false = rækken er væk (Fortryd skjules); null = ikke tjekket
+  // (ikke-UPDATE, eller RPC'en før P48-migrationen).
+  raekkeFindes: boolean | null;
 };
 
 export type AuditSide = { haendelser: AuditHaendelse[]; total: number };
@@ -768,6 +771,7 @@ function mapHaendelse(r: any): AuditHaendelse {
     aktoer: r.aktoer ?? undefined,
     aktoerNavn: r.aktoer_navn ?? undefined,
     kanFortrydes: !!r.kan_fortrydes,
+    raekkeFindes: r.raekke_findes === true ? true : r.raekke_findes === false ? false : null,
   };
 }
 
@@ -777,11 +781,14 @@ export async function getAuditSpor(
   offset = 0,
 ): Promise<AuditSide> {
   const sb = supabaseServer();
-  const { data } = await sb.rpc('superadmin_audit_spor', {
+  const { data, error } = await sb.rpc('superadmin_audit_spor', {
     p_aktoer: aktoer,
     p_limit: limit,
     p_offset: offset,
   });
+  // P48: kast videre (audit-actions fanger og viser en pæn besked) i stedet
+  // for at vise en tom log, som om intet var sket.
+  if (error) throw new Error(error.message);
   const rows = (data ?? []) as any[];
   return {
     haendelser: rows.map(mapHaendelse),
@@ -791,10 +798,13 @@ export async function getAuditSpor(
 
 export async function getAuditSeneste(limit = 50, offset = 0): Promise<AuditSide> {
   const sb = supabaseServer();
-  const { data } = await sb.rpc('superadmin_audit_seneste', {
+  const { data, error } = await sb.rpc('superadmin_audit_seneste', {
     p_limit: limit,
     p_offset: offset,
   });
+  // P48: kast videre (audit-actions fanger og viser en pæn besked) i stedet
+  // for at vise en tom log, som om intet var sket.
+  if (error) throw new Error(error.message);
   const rows = (data ?? []) as any[];
   return {
     haendelser: rows.map(mapHaendelse),

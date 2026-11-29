@@ -8,33 +8,65 @@ import {
   getAuditSeneste,
   type AuditSide,
 } from '@/lib/queries-admin';
+import {
+  auditFejl,
+  AUDIT_FEJL,
+  AUDIT_UKENDT_HENT,
+  type AuditSvar,
+} from '@/lib/audit-fejl';
 
 // Audit-fladen er superadmin-only. RPC'erne gater ogsaa selv i DB
-// (where er_superadmin()), men vi stopper tidligt her med en laesbar fejl.
+// (where er_superadmin()), men vi stopper tidligt her.
+//
+// P48: ingen af funktionerne KASTER. Next skjuler kastede server-action-fejl i
+// produktion ("An error occurred in the Server Components render..."), saa den
+// rigtige besked naaede aldrig UI'et. Nu returneres { ok, data } / { ok:false, besked }.
+
+const KUN_SUPER = { ok: false as const, besked: AUDIT_FEJL['Kun superadmin.'], endelig: true };
 
 export async function hentAuditSpor(
   aktoer: string | null,
   limit = 50,
   offset = 0,
-): Promise<AuditSide> {
-  if (!(await erSuperadmin())) throw new Error('Kun superadmin.');
-  return getAuditSpor(aktoer, limit, offset);
+): Promise<AuditSvar<AuditSide>> {
+  try {
+    if (!(await erSuperadmin())) return KUN_SUPER;
+    return { ok: true, data: await getAuditSpor(aktoer, limit, offset) };
+  } catch (e) {
+    console.error('[audit] hentAuditSpor', e);
+    return { ok: false, besked: AUDIT_UKENDT_HENT, endelig: false };
+  }
 }
 
-export async function hentAuditSeneste(limit = 50, offset = 0): Promise<AuditSide> {
-  if (!(await erSuperadmin())) throw new Error('Kun superadmin.');
-  return getAuditSeneste(limit, offset);
+export async function hentAuditSeneste(limit = 50, offset = 0): Promise<AuditSvar<AuditSide>> {
+  try {
+    if (!(await erSuperadmin())) return KUN_SUPER;
+    return { ok: true, data: await getAuditSeneste(limit, offset) };
+  } catch (e) {
+    console.error('[audit] hentAuditSeneste', e);
+    return { ok: false, besked: AUDIT_UKENDT_HENT, endelig: false };
+  }
 }
 
 // Revert: skriv OLD-snapshotten tilbage (kun sikker delmaengde + "uroert siden"-
-// guard - alt haandhaeves i superadmin_revert). Fejlbeskeden fra RPC'en bobler
-// op til UI'et (fx "Raekken er aendret siden - fortryd manuelt.").
-export async function fortrydHaendelse(auditId: number): Promise<string> {
-  if (!(await erSuperadmin())) throw new Error('Kun superadmin.');
-  const sb = supabaseServer();
-  const { data, error } = await sb.rpc('superadmin_revert', { p_audit_id: auditId });
-  if (error) throw new Error(error.message);
-  revalidatePath('/admin/audit');
-  revalidatePath('/admin');
-  return (data as string) ?? 'Fortrudt.';
+// guard - alt haandhaeves i superadmin_revert). RPC'ens afvisning (fx "Raekken er
+// aendret siden") returneres som dansk tekst; endelig=true betyder at knappen
+// ikke skal klikkes igen.
+export async function fortrydHaendelse(auditId: number): Promise<AuditSvar<string>> {
+  try {
+    if (!(await erSuperadmin())) return KUN_SUPER;
+    const sb = supabaseServer();
+    const { data, error } = await sb.rpc('superadmin_revert', { p_audit_id: auditId });
+    if (error) {
+      const f = auditFejl(error.message);
+      if (!f.endelig) console.error('[audit] superadmin_revert', auditId, error.message);
+      return { ok: false, ...f };
+    }
+    revalidatePath('/admin/audit');
+    revalidatePath('/admin');
+    return { ok: true, data: (data as string) ?? 'Fortrudt.' };
+  } catch (e) {
+    console.error('[audit] fortrydHaendelse', auditId, e);
+    return { ok: false, ...auditFejl(null) };
+  }
 }

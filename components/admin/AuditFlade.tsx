@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { datoTid, relativTid } from '@/lib/i18n/format';
 import type { AuditAktoer, AuditHaendelse, AuditSide } from '@/lib/queries-admin';
 import { hentAuditSpor, hentAuditSeneste, fortrydHaendelse } from '@/app/admin/audit-actions';
+import { visFortryd } from '@/lib/audit-fejl';
 
 const SIDE = 50;
 
@@ -71,6 +72,9 @@ function HaendelseRaekke({
   const [pending, start] = useTransition();
   const [fejl, setFejl] = useState<string | null>(null);
   const [kvit, setKvit] = useState<string | null>(null);
+  // P48: en ENDELIG afvisning fra RPC'en (fx rækken er væk eller ændret siden)
+  // erstatter knappen, så den ikke kan klikkes igen og igen.
+  const [laast, setLaast] = useState(false);
   const op = OP_LABEL[h.op] ?? { tekst: h.op, klasse: 'bg-grafit-100 text-grafit-600' };
   const felter = diffFelter(h);
 
@@ -81,10 +85,16 @@ function HaendelseRaekke({
     start(async () => {
       try {
         const r = await fortrydHaendelse(h.id);
-        setKvit(r);
-        onFortrudt();
-      } catch (e: any) {
-        setFejl(e?.message ?? 'Kunne ikke fortryde.');
+        if (r.ok) {
+          setKvit(r.data);
+          onFortrudt();
+        } else {
+          setFejl(r.besked);
+          if (r.endelig) setLaast(true);
+        }
+      } catch {
+        // Kun netværk/afbrudt forbindelse kan nå hertil (actionen kaster ikke).
+        setFejl('Kunne ikke nå serveren. Prøv igen.');
       }
     });
   }
@@ -133,7 +143,7 @@ function HaendelseRaekke({
 
       {/* Handling */}
       <div className="mt-2 flex flex-wrap items-center gap-2">
-        {h.kanFortrydes ? (
+        {visFortryd(h) && !laast ? (
           <button
             className="rounded-lg border border-grafit-200 px-2.5 py-1 text-sm font-medium text-grafit-600 hover:border-kobber-500 hover:text-kobber-700"
             disabled={pending}
@@ -141,9 +151,13 @@ function HaendelseRaekke({
           >
             ↩ Fortryd
           </button>
-        ) : (
+        ) : laast ? null : (
           <span className="text-xs text-grafit-400">
-            {h.op === 'UPDATE' ? 'Kan ikke fortrydes automatisk' : 'Fortrydes ikke her'}
+            {h.op !== 'UPDATE'
+              ? 'Fortrydes ikke her'
+              : h.raekkeFindes === false
+                ? 'Rækken findes ikke længere - kan ikke fortrydes'
+                : 'Kan ikke fortrydes automatisk'}
           </span>
         )}
         {kvit && <span className="text-xs text-loest">{kvit}</span>}
@@ -156,9 +170,11 @@ function HaendelseRaekke({
 export default function AuditFlade({
   aktoerer,
   seneste,
+  senesteFejl = null,
 }: {
   aktoerer: AuditAktoer[];
   seneste: AuditSide;
+  senesteFejl?: string | null;
 }) {
   const [visning, setVisning] = useState<'personer' | 'seneste'>('personer');
 
@@ -172,17 +188,43 @@ export default function AuditFlade({
   // Seneste-linse (global)
   const [stroem, setStroem] = useState<AuditHaendelse[]>(seneste.haendelser);
   const [stroemTotal, setStroemTotal] = useState(seneste.total);
+  const [stroemFejl, setStroemFejl] = useState<string | null>(senesteFejl);
+
+  // P48: actions returnerer { ok, data } / { ok:false, besked } (kaster aldrig).
+  async function sporSide(limit: number, offset: number) {
+    if (!valgt) return null;
+    const r = await hentAuditSpor(valgt.aktoer, limit, offset);
+    if (!r.ok) {
+      setFejl(r.besked);
+      return null;
+    }
+    setFejl(null);
+    return r.data;
+  }
+
+  async function stroemSide(limit: number, offset: number) {
+    const r = await hentAuditSeneste(limit, offset);
+    if (!r.ok) {
+      setStroemFejl(r.besked);
+      return null;
+    }
+    setStroemFejl(null);
+    return r.data;
+  }
 
   function vaelg(a: AuditAktoer) {
     setValgt(a);
     setFejl(null);
+    setSpor([]);
+    setSporTotal(0);
     start(async () => {
       try {
         const r = await hentAuditSpor(a.aktoer, SIDE, 0);
-        setSpor(r.haendelser);
-        setSporTotal(r.total);
-      } catch (e: any) {
-        setFejl(e?.message ?? 'Kunne ikke hente spor.');
+        if (!r.ok) return setFejl(r.besked);
+        setSpor(r.data.haendelser);
+        setSporTotal(r.data.total);
+      } catch {
+        setFejl('Kunne ikke nå serveren. Prøv igen.');
       }
     });
   }
@@ -190,7 +232,8 @@ export default function AuditFlade({
   function genindlaesSpor() {
     if (!valgt) return;
     start(async () => {
-      const r = await hentAuditSpor(valgt.aktoer, Math.max(SIDE, spor.length), 0);
+      const r = await sporSide(Math.max(SIDE, spor.length), 0).catch(() => null);
+      if (!r) return;
       setSpor(r.haendelser);
       setSporTotal(r.total);
     });
@@ -199,7 +242,8 @@ export default function AuditFlade({
   function mereSpor() {
     if (!valgt) return;
     start(async () => {
-      const r = await hentAuditSpor(valgt.aktoer, SIDE, spor.length);
+      const r = await sporSide(SIDE, spor.length).catch(() => null);
+      if (!r) return;
       setSpor((cur) => [...cur, ...r.haendelser]);
       setSporTotal(r.total);
     });
@@ -207,7 +251,8 @@ export default function AuditFlade({
 
   function genindlaesStroem() {
     start(async () => {
-      const r = await hentAuditSeneste(Math.max(SIDE, stroem.length), 0);
+      const r = await stroemSide(Math.max(SIDE, stroem.length), 0).catch(() => null);
+      if (!r) return;
       setStroem(r.haendelser);
       setStroemTotal(r.total);
     });
@@ -215,7 +260,8 @@ export default function AuditFlade({
 
   function mereStroem() {
     start(async () => {
-      const r = await hentAuditSeneste(SIDE, stroem.length);
+      const r = await stroemSide(SIDE, stroem.length).catch(() => null);
+      if (!r) return;
       setStroem((cur) => [...cur, ...r.haendelser]);
       setStroemTotal(r.total);
     });
@@ -311,6 +357,7 @@ export default function AuditFlade({
       {visning === 'seneste' && (
         <div className="space-y-2">
           <p className="text-sm text-grafit-400">Viser {stroem.length} af {stroemTotal}</p>
+          {stroemFejl && <p className="text-sm text-kobber-700">{stroemFejl}</p>}
           {stroem.map((h) => (
             <HaendelseRaekke key={h.id} h={h} visAktoer onFortrudt={genindlaesStroem} />
           ))}
@@ -319,7 +366,7 @@ export default function AuditFlade({
               Vis flere
             </button>
           )}
-          {stroem.length === 0 && (
+          {stroem.length === 0 && !stroemFejl && (
             <p className="text-sm text-grafit-500">Ingen stab-handlinger logget endnu.</p>
           )}
         </div>
