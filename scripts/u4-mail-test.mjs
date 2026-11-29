@@ -137,9 +137,15 @@ tjek('da nulstil knap uændret', res['nulstil/body/da'].includes('Vælg nyt pass
 for (const del of [
   '<h2 style="margin:0 0 12px;font-size:20px;">Bekræft din nye e-mail</h2>',
   '<p style="margin:0 0 18px;">Der er bedt om at skifte e-mailadressen på din Zeekr Garage-konto. Klik for at bekræfte:</p>',
-  '<p style="margin:0 0 14px;color:#6b7280;font-size:13px;">Af sikkerhed sendes denne bekræftelse til både din nuværende og din nye adresse. Mailen skifter først når begge er bekræftet.</p>',
+  '<p style="margin:0 0 14px;color:#6b7280;font-size:13px;">Denne mail er kun sendt til din nye adresse. Din e-mail skifter, så snart du har klikket på knappen.</p>',
   '<p style="margin:0;color:#9ca3af;font-size:12px;">Har du ikke selv bedt om dette, så ignorér mailen - din adresse bliver ikke ændret.</p>',
 ]) tjek('da mail-skift uændret: ' + del.slice(-40), res['mailskift/body/da'].includes(del));
+// P47i: ingen sprog lover dobbelt bekræftelse (secure email change er slået fra).
+for (const sp of ['da', 'sv', 'en']) {
+  const b = res[`mailskift/body/${sp}`];
+  tjek(`P47i mail-skift ${sp}: ingen begge-adresser-note`, !/nuværende|nuvarande|current|begge|båda|both/i.test(b));
+  tjek(`P47i mail-skift ${sp}: note om kun ny adresse`, /nye adresse|nya adress|new address/.test(b));
+}
 tjek('bekræft/nulstil har ingen note', !res['bekraeft/body/da'].includes('margin:0 0 14px') && !res['nulstil/body/sv'].includes('margin:0 0 14px'));
 
 fs.writeFileSync(path.join(os.tmpdir(), 'zg-mail-sv-bekraeft.html'), res['bekraeft/body/sv']);

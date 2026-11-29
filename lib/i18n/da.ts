@@ -898,7 +898,8 @@ export const da = {
       titel: 'Bekræft din nye e-mail',
       intro: 'Der er bedt om at skifte e-mailadressen på din Zeekr Garage-konto. Klik for at bekræfte:',
       knap: 'Bekræft e-mail',
-      note: 'Af sikkerhed sendes denne bekræftelse til både din nuværende og din nye adresse. Mailen skifter først når begge er bekræftet.',
+      // P47i: kun den nye adresse får mail (GOTRUE_MAILER_SECURE_EMAIL_CHANGE_ENABLED=false) - ét klik skifter.
+      note: 'Denne mail er kun sendt til din nye adresse. Din e-mail skifter, så snart du har klikket på knappen.',
       ignorer: 'Har du ikke selv bedt om dette, så ignorér mailen - din adresse bliver ikke ændret.',
     },
   },

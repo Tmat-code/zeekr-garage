@@ -24,8 +24,9 @@ export type MailType = 'bekraeft' | 'nulstil' | 'mailskift';
 const LINK: Record<MailType, string> = {
   bekraeft: '{{ $.SiteURL }}/auth/confirm?token_hash={{ $.TokenHash }}&type=signup&next=/', // i18n-ok
   nulstil: '{{ $.SiteURL }}/auth/confirm?token_hash={{ $.TokenHash }}&type=recovery&next=/nulstil', // i18n-ok
-  // Med "secure email change" sender GoTrue én mail til HVER adresse, hver med
-  // sit eget TokenHash - skabelonen er den samme, så `$.TokenHash` er rigtig i begge.
+  // P47i: GOTRUE_MAILER_SECURE_EMAIL_CHANGE_ENABLED=false -> kun den nye adresse
+  // får mail, ét klik skifter. (Slås det til, sender GoTrue én mail til HVER adresse
+  // med hvert sit TokenHash - `$.TokenHash` er stadig rigtig, men noten skal rettes.)
   mailskift: '{{ $.SiteURL }}/auth/confirm?token_hash={{ $.TokenHash }}&type=email_change&next=/garage', // i18n-ok
 };
 
@@ -33,7 +34,7 @@ function html(type: MailType, sprog: UiSprog): string {
   const m = ORDBOGER[sprog].mail;
   const t: { titel: string; intro: string; knap: string; ignorer: string; note?: string } = m[type];
   const link = LINK[type];
-  // Kun mail-skift har en ekstra note (sendes til begge adresser).
+  // Kun mail-skift har en ekstra note (sendt kun til den nye adresse, ét klik).
   const note = t.note
     ? `\n      <p style="margin:0 0 14px;color:#6b7280;font-size:13px;">${t.note}</p>` // i18n-ok
     : '';

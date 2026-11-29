@@ -829,7 +829,7 @@ export const en: Ordbog = {
       titel: 'Confirm your new email',
       intro: 'A change of the email address on your Zeekr Garage account has been requested. Click to confirm:',
       knap: 'Confirm email',
-      note: 'For security, this confirmation is sent to both your current and your new address. The address only changes once both are confirmed.',
+      note: 'This email has only been sent to your new address. Your email changes as soon as you click the button.',
       ignorer: "If you didn't ask for this yourself, just ignore this email - your address won't be changed.",
     },
   },

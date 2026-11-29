@@ -830,7 +830,7 @@ export const sv: Ordbog = {
       titel: 'Bekräfta din nya e-postadress',
       intro: 'Någon har bett om att byta e-postadressen för ditt Zeekr Garage-konto. Klicka för att bekräfta:',
       knap: 'Bekräfta e-postadressen',
-      note: 'Av säkerhetsskäl skickas den här bekräftelsen till både din nuvarande och din nya adress. Adressen byts först när båda är bekräftade.',
+      note: 'Det här mejlet har bara skickats till din nya adress. Din e-postadress byts så snart du har klickat på knappen.',
       ignorer: 'Har du inte själv bett om detta kan du ignorera mejlet - din adress ändras inte.',
     },
   },
