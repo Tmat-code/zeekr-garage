@@ -96,6 +96,7 @@ export async function GET(req: Request) {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
+      timeZone: 'Europe/Copenhagen', // P47g: ellers gårsdagens dato mellem 00 og 01 dansk tid
     });
 
     // Header

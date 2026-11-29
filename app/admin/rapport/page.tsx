@@ -7,8 +7,14 @@ export const dynamic = 'force-dynamic';
 // P44: egen fanetitel (admin-kun, dansk som resten af fanen).
 export const metadata = { title: 'Zeekr-rapport - Værkstedet' };
 
+// P47g: altid dansk tid - serveren kører UTC, så uden timeZone viste
+// "Sidst sendt" og rapport-loggen en time (sommer: to) for tidligt.
 function daTid(iso: string): string {
-  return new Date(iso).toLocaleString('da-DK', { dateStyle: 'short', timeStyle: 'short' });
+  return new Date(iso).toLocaleString('da-DK', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: 'Europe/Copenhagen',
+  });
 }
 
 export default async function RapportSide() {
