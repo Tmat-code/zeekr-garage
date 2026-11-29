@@ -4,7 +4,8 @@ import { useState, useTransition } from 'react';
 import { taelBekraeftelserFoer, fjernBekraeftelserFoer } from '@/app/admin/admin-actions';
 
 function iDag(): string {
-  return new Date().toLocaleDateString('en-CA'); // yyyy-mm-dd, lokal tid
+  // yyyy-mm-dd i dansk tid. P47j: uden timeZone gav server-render (UTC) gårsdagens dato mellem 00 og 01.
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Copenhagen' });
 }
 
 export default function OprydningPanel() {

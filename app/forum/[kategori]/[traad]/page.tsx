@@ -19,6 +19,7 @@ function dato(iso: string, sprog: UiSprog): string {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
+    timeZone: 'Europe/Copenhagen', // P47j: serveren kører UTC - ellers forrige dag mellem 00 og 01 dansk tid
   });
 }
 
