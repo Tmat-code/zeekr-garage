@@ -60,6 +60,8 @@ function IndlaegKort({
   const uiSprog = useSprog();
   const [redigerer, setRedigerer] = useState(false);
   const [modFjerner, setModFjerner] = useState(false);
+  // P47b: inline to-trins i stedet for native confirm().
+  const [bekraefterFjern, setBekraefterFjern] = useState(false);
   const [modFjernerAvatar, setModFjernerAvatar] = useState(false);
   const [tekst, setTekst] = useState(p.body);
   // Trin 3 (nordisk i18n): on-demand oversaettelse til laeserens sprog.
@@ -343,19 +345,34 @@ function IndlaegKort({
               {f.ret}
             </button>
           )}
-          {kanEgenFjern && (
-            <button
-              className="text-grafit-500 hover:text-kobber-700"
-              disabled={pending}
-              onClick={() => {
-                if (confirm(f.bekraeftFjern)) {
-                  koer(() => fjernIndlaeg(p.id, kategoriSlug, traadSlug));
-                }
-              }}
-            >
-              {f.fjern}
-            </button>
-          )}
+          {kanEgenFjern &&
+            (bekraefterFjern ? (
+              <span className="flex flex-wrap items-center gap-1">
+                <span className="mr-1 text-xs text-grafit-500">{f.bekraeftFjern}</span>
+                <button
+                  className="rounded-lg bg-kobber-600 px-2.5 py-1 text-sm font-semibold text-white hover:bg-kobber-700 disabled:opacity-60"
+                  disabled={pending}
+                  onClick={() => koer(() => fjernIndlaeg(p.id, kategoriSlug, traadSlug))}
+                >
+                  {f.jaFjern}
+                </button>
+                <button
+                  className="btn-ghost !px-2 !py-1 text-sm"
+                  disabled={pending}
+                  onClick={() => setBekraefterFjern(false)}
+                >
+                  {t.faellesFejl.annuller}
+                </button>
+              </span>
+            ) : (
+              <button
+                className="text-grafit-500 hover:text-kobber-700"
+                disabled={pending}
+                onClick={() => setBekraefterFjern(true)}
+              >
+                {f.fjern}
+              </button>
+            ))}
           {kanModFjern && (
             <button
               className="text-grafit-500 hover:text-kobber-700"

@@ -75,11 +75,13 @@ function HaendelseRaekke({
   // P48: en ENDELIG afvisning fra RPC'en (fx rækken er væk eller ændret siden)
   // erstatter knappen, så den ikke kan klikkes igen og igen.
   const [laast, setLaast] = useState(false);
+  // P47b: inline to-trins i stedet for native confirm().
+  const [bekraefter, setBekraefter] = useState(false);
   const op = OP_LABEL[h.op] ?? { tekst: h.op, klasse: 'bg-grafit-100 text-grafit-600' };
   const felter = diffFelter(h);
 
   function fortryd() {
-    if (!confirm('Fortryd denne ændring? OLD-værdierne skrives tilbage.')) return;
+    setBekraefter(false);
     setFejl(null);
     setKvit(null);
     start(async () => {
@@ -143,11 +145,35 @@ function HaendelseRaekke({
 
       {/* Handling */}
       <div className="mt-2 flex flex-wrap items-center gap-2">
-        {visFortryd(h) && !laast ? (
+        {visFortryd(h) && !laast && bekraefter ? (
+          <span className="flex flex-wrap items-center gap-1">
+            <span className="mr-1 text-xs text-grafit-500">
+              Fortryd denne ændring? OLD-værdierne skrives tilbage.
+            </span>
+            <button
+              className="rounded-lg bg-kobber-600 px-2.5 py-1 text-sm font-semibold text-white hover:bg-kobber-700 disabled:opacity-60"
+              disabled={pending}
+              onClick={fortryd}
+            >
+              Ja, fortryd
+            </button>
+            <button
+              className="btn-ghost !px-2 !py-1 text-sm"
+              disabled={pending}
+              onClick={() => setBekraefter(false)}
+            >
+              Annullér
+            </button>
+          </span>
+        ) : visFortryd(h) && !laast ? (
           <button
             className="rounded-lg border border-grafit-200 px-2.5 py-1 text-sm font-medium text-grafit-600 hover:border-kobber-500 hover:text-kobber-700"
             disabled={pending}
-            onClick={fortryd}
+            onClick={() => {
+              setKvit(null);
+              setFejl(null);
+              setBekraefter(true);
+            }}
           >
             ↩ Fortryd
           </button>

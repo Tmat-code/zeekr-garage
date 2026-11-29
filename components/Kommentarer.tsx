@@ -35,6 +35,8 @@ function KommentarKort({
   const sprog = useSprog();
   const k_ = t.kommentarer;
   const [redigerer, setRedigerer] = useState(false);
+  // P47b: inline to-trins i stedet for native confirm().
+  const [bekraefterSlet, setBekraefterSlet] = useState(false);
   const [tekst, setTekst] = useState(k.body);
   const minEgen = !!megId && k.author_id === megId;
   const kanRette = minEgen || erModerator;
@@ -130,17 +132,33 @@ function KommentarKort({
               >
                 {k_.ret}
               </button>
-              <button
-                className="text-grafit-500 hover:text-kobber-700"
-                disabled={pending}
-                onClick={() => {
-                  if (confirm(k_.bekraeftSlet)) {
-                    koer(() => sletKommentar(k.id, issueId));
-                  }
-                }}
-              >
-                {k_.slet}
-              </button>
+              {bekraefterSlet ? (
+                <span className="flex flex-wrap items-center gap-1">
+                  <span className="mr-1 text-xs text-grafit-500">{k_.bekraeftSlet}</span>
+                  <button
+                    className="rounded-lg bg-kobber-600 px-2.5 py-1 text-sm font-semibold text-white hover:bg-kobber-700 disabled:opacity-60"
+                    disabled={pending}
+                    onClick={() => koer(() => sletKommentar(k.id, issueId))}
+                  >
+                    {k_.jaSlet}
+                  </button>
+                  <button
+                    className="btn-ghost !px-2 !py-1 text-sm"
+                    disabled={pending}
+                    onClick={() => setBekraefterSlet(false)}
+                  >
+                    {t.faellesFejl.annuller}
+                  </button>
+                </span>
+              ) : (
+                <button
+                  className="text-grafit-500 hover:text-kobber-700"
+                  disabled={pending}
+                  onClick={() => setBekraefterSlet(true)}
+                >
+                  {k_.slet}
+                </button>
+              )}
             </>
           )}
         </div>

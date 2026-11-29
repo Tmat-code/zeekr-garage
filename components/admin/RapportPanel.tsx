@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import {
   danRapport,
   fortrydMarkering,
@@ -24,6 +24,13 @@ export default function RapportPanel({ erAdmin }: { erAdmin: boolean }) {
   const [fejl, setFejl] = useState<string | null>(null);
   const [oversat, setOversat] = useState<OversaetStatus | null>(null);
   const [forb, setForb] = useState<{ gjort: number; total: number } | null>(null);
+  // P47b: inline to-trins på "Dan Zeekr-rapport" i stedet for native confirm().
+  const [bekraefterRapport, setBekraefterRapport] = useState(false);
+  // Skifter udvalget mens spørgsmålet står åbent, lukkes det - et ja skal
+  // altid gælde det udvalg man så, da man trykkede.
+  useEffect(() => {
+    setBekraefterRapport(false);
+  }, [type, kunAendrede, top]);
   const [pending, start] = useTransition();
 
   function eksportUrl(format: 'pdf' | 'csv'): string {
@@ -196,19 +203,44 @@ export default function RapportPanel({ erAdmin }: { erAdmin: boolean }) {
             Markerer hele udvalget ovenfor som sendt til Zeekr i ét hug. Gør det kun, når du faktisk sender rapporten nu.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button
-              className="btn-primary !py-2 text-sm"
-              disabled={pending}
-              onClick={() =>
-                koer(async () => {
-                  if (!confirm('Markér hele det valgte udvalg som sendt til Zeekr nu?')) return;
-                  const n = await danRapport(type, kunAendrede, top);
-                  setBesked(`Markerede ${n} ${n === 1 ? 'melding' : 'meldinger'} som sendt.`);
-                })
-              }
-            >
-              📮 Dan Zeekr-rapport…
-            </button>
+            {bekraefterRapport ? (
+              <span className="flex flex-wrap items-center gap-2">
+                <span className="text-sm text-grafit-700">
+                  Markér hele det valgte udvalg som sendt til Zeekr nu?
+                </span>
+                <button
+                  className="btn-primary !py-2 text-sm"
+                  disabled={pending}
+                  onClick={() =>
+                    koer(async () => {
+                      setBekraefterRapport(false);
+                      const n = await danRapport(type, kunAendrede, top);
+                      setBesked(`Markerede ${n} ${n === 1 ? 'melding' : 'meldinger'} som sendt.`);
+                    })
+                  }
+                >
+                  Ja, markér som sendt
+                </button>
+                <button
+                  className="btn-ghost !py-2 text-sm"
+                  disabled={pending}
+                  onClick={() => setBekraefterRapport(false)}
+                >
+                  Annullér
+                </button>
+              </span>
+            ) : (
+              <button
+                className="btn-primary !py-2 text-sm"
+                disabled={pending}
+                onClick={() => {
+                  setBesked(null);
+                  setBekraefterRapport(true);
+                }}
+              >
+                📮 Dan Zeekr-rapport…
+              </button>
+            )}
             <button
               className="btn-ghost !py-2 text-sm"
               disabled={pending}
