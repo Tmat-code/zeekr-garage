@@ -1,5 +1,5 @@
 -- P50 live-test - oprydning (Torben kører i Zeekr-Studio). Fjerner de tre
--- testtråde fra 29-11 (da/sv/en, alle i Zeekr 7GT, oprettet af Torben) +
+-- testtråde fra 29-11 (da/sv/en + audit-fortryd-tråden, alle i Zeekr 7GT, oprettet af Torben) +
 -- deres indlæg (cascade) og audit-rækkerne for dem (oprettelse, emneskift,
 -- fastgør/frigør - Torben er stab, så zz_audit loggede dem).
 -- De to API-forsøg (p50-test-api-x1/x2) blev afvist af værnet og findes ikke.
@@ -30,6 +30,7 @@ select (select count(*) from public.forum_threads where title like 'P50-TEST %')
        (select count(*) from public.forum_posts p
           where p.body in ('Testtråd til P50 (emner). Slettes igen.',
                            'Testtråd för P50. Tas bort igen.',
-                           'Test thread for P50. Will be removed.')) as indlaeg,
+                           'Test thread for P50. Will be removed.',
+                           'Testtråd til P50 audit-fortryd. Slettes igen.')) as indlaeg,
        (select count(*) from public.admin_audit
           where tabel = 'forum_threads' and new_data->>'title' like 'P50-TEST %') as audit;
