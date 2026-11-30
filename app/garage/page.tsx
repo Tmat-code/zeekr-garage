@@ -12,6 +12,7 @@ import VisningsnavnForm from '@/components/VisningsnavnForm';
 import AvatarUpload from '@/components/AvatarUpload';
 import SkiftMailForm from '@/components/SkiftMailForm';
 import SprogFelt from '@/components/SprogFelt';
+import ForladGaragen from '@/components/ForladGaragen';
 import { hentOrdbog, hentProfilSprog } from '@/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
@@ -56,6 +57,9 @@ export default async function GarageSide() {
           <SkiftMailForm nuvaerende={user.email ?? ''} />
         </div>
       </div>
+
+      {/* P54: nederst, i fuld bredde - adskilt fra de daglige indstillinger. */}
+      <ForladGaragen />
     </div>
   );
 }

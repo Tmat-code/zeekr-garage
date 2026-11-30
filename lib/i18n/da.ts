@@ -839,6 +839,48 @@ export const da = {
     ugyldigMail: 'Skriv en gyldig e-mailadresse.',
     mailIBrug: 'Den e-mailadresse er allerede i brug.',
     kunneIkkeSendeBekraeftelse: 'Kunne ikke sende bekræftelse. Prøv igen.',
+    // P54: Forlad garagen (slet egen konto)
+    forlad: {
+      titel: 'Forlad garagen',
+      intro: 'Vil du ikke være med længere, kan du slette din konto her.',
+      knap: 'Forlad garagen',
+      spoergsmaal: 'Er du sikker? Det kan ikke fortrydes.',
+      sletOverskrift: 'Det bliver slettet:',
+      slettes: [
+        'Dit navn og dit profilbillede',
+        'Stelnummer (VIN) og noter på dine biler',
+        'Din mail og dit login - du kan ikke logge ind igen, men mailen kan bruges til en ny konto',
+        'Dine notifikationer, dit sprog og de tråde du følger',
+      ],
+      bliverOverskrift: 'Det bliver liggende - uden navn, vist som "Ejer":',
+      bliver: [
+        'Dine tråde, svar og kommentarer',
+        'Dine meldinger og "mig med"-stemmer - de tæller stadig i rapporterne til Zeekr',
+        'Private beskeder du har sendt - modtageren kan stadig læse dem',
+        'Dine biler (kun model og variant)',
+      ],
+      ord: 'SLET',
+      skrivOrd: (ord: string) => `Skriv ${ord} for at bekræfte`,
+      ja: 'Ja, forlad garagen',
+      annuller: 'Annullér',
+      arbejder: 'Sletter…',
+      fejl: {
+        stab: 'Du har en rolle i staben. Bed en admin om at fjerne rollen først.',
+        alleredeSlettet: 'Kontoen er allerede slettet.',
+        ikkeLoggetInd: 'Du er ikke logget ind længere. Log ind og prøv igen.',
+        ukendt: 'Noget gik galt - prøv igen.',
+      },
+    },
+  },
+
+  // P54: kvitteringssiden efter "Forlad garagen".
+  farvel: {
+    metaTitel: 'Farvel',
+    titel: 'Du har forladt garagen',
+    tekst:
+      'Din konto er slettet, og du er logget ud på alle enheder. Dine indlæg, meldinger og stemmer står tilbage uden navn.',
+    nyKonto: 'Vil du være med igen en dag, kan du oprette en ny konto med samme mail.',
+    tilForsiden: 'Til forsiden',
   },
 
   // U4: notifikations-siden + klokkens ramme. Selve notifikations-teksterne

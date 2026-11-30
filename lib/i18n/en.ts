@@ -781,6 +781,48 @@ export const en: Ordbog = {
     ugyldigMail: 'Enter a valid email address.',
     mailIBrug: 'That email address is already in use.',
     kunneIkkeSendeBekraeftelse: 'Could not send the confirmation. Please try again.',
+    // P54: Leave the garage (delete own account)
+    forlad: {
+      titel: 'Leave the garage',
+      intro: "If you no longer want to take part, you can delete your account here.",
+      knap: 'Leave the garage',
+      spoergsmaal: 'Are you sure? This cannot be undone.',
+      sletOverskrift: 'This will be deleted:',
+      slettes: [
+        'Your name and your profile picture',
+        'VIN and notes on your cars',
+        'Your email and your login - you cannot log in again, but the email can be used for a new account',
+        'Your notifications, your language and the threads you follow',
+      ],
+      bliverOverskrift: 'This stays - without a name, shown as "Owner":',
+      bliver: [
+        'Your threads, replies and comments',
+        'Your reports and "me too" votes - they still count in the reports to Zeekr',
+        'Private messages you have sent - the recipient can still read them',
+        'Your cars (model and variant only)',
+      ],
+      ord: 'DELETE',
+      skrivOrd: (ord: string) => `Type ${ord} to confirm`,
+      ja: 'Yes, leave the garage',
+      annuller: 'Cancel',
+      arbejder: 'Deleting…',
+      fejl: {
+        stab: 'You have a staff role. Ask an admin to remove the role first.',
+        alleredeSlettet: 'The account has already been deleted.',
+        ikkeLoggetInd: 'You are no longer logged in. Log in and try again.',
+        ukendt: 'Something went wrong - please try again.',
+      },
+    },
+  },
+
+  // P54: receipt page after "Leave the garage".
+  farvel: {
+    metaTitel: 'Goodbye',
+    titel: 'You have left the garage',
+    tekst:
+      'Your account has been deleted and you have been logged out on all devices. Your posts, reports and votes remain without a name.',
+    nyKonto: 'If you want to join again one day, you can create a new account with the same email.',
+    tilForsiden: 'Back to the front page',
   },
 
   notif: {

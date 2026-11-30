@@ -782,6 +782,48 @@ export const sv: Ordbog = {
     ugyldigMail: 'Skriv en giltig e-postadress.',
     mailIBrug: 'Den e-postadressen används redan.',
     kunneIkkeSendeBekraeftelse: 'Det gick inte att skicka bekräftelsen. Försök igen.',
+    // P54: Lämna garaget (radera eget konto)
+    forlad: {
+      titel: 'Lämna garaget',
+      intro: 'Vill du inte vara med längre kan du radera ditt konto här.',
+      knap: 'Lämna garaget',
+      spoergsmaal: 'Är du säker? Det går inte att ångra.',
+      sletOverskrift: 'Det här raderas:',
+      slettes: [
+        'Ditt namn och din profilbild',
+        'Chassinummer (VIN) och anteckningar på dina bilar',
+        'Din e-post och din inloggning - du kan inte logga in igen, men e-postadressen kan användas till ett nytt konto',
+        'Dina notiser, ditt språk och trådarna du följer',
+      ],
+      bliverOverskrift: 'Det här ligger kvar - utan namn, visas som "Ägare":',
+      bliver: [
+        'Dina trådar, svar och kommentarer',
+        'Dina ärenden och "jag med"-röster - de räknas fortfarande i rapporterna till Zeekr',
+        'Privata meddelanden du har skickat - mottagaren kan fortfarande läsa dem',
+        'Dina bilar (bara modell och variant)',
+      ],
+      ord: 'RADERA',
+      skrivOrd: (ord: string) => `Skriv ${ord} för att bekräfta`,
+      ja: 'Ja, lämna garaget',
+      annuller: 'Avbryt',
+      arbejder: 'Raderar…',
+      fejl: {
+        stab: 'Du har en roll i teamet. Be en admin att ta bort rollen först.',
+        alleredeSlettet: 'Kontot är redan raderat.',
+        ikkeLoggetInd: 'Du är inte inloggad längre. Logga in och försök igen.',
+        ukendt: 'Något gick fel - försök igen.',
+      },
+    },
+  },
+
+  // P54: kvittosidan efter "Lämna garaget".
+  farvel: {
+    metaTitel: 'Hej då',
+    titel: 'Du har lämnat garaget',
+    tekst:
+      'Ditt konto är raderat och du är utloggad på alla enheter. Dina inlägg, ärenden och röster ligger kvar utan namn.',
+    nyKonto: 'Vill du vara med igen en dag kan du skapa ett nytt konto med samma e-post.',
+    tilForsiden: 'Till startsidan',
   },
 
   notif: {

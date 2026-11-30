@@ -25,7 +25,8 @@ import {
 } from '@/lib/queries-admin';
 import { MOD_GRUND_VALUES } from '@/lib/moderering';
 import { vFejlFraDb, gyldigeDage, type VFejl, type VSvar } from '@/lib/vaerksted-fejl';
-import { MELD_BUCKET } from '@/lib/billeder';
+import { MELD_BUCKET, AVATAR_BUCKET } from '@/lib/billeder';
+import { supabaseService } from '@/lib/supabase/service';
 
 // U6: moderator-handlingerne RETURNERER en fejl-NØGLE (lib/vaerksted-fejl.ts)
 // i stedet for at kaste tekst - klienten slår teksten op i Værksted-ordbogen,
@@ -303,12 +304,23 @@ export async function anonymiserBruger(
   if (!(await erAdmin())) return fejlSvar('ingenAdgang');
   if (!MOD_GRUND_VALUES.includes(grund)) return fejlSvar('ugyldigGrund');
   const sb = supabaseServer();
+  // P54: profilbilledets sti hentes FØR (RPC'en nulstiller den), så filen kan
+  // slettes med det samme bagefter (best-effort - ellers tager P9-sweepet den).
+  const { data: profil } = await sb.from('profiles').select('avatar_path').eq('id', userId).maybeSingle();
   const { error } = await sb.rpc('admin_anonymiser', {
     p_user_id: userId,
     p_grund: grund,
     p_fritekst: fritekst ?? null,
   });
   if (error) return dbSvar(error);
+  const avatarSti = (profil as { avatar_path?: string | null } | null)?.avatar_path;
+  if (avatarSti) {
+    try {
+      await supabaseService().storage.from(AVATAR_BUCKET).remove([avatarSti]);
+    } catch {
+      /* ignoreres - fanges af storage-sweepet */
+    }
+  }
   revaliderForumCache(); // P49: navn/avatar/indhold kan ændre sig på forumsiderne
   revaliderMeldingCache(); // P53: navn/avatar i kommentarerne på meldingerne
   revalidatePath('/admin/adgange');
