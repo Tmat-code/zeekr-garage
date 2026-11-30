@@ -28,6 +28,14 @@ tjek(/revoke all on function public\.p54_ryd_konto\(uuid\) from public, anon, au
 tjek(/grant execute on function public\.forlad_garagen\(\) to authenticated/.test(migration), 'forlad_garagen mangler grant');
 tjek(!/banned_until\s*=\s*'infinity'/.test(migration), "banned_until må ikke være 'infinity' (GoTrue kan ikke læse den)");
 
+// P54b: skrive-værnet - 21 tabeller x 3 (insert/update/delete) = 63, som kontrollen siger.
+const p54b = laes('supabase/migrations/20261130150000_p54b_slettet_konto_skrivevaern.sql');
+const tabeller = (p54b.match(/foreach t in array array\[([\s\S]*?)\]/) ?? [, ''])[1].match(/'[a-z_]+'/g) ?? [];
+tjek(tabeller.length === 21, `P54b: forventede 21 tabeller, fandt ${tabeller.length}`);
+tjek(p54b.includes('skal give: true | 63 | 1'), 'P54b: kontrol-tallet passer ikke til tabellerne');
+tjek(/as restrictive/.test(p54b), 'P54b: værnet skal være restrictive');
+tjek(!/[\u2013\u2014]/.test(p54b), 'P54b: lang tankestreg fundet');
+
 for (const sprog of ['da', 'sv', 'en']) {
   const s = laes(`lib/i18n/${sprog}.ts`);
   const m = s.match(/forlad: \{[\s\S]*?ord: '([^']+)'/);
