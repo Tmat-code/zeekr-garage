@@ -9,6 +9,7 @@ import BilVaelger, { type BilValg } from '@/components/BilVaelger';
 import { useOrdbog, useSprog } from '@/lib/i18n/klient';
 import { gotrueFejl } from '@/lib/gotrue-fejl';
 import { synkSprogVedLogin } from '@/app/sprog-actions';
+import { NAVN_MAKS, NAVN_MIN, tjekVisningsnavn } from '@/lib/visningsnavn';
 
 type Mode = 'ind' | 'opret' | 'glemt';
 
@@ -61,6 +62,13 @@ export default function LoginForm({
     e.preventDefault();
     setFejl(null);
     setInfo(null);
+    // P56: navnet er påkrævet ved oprettelse og må aldrig være mailen.
+    if (mode === 'opret') {
+      const nf = tjekVisningsnavn(navn);
+      if (nf === 'navnForKort') return setFejl((o) => o.navnForKort(NAVN_MIN));
+      if (nf === 'navnForLangt') return setFejl((o) => o.navnForLangt(NAVN_MAKS));
+      if (nf) return setFejl((o) => o[nf]);
+    }
     if (!email.includes('@')) return setFejl((o) => o.ugyldigMail);
 
     setBusy(true);
@@ -111,7 +119,7 @@ export default function LoginForm({
             data: {
               // UI-sproget følger med fra første mail (U8 vælger skabelon ud fra det).
               sprog,
-              display_name: navn.trim() || email.split('@')[0],
+              display_name: navn.trim(), // P56: aldrig mailen som standard
               car_model_id: bilModelId,
               car_variant_id: bilVariantId,
             },
@@ -203,7 +211,17 @@ export default function LoginForm({
         <>
           <div>
             <label htmlFor="navn" className="label">{k.visningsnavn}</label>
-            <input id="navn" value={navn} onChange={(e) => setNavn(e.target.value)} placeholder={k.visningsnavnPh} className="input" />
+            <input
+              id="navn"
+              name="nickname"
+              autoComplete="nickname"
+              maxLength={NAVN_MAKS}
+              value={navn}
+              onChange={(e) => setNavn(e.target.value)}
+              placeholder={k.visningsnavnPh}
+              className="input"
+            />
+            <p className="mt-1 text-xs text-grafit-500">{k.visningsnavnHjaelp}</p>
           </div>
 
           <div>
@@ -216,13 +234,23 @@ export default function LoginForm({
 
       <div>
         <label htmlFor="email" className="label">{k.email}</label>
-        <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={k.emailPh} className="input" />
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete={mode === 'opret' ? 'email' : 'username'}
+          value={email} onChange={(e) => setEmail(e.target.value)} placeholder={k.emailPh} className="input" />
       </div>
 
       {mode !== 'glemt' && (
         <div>
           <label htmlFor="kode" className="label">{k.adgangskode}</label>
-          <input id="kode" type="password" value={kode} onChange={(e) => setKode(e.target.value)} placeholder={k.adgangskodePh} className="input" />
+          <input
+            id="kode"
+            name="password"
+            type="password"
+            autoComplete={mode === 'opret' ? 'new-password' : 'current-password'}
+            value={kode} onChange={(e) => setKode(e.target.value)} placeholder={k.adgangskodePh} className="input" />
           {mode === 'ind' && (
             <button
               type="button"

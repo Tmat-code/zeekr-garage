@@ -672,6 +672,11 @@ export const en: Ordbog = {
     tilbageTilLogin: '← Back to login',
     visningsnavn: 'Display name',
     visningsnavnPh: 'How you appear in the community',
+    visningsnavnHjaelp: 'Required. Your name or nickname - not your email, which is never shown publicly.',
+    navnMangler: 'Enter a display name.',
+    navnForKort: (min) => `The name must be at least ${min} characters.`,
+    navnForLangt: (maks) => `The name can be at most ${maks} characters.`,
+    navnMedSnabel: "The name can't contain @ - your email is never shown publicly.",
     dinBil: 'Your car',
     hvorforBil:
       'Why do we ask? Your car ties your "me too" votes to a real model and variant, so the bug reports to Zeekr are precise. If you don\'t own a Zeekr yet, you can still read and follow along - you just can\'t vote until your car is registered. You can always change it under My garage.',
@@ -760,6 +765,7 @@ export const en: Ordbog = {
     navnForKort: (min) => `The name must be at least ${min} characters.`,
     navnForLangt: (maks) => `The name can be at most ${maks} characters.`,
     kunneIkkeGemme: 'Could not save.',
+    navnMedSnabel: "The name can't contain @ - your email is never shown publicly.",
     dineBiler: 'Your cars',
     ingenBiler:
       "You haven't registered any cars yet. Add your Zeekr below to be able to confirm bugs and wishes - otherwise you can read and comment.",

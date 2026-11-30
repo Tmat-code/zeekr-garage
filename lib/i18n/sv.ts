@@ -673,6 +673,11 @@ export const sv: Ordbog = {
     tilbageTilLogin: '← Tillbaka till inloggningen',
     visningsnavn: 'Visningsnamn',
     visningsnavnPh: 'Så visas du i gemenskapen',
+    visningsnavnHjaelp: 'Obligatoriskt. Ditt namn eller smeknamn - inte din e-postadress, den visas aldrig offentligt.',
+    navnMangler: 'Skriv ett visningsnamn.',
+    navnForKort: (min) => `Namnet måste vara minst ${min} tecken.`,
+    navnForLangt: (maks) => `Namnet får vara högst ${maks} tecken.`,
+    navnMedSnabel: 'Namnet får inte innehålla @ - din e-postadress visas aldrig offentligt.',
     dinBil: 'Din bil',
     hvorforBil:
       'Varför frågar vi? Din bil kopplar dina "jag med"-röster till en riktig modell och variant, så att felrapporterna till Zeekr blir exakta. Äger du ingen Zeekr än kan du ändå läsa och hänga med - du kan bara inte rösta förrän din bil är registrerad. Du kan alltid ändra den under Mitt garage.',
@@ -761,6 +766,7 @@ export const sv: Ordbog = {
     navnForKort: (min) => `Namnet måste vara minst ${min} tecken.`,
     navnForLangt: (maks) => `Namnet får vara högst ${maks} tecken.`,
     kunneIkkeGemme: 'Det gick inte att spara.',
+    navnMedSnabel: 'Namnet får inte innehålla @ - din e-postadress visas aldrig offentligt.',
     dineBiler: 'Dina bilar',
     ingenBiler:
       'Du har inga bilar registrerade än. Lägg till din Zeekr nedan för att kunna bekräfta fel och önskemål - annars kan du läsa och kommentera.',

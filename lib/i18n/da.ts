@@ -719,6 +719,11 @@ export const da = {
     tilbageTilLogin: '← Tilbage til login',
     visningsnavn: 'Visningsnavn',
     visningsnavnPh: "Sådan vises du i community'et",
+    visningsnavnHjaelp: 'Påkrævet. Dit navn eller kaldenavn - ikke din mail, den vises aldrig offentligt.',
+    navnMangler: 'Skriv et visningsnavn.',
+    navnForKort: (min: number) => `Navnet skal være mindst ${min} tegn.`,
+    navnForLangt: (maks: number) => `Navnet må højst være ${maks} tegn.`,
+    navnMedSnabel: 'Navnet må ikke indeholde @ - din mail vises aldrig offentligt.',
     dinBil: 'Din bil',
     hvorforBil:
       'Hvorfor spørger vi? Din bil knytter dine "mig med"-stemmer til en rigtig model og variant, så fejl-rapporterne til Zeekr bliver præcise. Ejer du ikke en Zeekr endnu, kan du stadig læse og følge med - du kan bare ikke stemme, før din bil er registreret. Du kan altid rette den under Min garage.',
@@ -817,6 +822,7 @@ export const da = {
     navnForKort: (min: number) => `Navnet skal være mindst ${min} tegn.`,
     navnForLangt: (maks: number) => `Navnet må højst være ${maks} tegn.`,
     kunneIkkeGemme: 'Kunne ikke gemme.',
+    navnMedSnabel: 'Navnet må ikke indeholde @ - din mail vises aldrig offentligt.',
     // Biler
     dineBiler: 'Dine biler',
     ingenBiler:

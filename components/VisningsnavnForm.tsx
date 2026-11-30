@@ -5,11 +5,9 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import { useOrdbog } from '@/lib/i18n/klient';
+import { NAVN_MAKS as MAX, NAVN_MIN as MIN, tjekVisningsnavn } from '@/lib/visningsnavn';
 
-type Fejl = 'navnForKort' | 'navnForLangt' | 'kunneIkkeGemme';
-
-const MIN = 2;
-const MAX = 40;
+type Fejl = 'navnForKort' | 'navnForLangt' | 'navnMedSnabel' | 'kunneIkkeGemme';
 
 export default function VisningsnavnForm({ initial }: { initial: string }) {
   const router = useRouter();
@@ -27,8 +25,9 @@ export default function VisningsnavnForm({ initial }: { initial: string }) {
   async function gem() {
     setFejl(null);
     setGemt(false);
-    if (renset.length < MIN) return setFejl('navnForKort');
-    if (renset.length > MAX) return setFejl('navnForLangt');
+    // P56: samme regler som Opret konto (intet @, 2-40 tegn).
+    const nf = tjekVisningsnavn(renset);
+    if (nf) return setFejl(nf === 'navnMangler' ? 'navnForKort' : nf);
     setBusy(true);
     try {
       const sb = supabaseBrowser();
