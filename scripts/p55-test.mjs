@@ -42,11 +42,15 @@ for (const [sprog, t] of Object.entries(tekster)) {
   tjek((alt.match(/kontakt@zeekr-garage\.dk/g) ?? []).length >= 2, `${sprog}: kontakt-mailen skal stå mindst 2 steder`);
   tjek(!/\[[A-ZÆØÅ ]{3,}\]|AFHÆNGER|NAVN\]|MAIL\]/.test(alt), `${sprog}: pladsholder fundet`);
   tjek(!/[–—]/.test(alt), `${sprog}: lang tankestreg fundet`);
-  for (const c of ['sb-...-auth-token', 'zg_sprog', '__cf_bm']) tjek(alt.includes(c), `${sprog}: cookien ${c} mangler i tabellen`);
+  for (const c of ['sb-zeekr-garage-auth', 'zg_sprog', '__cf_bm']) tjek(alt.includes(c), `${sprog}: cookien ${c} mangler i tabellen`);
   tjek(alt.includes('(/garage)') && alt.includes('(/kontakt)'), `${sprog}: links til Min garage/Kontakt mangler`);
   tjek(alt.includes('Torben Mathiasen'), `${sprog}: navnet mangler`);
 }
 tjek(/Sidst opdateret/.test(JSON.stringify(tekster.da ?? {})), 'da: dato mangler');
+
+// Login-cookiens navn i tabellen = den storageKey, koden faktisk bruger.
+const noegle = (laes('lib/supabase/client.ts').match(/storageKey: '([^']+)'/) ?? [])[1];
+tjek(noegle === 'sb-zeekr-garage-auth', `storageKey er ${noegle} - ret cookie-tabellen i privatlivsteksten`);
 
 // Ordet til at forlade garagen i teksten = ordet på knappen.
 for (const sprog of ['da', 'sv', 'en']) {

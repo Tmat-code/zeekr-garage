@@ -172,7 +172,7 @@ const da: PrivatlivTekst = {
           ],
           "raekker": [
             [
-              "sb-...-auth-token",
+              "sb-zeekr-garage-auth",
               "Holder dig logget ind",
               "Til du logger ud, højst 400 dage"
             ],
@@ -358,7 +358,7 @@ const sv: PrivatlivTekst = {
           ],
           "raekker": [
             [
-              "sb-...-auth-token",
+              "sb-zeekr-garage-auth",
               "Håller dig inloggad",
               "Tills du loggar ut, högst 400 dagar"
             ],
@@ -544,7 +544,7 @@ const en: PrivatlivTekst = {
           ],
           "raekker": [
             [
-              "sb-...-auth-token",
+              "sb-zeekr-garage-auth",
               "Keeps you logged in",
               "Until you log out, at most 400 days"
             ],
