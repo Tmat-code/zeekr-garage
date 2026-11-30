@@ -5,6 +5,7 @@ import { adminKontekst, rolleErModerator } from '@/lib/admin';
 import NyTraadForm from '@/components/forum/NyTraadForm';
 import { FORUM_EMNE_SLUGS, erForumEmne } from '@/lib/config';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
+import { videoSlaaetTil } from '@/lib/video-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,6 +55,7 @@ export default async function NyTraadSide({
         kategoriNavn={kat.name}
         emner={kat.modelId ? FORUM_EMNE_SLUGS.map((e) => ({ slug: e, label: f.emne[e] })) : null}
         forudvalgtEmne={forudvalgt}
+        videoTilladt={videoSlaaetTil()}
       />
     </div>
   );

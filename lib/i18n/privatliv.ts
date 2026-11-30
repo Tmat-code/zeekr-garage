@@ -47,7 +47,7 @@ const da: PrivatlivTekst = {
             "**Konto:** din e-mail og dit password. Passwordet gemmes krypteret - ingen kan læse det. Mailen vises aldrig offentligt.",
             "**Profil:** visningsnavn og evt. profilbillede (offentligt) og dit valgte sprog.",
             "**Biler:** model og variant (tæller med i \"mig med\" og rapporter). Stelnummer (VIN) og noter, hvis du skriver dem - dem kan kun du se.",
-            "**Det du skriver:** tråde, svar, fejlmeldinger, ønsker, kommentarer, billeder og \"mig med\"-stemmer. Det er offentligt.",
+            "**Det du skriver:** tråde, svar, fejlmeldinger, ønsker, kommentarer, billeder, videoer og \"mig med\"-stemmer. Det er offentligt.",
             "**Private beskeder:** kun synlige for dem i samtalen. Anmelder nogen en besked, kan staben læse den.",
             "**Andet:** notifikationer, tråde du følger, brugere du har blokeret, tilmeldinger til events og henvendelser via Kontakt.",
             "**Login-log:** når du logger ind, gemmes tidspunkt og hvilken konto - af sikkerhedshensyn. Selve siden gemmer ikke din IP-adresse - den ser kun Cloudflare (se nedenfor).",
@@ -84,7 +84,7 @@ const da: PrivatlivTekst = {
       "blokke": [
         {
           "type": "p",
-          "tekst": "Alt gemmes på vores egen server i Danmark, og der tages en sikkerhedskopi hver nat, som også ligger hos os i Danmark. Også oversættelse af indlæg sker på serveren - teksten sendes ikke til Google eller lignende."
+          "tekst": "Alt gemmes på vores egen server i Danmark, undtagen videoer (se nedenfor). Der tages en sikkerhedskopi hver nat, som også ligger hos os i Danmark. Også oversættelse af indlæg og behandling af videoer sker på serveren - teksten sendes ikke til Google eller lignende."
         },
         {
           "type": "p",
@@ -93,7 +93,7 @@ const da: PrivatlivTekst = {
         {
           "type": "liste",
           "punkter": [
-            "**Cloudflare** - al trafik til siden går igennem Cloudflare, som beskytter mod angreb. Cloudflare ser din IP-adresse og hvilke sider du besøger.",
+            "**Cloudflare** - al trafik til siden går igennem Cloudflare, som beskytter mod angreb. Cloudflare ser din IP-adresse og hvilke sider du besøger. Videoer fra forummet gemmes og afspilles fra Cloudflares lager (Cloudflare R2) i EU.",
             "**Resend** - sender vores mails (bekræft konto, nulstil password, event-opdateringer). Resend ser din mailadresse og mailens indhold."
           ]
         },
@@ -112,6 +112,7 @@ const da: PrivatlivTekst = {
           "punkter": [
             "**Konto, profil, biler, VIN og noter:** indtil du forlader garagen.",
             "**Det du har skrevet og dine \"mig med\":** bliver stående uden navn, når du forlader garagen. En fejlmelding eller tråd skal give mening for de andre ejere, og en stemme må ikke forsvinde fra et tal, der er sendt til Zeekr.",
+            "**Videoer:** så længe indlægget findes. Den oprindelige fil fra din telefon slettes, så snart videoen er behandlet - senest efter et døgn.",
             "**Private beskeder:** bliver hos modtageren, uden dit navn.",
             "**Notifikationer, følgninger, blokeringer og kommende event-tilmeldinger:** slettes, når du forlader garagen.",
             "**Henvendelser via Kontakt:** teksten bliver, dit navn og din svar-mail fjernes.",
@@ -196,11 +197,15 @@ const da: PrivatlivTekst = {
     },
     {
       "id": "billeder",
-      "overskrift": "Billeder og placering",
+      "overskrift": "Billeder, videoer og placering",
       "blokke": [
         {
           "type": "p",
           "tekst": "Når du lægger et billede op, fjerner vi automatisk de skjulte oplysninger, som kameraet gemmer i filen, fx GPS-placering, tidspunkt og telefonmodel. Selve billedet bliver ikke ændret, men meget store billeder bliver gjort lidt mindre. Tænk stadig over, hvad der kan ses PÅ billedet, fx nummerplade eller husnummer."
+        },
+        {
+          "type": "p",
+          "tekst": "Når du lægger en video op, laver vi den om til et almindeligt format i mindre størrelse, så den kan afspilles på alle telefoner. Samtidig fjernes de skjulte oplysninger, fx GPS-placering, tidspunkt og telefonmodel. Lyden er med i videoen - tænk over, hvad der kan ses og høres, fx nummerplader, ansigter og samtaler."
         }
       ]
     }
@@ -233,7 +238,7 @@ const sv: PrivatlivTekst = {
             "**Konto:** din e-post och ditt lösenord. Lösenordet sparas krypterat - ingen kan läsa det. E-postadressen visas aldrig offentligt.",
             "**Profil:** visningsnamn och ev. profilbild (offentligt) och ditt valda språk.",
             "**Bilar:** modell och variant (räknas med i \"jag med\" och rapporter). Chassinummer (VIN) och anteckningar, om du skriver dem - dem kan bara du se.",
-            "**Det du skriver:** trådar, svar, felrapporter, önskemål, kommentarer, bilder och \"jag med\"-röster. Det är offentligt.",
+            "**Det du skriver:** trådar, svar, felrapporter, önskemål, kommentarer, bilder, videor och \"jag med\"-röster. Det är offentligt.",
             "**Privata meddelanden:** syns bara för dem i konversationen. Anmäler någon ett meddelande kan teamet läsa det.",
             "**Övrigt:** notiser, trådar du följer, användare du har blockerat, anmälningar till events och meddelanden via Kontakt.",
             "**Inloggningslogg:** när du loggar in sparas tidpunkt och vilket konto - av säkerhetsskäl. Själva sidan sparar inte din IP-adress - den ser bara Cloudflare (se nedan).",
@@ -270,7 +275,7 @@ const sv: PrivatlivTekst = {
       "blokke": [
         {
           "type": "p",
-          "tekst": "Allt sparas på vår egen server i Danmark, och varje natt tas en säkerhetskopia som också ligger hos oss i Danmark. Även översättning av inlägg sker på servern - texten skickas inte till Google eller liknande."
+          "tekst": "Allt sparas på vår egen server i Danmark, utom videor (se nedan). Varje natt tas en säkerhetskopia som också ligger hos oss i Danmark. Även översättning av inlägg och bearbetning av videor sker på servern - texten skickas inte till Google eller liknande."
         },
         {
           "type": "p",
@@ -279,7 +284,7 @@ const sv: PrivatlivTekst = {
         {
           "type": "liste",
           "punkter": [
-            "**Cloudflare** - all trafik till sidan går via Cloudflare, som skyddar mot attacker. Cloudflare ser din IP-adress och vilka sidor du besöker.",
+            "**Cloudflare** - all trafik till sidan går via Cloudflare, som skyddar mot attacker. Cloudflare ser din IP-adress och vilka sidor du besöker. Videor från forumet sparas och spelas upp från Cloudflares lagring (Cloudflare R2) i EU.",
             "**Resend** - skickar våra mejl (bekräfta konto, återställ lösenord, event-uppdateringar). Resend ser din e-postadress och mejlets innehåll."
           ]
         },
@@ -298,6 +303,7 @@ const sv: PrivatlivTekst = {
           "punkter": [
             "**Konto, profil, bilar, VIN och anteckningar:** tills du lämnar garaget.",
             "**Det du har skrivit och dina \"jag med\":** ligger kvar utan namn när du lämnar garaget. En felrapport eller tråd ska vara begriplig för de andra ägarna, och en röst får inte försvinna ur en siffra som har skickats till Zeekr.",
+            "**Videor:** så länge inlägget finns. Originalfilen från din telefon raderas så snart videon är bearbetad - senast efter ett dygn.",
             "**Privata meddelanden:** ligger kvar hos mottagaren, utan ditt namn.",
             "**Notiser, följda trådar, blockeringar och kommande event-anmälningar:** raderas när du lämnar garaget.",
             "**Meddelanden via Kontakt:** texten ligger kvar, ditt namn och din svarsadress tas bort.",
@@ -382,11 +388,15 @@ const sv: PrivatlivTekst = {
     },
     {
       "id": "billeder",
-      "overskrift": "Bilder och plats",
+      "overskrift": "Bilder, videor och plats",
       "blokke": [
         {
           "type": "p",
           "tekst": "När du laddar upp en bild tar vi automatiskt bort den dolda information som kameran sparar i filen, t.ex. GPS-position, tidpunkt och telefonmodell. Själva bilden ändras inte, men mycket stora bilder görs lite mindre. Tänk ändå på vad som syns PÅ bilden, t.ex. registreringsskylt eller husnummer."
+        },
+        {
+          "type": "p",
+          "tekst": "När du laddar upp en video gör vi om den till ett vanligt format i mindre storlek, så att den kan spelas upp på alla telefoner. Samtidigt tas den dolda informationen bort, t.ex. GPS-position, tidpunkt och telefonmodell. Ljudet följer med i videon - tänk på vad som kan ses och höras, t.ex. registreringsskyltar, ansikten och samtal."
         }
       ]
     }
@@ -419,7 +429,7 @@ const en: PrivatlivTekst = {
             "**Account:** your email and your password. The password is stored encrypted - nobody can read it. Your email is never shown publicly.",
             "**Profile:** display name and, if you add one, a profile picture (public), plus your chosen language.",
             "**Cars:** model and variant (counted in \"me too\" and reports). VIN and notes, if you add them - only you can see those.",
-            "**What you write:** threads, replies, fault reports, wishes, comments, images and \"me too\" votes. This is public.",
+            "**What you write:** threads, replies, fault reports, wishes, comments, images, videos and \"me too\" votes. This is public.",
             "**Private messages:** only visible to the people in the conversation. If someone reports a message, the team can read it.",
             "**Other:** notifications, threads you follow, users you have blocked, event sign-ups and messages sent via Contact.",
             "**Login log:** when you log in, the time and which account are stored - for security. The site itself does not store your IP address - only Cloudflare sees it (see below).",
@@ -456,7 +466,7 @@ const en: PrivatlivTekst = {
       "blokke": [
         {
           "type": "p",
-          "tekst": "Everything is stored on our own server in Denmark, and a backup is taken every night, which is also kept by us in Denmark. Translation of posts also happens on the server - the text is not sent to Google or similar services."
+          "tekst": "Everything is stored on our own server in Denmark, except videos (see below). A backup is taken every night, which is also kept by us in Denmark. Translation of posts and processing of videos also happen on the server - the text is not sent to Google or similar services."
         },
         {
           "type": "p",
@@ -465,7 +475,7 @@ const en: PrivatlivTekst = {
         {
           "type": "liste",
           "punkter": [
-            "**Cloudflare** - all traffic to the site passes through Cloudflare, which protects against attacks. Cloudflare sees your IP address and which pages you visit.",
+            "**Cloudflare** - all traffic to the site passes through Cloudflare, which protects against attacks. Cloudflare sees your IP address and which pages you visit. Videos from the forum are stored and played from Cloudflare's storage (Cloudflare R2) in the EU.",
             "**Resend** - sends our emails (confirm account, reset password, event updates). Resend sees your email address and the content of the email."
           ]
         },
@@ -484,6 +494,7 @@ const en: PrivatlivTekst = {
           "punkter": [
             "**Account, profile, cars, VIN and notes:** until you leave the garage.",
             "**What you have written and your \"me too\" votes:** stay without your name when you leave the garage. A fault report or thread has to make sense to the other owners, and a vote must not disappear from a figure that has been sent to Zeekr.",
+            "**Videos:** as long as the post exists. The original file from your phone is deleted as soon as the video has been processed - at the latest after 24 hours.",
             "**Private messages:** stay with the recipient, without your name.",
             "**Notifications, followed threads, blocks and upcoming event sign-ups:** deleted when you leave the garage.",
             "**Messages via Contact:** the text stays, your name and reply address are removed.",
@@ -568,11 +579,15 @@ const en: PrivatlivTekst = {
     },
     {
       "id": "billeder",
-      "overskrift": "Images and location",
+      "overskrift": "Images, videos and location",
       "blokke": [
         {
           "type": "p",
           "tekst": "When you upload an image, we automatically remove the hidden information the camera stores in the file, e.g. GPS location, time and phone model. The image itself is not changed, but very large images are made a little smaller. Still think about what can be seen IN the image, e.g. a number plate or house number."
+        },
+        {
+          "type": "p",
+          "tekst": "When you upload a video, we convert it to a standard format in a smaller size, so it can be played on all phones. At the same time, the hidden information is removed, e.g. GPS location, time and phone model. The sound is kept in the video - think about what can be seen and heard, e.g. number plates, faces and conversations."
         }
       ]
     }

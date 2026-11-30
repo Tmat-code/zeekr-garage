@@ -11,6 +11,7 @@ import { foersteUrl, normaliserUrl } from '@/lib/forum-links';
 import { hentLinkPreview } from '@/lib/link-preview';
 import { hentOrdbog } from '@/lib/i18n/server';
 import { erForumEmne } from '@/lib/config';
+import { videoFejlNoegle } from '@/lib/video';
 import {
   oversaetIndlaeg as _oversaetIndlaeg,
   sletIndlaegOversaettelser,
@@ -85,6 +86,43 @@ async function tilfoejBilleder(
   if (error) return dbFejl(error);
 }
 
+// P59: er videoen en upload fra denne bruger, der venter på at blive koblet på
+// et indlæg? Tjekkes FØR indlægget oprettes, så en forkert video ikke efterlader
+// et halvt indlæg. RLS: brugeren ser kun sine egne ukoblede uploads.
+async function tjekVideoKlarTilKobling(
+  sb: ReturnType<typeof supabaseServer>,
+  videoId: string | null,
+): Promise<void> {
+  if (!videoId) return;
+  const { data } = await sb
+    .from('forum_videoer')
+    .select('id, status, post_id')
+    .eq('id', videoId)
+    .maybeSingle();
+  if (!data || (data as any).status !== 'uploader' || (data as any).post_id) {
+    throw new Error((await hentOrdbog()).video.fejl['findes-ikke']);
+  }
+}
+
+// P59: kobl videoen på det nye/rettede indlæg (status -> 'venter', arbejderen
+// tager den). Fejler det (sjældent - tjekket ovenfor), står indlægget uden video.
+async function koblVideo(
+  sb: ReturnType<typeof supabaseServer>,
+  videoId: string | null,
+  postId: string,
+  kast = false,
+): Promise<void> {
+  if (!videoId) return;
+  const { error } = await sb.rpc('video_koble', { p_video: videoId, p_post: postId });
+  if (!error) return;
+  console.error('[forum] video_koble:', error.message);
+  if (kast) {
+    const t = await hentOrdbog();
+    const n = videoFejlNoegle(error.message);
+    throw new Error(n ? t.video.fejl[n] : t.faellesFejl.nogetGikGalt);
+  }
+}
+
 // Dansk-venlig slug: æøå -> ae/oe/aa, resten normaliseres.
 function slugify(s: string): string {
   const base = s
@@ -118,6 +156,7 @@ export async function opretTraad(
   body: string,
   billeder: string[] = [],
   emne: string | null = null,
+  videoId: string | null = null,
 ): Promise<string> {
   const sb = supabaseServer();
   const {
@@ -149,6 +188,8 @@ export async function opretTraad(
     emneVaerdi = emne;
   }
 
+  await tjekVideoKlarTilKobling(sb, videoId);
+
   const slug = `${slugify(t)}-${Math.random().toString(36).slice(2, 8)}`;
 
   const { data: traad, error } = await sb
@@ -171,6 +212,7 @@ export async function opretTraad(
   }
 
   await tilfoejBilleder(sb, aabning.id, user.id, billeder);
+  await koblVideo(sb, videoId, aabning.id);
   await opdaterLinkPreview(sb, b);
 
   revalider(kategoriSlug, traad.slug);
@@ -185,6 +227,7 @@ export async function svar(
   body: string,
   billeder: string[] = [],
   svarTilPostId: string | null = null,
+  videoId: string | null = null,
 ): Promise<void> {
   const sb = supabaseServer();
   const {
@@ -194,8 +237,9 @@ export async function svar(
   if (!user) throw new Error(f.logIndSvar);
   const b = body.trim();
   const harBilleder = (billeder ?? []).length > 0;
-  if (!b && !harBilleder) throw new Error(f.skrivSvarEllerBillede);
+  if (!b && !harBilleder && !videoId) throw new Error(f.skrivSvarEllerBillede);
   if (b.length > 10000) throw new Error(f.svarForLangt);
+  await tjekVideoKlarTilKobling(sb, videoId);
 
   // Ét niveau (FB-stil): fladebalancér målet til et top-niveau-anker, så svaret
   // lander indrykket lige under det, man svarer på.
@@ -234,6 +278,7 @@ export async function svar(
   if (error || !post) return dbFejl(error);
 
   await tilfoejBilleder(sb, post.id, user.id, billeder);
+  await koblVideo(sb, videoId, post.id);
   await opdaterLinkPreview(sb, b);
   revalider(kategoriSlug, traadSlug);
 }
@@ -249,6 +294,8 @@ export async function retIndlaeg(
   body: string,
   fjernPaths: string[] = [],
   nyeBilleder: string[] = [],
+  fjernVideo = false,
+  nyVideoId: string | null = null,
 ): Promise<void> {
   const sb = supabaseServer();
   const {
@@ -264,7 +311,7 @@ export async function retIndlaeg(
   // og til at beregne display_order-offset for de tilføjede).
   const { data: post } = await sb
     .from('forum_posts')
-    .select('is_opening, forum_post_images ( path )')
+    .select('is_opening, author_id, forum_post_images ( path ), forum_videoer ( id )')
     .eq('id', postId)
     .maybeSingle();
   if (!post) throw new Error(f.indlaegFindesIkke);
@@ -278,8 +325,16 @@ export async function retIndlaeg(
   const tilfoejes = (nyeBilleder ?? []).slice(0, plads);
   const resterende = beholdte.length + tilfoejes.length;
 
+  // P59: videoen. Kun forfatteren kan tilføje en (RPC'en tjekker det også).
+  const vRaa = (post as any).forum_videoer;
+  const eksisterendeVideo: string | null = (Array.isArray(vRaa) ? vRaa[0]?.id : vRaa?.id) ?? null;
+  const fjernV = !!fjernVideo && !!eksisterendeVideo;
+  const nyV = nyVideoId && (!eksisterendeVideo || fjernV) && (post as any).author_id === user.id ? nyVideoId : null;
+  if (nyV) await tjekVideoKlarTilKobling(sb, nyV);
+  const harVideoEfter = (!!eksisterendeVideo && !fjernV) || !!nyV;
+
   if ((post as any).is_opening && !b) throw new Error(f.aabningSkalHaveTekst);
-  if (!b && resterende === 0) throw new Error(f.skrivNogetEllerBehold);
+  if (!b && resterende === 0 && !harVideoEfter) throw new Error(f.skrivNogetEllerBehold);
 
   // 1) Tekst (edited-markering).
   const { error: ue } = await sb
@@ -308,6 +363,14 @@ export async function retIndlaeg(
   if (tilfoejes.length > 0) {
     await tilfoejBilleder(sb, postId, user.id, tilfoejes, beholdte.length);
   }
+
+  // 4) P59: fjern videoen (RLS: egen/moderator; filerne i R2 ryddes af arbejderen
+  //    via slettelisten) og/eller kobl en ny på.
+  if (fjernV) {
+    const { error: ve } = await sb.from('forum_videoer').delete().eq('post_id', postId);
+    if (ve) return dbFejl(ve);
+  }
+  if (nyV) await koblVideo(sb, nyV, postId, true);
 
   // Redigering kan have ændret body'ens første URL -> genhent snapshottet.
   await opdaterLinkPreview(sb, b);

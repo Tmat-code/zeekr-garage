@@ -15,6 +15,7 @@ import type { ModGrund } from '@/lib/moderering';
 import type { GotrueFejl } from '@/lib/gotrue-fejl';
 import type { BeskedFejl } from '@/lib/beskeder-fejl';
 import type { EventFejl } from '@/lib/events-fejl';
+import type { VideoFejl } from '@/lib/video';
 
 export const da = {
   meta: {
@@ -631,13 +632,13 @@ export const da = {
     indlaegForLangt: 'Indlægget er for langt.',
     kategoriFindesIkke: 'Kategorien findes ikke.',
     logIndSvar: 'Log ind for at svare.',
-    skrivSvarEllerBillede: 'Skriv et svar eller vedhæft et billede.',
+    skrivSvarEllerBillede: 'Skriv et svar eller vedhæft et billede eller en video.',
     svarForLangt: 'Svaret er for langt.',
     svarMaalFindesIkke: 'Svar-målet findes ikke i tråden.',
     logIndRet: 'Log ind for at rette.',
     indlaegFindesIkke: 'Indlægget findes ikke.',
     aabningSkalHaveTekst: 'Åbnings-indlægget skal have tekst.',
-    skrivNogetEllerBehold: 'Skriv noget eller behold mindst ét billede.',
+    skrivNogetEllerBehold: 'Skriv noget eller behold mindst ét billede eller videoen.',
     kunModerator: 'Kun moderator/admin.',
     logIndRapporter: 'Log ind for at rapportere.',
     ingenReference: 'Ingen reference at rapportere.',
@@ -708,6 +709,35 @@ export const da = {
     aabn: (nr: number, alt: string) => `Åbn ${alt.toLowerCase()} ${nr}`,
     luk: 'Luk billede',
     profilbillede: (navn: string | null) => (navn ? `${navn}s profilbillede` : 'Profilbillede'),
+  },
+  // P59: små videoer i forummet (VideoUpload, VideoVisning, fejl fra video_opret/video_koble).
+  video: {
+    label: 'Video (valgfrit)',
+    tilfoej: 'Tilføj video',
+    hjaelp: 'Max 60 sek. og 300 MB. Én video pr. indlæg.',
+    uploader: (pct: number) => `Uploader video ... ${pct} %`,
+    lagtOp: 'Videoen er lagt op og kommer med, når du sender.',
+    fjern: 'Fjern video',
+    beholdVideo: 'Behold video',
+    fjernesVedGem: 'Videoen fjernes, når du gemmer.',
+    forLang: 'Videoen er for lang (max 60 sek.).',
+    behandles: 'Videoen behandles ... Det tager normalt 1-2 minutter.',
+    fejlet: 'Videoen kunne ikke behandles. Ret indlægget for at fjerne den og prøve igen.',
+    videoIIndlaeg: 'Video i indlægget',
+    fejl: {
+      'log-ind': 'Log ind for at lægge en video op.',
+      spaerret: 'Din konto kan ikke lægge videoer op lige nu.',
+      ugyldig: 'Filen kunne ikke læses.',
+      'for-stor': 'Videoen er for stor (max 300 MB).',
+      'ikke-video': 'Det er ikke en video.',
+      'for-mange': 'Du har lagt 5 videoer op det seneste døgn. Prøv igen i morgen.',
+      'plads-fuld': 'Der er ikke plads til flere videoer lige nu.',
+      'ikke-dit-indlaeg': 'Du kan kun lægge en video på dine egne indlæg.',
+      'har-allerede': 'Indlægget har allerede en video.',
+      'findes-ikke': 'Videoen blev ikke lagt op. Vælg den igen.',
+      'slaaet-fra': 'Video er ikke slået til endnu.',
+      upload: 'Upload fejlede. Prøv igen.',
+    } satisfies Record<VideoFejl, string>,
   },
   // U4: konto - log ind + opret bruger (LoginForm), nulstil password, GoTrue-
   // fejl mappet via lib/gotrue-fejl.ts, beskeder efter klik på mail-links.

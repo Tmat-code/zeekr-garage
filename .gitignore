@@ -29,3 +29,4 @@ yarn-error.log*
 
 # Genereret import-SQL (indeholder rigtige brugerdata — holdes ude af public repo)
 supabase/imports/
+/video-worker/node_modules

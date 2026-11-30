@@ -13,6 +13,7 @@ import TraadModeration from '@/components/forum/TraadModeration';
 import VisningPing from '@/components/forum/VisningPing';
 import EmneSkift from '@/components/forum/EmneSkift';
 import { erForumEmne } from '@/lib/config';
+import { videoSlaaetTil } from '@/lib/video-server';
 
 export const dynamic = 'force-dynamic';
 
@@ -148,6 +149,7 @@ export default async function TraadSide({
         isLocked={traad.isLocked}
         naeste={naeste}
         minSprog={minSprog}
+        videoTilladt={videoSlaaetTil()}
       />
     </div>
   );

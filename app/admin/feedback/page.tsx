@@ -6,6 +6,7 @@ import ModereringsTabel from '@/components/admin/ModereringsTabel';
 import SammenlagteListe from '@/components/admin/SammenlagteListe';
 import OprydningPanel from '@/components/admin/OprydningPanel';
 import StorageOprydningPanel from '@/components/admin/StorageOprydningPanel';
+import VideoForbrugPanel from '@/components/admin/VideoForbrugPanel';
 import AktivitetFeed from '@/components/admin/AktivitetFeed';
 import { hentSprog } from '@/lib/i18n/server';
 import { vordbog } from '@/lib/i18n/vaerksted';
@@ -59,6 +60,8 @@ export default async function AdminFeedbackSide() {
       {kanAdmin && <OprydningPanel />}
 
       {kanAdmin && <StorageOprydningPanel />}
+
+      {kanAdmin && <VideoForbrugPanel />}
     </div>
   );
 }

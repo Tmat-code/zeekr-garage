@@ -9,6 +9,8 @@ import GarageBadge from '@/components/forum/GarageBadge';
 import Avatar from '@/components/forum/Avatar';
 import BilledeUpload from '@/components/forum/BilledeUpload';
 import BilledeGalleri from '@/components/BilledeGalleri';
+import VideoUpload from '@/components/forum/VideoUpload';
+import VideoVisning from '@/components/forum/VideoVisning';
 import { MAKS_ANTAL, forumBilledeUrl } from '@/lib/billeder';
 import {
   svar,
@@ -40,6 +42,7 @@ function IndlaegKort({
   pending,
   fremhaevet,
   minSprog,
+  videoTilladt,
 }: {
   p: ForumIndlaeg;
   kategoriSlug: string;
@@ -54,6 +57,7 @@ function IndlaegKort({
   pending: boolean;
   fremhaevet: boolean;
   minSprog: ForumSprog;
+  videoTilladt: boolean;
 }) {
   const t = useOrdbog();
   const f = t.forum;
@@ -89,6 +93,10 @@ function IndlaegKort({
   const [fjernede, setFjernede] = useState<string[]>([]);
   const [nyeBilleder, setNyeBilleder] = useState<string[]>([]);
   const [uploadNulstil, setUploadNulstil] = useState(0);
+  // P59: video-redigering: fjern den eksisterende og/eller læg en ny på.
+  const [fjernVideo, setFjernVideo] = useState(false);
+  const [nyVideo, setNyVideo] = useState<string | null>(null);
+  const [videoTravl, setVideoTravl] = useState(false);
   const minEgen = !!megId && p.authorId === megId;
   const kanRette = minEgen || erModerator;
   // Svar på et hvilket som helst indlæg (også åbningen) lander indrykket under det.
@@ -111,7 +119,9 @@ function IndlaegKort({
   const kanTilfoeje = minEgen;
   const beholdtePaths = p.billederPaths.filter((path) => !fjernede.includes(path));
   const restPlads = Math.max(0, MAKS_ANTAL - beholdtePaths.length);
-  const harIndhold = tekst.trim().length > 0 || beholdtePaths.length + nyeBilleder.length > 0;
+  const harVideoEfter = (!!p.video && !fjernVideo) || !!nyVideo;
+  const harIndhold =
+    tekst.trim().length > 0 || beholdtePaths.length + nyeBilleder.length > 0 || harVideoEfter;
   const kanGemme = p.isOpening ? tekst.trim().length > 0 : harIndhold;
   // P38 (FB-stil): er indlægget KUN linket (intet andet), skjul URL-teksten og
   // vis bare kortet. Er der også tekst, beholdes den (med linket klikbart) + kort.
@@ -175,6 +185,9 @@ function IndlaegKort({
     setTekst(p.body);
     setFjernede([]);
     setNyeBilleder([]);
+    setFjernVideo(false);
+    setNyVideo(null);
+    setVideoTravl(false);
     setUploadNulstil((n) => n + 1);
     setRedigerer(false);
   }
@@ -258,10 +271,36 @@ function IndlaegKort({
               <p className="text-xs text-grafit-400">{f.maksBilleder(MAKS_ANTAL)}</p>
             ))}
 
+          {/* P59: eksisterende video - × markerer den til fjernelse (forfatter + moderator) */}
+          {p.video && (
+            <div className="flex max-w-md items-center gap-3 rounded-lg border border-grafit-200 bg-grafit-50 px-3 py-2 text-sm">
+              <span aria-hidden>🎬</span>
+              <span className={`flex-1 ${fjernVideo ? 'text-grafit-400 line-through' : 'text-grafit-700'}`}>
+                {fjernVideo ? t.video.fjernesVedGem : t.video.videoIIndlaeg}
+              </span>
+              <button
+                type="button"
+                className="text-sm font-medium text-kobber-700 hover:text-kobber-800"
+                onClick={() => setFjernVideo((v) => !v)}
+              >
+                {fjernVideo ? t.video.beholdVideo : t.video.fjern}
+              </button>
+            </div>
+          )}
+          {/* Ny video: kun forfatteren, og kun når der ikke (længere) er en */}
+          {videoTilladt && kanTilfoeje && (!p.video || fjernVideo) && (
+            <VideoUpload
+              key={`v${uploadNulstil}`}
+              onChange={setNyVideo}
+              onTravl={setVideoTravl}
+              disabled={pending}
+            />
+          )}
+
           <div className="flex items-center gap-2">
             <button
               className="btn-primary !py-1.5 text-sm"
-              disabled={pending || !kanGemme}
+              disabled={pending || videoTravl || !kanGemme}
               onClick={() =>
                 koer(async () => {
                   await retIndlaeg(
@@ -271,9 +310,13 @@ function IndlaegKort({
                     tekst,
                     fjernede,
                     nyeBilleder,
+                    fjernVideo,
+                    nyVideo,
                   );
                   setFjernede([]);
                   setNyeBilleder([]);
+                  setFjernVideo(false);
+                  setNyVideo(null);
                   setUploadNulstil((n) => n + 1);
                   setRedigerer(false);
                 })
@@ -325,6 +368,9 @@ function IndlaegKort({
           <BilledeGalleri billeder={p.billeder} alt={f.billedeIIndlaeg} />
         </div>
       )}
+
+      {/* P59: video (afspiller, "behandles ..." eller - kun for forfatter/stab - fejl) */}
+      {!redigerer && p.video && <VideoVisning video={p.video} visFejl={minEgen || erModerator} />}
 
       {!redigerer && (kanSvarePaa || kanRette || kanSkrive || kanRapportere || kanFjernAvatar) && (
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
@@ -453,6 +499,7 @@ export default function ForumTraad({
   isLocked,
   naeste,
   minSprog,
+  videoTilladt = false,
 }: {
   threadId: string;
   kategoriSlug: string;
@@ -464,10 +511,13 @@ export default function ForumTraad({
   isLocked: boolean;
   naeste: string;
   minSprog: ForumSprog;
+  videoTilladt?: boolean; // P59: R2 er sat op
 }) {
   const t = useOrdbog();
   const f = t.forum;
   const [ny, setNy] = useState('');
+  const [svarVideo, setSvarVideo] = useState<string | null>(null);
+  const [svarVideoTravl, setSvarVideoTravl] = useState(false);
   const [svarBilleder, setSvarBilleder] = useState<string[]>([]);
   const [billedNulstil, setBilledNulstil] = useState(0);
   const [fejl, setFejl] = useState<string | null>(null);
@@ -538,9 +588,10 @@ export default function ForumTraad({
 
   function send() {
     koer(async () => {
-      await svar(threadId, kategoriSlug, traadSlug, ny, svarBilleder, svarTil?.id ?? null);
+      await svar(threadId, kategoriSlug, traadSlug, ny, svarBilleder, svarTil?.id ?? null, svarVideo);
       setNy('');
       setSvarBilleder([]);
+      setSvarVideo(null);
       setSvarTil(null);
       setBilledNulstil((n) => n + 1); // nulstil upload-komponenten
     });
@@ -587,6 +638,7 @@ export default function ForumTraad({
       pending={pending}
       fremhaevet={fremhaev === p.id}
       minSprog={minSprog}
+      videoTilladt={videoTilladt}
     />
   );
 
@@ -684,10 +736,20 @@ export default function ForumTraad({
               placeholder={svarTil ? f.svarTilPh(svarTil.navn) : f.svarPh}
             />
             <BilledeUpload key={billedNulstil} onChange={setSvarBilleder} disabled={pending} />
+            {videoTilladt && (
+              <VideoUpload
+                key={`v${billedNulstil}`}
+                onChange={setSvarVideo}
+                onTravl={setSvarVideoTravl}
+                disabled={pending}
+              />
+            )}
             <div className="flex items-center gap-3">
               <button
                 className="btn-primary !py-2 text-sm"
-                disabled={pending || (!ny.trim() && svarBilleder.length === 0)}
+                disabled={
+                  pending || svarVideoTravl || (!ny.trim() && svarBilleder.length === 0 && !svarVideo)
+                }
                 onClick={send}
               >
                 {f.sendSvar}

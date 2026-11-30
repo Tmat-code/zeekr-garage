@@ -164,6 +164,17 @@ export type ForumIndlaeg = {
   billeder: string[]; // offentlige URL'er til vedhæftede billeder
   billederPaths: string[]; // rå storage-paths, parallelt ordnet med billeder (til redigering)
   linkPreview: ForumLinkPreview | null; // P38: Open Graph-kort for første URL i body
+  video: ForumVideo | null; // P59: højst én video pr. indlæg
+};
+
+// P59: en video på et forum-indlæg. url/poster er offentlige R2-adresser.
+export type ForumVideo = {
+  id: string;
+  status: 'uploader' | 'venter' | 'behandles' | 'klar' | 'fejl';
+  url: string | null; // MP4 (kun når klar)
+  poster: string | null; // stillbillede (kommer før MP4'en)
+  bredde: number | null;
+  hoejde: number | null;
 };
 
 // Et link-preview-kort (Open Graph-snapshot) for første URL i et indlæg (P38).

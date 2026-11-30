@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseServer } from '@/lib/supabase/server';
 import { forumBilledeUrl, avatarUrl } from '@/lib/billeder';
+import { videoUrl } from '@/lib/video-server';
 import { foersteUrl, normaliserUrl } from '@/lib/forum-links';
 import { laesKategoriOversaettelser, lokaliserKategori, gruppeLabel } from '@/lib/forum-kategori-i18n';
 import type { UiSprog } from '@/lib/i18n/sprog';
@@ -12,6 +13,7 @@ import type {
   ForumTraadRow,
   ForumIndlaeg,
   ForumTraadDetalje,
+  ForumVideo,
   ForumSoegeResultat,
   ModelEjerTal,
 } from '@/lib/types';
@@ -361,20 +363,38 @@ export async function getForumSoeg(
 }
 
 // --- Indlæg i en tråd (åbning først, derefter kronologisk) ---
+// P59: rå video-række -> ForumVideo (offentlige R2-adresser).
+export function mapVideo(v: any): ForumVideo | null {
+  if (!v) return null;
+  return {
+    id: v.id,
+    status: v.status,
+    url: v.status === 'klar' ? videoUrl(v.mp4_key) : null,
+    poster: videoUrl(v.still_key),
+    bredde: v.bredde ?? null,
+    hoejde: v.hoejde ?? null,
+  };
+}
+export const VIDEO_KOLONNER = 'id, status, mp4_key, still_key, bredde, hoejde'; // i18n-ok (kolonneliste)
+
 export async function getIndlaeg(threadId: string, sb: SupabaseClient = supabaseServer()): Promise<ForumIndlaeg[]> {
-  const { data } = await sb
-    .from('forum_posts')
-    .select(
-      `id, thread_id, body, is_opening, edited, created_at, author_id, parent_id, is_removed,
+  const byg = (medVideo: boolean) =>
+    sb
+      .from('forum_posts')
+      .select(
+        `id, thread_id, body, is_opening, edited, created_at, author_id, parent_id, is_removed,
        ${authorSelect('forum_posts_author_id_fkey')},
        svarTil:profiles!forum_posts_reply_to_author_fkey ( display_name ),
-       billeder:forum_post_images ( path, display_order )`,
-    )
-    .eq('thread_id', threadId)
-    // Fjernede indlæg hentes med, så et fjernet top-svar kan vises som tombstone
-    // uden at tage sine undersvar med sig. Indholdet blankes server-side nedenfor.
-    .order('is_opening', { ascending: false })
-    .order('created_at', { ascending: true });
+       billeder:forum_post_images ( path, display_order )${medVideo ? `,\n       video:forum_videoer ( ${VIDEO_KOLONNER} )` : ''}`,
+      )
+      .eq('thread_id', threadId)
+      // Fjernede indlæg hentes med, så et fjernet top-svar kan vises som tombstone
+      // uden at tage sine undersvar med sig. Indholdet blankes server-side nedenfor.
+      .order('is_opening', { ascending: false })
+      .order('created_at', { ascending: true });
+  let { data, error } = await byg(true);
+  // P59: før migrationen findes tabellen ikke -> hent uden videoer.
+  if (error && String(error.message ?? '').includes('forum_videoer')) ({ data } = await byg(false));
 
   const poster: ForumIndlaeg[] = ((data ?? []) as any[]).map((r) => {
     const { navn, bil, avatar } = mapAuthor(r.author);
@@ -404,6 +424,8 @@ export async function getIndlaeg(threadId: string, sb: SupabaseClient = supabase
       billeder,
       billederPaths,
       linkPreview: null,
+      // Fjernet indlæg viser heller ikke sin video. Én pr. indlæg (unik i DB).
+      video: fjernet ? null : mapVideo(Array.isArray(r.video) ? r.video[0] : r.video),
     };
   });
 

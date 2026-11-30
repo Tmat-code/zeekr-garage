@@ -1,0 +1,38 @@
+# Video-arbejder (P59)
+
+Omkoder forum-videoer for Zeekr Garage. Kører på Pixa som egen ressource i Coolify.
+
+1. Browseren uploader originalen direkte til den private R2-spand `zeekr-video-upload`.
+2. Arbejderen tager ét job ad gangen (`video_tag_job`), henter originalen, omkoder
+   til H.264 MP4 (720p, max 30 fps, max 60 s, AAC, ingen metadata/GPS), laver et
+   stillbillede og lægger begge i den offentlige spand `zeekr-video`
+   (https://video.zeekr-garage.dk). Originalen slettes.
+3. Ca. hvert 10. min: `video_oprydning` (uploads der aldrig blev brugt) + tøm
+   `video_sletninger` (fjernede videoer) i R2.
+
+Ingen video går gennem tunnelen. Midlertidige filer ligger i `/arbejde` (volume
+på disken), ikke i `/tmp` (= RAM på Pixa).
+
+## Coolify
+
+- Ny ressource fra repoet, base directory `/video-worker`, build pack Dockerfile.
+- Ingen port, intet domæne (den kalder kun ud).
+- Persistent storage: volume på `/arbejde`.
+- Ressourcegrænser: **CPU 2**, hukommelse 1536 MB (målt: højst ca. 470 MB).
+- Én instans (køen er bygget til ét job ad gangen).
+
+## Miljøvariabler
+
+| Navn | Værdi |
+|---|---|
+| `SUPABASE_URL` | samme som appens `SUPABASE_INTERNAL_URL` (eller `https://api.zeekr-garage.dk`) |
+| `SUPABASE_SERVICE_ROLE_KEY` | samme som appens |
+| `R2_ENDPOINT` | `https://a40ae6419b1851d08eaee5e1c82b2ece.eu.r2.cloudflarestorage.com` |
+| `R2_ACCESS_KEY_ID` | R2-API-nøglen (Torben sætter den selv) |
+| `R2_SECRET_ACCESS_KEY` | R2-API-nøglen (Torben sætter den selv) |
+
+Valgfrie: `R2_UPLOAD_BUCKET` (`zeekr-video-upload`), `R2_PUBLIC_BUCKET`
+(`zeekr-video`), `INTERVAL_SEK` (10), `OPRYDNING_MIN` (10).
+
+Loggen viser ved start `zscale (HDR): ja`. Står der NEJ, vil iPhone-videoer se
+blege ud - så skal image'et have en ffmpeg med libzimg.

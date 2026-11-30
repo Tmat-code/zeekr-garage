@@ -1,0 +1,14 @@
+{
+  "name": "zeekr-video-worker",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "P59: omkoder forum-videoer (R2 -> ffmpeg -> R2) for Zeekr Garage",
+  "main": "worker.mjs",
+  "scripts": {
+    "start": "node worker.mjs"
+  },
+  "dependencies": {
+    "aws4fetch": "1.0.20"
+  }
+}

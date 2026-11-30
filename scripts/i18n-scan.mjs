@@ -243,6 +243,19 @@ const SKIVER = {
     'components/forum/ForumOversigt.tsx',
     'lib/sitemap-kerne.ts',
   ],
+  // P59: små videoer i forummet (upload, visning, actions, ret/svar/ny tråd).
+  P59: [
+    'app/forum/video-actions.ts',
+    'app/forum/actions.ts',
+    'app/forum/[kategori]/ny/page.tsx',
+    'app/forum/[kategori]/[traad]/page.tsx',
+    'components/forum/VideoUpload.tsx',
+    'components/forum/VideoVisning.tsx',
+    'components/forum/NyTraadForm.tsx',
+    'components/forum/ForumTraad.tsx',
+    'lib/video.ts',
+    'lib/video-server.ts',
+  ],
   U8: [
     'lib/notif-tekst.ts',
     'lib/notifikationer.ts',
