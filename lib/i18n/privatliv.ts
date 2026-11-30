@@ -196,11 +196,11 @@ const da: PrivatlivTekst = {
     },
     {
       "id": "billeder",
-      "overskrift": "Et godt råd om billeder",
+      "overskrift": "Billeder og placering",
       "blokke": [
         {
           "type": "p",
-          "tekst": "Billeder gemmes, præcis som du uploader dem. Fotos fra en telefon kan indeholde fx GPS-placering inde i filen. Slå placering fra i kameraet, eller tag et skærmbillede af fotoet, før du uploader."
+          "tekst": "Når du lægger et billede op, fjerner vi automatisk de skjulte oplysninger, som kameraet gemmer i filen, fx GPS-placering, tidspunkt og telefonmodel. Selve billedet bliver ikke ændret, men meget store billeder bliver gjort lidt mindre. Tænk stadig over, hvad der kan ses PÅ billedet, fx nummerplade eller husnummer."
         }
       ]
     }
@@ -382,11 +382,11 @@ const sv: PrivatlivTekst = {
     },
     {
       "id": "billeder",
-      "overskrift": "Ett gott råd om bilder",
+      "overskrift": "Bilder och plats",
       "blokke": [
         {
           "type": "p",
-          "tekst": "Bilder sparas exakt som du laddar upp dem. Foton från en mobil kan innehålla t.ex. GPS-position i filen. Stäng av platsinfo i kameran, eller ta en skärmbild av fotot, innan du laddar upp."
+          "tekst": "När du laddar upp en bild tar vi automatiskt bort den dolda information som kameran sparar i filen, t.ex. GPS-position, tidpunkt och telefonmodell. Själva bilden ändras inte, men mycket stora bilder görs lite mindre. Tänk ändå på vad som syns PÅ bilden, t.ex. registreringsskylt eller husnummer."
         }
       ]
     }
@@ -568,11 +568,11 @@ const en: PrivatlivTekst = {
     },
     {
       "id": "billeder",
-      "overskrift": "A tip about images",
+      "overskrift": "Images and location",
       "blokke": [
         {
           "type": "p",
-          "tekst": "Images are stored exactly as you upload them. Photos from a phone can contain e.g. GPS location inside the file. Turn off location in the camera, or take a screenshot of the photo, before you upload it."
+          "tekst": "When you upload an image, we automatically remove the hidden information the camera stores in the file, e.g. GPS location, time and phone model. The image itself is not changed, but very large images are made a little smaller. Still think about what can be seen IN the image, e.g. a number plate or house number."
         }
       ]
     }
