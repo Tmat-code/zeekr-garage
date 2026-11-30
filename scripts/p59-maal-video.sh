@@ -113,7 +113,7 @@ bench() { # <log>
 omkod_args() { # <ind> <ud> <maks-px>
   local mx=$3
   echo "-hide_banner -y -benchmark -i $1 -map 0:v:0 $AMAP -map_metadata -1 -map_chapters -1 \
--vf ${TONEMAP:+$TONEMAP,}scale=w='if(gte(iw,ih),min($mx,iw),-2)':h='if(gte(iw,ih),-2,min($mx,ih))',fps=30 \
+-vf scale=w='if(gte(iw,ih),min($mx,iw),-2)':h='if(gte(iw,ih),-2,min($mx,ih))',${TONEMAP:+$TONEMAP,}fps=30 \
 -c:v libx264 -preset veryfast -crf 26 -profile:v high -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
 -c:a aac -b:a 128k -ac 2 -movflags +faststart $2"
 }
