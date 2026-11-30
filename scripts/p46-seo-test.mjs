@@ -49,7 +49,7 @@ function tilladt(sti) {
   return bedst.allow;
 }
 const aabne = ['/', '/feedback', '/feedback?model=7gt', '/melding/0b1c-uuid', '/forum', '/forum/7gt', '/forum/7gt/hej-abc1',
-  '/forum/regler', '/software', '/links', '/om', '/events', '/events/traef-2027', '/kontakt', '/sitemap.xml', '/og-default.png'];
+  '/forum/regler', '/software', '/links', '/om', '/events', '/events/traef-2027', '/kontakt', '/privatliv', '/sitemap.xml', '/og-default.png'];
 for (const s of aabne) lig(`robots tillader ${s}`, tilladt(s), true);
 const lukkede = ['/admin', '/admin/rapport', '/api/admin/rapport/pdf', '/api/sync/import', '/auth/callback', '/beskeder', '/beskeder/123',
   '/garage', '/notifikationer', '/login', '/login?naeste=/x', '/logout', '/nulstil', '/meld', '/meld?type=fejl', '/forum/soeg',

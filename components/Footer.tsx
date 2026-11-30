@@ -18,6 +18,7 @@ export default async function Footer() {
           <Link href="/links" className="hover:text-kobber-700">{t.nav.links}</Link>
           <Link href="/om" className="hover:text-kobber-700">{t.nav.om}</Link>
           <Link href="/kontakt" className="hover:text-kobber-700">{t.nav.kontakt}</Link>
+          <Link href="/privatliv" className="hover:text-kobber-700">{t.nav.privatliv}</Link>
         </div>
         <div className="mt-4 border-t border-grafit-100 pt-4">
           <SprogVaelger />

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
@@ -242,6 +243,14 @@ export default function LoginForm({
       </button>
       {mode !== 'glemt' && (
         <p className="text-xs text-grafit-400">{k.kunForAtBidrage}</p>
+      )}
+      {mode === 'opret' && (
+        <p className="text-xs text-grafit-400">
+          {k.privatlivFoer}
+          <Link href="/privatliv" className="font-medium text-kobber-700 underline decoration-kobber-300 underline-offset-2 hover:text-kobber-800">
+            {k.privatlivLink}
+          </Link>
+        </p>
       )}
     </form>
   );

@@ -32,6 +32,7 @@ export const sv: Ordbog = {
     links: 'Länkar',
     om: 'Om',
     kontakt: 'Kontakt',
+    privatliv: 'Integritet & cookies',
     vaerkstedet: 'Verkstaden',
     aabneRapporter: (n) => `${n} öppna forumrapporter`,
     beskeder: 'Meddelanden',
@@ -685,6 +686,8 @@ export const sv: Ordbog = {
     sendNulstil: 'Skicka återställningslänk',
     logInd: 'Logga in',
     kunForAtBidrage: 'Du behöver bara ett konto för att bidra. Att läsa är alltid fritt.',
+    privatlivFoer: 'Så tar vi hand om dina uppgifter: ',
+    privatlivLink: 'Integritet & cookies',
     nulstilSendt:
       'Om det finns ett konto med den e-postadressen har vi skickat en återställningslänk. Kolla din inkorg.',
     kontoOprettet:

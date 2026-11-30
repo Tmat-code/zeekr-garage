@@ -1,0 +1,582 @@
+// P55: teksten til siden "Privatliv & cookies" (/privatliv) på da/sv/en.
+// Godkendt ordret af Torben 30-11-2026 - ret IKKE i teksten uden at han har set
+// det (siden må ikke love noget, vi ikke holder). Ligger UDEN FOR ordbogen, så
+// den lange tekst kun hentes af selve siden og ikke kommer med i klient-bundlen.
+//
+// Inline-markup (renderes af app/privatliv/page.tsx): **fed**, [tekst](/sti),
+// og mail-adresser bliver til mailto-links.
+
+import type { UiSprog } from './sprog';
+
+export type PrivatlivBlok =
+  | { type: 'p'; tekst: string }
+  | { type: 'liste'; punkter: string[] }
+  | { type: 'tabel'; hoved: string[]; raekker: string[][] };
+
+export type PrivatlivTekst = {
+  metaTitel: string;
+  titel: string;
+  intro: string;
+  opdateret: string;
+  sektioner: { id: string; overskrift: string; blokke: PrivatlivBlok[] }[];
+};
+
+const da: PrivatlivTekst = {
+  "metaTitel": "Privatliv & cookies",
+  "titel": "Privatliv & cookies",
+  "intro": "Zeekr Garage er et uofficielt, ikke-kommercielt ejer-community, drevet af en privatperson. Her står i almindeligt sprog, hvad vi gemmer om dig, hvorfor, og hvordan du sletter det.",
+  "opdateret": "Sidst opdateret: 30. november 2026",
+  "sektioner": [
+    {
+      "id": "bag",
+      "overskrift": "Hvem står bag",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Zeekr Garage drives af **Torben Mathiasen**. Spørgsmål om dine data: skriv til **kontakt@zeekr-garage.dk** eller via [Kontakt-siden](/kontakt) (kræver login)."
+        }
+      ]
+    },
+    {
+      "id": "gemmer",
+      "overskrift": "Hvad vi gemmer",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "**Konto:** din e-mail og dit password. Passwordet gemmes krypteret - ingen kan læse det. Mailen vises aldrig offentligt.",
+            "**Profil:** visningsnavn og evt. profilbillede (offentligt) og dit valgte sprog.",
+            "**Biler:** model og variant (tæller med i \"mig med\" og rapporter). Stelnummer (VIN) og noter, hvis du skriver dem - dem kan kun du se.",
+            "**Det du skriver:** tråde, svar, fejlmeldinger, ønsker, kommentarer, billeder og \"mig med\"-stemmer. Det er offentligt.",
+            "**Private beskeder:** kun synlige for dem i samtalen. Anmelder nogen en besked, kan staben læse den.",
+            "**Andet:** notifikationer, tråde du følger, brugere du har blokeret, tilmeldinger til events og henvendelser via Kontakt.",
+            "**Login-log:** når du logger ind, gemmes tidspunkt og hvilken konto - af sikkerhedshensyn. Selve siden gemmer ikke din IP-adresse - den ser kun Cloudflare (se nedenfor).",
+            "**Moderation:** griber staben ind (fx skjuler et indlæg eller giver en advarsel), gemmes en intern log af det."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Vi gemmer ikke betalingsoplysninger, telefonnummer eller adresse, og vi laver ingen statistik over, hvad du klikker på."
+        }
+      ]
+    },
+    {
+      "id": "hvorfor",
+      "overskrift": "Hvorfor",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "For at du kan have en konto og være med i forummet og på feedback-boardet.",
+            "For at samle ejernes erfaringer til rapporter, som kan sendes til Zeekr. Rapporterne indeholder meldingernes tekst, antal \"mig med\" og kommentarer med visningsnavn - aldrig mail, VIN eller noter.",
+            "For at holde siden sikker og ordentlig (login-log og moderation)."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Vi sælger aldrig data og viser ingen reklamer."
+        }
+      ]
+    },
+    {
+      "id": "hvor",
+      "overskrift": "Hvor",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Alt gemmes på vores egen server i Danmark, og der tages en sikkerhedskopi hver nat, som også ligger hos os i Danmark. Også oversættelse af indlæg sker på serveren - teksten sendes ikke til Google eller lignende."
+        },
+        {
+          "type": "p",
+          "tekst": "To amerikanske tjenester hjælper til, så data kan blive behandlet uden for EU:"
+        },
+        {
+          "type": "liste",
+          "punkter": [
+            "**Cloudflare** - al trafik til siden går igennem Cloudflare, som beskytter mod angreb. Cloudflare ser din IP-adresse og hvilke sider du besøger.",
+            "**Resend** - sender vores mails (bekræft konto, nulstil password, event-opdateringer). Resend ser din mailadresse og mailens indhold."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Indeholder et indlæg et link med forhåndsvisning, hentes billedet direkte fra den anden hjemmeside, som så kan se din IP-adresse."
+        }
+      ]
+    },
+    {
+      "id": "laengde",
+      "overskrift": "Hvor længe",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "**Konto, profil, biler, VIN og noter:** indtil du forlader garagen.",
+            "**Det du har skrevet og dine \"mig med\":** bliver stående uden navn, når du forlader garagen. En fejlmelding eller tråd skal give mening for de andre ejere, og en stemme må ikke forsvinde fra et tal, der er sendt til Zeekr.",
+            "**Private beskeder:** bliver hos modtageren, uden dit navn.",
+            "**Notifikationer, følgninger, blokeringer og kommende event-tilmeldinger:** slettes, når du forlader garagen.",
+            "**Henvendelser via Kontakt:** teksten bliver, dit navn og din svar-mail fjernes.",
+            "**Login-log:** slettes, når du forlader garagen.",
+            "**Moderations-log:** gemmes også, efter du har forladt garagen.",
+            "**Sikkerhedskopier:** de gamle kopier udskiftes løbende, så det, du har slettet, forsvinder også fra kopierne - typisk inden for ca. 6 måneder."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slet",
+      "overskrift": "Sådan sletter du din konto",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Gå til [Min garage](/garage), nederst: **Forlad garagen**. Skriv SLET og bekræft. Det sker med det samme:"
+        },
+        {
+          "type": "liste",
+          "punkter": [
+            "Dit navn, profilbillede, sprog, VIN, noter, mail, password og login-log slettes.",
+            "Du bliver logget ud på alle enheder.",
+            "Din mail kan bruges til en ny konto senere.",
+            "Indlæg, kommentarer, meldinger og \"mig med\" bliver stående med \"Ejer\" i stedet for dit navn."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Har du skrevet noget personligt i et indlæg, som du vil have helt fjernet, så skriv til os, før du forlader garagen."
+        }
+      ]
+    },
+    {
+      "id": "rettigheder",
+      "overskrift": "Dine rettigheder",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Du retter selv navn, profilbillede, biler, sprog og mail i [Min garage](/garage), og du sletter selv din konto (se ovenfor). Vil du se, hvad vi har gemt om dig, eller gøre indsigelse mod noget, så skriv til **kontakt@zeekr-garage.dk**. Er du utilfreds, kan du klage til Datatilsynet ([datatilsynet.dk](https://www.datatilsynet.dk))."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "overskrift": "Cookies",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Vi bruger kun cookies, der er nødvendige for, at siden virker. Derfor er der intet cookie-banner."
+        },
+        {
+          "type": "tabel",
+          "hoved": [
+            "Cookie",
+            "Hvad den gør",
+            "Hvor længe"
+          ],
+          "raekker": [
+            [
+              "sb-...-auth-token",
+              "Holder dig logget ind",
+              "Til du logger ud, højst 400 dage"
+            ],
+            [
+              "zg_sprog",
+              "Husker det sprog, du har valgt",
+              "1 år"
+            ],
+            [
+              "__cf_bm (Cloudflare)",
+              "Kan blive sat for at skelne mennesker fra robotter",
+              "30 minutter"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Ingen statistik-, reklame- eller sporings-cookies, og vi gemmer ikke andet i din browser. Kommer der en dag statistik på siden, spørger vi først."
+        }
+      ]
+    },
+    {
+      "id": "billeder",
+      "overskrift": "Et godt råd om billeder",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Billeder gemmes, præcis som du uploader dem. Fotos fra en telefon kan indeholde fx GPS-placering inde i filen. Slå placering fra i kameraet, eller tag et skærmbillede af fotoet, før du uploader."
+        }
+      ]
+    }
+  ]
+};
+
+const sv: PrivatlivTekst = {
+  "metaTitel": "Integritet & cookies",
+  "titel": "Integritet & cookies",
+  "intro": "Zeekr Garage är ett inofficiellt, icke-kommersiellt ägarcommunity som drivs av en privatperson. Här står det på vanlig svenska vad vi sparar om dig, varför, och hur du raderar det.",
+  "opdateret": "Senast uppdaterad: 30 november 2026",
+  "sektioner": [
+    {
+      "id": "bag",
+      "overskrift": "Vem står bakom",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Zeekr Garage drivs av **Torben Mathiasen** i Danmark. Frågor om dina uppgifter: skriv till **kontakt@zeekr-garage.dk** eller via [Kontakt-sidan](/kontakt) (kräver inloggning). Du får gärna skriva på svenska."
+        }
+      ]
+    },
+    {
+      "id": "gemmer",
+      "overskrift": "Vad vi sparar",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "**Konto:** din e-post och ditt lösenord. Lösenordet sparas krypterat - ingen kan läsa det. E-postadressen visas aldrig offentligt.",
+            "**Profil:** visningsnamn och ev. profilbild (offentligt) och ditt valda språk.",
+            "**Bilar:** modell och variant (räknas med i \"jag med\" och rapporter). Chassinummer (VIN) och anteckningar, om du skriver dem - dem kan bara du se.",
+            "**Det du skriver:** trådar, svar, felrapporter, önskemål, kommentarer, bilder och \"jag med\"-röster. Det är offentligt.",
+            "**Privata meddelanden:** syns bara för dem i konversationen. Anmäler någon ett meddelande kan teamet läsa det.",
+            "**Övrigt:** notiser, trådar du följer, användare du har blockerat, anmälningar till events och meddelanden via Kontakt.",
+            "**Inloggningslogg:** när du loggar in sparas tidpunkt och vilket konto - av säkerhetsskäl. Själva sidan sparar inte din IP-adress - den ser bara Cloudflare (se nedan).",
+            "**Moderering:** om teamet ingriper (t.ex. döljer ett inlägg eller ger en varning) sparas en intern logg över det."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Vi sparar inga betaluppgifter, telefonnummer eller adress, och vi gör ingen statistik över vad du klickar på."
+        }
+      ]
+    },
+    {
+      "id": "hvorfor",
+      "overskrift": "Varför",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "För att du ska kunna ha ett konto och vara med i forumet och på feedback-boarden.",
+            "För att samla ägarnas erfarenheter i rapporter som kan skickas till Zeekr. Rapporterna innehåller felrapporternas text, antal \"jag med\" och kommentarer med visningsnamn - aldrig e-post, VIN eller anteckningar.",
+            "För att hålla sidan säker och schysst (inloggningslogg och moderering)."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Vi säljer aldrig uppgifter och visar ingen reklam."
+        }
+      ]
+    },
+    {
+      "id": "hvor",
+      "overskrift": "Var",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Allt sparas på vår egen server i Danmark, och varje natt tas en säkerhetskopia som också ligger hos oss i Danmark. Även översättning av inlägg sker på servern - texten skickas inte till Google eller liknande."
+        },
+        {
+          "type": "p",
+          "tekst": "Två amerikanska tjänster hjälper till, så uppgifter kan behandlas utanför EU:"
+        },
+        {
+          "type": "liste",
+          "punkter": [
+            "**Cloudflare** - all trafik till sidan går via Cloudflare, som skyddar mot attacker. Cloudflare ser din IP-adress och vilka sidor du besöker.",
+            "**Resend** - skickar våra mejl (bekräfta konto, återställ lösenord, event-uppdateringar). Resend ser din e-postadress och mejlets innehåll."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Innehåller ett inlägg en länk med förhandsvisning hämtas bilden direkt från den andra webbplatsen, som då kan se din IP-adress."
+        }
+      ]
+    },
+    {
+      "id": "laengde",
+      "overskrift": "Hur länge",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "**Konto, profil, bilar, VIN och anteckningar:** tills du lämnar garaget.",
+            "**Det du har skrivit och dina \"jag med\":** ligger kvar utan namn när du lämnar garaget. En felrapport eller tråd ska vara begriplig för de andra ägarna, och en röst får inte försvinna ur en siffra som har skickats till Zeekr.",
+            "**Privata meddelanden:** ligger kvar hos mottagaren, utan ditt namn.",
+            "**Notiser, följda trådar, blockeringar och kommande event-anmälningar:** raderas när du lämnar garaget.",
+            "**Meddelanden via Kontakt:** texten ligger kvar, ditt namn och din svarsadress tas bort.",
+            "**Inloggningslogg:** raderas när du lämnar garaget.",
+            "**Moderingslogg:** sparas även efter att du har lämnat garaget.",
+            "**Säkerhetskopior:** de gamla kopiorna byts ut löpande, så det du har raderat försvinner också ur kopiorna - normalt inom ca 6 månader."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slet",
+      "overskrift": "Så raderar du ditt konto",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Gå till [Mitt garage](/garage), längst ned: **Lämna garaget**. Skriv RADERA och bekräfta. Det sker direkt:"
+        },
+        {
+          "type": "liste",
+          "punkter": [
+            "Ditt namn, din profilbild, ditt språk, VIN, anteckningar, e-post, lösenord och inloggningslogg raderas.",
+            "Du loggas ut på alla enheter.",
+            "Din e-postadress kan användas till ett nytt konto senare.",
+            "Inlägg, kommentarer, felrapporter och \"jag med\" ligger kvar med \"Ägare\" i stället för ditt namn."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Har du skrivit något personligt i ett inlägg som du vill få helt borttaget, skriv till oss innan du lämnar garaget."
+        }
+      ]
+    },
+    {
+      "id": "rettigheder",
+      "overskrift": "Dina rättigheter",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Du ändrar själv namn, profilbild, bilar, språk och e-post i [Mitt garage](/garage), och du raderar själv ditt konto (se ovan). Vill du se vad vi har sparat om dig, eller invända mot något, skriv till **kontakt@zeekr-garage.dk**. Är du missnöjd kan du klaga till Datatilsynet i Danmark ([datatilsynet.dk](https://www.datatilsynet.dk)) eller till dataskyddsmyndigheten i ditt eget land - i Sverige IMY ([imy.se](https://www.imy.se))."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "overskrift": "Cookies",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Vi använder bara cookies som behövs för att sidan ska fungera. Därför finns det ingen cookie-banner."
+        },
+        {
+          "type": "tabel",
+          "hoved": [
+            "Cookie",
+            "Vad den gör",
+            "Hur länge"
+          ],
+          "raekker": [
+            [
+              "sb-...-auth-token",
+              "Håller dig inloggad",
+              "Tills du loggar ut, högst 400 dagar"
+            ],
+            [
+              "zg_sprog",
+              "Kommer ihåg språket du har valt",
+              "1 år"
+            ],
+            [
+              "__cf_bm (Cloudflare)",
+              "Kan sättas för att skilja människor från robotar",
+              "30 minuter"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Inga statistik-, reklam- eller spårningscookies, och vi sparar inget annat i din webbläsare. Om sidan en dag får statistik frågar vi först."
+        }
+      ]
+    },
+    {
+      "id": "billeder",
+      "overskrift": "Ett gott råd om bilder",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Bilder sparas exakt som du laddar upp dem. Foton från en mobil kan innehålla t.ex. GPS-position i filen. Stäng av platsinfo i kameran, eller ta en skärmbild av fotot, innan du laddar upp."
+        }
+      ]
+    }
+  ]
+};
+
+const en: PrivatlivTekst = {
+  "metaTitel": "Privacy & cookies",
+  "titel": "Privacy & cookies",
+  "intro": "Zeekr Garage is an unofficial, non-commercial owner community run by a private individual. This page explains in plain English what we store about you, why, and how you delete it.",
+  "opdateret": "Last updated: 30 November 2026",
+  "sektioner": [
+    {
+      "id": "bag",
+      "overskrift": "Who runs it",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Zeekr Garage is run by **Torben Mathiasen** in Denmark. Questions about your data: write to **kontakt@zeekr-garage.dk** or use the [Contact page](/kontakt) (requires login). You are welcome to write in English."
+        }
+      ]
+    },
+    {
+      "id": "gemmer",
+      "overskrift": "What we store",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "**Account:** your email and your password. The password is stored encrypted - nobody can read it. Your email is never shown publicly.",
+            "**Profile:** display name and, if you add one, a profile picture (public), plus your chosen language.",
+            "**Cars:** model and variant (counted in \"me too\" and reports). VIN and notes, if you add them - only you can see those.",
+            "**What you write:** threads, replies, fault reports, wishes, comments, images and \"me too\" votes. This is public.",
+            "**Private messages:** only visible to the people in the conversation. If someone reports a message, the team can read it.",
+            "**Other:** notifications, threads you follow, users you have blocked, event sign-ups and messages sent via Contact.",
+            "**Login log:** when you log in, the time and which account are stored - for security. The site itself does not store your IP address - only Cloudflare sees it (see below).",
+            "**Moderation:** if the team steps in (e.g. hides a post or gives a warning), an internal log of it is kept."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "We do not store payment details, phone numbers or addresses, and we do not track what you click on."
+        }
+      ]
+    },
+    {
+      "id": "hvorfor",
+      "overskrift": "Why",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "So you can have an account and take part in the forum and the feedback board.",
+            "To collect owners' experiences into reports that can be sent to Zeekr. The reports contain the text of the fault reports, the number of \"me too\" votes and comments with display names - never email, VIN or notes.",
+            "To keep the site safe and civil (login log and moderation)."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "We never sell data and we show no ads."
+        }
+      ]
+    },
+    {
+      "id": "hvor",
+      "overskrift": "Where",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Everything is stored on our own server in Denmark, and a backup is taken every night, which is also kept by us in Denmark. Translation of posts also happens on the server - the text is not sent to Google or similar services."
+        },
+        {
+          "type": "p",
+          "tekst": "Two US services help out, so data may be processed outside the EU:"
+        },
+        {
+          "type": "liste",
+          "punkter": [
+            "**Cloudflare** - all traffic to the site passes through Cloudflare, which protects against attacks. Cloudflare sees your IP address and which pages you visit.",
+            "**Resend** - sends our emails (confirm account, reset password, event updates). Resend sees your email address and the content of the email."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "If a post contains a link with a preview, the image is loaded directly from the other website, which can then see your IP address."
+        }
+      ]
+    },
+    {
+      "id": "laengde",
+      "overskrift": "How long",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "**Account, profile, cars, VIN and notes:** until you leave the garage.",
+            "**What you have written and your \"me too\" votes:** stay without your name when you leave the garage. A fault report or thread has to make sense to the other owners, and a vote must not disappear from a figure that has been sent to Zeekr.",
+            "**Private messages:** stay with the recipient, without your name.",
+            "**Notifications, followed threads, blocks and upcoming event sign-ups:** deleted when you leave the garage.",
+            "**Messages via Contact:** the text stays, your name and reply address are removed.",
+            "**Login log:** deleted when you leave the garage.",
+            "**Moderation log:** kept even after you have left the garage.",
+            "**Backups:** old copies are replaced continuously, so what you have deleted also disappears from the backups - normally within about 6 months."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slet",
+      "overskrift": "How to delete your account",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Go to [My garage](/garage), at the bottom: **Leave the garage**. Type DELETE and confirm. It happens straight away:"
+        },
+        {
+          "type": "liste",
+          "punkter": [
+            "Your name, profile picture, language, VIN, notes, email, password and login log are deleted.",
+            "You are logged out on all devices.",
+            "Your email can be used for a new account later.",
+            "Posts, comments, fault reports and \"me too\" votes stay, shown as \"Owner\" instead of your name."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "If you have written something personal in a post that you want removed completely, write to us before you leave the garage."
+        }
+      ]
+    },
+    {
+      "id": "rettigheder",
+      "overskrift": "Your rights",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "You change your name, profile picture, cars, language and email yourself in [My garage](/garage), and you delete your account yourself (see above). If you want to see what we have stored about you, or object to something, write to **kontakt@zeekr-garage.dk**. If you are not satisfied, you can complain to the Danish Data Protection Agency ([datatilsynet.dk](https://www.datatilsynet.dk)) or to the data protection authority in your own country."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "overskrift": "Cookies",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "We only use cookies that are needed for the site to work. That is why there is no cookie banner."
+        },
+        {
+          "type": "tabel",
+          "hoved": [
+            "Cookie",
+            "What it does",
+            "How long"
+          ],
+          "raekker": [
+            [
+              "sb-...-auth-token",
+              "Keeps you logged in",
+              "Until you log out, at most 400 days"
+            ],
+            [
+              "zg_sprog",
+              "Remembers the language you chose",
+              "1 year"
+            ],
+            [
+              "__cf_bm (Cloudflare)",
+              "May be set to tell people from bots",
+              "30 minutes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "No statistics, advertising or tracking cookies, and we store nothing else in your browser. If the site ever gets statistics, we will ask first."
+        }
+      ]
+    },
+    {
+      "id": "billeder",
+      "overskrift": "A tip about images",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Images are stored exactly as you upload them. Photos from a phone can contain e.g. GPS location inside the file. Turn off location in the camera, or take a screenshot of the photo, before you upload it."
+        }
+      ]
+    }
+  ]
+};
+
+export const PRIVATLIV: Record<UiSprog, PrivatlivTekst> = { da, sv, en };

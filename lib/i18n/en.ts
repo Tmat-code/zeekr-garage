@@ -31,6 +31,7 @@ export const en: Ordbog = {
     links: 'Links',
     om: 'About',
     kontakt: 'Contact',
+    privatliv: 'Privacy & cookies',
     vaerkstedet: 'Workshop',
     aabneRapporter: (n) => `${n} open forum ${n === 1 ? 'report' : 'reports'}`,
     beskeder: 'Messages',
@@ -684,6 +685,8 @@ export const en: Ordbog = {
     sendNulstil: 'Send reset link',
     logInd: 'Log in',
     kunForAtBidrage: 'You only need an account to contribute. Reading is always free.',
+    privatlivFoer: 'How we look after your data: ',
+    privatlivLink: 'Privacy & cookies',
     nulstilSendt:
       "If there is an account with that email, we've sent a reset link. Check your inbox.",
     kontoOprettet:

@@ -29,6 +29,7 @@ export const STATISKE_SIDER: { sti: string; priority: number; changeFrequency: S
   { sti: '/links', priority: 0.5, changeFrequency: 'monthly' },
   { sti: '/om', priority: 0.4, changeFrequency: 'monthly' },
   { sti: '/events', priority: 0.5, changeFrequency: 'weekly' },
+  { sti: '/privatliv', priority: 0.2, changeFrequency: 'yearly' }, // P55
 ];
 
 function nyeste(a: string | null | undefined, b: string | null | undefined): string | undefined {

@@ -44,6 +44,7 @@ export const da = {
     links: 'Links',
     om: 'Om',
     kontakt: 'Kontakt',
+    privatliv: 'Privatliv & cookies',
     vaerkstedet: 'Værkstedet',
     aabneRapporter: (n: number) => `${n} åbne forum-rapporter`,
     beskeder: 'Beskeder',
@@ -731,6 +732,9 @@ export const da = {
     sendNulstil: 'Send nulstillingslink',
     logInd: 'Log ind',
     kunForAtBidrage: 'Du behøver kun en konto for at bidrage. Læsning er altid fri.',
+    // P55: link ved opret konto
+    privatlivFoer: 'Sådan passer vi på dine data: ',
+    privatlivLink: 'Privatliv & cookies',
     // Kvitteringer
     nulstilSendt:
       'Hvis der findes en konto på den mail, har vi sendt et nulstillingslink. Tjek din indbakke.',

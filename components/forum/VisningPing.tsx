@@ -4,39 +4,27 @@ import { useEffect, useRef } from 'react';
 import { supabaseBrowser } from '@/lib/supabase/client';
 
 // Tæller en visning - kun fra rigtige browsere (ikke SSR/crawlere, som ikke kører JS).
-// Højst én visning pr. tråd pr. browser-session (sessionStorage, P47c); forfatterens
-// egne visninger springes over i DB (bump_thread_view). Best-effort: fejler den,
-// sker der ingenting.
-const NOEGLE = 'zg:visning:';
-
-function alleredeTalt(threadId: string): boolean {
-  try {
-    return window.sessionStorage.getItem(NOEGLE + threadId) === '1';
-  } catch {
-    return false; // sessionStorage utilgængelig (fx privat tilstand) -> tæl som før
-  }
-}
-
-function markerTalt(threadId: string) {
-  try {
-    window.sessionStorage.setItem(NOEGLE + threadId, '1');
-  } catch {
-    /* ignorér - så tælles der bare igen ved næste indlæsning */
-  }
-}
+// Højst én visning pr. tråd, så længe fanen er åben (husket i JS-hukommelsen);
+// forfatterens egne visninger springes over i DB (bump_thread_view).
+// P55: før brugte vi sessionStorage (P47c). Den er fjernet, så siden ikke gemmer
+// noget i browseren ud over de nødvendige cookies (se /privatliv). Konsekvens:
+// en genindlæsning af siden (F5) tæller igen - at klikke rundt på siden gør ikke.
+// Best-effort: fejler kaldet, sker der ingenting.
+const talt = new Set<string>();
 
 export default function VisningPing({ threadId }: { threadId: string }) {
   const sendt = useRef(false);
   useEffect(() => {
     if (sendt.current) return;
     sendt.current = true;
-    if (alleredeTalt(threadId)) return;
+    if (talt.has(threadId)) return;
+    talt.add(threadId);
     (async () => {
       try {
         const { error } = await supabaseBrowser().rpc('bump_thread_view', { t: threadId });
-        if (!error) markerTalt(threadId);
+        if (error) talt.delete(threadId);
       } catch {
-        /* best-effort - en manglende visning gør ingenting */
+        talt.delete(threadId); // best-effort - en manglende visning gør ingenting
       }
     })();
   }, [threadId]);
