@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseServer, hentBruger } from '@/lib/supabase/server';
 import { MODEL_FALLBACK, type Severity, type Status, type IssueType } from '@/lib/config';
 import { meldBilledeUrl, avatarUrl } from '@/lib/billeder';
@@ -105,8 +106,10 @@ export async function getModels(): Promise<Model[]> {
 // --- Fejl (issues) med koblede modeller + optalte bekraeftelser ---
 // P43: sammenlagte dubletter (sammenlagt_i sat) er skjult overalt - board,
 // forside, /meld-dublet-tjekket og Værkstedets liste.
-export async function getIssues(): Promise<IssueRow[]> {
-  const sb = supabaseServer();
+// P53: valgfri klient - lib/melding-cache.ts kalder med den cookie-løse
+// anon-klient (RLS: issues & co. er select-for-alle, så svaret er ens for alle).
+export async function getIssues(klient?: SupabaseClient): Promise<IssueRow[]> {
+  const sb = klient ?? supabaseServer();
   let { data, error } = await sb
     .from('issues')
     .select(ISSUE_SELECT_P43)
@@ -131,8 +134,8 @@ export async function getIssues(): Promise<IssueRow[]> {
 
 // --- Enkelt melding (til detalje-siden) ---
 // Henter OGSÅ en sammenlagt dublet (siden viser så "Lagt sammen med ..." + link).
-export async function getIssueDetalje(id: string): Promise<IssueRow | null> {
-  const sb = supabaseServer();
+export async function getIssueDetalje(id: string, klient?: SupabaseClient): Promise<IssueRow | null> {
+  const sb = klient ?? supabaseServer();
   let { data, error } = await sb.from('issues').select(ISSUE_SELECT_P43).eq('id', id).single();
   if (error && error.code !== 'PGRST116') {
     ({ data, error } = await sb.from('issues').select(ISSUE_SELECT).eq('id', id).single());
@@ -237,8 +240,9 @@ export async function getVarianter(): Promise<VariantMap> {
 // --- Variant-fordeling på en melding (til detalje-siden) ---
 export async function getVariantFordeling(
   issueId: string,
+  klient?: SupabaseClient,
 ): Promise<{ navn: string | null; antal: number }[]> {
-  const sb = supabaseServer();
+  const sb = klient ?? supabaseServer();
   const [{ data: live }, { data: issue }] = await Promise.all([
     sb.from('confirmations').select('variant_id, variants ( name )').eq('issue_id', issueId),
     sb.from('issues').select('legacy_biler').eq('id', issueId).single(),
@@ -261,8 +265,8 @@ export async function getVariantFordeling(
 }
 
 // --- Kommentarer på en melding ("Byggemøde") ---
-export async function getComments(issueId: string): Promise<Kommentar[]> {
-  const sb = supabaseServer();
+export async function getComments(issueId: string, klient?: SupabaseClient): Promise<Kommentar[]> {
+  const sb = klient ?? supabaseServer();
   const { data, error } = await sb
     .from('comments')
     .select(

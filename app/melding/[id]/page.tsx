@@ -1,18 +1,12 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import {
-  getIssueDetalje,
-  getComments,
-  getMyConfirmedCounts,
-  getMyCars,
-  getVariantFordeling,
-} from '@/lib/queries';
+import { getMyConfirmedCounts, getMyCars } from '@/lib/queries';
+import { getMeldingCachet } from '@/lib/melding-cache';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
 import { TYPE_META, kategoriLabelPaa } from '@/lib/config';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { DATO_LOCALE } from '@/lib/i18n/format';
 import type { UiSprog } from '@/lib/i18n/sprog';
-import { medTitelOversaettelser } from '@/lib/titel-oversaet';
 import { titelPaaSprog } from '@/lib/titel-oversaet-kerne';
 import OversatTitel from '@/components/OversatTitel';
 import { StatusTag, SeverityTag, PlatformSignal } from '@/components/Tags';
@@ -37,9 +31,9 @@ function dato(iso: string, sprog: UiSprog): string {
 // canonical. En sammenlagt P43-dublet er kun en henvisning -> noindex, follow
 // (Google følger linket til originalen, som er den der skal indekseres).
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const [raa, t, sprog] = await Promise.all([getIssueDetalje(params.id), hentOrdbog(), hentSprog()]);
-  if (!raa) return { title: t.ikkeFundet.metaTitel, robots: { index: false, follow: true } };
-  const [issue] = await medTitelOversaettelser([raa]);
+  // P53: samme cachede opslag som siden selv (meldinger-cachen).
+  const [{ issue }, t, sprog] = await Promise.all([getMeldingCachet(params.id), hentOrdbog(), hentSprog()]);
+  if (!issue) return { title: t.ikkeFundet.metaTitel, robots: { index: false, follow: true } };
   const titel = titelPaaSprog(issue, sprog) ?? issue.title;
   if (issue.sammenlagtI) return { title: titel, robots: { index: false, follow: true } };
   return sideMeta({
@@ -52,28 +46,27 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
 }
 
 export default async function MeldingSide({ params }: { params: { id: string } }) {
-  const [raaIssue, kommentarer, myCounts, ctx, userCars, fordeling, t, sprog] = await Promise.all([
-    getIssueDetalje(params.id),
-    getComments(params.id),
+  // P53: meldingen + kommentarer + variant-fordeling (+ titel-oversættelser)
+  // fra meldinger-cachen; mine "mig med", mine biler og rolle hentes live.
+  const [data, myCounts, ctx, userCars, t, sprog] = await Promise.all([
+    getMeldingCachet(params.id),
     getMyConfirmedCounts(),
     adminKontekst(),
     getMyCars(),
-    getVariantFordeling(params.id),
     hentOrdbog(),
     hentSprog(),
   ]);
 
-  if (!raaIssue) notFound();
+  const { issue, kommentarer, fordeling } = data;
+  if (!issue) notFound();
   const md = t.melding;
 
   // P43: dubletten er lagt sammen med en anden melding - vis kun en henvisning
   // (stemmer/kommentarer/billeder ligger nu på originalen). Gamle links og
   // notifikationer lander dermed et sted, der giver mening.
-  if (raaIssue.sammenlagtI) {
-    const raaOriginal = await getIssueDetalje(raaIssue.sammenlagtI);
-    const [dublet, original] = await medTitelOversaettelser(
-      raaOriginal ? [raaIssue, raaOriginal] : [raaIssue],
-    );
+  if (issue.sammenlagtI) {
+    const dublet = issue;
+    const original = data.original;
     return (
       <div className="mx-auto max-w-3xl px-4 py-8">
         <Link href="/feedback" className="text-sm text-grafit-500 hover:text-kobber-700">
@@ -92,7 +85,7 @@ export default async function MeldingSide({ params }: { params: { id: string } }
           <h2 className="text-sm font-semibold text-grafit-900">🔗 {md.sammenlagtTitel}</h2>
           <p className="mt-1 text-sm text-grafit-700">{md.sammenlagtTekst}</p>
           <Link
-            href={`/melding/${raaIssue.sammenlagtI}`}
+            href={`/melding/${issue.sammenlagtI}`}
             className="mt-3 inline-flex items-center gap-1 font-medium text-kobber-700 hover:text-kobber-800"
           >
             {original ? (titelPaaSprog(original, sprog) ?? original.title) : md.sammenlagtOriginal} →
@@ -102,7 +95,6 @@ export default async function MeldingSide({ params }: { params: { id: string } }
     );
   }
 
-  const [issue] = await medTitelOversaettelser([raaIssue]);
   const kat = kategoriLabelPaa(issue.category, t.config.kategori);
 
   const erModerator = rolleErModerator(ctx.rolle);

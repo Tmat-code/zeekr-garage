@@ -1,7 +1,6 @@
 import { redirect } from 'next/navigation';
 import {
   getModels,
-  getIssues,
   getMyConfirmedCounts,
   getCurrentUser,
   getMyCars,
@@ -9,7 +8,7 @@ import {
 import type { IssueType } from '@/lib/config';
 import MeldFlow from '@/components/MeldFlow';
 import { hentOrdbog } from '@/lib/i18n/server';
-import { medTitelOversaettelser } from '@/lib/titel-oversaet';
+import { getMeldingerCachet } from '@/lib/melding-cache';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,15 +32,15 @@ export default async function MeldSide({
   // Kun interne stier accepteres som "fra" (undgå open-redirect i linket).
   const fraForum =
     searchParams?.fra && searchParams.fra.startsWith('/forum/') ? searchParams.fra : undefined;
-  const [models, raaIssues, myCounts, userCars, t] = await Promise.all([
+  // U3b: dublet-tjekket matcher også titlernes oversættelser.
+  // P53: meldingerne (inkl. titler) fra meldinger-cachen.
+  const [models, issues, myCounts, userCars, t] = await Promise.all([
     getModels(),
-    getIssues(),
+    getMeldingerCachet(),
     getMyConfirmedCounts(),
     getMyCars(),
     hentOrdbog(),
   ]);
-  // U3b: dublet-tjekket matcher også titlernes oversættelser.
-  const issues = await medTitelOversaettelser(raaIssues);
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">

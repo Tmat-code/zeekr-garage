@@ -2,6 +2,7 @@
 
 import { hentBruger } from '@/lib/supabase/server';
 import { revaliderForumCache } from '@/lib/forum-cache-tag';
+import { revaliderMeldingCache } from '@/lib/melding-cache-tag';
 
 // P49: kaldes af klient-komponenter, der skriver direkte til Supabase og
 // dermed kan ændre noget på forumsiderne: visningsnavn, avatar og bil (garage-
@@ -12,6 +13,7 @@ export async function efterProfilAendring(): Promise<void> {
   try {
     if (!(await hentBruger())) return;
     revaliderForumCache();
+    revaliderMeldingCache(); // P53: navn/avatar i kommentarer; bil (stemmer bevares, P44)
   } catch {
     // best-effort
   }

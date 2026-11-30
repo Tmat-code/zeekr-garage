@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revaliderMeldingCache } from '@/lib/melding-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { supabaseService } from '@/lib/supabase/service';
 import { bestemKildesprog, gaetKildesprog } from '@/lib/kildesprog';
@@ -20,6 +21,8 @@ export async function efterMeldingOprettet(issueId: string): Promise<void> {
       data: { user },
     } = await sb.auth.getUser();
     if (!user) return;
+    // P53: den nye melding skal straks ses på forside, /feedback og /meld.
+    revaliderMeldingCache();
     const svc = supabaseService();
     const { data: issue } = await svc
       .from('issues')

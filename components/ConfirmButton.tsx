@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import type { GarageBil } from '@/lib/types';
 import { useOrdbog } from '@/lib/i18n/klient';
+import { efterStemme } from '@/app/melding-cache-actions';
 
 type Tilstand = 'stemt' | 'migMed' | 'registrer';
 
@@ -139,6 +140,7 @@ export default function ConfirmButton({
         .from('confirmations')
         .upsert(raekker, { onConflict: 'issue_id,car_id', ignoreDuplicates: true });
       if (error) throw error;
+      await efterStemme().catch(() => {}); // P53: meldinger-cachen (tallet ses straks af alle)
       router.refresh();
     } catch {
       setMine(forrigeMine);
@@ -168,6 +170,7 @@ export default function ConfirmButton({
         .eq('issue_id', issueId)
         .eq('user_id', user.id);
       if (error) throw error;
+      await efterStemme().catch(() => {}); // P53: meldinger-cachen (tallet ses straks af alle)
       router.refresh();
     } catch {
       setMine(forrigeMine);

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { revaliderForumCache } from '@/lib/forum-cache-tag';
+import { revaliderMeldingCache } from '@/lib/melding-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erSuperadmin } from '@/lib/admin';
 import {
@@ -65,6 +66,7 @@ export async function fortrydHaendelse(auditId: number): Promise<AuditSvar<strin
     }
     // P49: et fortryd kan ramme enhver tabel (også forum-tråde/-indlæg/kategorier).
     revaliderForumCache();
+    revaliderMeldingCache(); // P53: ... og meldinger, stemmer, kommentarer
     revalidatePath('/admin/audit');
     revalidatePath('/admin');
     return { ok: true, data: (data as string) ?? 'Fortrudt.' };

@@ -1,13 +1,8 @@
 import Link from 'next/link';
-import {
-  getModels,
-  getIssues,
-  getCurrentUser,
-  getForsideBesked,
-} from '@/lib/queries';
+import { getModels, getCurrentUser, getForsideBesked } from '@/lib/queries';
+import { getMeldingerCachet } from '@/lib/melding-cache';
 import { TYPE_META } from '@/lib/config';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
-import { medTitelOversaettelser } from '@/lib/titel-oversaet';
 import { titelPaaSprog } from '@/lib/titel-oversaet-kerne';
 
 // Altid frisk fra databasen (offentlig læsning, ingen statisk caching).
@@ -23,7 +18,7 @@ function kortModel(navn: string) {
 export default async function Forside() {
   const [models, issues, user, besked, t] = await Promise.all([
     getModels(),
-    getIssues(),
+    getMeldingerCachet(), // P53: cachet (inkl. titel-oversættelser)
     getCurrentUser(),
     hentSprog().then((s) => getForsideBesked(s)),
     hentOrdbog(),
@@ -38,8 +33,9 @@ export default async function Forside() {
   };
   // U3b: de seneste meldingers titler på læserens sprog (cachet oversættelse;
   // ellers originalen). Ingen "vis original" her - et klik åbner meldingen.
+  // P53: titlerne følger allerede med fra meldinger-cachen.
   const sprog = await hentSprog();
-  const seneste = await medTitelOversaettelser(issues.slice(0, 3));
+  const seneste = issues.slice(0, 3);
   const forumModeller = models.length ? models : [];
 
   return (

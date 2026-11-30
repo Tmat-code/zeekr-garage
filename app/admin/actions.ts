@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { revaliderForumCache } from '@/lib/forum-cache-tag';
+import { revaliderMeldingCache } from '@/lib/melding-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erModerator, erAdmin } from '@/lib/admin';
 import { STATUSES, SEVERITIES, ISSUE_CATEGORIES, type Status, type Severity } from '@/lib/config';
@@ -49,6 +50,7 @@ const OK: { ok: true; data: undefined } = { ok: true, data: undefined };
 // hver). RLS haandhaever det ogsaa i DB, men vi stopper tidligt.
 
 function revalider() {
+  revaliderMeldingCache(); // P53: status/kategori/alvor/sprog/ret/slet/sammenlæg
   revalidatePath('/admin');
   revalidatePath('/');
 }
@@ -258,6 +260,7 @@ export async function suspenderBruger(
   });
   if (error) return dbSvar(error);
   revaliderForumCache(); // P49: navn/avatar/indhold kan ændre sig på forumsiderne
+  revaliderMeldingCache(); // P53: navn/avatar i kommentarerne på meldingerne
   revalidatePath('/admin/adgange');
   return OK;
 }
@@ -276,6 +279,7 @@ export async function banBruger(userId: string, grund: string, fritekst?: string
   });
   if (error) return dbSvar(error);
   revaliderForumCache(); // P49: navn/avatar/indhold kan ændre sig på forumsiderne
+  revaliderMeldingCache(); // P53: navn/avatar i kommentarerne på meldingerne
   revalidatePath('/admin/adgange');
   return OK;
 }
@@ -286,6 +290,7 @@ export async function ophaevBruger(userId: string): Promise<VSvar> {
   const { error } = await sb.rpc('admin_ophaev', { p_user_id: userId });
   if (error) return dbSvar(error);
   revaliderForumCache(); // P49: navn/avatar/indhold kan ændre sig på forumsiderne
+  revaliderMeldingCache(); // P53: navn/avatar i kommentarerne på meldingerne
   revalidatePath('/admin/adgange');
   return OK;
 }
@@ -305,6 +310,7 @@ export async function anonymiserBruger(
   });
   if (error) return dbSvar(error);
   revaliderForumCache(); // P49: navn/avatar/indhold kan ændre sig på forumsiderne
+  revaliderMeldingCache(); // P53: navn/avatar i kommentarerne på meldingerne
   revalidatePath('/admin/adgange');
   return OK;
 }

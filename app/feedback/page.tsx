@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import {
   getModels,
-  getIssues,
   getMyConfirmedCounts,
   getCurrentUser,
   getMyCars,
 } from '@/lib/queries';
 import FejlBoard from '@/components/FejlBoard';
 import { hentOrdbog } from '@/lib/i18n/server';
-import { medTitelOversaettelser } from '@/lib/titel-oversaet';
+import { getMeldingerCachet } from '@/lib/melding-cache';
 
 export async function generateMetadata() {
   const t = await hentOrdbog();
@@ -19,16 +18,16 @@ export async function generateMetadata() {
 export const dynamic = 'force-dynamic';
 
 export default async function FeedbackSide() {
-  const [models, raaIssues, myCounts, user, userCars, t] = await Promise.all([
+  // P53: meldingerne (inkl. titler på alle sprog - visning + søgning på tværs
+  // af sprog) kommer fra meldinger-cachen; mine "mig med" + biler hentes live.
+  const [models, issues, myCounts, user, userCars, t] = await Promise.all([
     getModels(),
-    getIssues(),
+    getMeldingerCachet(),
     getMyConfirmedCounts(),
     getCurrentUser(),
     getMyCars(),
     hentOrdbog(),
   ]);
-  // U3b: titler på alle sprog (fra cachen) - visning + søgning på tværs af sprog.
-  const issues = await medTitelOversaettelser(raaIssues);
   const f = t.feedback;
 
   return (

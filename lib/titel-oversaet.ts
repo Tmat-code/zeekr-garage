@@ -109,3 +109,30 @@ export async function medTitelOversaettelser(issues: IssueRow[]): Promise<IssueR
   if (res.mangler.length > 0) planlaegTitelOversaettelse();
   return issues.map((i) => ({ ...i, titler: res.titler.get(i.id) ?? {} }));
 }
+
+// P53: som medTitelOversaettelser, men fortæller også om resultatet er
+// KOMPLET (alle titler oversat, cache-opslaget lykkedes). Bruges af
+// meldinger-cachen (lib/melding-cache.ts): kun et komplet svar gemmes, så en ny
+// eller rettet melding ikke hænger fast med originaltitlen i cachen, mens
+// baggrunds-oversættelsen kører - den vises oversat, så snart den er færdig.
+export async function medTitelOversaettelserKomplet(
+  issues: IssueRow[],
+): Promise<{ issues: IssueRow[]; komplet: boolean }> {
+  if (issues.length === 0 || !oversaetterKonfigureret()) return { issues, komplet: true };
+  let res: ReturnType<typeof anvendTitelCache>;
+  try {
+    res = anvendTitelCache(
+      issues.map((i) => ({ id: i.id, title: i.title, sprog: i.sprog })),
+      await hentCache(issues.map((i) => i.id)),
+      oversaetKildeHash,
+    );
+  } catch (e) {
+    console.error('[titel-oversaet] cache-opslag fejlede, viser originaler:', e);
+    return { issues, komplet: false };
+  }
+  if (res.mangler.length > 0) planlaegTitelOversaettelse();
+  return {
+    issues: issues.map((i) => ({ ...i, titler: res.titler.get(i.id) ?? {} })),
+    komplet: res.mangler.length === 0,
+  };
+}

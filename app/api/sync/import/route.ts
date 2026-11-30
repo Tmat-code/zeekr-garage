@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseService } from '@/lib/supabase/service';
+import { revaliderMeldingCache } from '@/lib/melding-cache-tag';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -31,5 +32,6 @@ export async function POST(req: Request) {
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
+  revaliderMeldingCache(); // P53: natlig bugherrer-sync -> straks synlig
   return NextResponse.json({ imported: data, modtaget: meldinger.length });
 }

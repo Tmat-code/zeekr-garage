@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revaliderMeldingCache } from '@/lib/melding-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erAdmin, erModerator } from '@/lib/admin';
 import { erGyldigRapportType, erGyldigtSprog, MAALSPROG } from '@/lib/rapport-i18n';
@@ -28,6 +29,7 @@ export async function danRapport(
     p_antal: antal,
   });
   if (error) throw new Error(error.message);
+  revaliderMeldingCache(); // P53: status "sendt til Zeekr" på forside/board/melding
   revalidatePath('/admin/rapport');
   revalidatePath('/');
   return Number(data ?? 0);
@@ -38,6 +40,7 @@ export async function fortrydMarkering(): Promise<number> {
   const sb = supabaseServer();
   const { data, error } = await sb.rpc('fortryd_markering');
   if (error) throw new Error(error.message);
+  revaliderMeldingCache(); // P53: status "sendt til Zeekr" på forside/board/melding
   revalidatePath('/admin/rapport');
   revalidatePath('/');
   return Number(data ?? 0);

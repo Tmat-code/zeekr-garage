@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { revaliderForumCache } from '@/lib/forum-cache-tag';
+import { revaliderMeldingCache } from '@/lib/melding-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erModerator, erAdmin } from '@/lib/admin';
 import {
@@ -33,6 +34,7 @@ function slugify(s: string): string {
 
 function revalider() {
   revaliderForumCache(); // P49: kategorier, modeller og regler ligger i forum-cachen
+  revaliderMeldingCache(); // P53: modelnavne vises på meldingerne
   revalidatePath('/admin/forum');
   revalidatePath('/forum');
 }

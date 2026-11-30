@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revaliderMeldingCache } from '@/lib/melding-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erModerator } from '@/lib/admin';
 import { hentOrdbog } from '@/lib/i18n/server';
@@ -13,6 +14,7 @@ async function dbFejl(error: { message: string }): Promise<never> {
 }
 
 function revalider(issueId: string) {
+  revaliderMeldingCache(); // P53: kommentar-tal + kommentarer ligger i meldinger-cachen
   revalidatePath(`/melding/${issueId}`);
   revalidatePath('/');
 }

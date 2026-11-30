@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { revaliderMeldingCache } from '@/lib/melding-cache-tag';
 import { revaliderForumCache } from '@/lib/forum-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erModerator } from '@/lib/admin';
@@ -490,6 +491,7 @@ export async function modFjernAvatar(
     p_report_id: reportId ?? null,
   });
   if (error) return dbFejl(error);
+  revaliderMeldingCache(); // P53: avataren vises også i meldingernes kommentarer
   revalider(kategoriSlug, traadSlug);
 }
 
