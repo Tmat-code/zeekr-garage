@@ -1,21 +1,26 @@
-import { supabaseServer, hentBruger } from '@/lib/supabase/server';
+import { cache } from 'react';
+import { supabaseServer, hentBruger, medBekraeftetBruger } from '@/lib/supabase/server';
 import type { Notifikation } from '@/lib/types';
 import { NOTIF_KOLONNER } from '@/lib/notif-tekst';
 
 // Antal ulaeste notifikationer for den indloggede bruger (til badge ved SSR,
 // saa klokken ikke blinker tom foer klienten har hentet). 0 hvis ikke logget ind.
-export async function getUlaestAntal(): Promise<number> {
+// P52: cache() pr. request, så root-layoutet kan starte opslaget tidligt
+// ("preload") og Header genbruger det samme svar.
+export const getUlaestAntal = cache(async (): Promise<number> => {
   const sb = supabaseServer();
-  const user = await hentBruger(); // P49: ét GoTrue-kald pr. request
-  if (!user) return 0;
-
-  const { count } = await sb
-    .from('notifications')
-    .select('id', { count: 'exact', head: true })
-    .eq('modtager_id', user.id)
-    .eq('er_laest', false);
-  return count ?? 0;
-}
+  // P52: tallet hentes samtidig med getUser() (ikke bagefter); bruges kun,
+  // når GoTrue bekræfter brugeren. RLS ("kun egne") gælder som før.
+  const res = await medBekraeftetBruger(async (id) => {
+    const { count } = await sb
+      .from('notifications')
+      .select('id', { count: 'exact', head: true })
+      .eq('modtager_id', id)
+      .eq('er_laest', false);
+    return count ?? 0;
+  });
+  return res?.data ?? 0;
+});
 
 // De nyeste notifikationer for den indloggede bruger (til dropdown-listen).
 // RLS sikrer "kun egne" - filteret her er bare for tydelighed/indeks.

@@ -8,10 +8,14 @@ import Nav from './Nav';
 import NotifBell from './NotifBell';
 
 export default async function Header() {
-  const [{ user, rolle }, t] = await Promise.all([adminKontekst(), hentOrdbog()]);
+  // P52: klokke-tallet hentes samtidig med bruger/profil (før: bagefter).
+  // getUlaestAntal giver 0 for en ikke-indlogget.
+  const [{ user, rolle }, t, ulaest] = await Promise.all([
+    adminKontekst(),
+    hentOrdbog(),
+    getUlaestAntal(),
+  ]);
   const erModerator = rolleErModerator(rolle);
-  // Klokke kun for indloggede; start-tal fra serveren (ingen tom-blink).
-  const ulaest = user ? await getUlaestAntal() : 0;
   // Åbne forum-rapporter -> badge på Værkstedet (kun moderatorer).
   const aabneRapporter = erModerator ? await getAabneRapporterAntal() : 0;
 

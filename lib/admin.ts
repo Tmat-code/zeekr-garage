@@ -33,9 +33,10 @@ async function hentUser() {
 // de hver for sig getUser() + profiles). Brugeren valideres stadig mod GoTrue
 // (hentBruger), og rollen læses fra profiles som før.
 export const adminKontekst = cache(async (): Promise<AdminKontekst> => {
-  const user = await hentBruger();
+  // P52: bruger og profil samtidig (profilen starter sit opslag parallelt med
+  // getUser() og bruges kun, når brugeren er bekræftet).
+  const [user, p] = await Promise.all([hentBruger(), hentMinProfil()]);
   if (!user) return { user: null, rolle: null, displayName: null };
-  const p = await hentMinProfil();
   return {
     user,
     rolle: ((p?.role as Rolle) ?? null),

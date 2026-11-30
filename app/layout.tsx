@@ -11,6 +11,7 @@ import { SITE } from '@/lib/config';
 import { hentSprog } from '@/lib/i18n/server';
 import { ordbog } from '@/lib/i18n';
 import { SprogProvider } from '@/lib/i18n/klient';
+import { getUlaestAntal } from '@/lib/notifikationer';
 
 // Metadata på læserens UI-sprog (U1). Stierne er de samme på alle sprog (intet
 // URL-præfiks), så søgemaskiner (tom Accept-Language -> dansk) ser den danske.
@@ -58,6 +59,9 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // P52: start klokke-tallet NU (samtidig med bruger + profil), så Header ikke
+  // først begynder på det, når sproget er fundet. Header awaiter samme svar.
+  getUlaestAntal().catch(() => undefined);
   const sprog = await hentSprog();
   const t = ordbog(sprog);
   return (
