@@ -25,19 +25,19 @@ export const GRUPPE_LABELS: Readonly<Record<string, Par>> = {
 // derfor ikke med - tomt felt = dansk = samme modelnavn.
 export const KATEGORI_NAVNE: Readonly<Record<string, Par>> = {
   'Præsentér dig': { sv: 'Presentera dig', en: 'Introduce yourself' },
-  'Community-regler': { sv: 'Community-regler', en: 'Community rules' },
+  'Community-regler': { sv: 'Forumregler', en: 'Community rules' },
   Guides: { sv: 'Guider', en: 'Guides' },
   'Køb, priser & levering': { sv: 'Köp, priser & leverans', en: 'Buying, prices & delivery' },
-  'Anmeldelser & langtidstest': { sv: 'Recensioner & långtidstester', en: 'Reviews & long-term tests' },
-  'Billeder & videoer': { sv: 'Bilder & videor', en: 'Photos & videos' },
+  'Anmeldelser & langtidstest': { sv: 'Intryck & långtidstester', en: 'Reviews & long-term tests' },
+  'Billeder & videoer': { sv: 'Bilder & video', en: 'Photos & videos' },
   'Bilpleje & detailing': { sv: 'Bilvård & detailing', en: 'Car care & detailing' },
   'Forsikring, service & værksted': { sv: 'Försäkring, service & verkstad', en: 'Insurance, service & workshops' },
   'Opladning & rækkevidde': { sv: 'Laddning & räckvidd', en: 'Charging & range' },
   'Tilbehør & dele': { sv: 'Tillbehör & delar', en: 'Accessories & parts' },
   'App & infotainment': { sv: 'App & infotainment', en: 'App & infotainment' },
-  'Dæk, fælge & undervogn': { sv: 'Däck, fälgar & underrede', en: 'Tyres, wheels & suspension' },
+  'Dæk, fælge & undervogn': { sv: 'Däck, fälgar & chassi', en: 'Tyres, wheels & suspension' },
   'DIY & FAQ': { sv: 'DIY & FAQ', en: 'DIY & FAQ' },
-  'Træf, køreture & events': { sv: 'Träffar, turer & evenemang', en: 'Meets, drives & events' },
+  'Træf, køreture & events': { sv: 'Träffar, bilturer & evenemang', en: 'Meets, drives & events' },
   'Køb, salg & bytte': { sv: 'Köp, sälj & byt', en: 'Buy, sell & swap' },
   'Ønsker og idéer': { sv: 'Önskemål och idéer', en: 'Wishes and ideas' },
   'Fejl og problemer på siden': { sv: 'Fel och problem på sidan', en: 'Bugs and problems on the site' },
@@ -52,7 +52,7 @@ export const KATEGORI_BESKRIVELSER: Readonly<Record<string, Par>> = {
     en: "New here? Say hi and tell us which Zeekr you drive - or dream of.",
   },
   'Sådan holder vi en god, konstruktiv tone. Læs før du poster.': {
-    sv: 'Så håller vi en god, konstruktiv ton. Läs innan du skriver.',
+    sv: 'Så här håller vi en god, konstruktiv ton. Läs innan du skriver.',
     en: 'How we keep a good, constructive tone. Read before you post.',
   },
   'Stab-skrevne guides og vejledninger. Spørgsmål er velkomne i svarene - selve guiderne skriver vi.': {
@@ -72,7 +72,7 @@ export const KATEGORI_BESKRIVELSER: Readonly<Record<string, Par>> = {
     en: 'Show off your car - photos, clips and road trips.',
   },
   'Vask, voks, coating, lakpleje og at holde bilen flot.': {
-    sv: 'Tvätt, vax, coating, lackvård och att hålla bilen fin.',
+    sv: 'Tvätt, vax, coating, lackvård och att hålla bilen snygg.',
     en: 'Washing, waxing, coating, paint care and keeping the car looking good.',
   },
   'Forsikringsvalg, serviceintervaller, garanti og værkstedserfaringer.': {
@@ -84,7 +84,7 @@ export const KATEGORI_BESKRIVELSER: Readonly<Record<string, Par>> = {
     en: 'Charging curves, consumption, winter range and charging networks in the Nordics.',
   },
   'Måtter, tagbøjler, folie, originaldele og aftermarket.': {
-    sv: 'Mattor, takräcken, folie, originaldelar och eftermarknad.',
+    sv: 'Mattor, takräcken, folie, originaldelar och eftermarknadsdelar.',
     en: 'Mats, roof bars, wraps, original parts and aftermarket.',
   },
   'Zeekr-app, skærm, lyd, CarPlay/Android og smarte tips.': {
@@ -92,19 +92,19 @@ export const KATEGORI_BESKRIVELSER: Readonly<Record<string, Par>> = {
     en: 'The Zeekr app, screen, audio, CarPlay/Android and clever tips.',
   },
   'Sommer/vinter, dimensioner, fælge, affjedring og alt der ruller.': {
-    sv: 'Sommar/vinter, dimensioner, fälgar, fjädring och allt som rullar.',
+    sv: 'Sommar- och vinterdäck, dimensioner, fälgar, fjädring och allt som rullar.',
     en: 'Summer/winter, sizes, wheels, suspension and everything that rolls.',
   },
   'Gør-det-selv-guides, tips og svar på de spørgsmål der går igen.': {
-    sv: 'Gör-det-själv-guider, tips och svar på frågorna som återkommer.',
+    sv: 'Gör-det-själv-guider, tips och svar på vanliga frågor.',
     en: 'Do-it-yourself guides, tips and answers to the questions that keep coming up.',
   },
   'Stedet hvor vi finder ud af at mødes: foreslå en køretur, luft en idé til et træf, find en dato der passer flest. Er planen moden? Så bliver den til et rigtigt event under "Events" i menuen - med tilmelding og "Føj til kalender", så ingen glemmer det.': {
-    sv: 'Platsen där vi kommer överens om att ses: föreslå en tur, lufta en idé till en träff, hitta ett datum som passar flest. Är planen klar? Då blir den ett riktigt evenemang under "Evenemang" i menyn - med anmälan och "Lägg till i kalendern", så att ingen glömmer det.',
+    sv: 'Här bestämmer vi när och var vi ses: föreslå en biltur, lufta en idé till en träff, hitta ett datum som passar flest. Är planen klar? Då blir den ett riktigt evenemang under "Evenemang" i menyn - med anmälan och "Lägg till i kalendern", så att ingen glömmer det.',
     en: 'The place where we work out how to meet: suggest a drive, float an idea for a meet, find a date that suits most people. Is the plan ready? Then it becomes a proper event under "Events" in the menu - with sign-up and "Add to calendar", so nobody forgets.',
   },
   'Markedsplads mellem ejere - brugte dele, tilbehør og biler. Privat, ikke erhverv.': {
-    sv: 'Marknadsplats mellan ägare - begagnade delar, tillbehör och bilar. Privat, inte företag.',
+    sv: 'Marknadsplats mellan ägare - begagnade delar, tillbehör och bilar. Endast privatpersoner, inga företag.',
     en: 'Marketplace between owners - used parts, accessories and cars. Private, not trade.',
   },
   'Hvad kunne gøre zeekr-garage.dk bedre? Foreslå funktioner og forbedringer til selve siden. (Ønsker og fejl til din BIL hører hjemme under Feedback.)': {
@@ -116,7 +116,7 @@ export const KATEGORI_BESKRIVELSER: Readonly<Record<string, Par>> = {
     en: "Something that doesn't work on the site itself - buttons, display, login and the like. (Faults on your Zeekr are reported under Feedback.)",
   },
   'Nyt om siden fra admin - hvad der er lavet, og hvad der er på vej. Kun admin opretter opslag; alle er velkomne i kommentarerne.': {
-    sv: 'Nytt om sidan från admin - vad som har gjorts och vad som är på väg. Bara admin skapar inlägg; alla är välkomna i kommentarerna.',
+    sv: 'Nytt om sidan från admin - vad som har gjorts och vad som är på väg. Bara admin startar trådar; alla är välkomna att svara.',
     en: "News about the site from admin - what has been done and what's on the way. Only admin creates posts; everyone is welcome in the comments.",
   },
 };
@@ -126,7 +126,7 @@ export const KATEGORI_BESKRIVELSER: Readonly<Record<string, Par>> = {
 // udfylder også NYE model-fora med denne skabelon.
 export const MODEL_BESKRIVELSE = {
   da: (navn: string) => `Alt om ${navn} - snak, spørgsmål og erfaringer.`,
-  sv: (navn: string) => `Allt om ${navn} - snack, frågor och erfarenheter.`,
+  sv: (navn: string) => `Allt om ${navn} - prat, frågor och erfarenheter.`,
   en: (navn: string) => `All about ${navn} - chat, questions and experiences.`,
 };
 
@@ -163,16 +163,16 @@ export const REGLER_SV = `Välkommen till Garaget. Här är några enkla spelreg
 
 ## Tonen
 - Var schyssta mot varandra - även när ni inte håller med.
-- Vi är en konstruktiv ägargemenskap, inte en klagomur. Vill du se din bil bli bättre, så hjälp oss att göra feedbacken bra.
+- Vi är en konstruktiv ägargemenskap, inte en klagomur. Vill du att din bil ska bli bättre, så hjälp oss att göra feedbacken bra.
 - Inga personangrepp, hets eller nedlåtande språk.
 
-## Håll trådarna skarpa
+## Håll trådarna fokuserade
 - Skriv i rätt kategori - välj gärna modellforumet om det handlar om en viss modell.
-- Sök först - kanske är din tråd redan igång.
-- Har du hittat ett riktigt fel? Skapa det under Feedback, så samlar vi det strukturerat till Zeekr. En forumtråd försvinner i mängden.
+- Sök först - det kanske redan finns en tråd om det.
+- Har du hittat ett riktigt fel? Rapportera det under Feedback, så samlar vi det strukturerat till Zeekr. En forumtråd försvinner i mängden.
 
 ## Bilder och integritet
-- Dela gärna bilder på din bil, men akta dig för registreringsskyltar, VIN och andra personuppgifter.
+- Dela gärna bilder på din bil, men var försiktig med registreringsskyltar, VIN och andra personuppgifter.
 - Dela inte andras personuppgifter utan lov.
 
 ## Marknad

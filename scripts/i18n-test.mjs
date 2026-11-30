@@ -659,10 +659,21 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   // Seed i migrationen == kode-tabellen (hver triple står i SQL'en) + antal.
   const SQL7 = fs.readFileSync(path.join(ROD, 'supabase/migrations/20261128090000_u7_db_indhold_i18n.sql'), 'utf8');
   const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Svensk gennemlæsning 30-11: 20261130120000_sv_kategorier_regler.sql retter
+  // KUN det svenske oven på U7. Kode-tabellen = U7 + den migration, så den
+  // svenske tekst føres tilbage (ny -> gammel) før sammenligningen med U7.
+  const SQLSV = fs.readFileSync(path.join(ROD, 'supabase/migrations/20261130120000_sv_kategorier_regler.sql'), 'utf8');
+  const sqlU = (x) => x.replace(/''/g, "'");
+  const svPar = [
+    ...[...SQLSV.matchAll(/to_jsonb\('((?:[^']|'')*)'::text\)\)\n where oversaettelser -> 'sv' ->> 'name' = '((?:[^']|'')*)';/g)].map((m) => [sqlU(m[2]), sqlU(m[1])]),
+    ...[...SQLSV.matchAll(/replace\(oversaettelser -> 'sv' ->> '(?:description|content)', '((?:[^']|'')*)', '((?:[^']|'')*)'\)/g)].map((m) => [sqlU(m[1]), sqlU(m[2])]),
+  ];
+  const svTilbage = (x) => svPar.reduce((t, [gl, ny]) => t.split(ny).join(gl), x);
+  lig('Sv-gennemlæsning: 19 rettelser læst fra migrationen', svPar.length, 19);
   const mangler7 = [];
   for (const tabel of [fo.GRUPPE_LABELS, fo.KATEGORI_NAVNE, fo.KATEGORI_BESKRIVELSER]) {
     for (const [daT, { sv: s, en: e }] of Object.entries(tabel)) {
-      const re = new RegExp(`\\(${[daT, s, e].map(sqlStr).map(esc).join(',\\s*')}\\)`);
+      const re = new RegExp(`\\(${[daT, svTilbage(s), e].map(sqlStr).map(esc).join(',\\s*')}\\)`);
       if (!re.test(SQL7)) mangler7.push(daT);
     }
   }
@@ -672,7 +683,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   // Reglerne: DA == den oprindelige seed, sv/en/da står ordret i U7-migrationen.
   const gammel = fs.readFileSync(path.join(ROD, 'supabase/migrations/20261122150000_forum_regler.sql'), 'utf8').match(/\$rules\$([\s\S]*?)\$rules\$/)[1];
   lig('U7 REGLER_DA == oprindelig seed', fo.REGLER_DA === gammel, true);
-  lig('U7 regler sv/en/da i migrationen', [fo.REGLER_DA, fo.REGLER_SV, fo.REGLER_EN].map((x) => SQL7.includes(`$regler$${x}$regler$`)), [true, true, true]);
+  lig('U7 regler sv/en/da i migrationen', [fo.REGLER_DA, svTilbage(fo.REGLER_SV), fo.REGLER_EN].map((x) => SQL7.includes(`$regler$${x}$regler$`)), [true, true, true]);
   const struktur = (x) => x.split('\n').map((l) => (l.startsWith('## ') ? 'H' : l.startsWith('- ') ? 'P' : l.trim() ? 'T' : '_')).join('');
   lig('U7 regler samme struktur som dansk (linje for linje)', [fo.REGLER_SV, fo.REGLER_EN].map(struktur), [struktur(fo.REGLER_DA), struktur(fo.REGLER_DA)]);
   // Model-skabelonen i triggeren == kode-skabelonen.
@@ -683,7 +694,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   const [daFoer, daEfter] = skab(fo.MODEL_BESKRIVELSE.da);
   lig('U7 model-skabelon i trigger', [
     SQL7.includes(`'${daFoer}' || new.name || '${daEfter}'`),
-    SQL7.includes(`'${svFoer}' || new.name || '${svEfter}'`),
+    SQL7.includes(`'${svFoer}' || new.name || '${svTilbage(svEfter)}'`) && SQLSV.includes(`'${svFoer}' || new.name || '${svEfter}'`),
     SQL7.includes(`'${enFoer}' || new.name || '${enEfter}'`),
   ], [true, true, true]);
   const alle7 = [fo.GRUPPE_LABELS, fo.KATEGORI_NAVNE, fo.KATEGORI_BESKRIVELSER].flatMap((t) => Object.entries(t).flatMap(([d, p]) => [d, p.sv, p.en]))
