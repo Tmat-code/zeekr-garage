@@ -113,7 +113,7 @@ export const I18N: Record<RapportSprog, Tekster> = {
     csvKolonner: ['Placering', 'Röster', 'Förändring sedan sist', 'Bilar bekräftade', 'Varianter', 'Antal svar', 'Titel', 'Modeller', 'Kategori', 'Programvaruversion', 'Telefon', 'Telefon-OS', 'Status', 'Beskrivning', 'Skapad', 'Kommentarer', 'Bilder'],
     disclaimer: `${SITE.domain} är en inofficiell, oberoende ägargemenskap. Sidan är inte knuten till, sponsrad av eller godkänd av ZEEKR, Geely eller deras dotterbolag.`,
     filnavn: 'sv',
-    status: { ny: 'Ny', bekraeftet: 'Bekräftad', sendt_til_zeekr: 'Skickad till Zeekr', afklaret: 'Klarlagt', loest_i_ota: 'Löst i OTA' },
+    status: { ny: 'Ny', bekraeftet: 'Bekräftad', sendt_til_zeekr: 'Skickad till Zeekr', afklaret: 'Utrett', loest_i_ota: 'Löst i OTA' },
   },
 };
 
@@ -157,12 +157,12 @@ const RAPPORT_KATEGORI_LABEL: Partial<Record<RapportSprog, Record<string, string
     andet: 'Other',
   },
   sv: {
-    'koerehjaelp-adas': 'Körhjälp & ADAS',
+    'koerehjaelp-adas': 'Förarstöd & ADAS',
     'koersel-bremser-understel': 'Körning, bromsar & chassi',
     'opladning-raekkevidde': 'Laddning & räckvidd',
     'skaerm-infotainment': 'Skärm, röst & infotainment',
     'app-laas-forbindelse': 'App, lås & anslutning',
-    'lys-ruder-udsyn': 'Ljus, rutor & sikt',
+    'lys-ruder-udsyn': 'Belysning, rutor & sikt',
     'klima-saeder-kabine': 'Klimat, säten & kupé',
     'hjul-daek-tpms': 'Hjul, däck & TPMS',
     andet: 'Övrigt',

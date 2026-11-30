@@ -9,7 +9,7 @@ export const sv: Ordbog = {
     ogLocale: 'sv_SE',
     titelStandard: (navn) => `${navn} - Inofficiell gemenskap för Zeekr-ägare`,
     beskrivelse:
-      'Inofficiell, oberoende gemenskap för Zeekr-ägare i Norden. Rapportera, bekräfta och rösta på mjukvarufel över alla modeller - och samla dem i rapporter till Zeekr.',
+      'Inofficiell, oberoende gemenskap för Zeekr-ägare i Norden. Rapportera, bekräfta och rösta på mjukvarufel i alla modeller - och samla dem i rapporter till Zeekr.',
     ogAlt: (navn) => `${navn} - inofficiell gemenskap för Zeekr-ägare i Norden`,
     manifestNavn: (navn) => `${navn} - inofficiell gemenskap för Zeekr-ägare`,
     manifestBeskrivelse:
@@ -21,7 +21,7 @@ export const sv: Ordbog = {
       `${navn} är under uppbyggnad - nytt innehåll och nya funktioner kommer löpande.`,
     tagline: 'inofficiell ägargemenskap',
     disclaimer: (domaene) =>
-      `${domaene} är en inofficiell, oberoende ägargemenskap. Sidan är inte ansluten till, sponsrad eller godkänd av ZEEKR, Geely eller deras dotterbolag.`,
+      `${domaene} är en inofficiell, oberoende ägargemenskap. Sidan är inte knuten till, sponsrad av eller godkänd av ZEEKR, Geely eller deras dotterbolag.`,
   },
 
   nav: {
@@ -94,17 +94,17 @@ export const sv: Ordbog = {
       ny: 'Ny',
       bekraeftet: 'Bekräftad',
       sendt_til_zeekr: 'Skickad till Zeekr',
-      afklaret: 'Klarlagt',
+      afklaret: 'Utrett',
       loest_i_ota: 'Löst i OTA',
     },
     // Samme ordlyd som rapportens sv-labels (lib/rapport-i18n.ts).
     kategori: {
-      'koerehjaelp-adas': 'Körhjälp & ADAS',
+      'koerehjaelp-adas': 'Förarstöd & ADAS',
       'koersel-bremser-understel': 'Körning, bromsar & chassi',
       'opladning-raekkevidde': 'Laddning & räckvidd',
       'skaerm-infotainment': 'Skärm, röst & infotainment',
       'app-laas-forbindelse': 'App, lås & anslutning',
-      'lys-ruder-udsyn': 'Ljus, rutor & sikt',
+      'lys-ruder-udsyn': 'Belysning, rutor & sikt',
       'klima-saeder-kabine': 'Klimat, säten & kupé',
       'hjul-daek-tpms': 'Hjul, däck & TPMS',
       andet: 'Övrigt',
@@ -130,7 +130,7 @@ export const sv: Ordbog = {
       'En inofficiell gemenskap där ägare möts, delar erfarenheter och hjälper varandra. Vi samlar fel och önskemål som konstruktiv feedback till Zeekr - för att vi vill se bra bilar bli ännu bättre.',
     vaerMed: 'Var med',
     aabnForum: 'Öppna forumet',
-    heroNote: 'Inofficiell ägargemenskap · inte ansluten till eller sponsrad av Zeekr.',
+    heroNote: 'Inofficiell ägargemenskap · inte knuten till eller sponsrad av Zeekr.',
     talMeldinger: 'Ärenden',
     talBekraeftelser: 'Bekräftelser',
     talModeller: 'Modeller',
@@ -167,7 +167,7 @@ export const sv: Ordbog = {
     afsnit2Foer: 'Kärnan är en ',
     afsnit2Fed: 'feltavla',
     afsnit2Efter:
-      ': rapportera mjukvarufel, bekräfta dem tillsammans och rösta upp de viktigaste. Ett fel kan taggas till flera modeller, så att vi kan se när något drabbar en hel plattform. De bekräftade felen samlas i snygga, offentliga rapporter till Zeekr - som en konstruktiv medspelare, inte en arg påtryckargrupp.',
+      ': rapportera mjukvarufel, bekräfta dem tillsammans och rösta upp de viktigaste. Ett fel kan taggas med flera modeller, så att vi kan se när något drabbar en hel plattform. De bekräftade felen samlas i snygga, offentliga rapporter till Zeekr - som en konstruktiv medspelare, inte en arg påtryckargrupp.',
     afsnit3Foer: 'Senare kommer ett riktigt ',
     afsnit3Fed: 'forum',
     afsnit3Efter:
@@ -190,7 +190,7 @@ export const sv: Ordbog = {
       'Mjukvaru- och OTA-uppdateringar för Zeekr-modellerna: version, datum och ändringslogg per modell. Underhålls av ägare - nyaste versionen överst.',
     intro:
       'Mjukvaru- och OTA-uppdateringar per modell: version, datum och vad som kom i den. Välj din modell och fäll ut en version för att se ändringsloggen. Nyaste versionen står överst.',
-    noteFoer: 'Underhålls av oss ägare. Vill du diskutera en uppdatering, ta det i',
+    noteFoer: 'Underhålls av oss ägare. Vill du diskutera en uppdatering, så gör det i',
     noteLink: 'ditt modellforum',
     noteEfter: '- varje version nedan länkar direkt dit.',
     aendringer: (n) => `${n} ${n === 1 ? 'ändring' : 'ändringar'}`,
@@ -252,7 +252,7 @@ export const sv: Ordbog = {
     tomFilter: 'Inget matchar filtret än - prova ett annat.',
     meldInd: 'Rapportera',
     svar: (n) => `${n} svar`,
-    seBilleder: 'Se bilderna på ärendet',
+    seBilleder: 'Se bilderna i ärendet',
     detaljer: 'Detaljer →',
     rammerHele: (platform) => `gäller hela ${platform}`,
   },
@@ -280,7 +280,7 @@ export const sv: Ordbog = {
     phFejl: "T.ex. 'laddningen avbryts'…",
     phOenske: "T.ex. 'trådlös CarPlay'…",
     soeg: 'Sök',
-    findesHerunder: 'Finns det här nedanför? Ge det i så fall ett "jag med" i stället.',
+    findesHerunder: 'Finns det bland träffarna nedan? Ge det i så fall ett "jag med" i stället.',
     ingenErDin: (oenske) => `Är inget av dem ${oenske ? 'ditt önskemål' : 'ditt fel'}?`,
     nejNy: (oenske) => `Nej, ${oenske ? 'mitt önskemål' : 'mitt fel'} är nytt → fortsätt`,
     ingenMatch: (oenske) =>
@@ -305,12 +305,12 @@ export const sv: Ordbog = {
       `Välj minst en modell som ${oenske ? 'önskemålet gäller' : 'felet påverkar'}.`,
     fejlKategori: 'Välj en kategori - ta "Övrigt" om ingen passar.',
     fejlSoftware:
-      'Skriv vilken mjukvaruversion (OTA) du har - det är viktigt som bevis över alla bilar.',
+      'Skriv vilken mjukvaruversion (OTA) du har - det är viktigt för att kunna jämföra mellan bilar.',
     fraForum: (oenske) =>
       `📌 Skapat utifrån en forumtråd - rubrik och text är förifyllda. Kontrollera och lägg till modell(er)${oenske ? '' : ' + mjukvaruversion'}, så att felet blir strukturerad feedback.`,
     aabnTraaden: 'Öppna tråden',
     titelLabel: 'Rubrik',
-    titelPhFejl: 'Kartmodulen fryser vid start i kallt väder',
+    titelPhFejl: 'Kartmodulen hänger sig vid uppstart i kallt väder',
     titelPhOenske: 'Trådlös CarPlay',
     beskrivelse: 'Beskrivning',
     beskrPhFejl: 'Vad händer, när, och hur återskapar man det?',
@@ -358,7 +358,7 @@ export const sv: Ordbog = {
     udenVariant: 'Utan variant',
     sammenlagtTitel: 'Ihopslaget med ett annat ärende',
     sammenlagtTekst:
-      'Samma fel eller önskemål var rapporterat två gånger. Röster, kommentarer och bilder är samlade på:',
+      'Samma fel eller önskemål hade rapporterats två gånger. Röster, kommentarer och bilder är samlade i:',
     sammenlagtOriginal: 'det samlade ärendet',
   },
 
@@ -395,7 +395,7 @@ export const sv: Ordbog = {
       'Något som inte hör hemma offentligt? Skriv direkt och privat till oss - t.ex. ett klagomål på en annan användare, något om säkerhet eller personuppgifter, eller något personligt. Meddelandet når bara teamet, inte forumet.',
     henvisFoer: 'Har du i stället hittat ett ',
     henvisFejl: 'fel på bilen',
-    henvisMidt: ' eller ett önskemål, använd ',
+    henvisMidt: ' eller ett önskemål, så använd ',
     henvisLink: 'Rapportera ett fel',
     henvisEfter: '. Önskemål eller fel på ',
     henvisSiden: 'själva sidan',
@@ -415,7 +415,7 @@ export const sv: Ordbog = {
     send: 'Skicka meddelande',
     takSendt: 'Tack - ditt meddelande är skickat. 🙌',
     sendtTekst: (mail) =>
-      `Teamet får besked och återkommer${mail ? ` till ${mail}` : ' om det behövs'}. Meddelandet är privat och syns bara för teamet - inte på forumet.`,
+      `Teamet får besked och återkommer${mail ? ` via ${mail}` : ' om det behövs'}. Meddelandet är privat och syns bara för teamet - inte på forumet.`,
     skrivEnTil: 'Skriv ett till',
     tilForsiden: 'Till startsidan',
     udfyldBegge: 'Fyll i både ämne och meddelande.',
@@ -482,7 +482,7 @@ export const sv: Ordbog = {
     titelLabel: 'Rubrik',
     titelPh: (kategori) => `Vad vill du ta upp i ${kategori}?`,
     ditIndlaeg: 'Ditt inlägg',
-    indlaegPh: 'Skriv på - en fråga, en erfarenhet eller en bra historia.',
+    indlaegPh: 'Skriv fritt - en fråga, en erfarenhet eller en bra historia.',
     billederValgfrit: 'Bilder (valfritt)',
     opretter: 'Skapar…',
     opretTraad: 'Skapa tråd',
@@ -551,7 +551,7 @@ export const sv: Ordbog = {
     skriv: '✉️ Skriv',
     fjernIndlaegBesked: 'Ta bort inlägg + meddela',
     fjernAvatarBesked: 'Ta bort avatar + meddela',
-    kunneIkkeStarteSamtale: 'Kunde inte starta konversationen.',
+    kunneIkkeStarteSamtale: 'Kunde inte starta samtalet.',
     skjulSvar: '▾ Dölj svar',
     visSvar: (n) => `▸ Visa ${n} svar`,
     svarFjernet: '🚫 Svar borttaget',
@@ -559,15 +559,15 @@ export const sv: Ordbog = {
     svarAntal: (n) => `Svar (${n})`,
     traadLaast: '🔒 Tråden är låst - det går inte att skriva fler svar.',
     svarerTil: 'Svarar',
-    annullerSvarMaal: 'Avbryt svarsmål',
-    svarHeleTraaden: '× Svara hela tråden',
+    annullerSvarMaal: 'Avbryt svar på inlägget',
+    svarHeleTraaden: '× Svara på hela tråden',
     sendSvar: 'Skicka svar',
     forAtSvare: 'för att svara.',
 
     moderering: '🔧 Moderering:',
     opretSomFeedbackTitel: 'Är det ett riktigt fel? Skapa det som strukturerad feedback till Zeekr.',
     opretSomFeedback: '→ Skapa som feedback',
-    fjernFastgoerelse: 'Lossa',
+    fjernFastgoerelse: 'Ta bort fästning',
     fastgoer: '📌 Fäst',
     laasOp: 'Lås upp',
     laas: '🔒 Lås',
@@ -576,9 +576,9 @@ export const sv: Ordbog = {
 
     bekraeft: 'Bekräfta',
     dubletPh: 'Länk till originalet (valfritt)',
-    uddybPh: 'Förklara (valfritt)',
+    uddybPh: 'Utveckla (valfritt)',
     fortryd: 'Ångra',
-    rapporteret: '⚑ Anmäld - tack',
+    rapporteret: '⚑ Anmält - tack',
     rapporter: '⚑ Anmäl',
     sendRapport: 'Skicka anmälan',
     kunneIkkeSendeRapport: 'Kunde inte skicka anmälan.',
@@ -604,13 +604,13 @@ export const sv: Ordbog = {
     emne: {
       'opladning-raekkevidde': 'Laddning & räckvidd',
       'skaerm-infotainment': 'Skärm, röst & infotainment',
-      'koerehjaelp-adas': 'Körhjälp & ADAS',
+      'koerehjaelp-adas': 'Förarstöd & ADAS',
       'levering-udstyr-ejerskab': 'Leverans, utrustning & ägande',
       'app-laas-forbindelse': 'App, lås & anslutning',
       'klima-saeder-kabine': 'Klimat, säten & kupé',
       'koersel-bremser-understel': 'Körning, bromsar & chassi',
       'hjul-daek-tpms': 'Hjul, däck & TPMS',
-      'lys-ruder-udsyn': 'Ljus, rutor & sikt',
+      'lys-ruder-udsyn': 'Belysning, rutor & sikt',
       andet: 'Övrigt',
     },
     antalEmner: (n) => `${n} ämnen`,
@@ -623,8 +623,8 @@ export const sv: Ordbog = {
       `${model}: ${emne} - frågor, erfarenheter och tips från ägarna i Zeekr Garages forum.`,
     emneIngenTraade: 'Inga trådar i det här ämnet ännu.',
     emneFejlFoer: 'Har du hittat ett fel på bilen? Rapportera det på',
-    emneFejlLink: 'felboarden',
-    emneFejlEfter: ', så räknas det med i rapporten till Zeekr.',
+    emneFejlLink: 'feedbacksidan',
+    emneFejlEfter: ', så kommer det med i rapporten till Zeekr.',
     emneLabel: 'Ämne',
     emnePaakraevet: 'Ämne (obligatoriskt)',
     vaelgEmne: 'Välj ett ämne…',
@@ -674,7 +674,7 @@ export const sv: Ordbog = {
     visningsnavnPh: 'Så visas du i gemenskapen',
     dinBil: 'Din bil',
     hvorforBil:
-      'Varför frågar vi? Din bil kopplar dina "jag med"-röster till en riktig modell och variant, så att felrapporterna till Zeekr blir exakta. Äger du ingen Zeekr än kan du ändå läsa och följa med - du kan bara inte rösta förrän din bil är registrerad. Du kan alltid ändra den under Mitt garage.',
+      'Varför frågar vi? Din bil kopplar dina "jag med"-röster till en riktig modell och variant, så att felrapporterna till Zeekr blir exakta. Äger du ingen Zeekr än kan du ändå läsa och hänga med - du kan bara inte rösta förrän din bil är registrerad. Du kan alltid ändra den under Mitt garage.',
     email: 'E-post',
     emailPh: 'du@exempel.se',
     adgangskode: 'Lösenord',
@@ -726,7 +726,7 @@ export const sv: Ordbog = {
     gentagPh: 'Skriv det igen',
     gemNytPassword: 'Spara nytt lösenord',
     passwordForKort: 'Lösenordet måste vara minst 6 tecken.',
-    ikkeEns: 'De två fälten är inte lika.',
+    ikkeEns: 'Lösenorden matchar inte.',
     passwordOpdateret: 'Ditt lösenord är uppdaterat. Skickar dig vidare…',
     kunneIkkeOpdatere:
       'Det gick inte att uppdatera lösenordet. Länken kan ha gått ut - be om en ny från inloggningssidan.',
@@ -745,7 +745,7 @@ export const sv: Ordbog = {
     skiftBillede: 'Byt bild',
     tilfoejBillede: 'Lägg till bild',
     avatarHjaelp:
-      'Visas som ditt ansikte på trådar, svar, kommentarer och meddelanden. Bilden beskärs kvadratiskt och görs mindre automatiskt. Har du ingen bild visas din första bokstav.',
+      'Visas vid dina trådar, svar, kommentarer och meddelanden. Bilden beskärs till en kvadrat och förminskas automatiskt. Har du ingen bild visas din initial.',
     kunneIkkeBehandle: 'Det gick inte att behandla bilden.',
     kunneIkkeGemmeBillede: 'Det gick inte att spara bilden.',
     kunneIkkeFjerneBillede: 'Det gick inte att ta bort bilden.',
@@ -771,7 +771,7 @@ export const sv: Ordbog = {
     kunneIkkeFjerne: 'Det gick inte att ta bort bilen.',
     email: 'E-post',
     nuvaerende: 'Nuvarande:',
-    nyMailPh: 'ny@mejl.se',
+    nyMailPh: 'ny@exempel.se',
     mailSendtFoer: 'Vi har skickat en bekräftelselänk till din ',
     mailSendtNye: 'nya',
     mailSendtEfter: ' adress. E-postadressen byts först när du har klickat på länken. Kolla ev. skräpposten.',
@@ -837,7 +837,7 @@ export const sv: Ordbog = {
       rapport: (navn, hvad, titel, grund) =>
         `${navn} rapporterade ${hvad === 'indlaeg' ? 'ett inlägg' : 'en tråd'}${titel !== null ? ` i "${titel}"` : ''} - anledning: ${grund}`,
       kontakt: (emne) => `Nytt ärende via Kontakt: "${emne}"`,
-      ota: (version) => `Ny programvara till din Zeekr: ${version}`,
+      ota: (version) => `Ny mjukvara till din Zeekr: ${version}`,
     },
   },
 
@@ -955,7 +955,7 @@ export const sv: Ordbog = {
     metaBeskrivelse: 'Träffar, bilturer och meetups för Zeekr-ägare i Norden.',
     metaEvent: 'Evenemang',
     intro:
-      'Träffar, bilturer och meetups för ägare. Anmäl dig, så vet vi vilka som kommer - och du får besked om något är nytt.',
+      'Träffar, bilturer och meetups för ägare. Anmäl dig, så vet vi vilka som kommer - och du får besked om det finns något nytt.',
     holdetInfo:
       'Evenemangen skapas av teamet bakom Garaget. Har du en bra idé till en träff, skriv i forumet under “Träffar, turer & evenemang”.',
     opret: 'Skapa evenemang',
@@ -1005,7 +1005,7 @@ export const sv: Ordbog = {
       fortryd: 'Ångra',
       slet: '🗑 Ta bort',
       sendLabel: 'Skicka en uppdatering till de anmälda',
-      sendPladsholder: 'T.ex.: Vi ses 15 min innan - ta med laddbricka. Vädret ser bra ut!',
+      sendPladsholder: 'T.ex.: Vi samlas 15 min innan - ta med laddbricka. Vädret ser bra ut!',
       sendKnap: 'Skicka till anmälda',
       mailet: (n) =>
         n === 1
@@ -1023,7 +1023,7 @@ export const sv: Ordbog = {
     fejl: {
       kunModerator: 'Bara moderatorer och administratörer kan göra det.',
       titelForKort: 'Ge evenemanget en tydlig titel (minst 3 tecken).',
-      slutFoerStart: 'Slut kan inte ligga före start.',
+      slutFoerStart: 'Sluttiden kan inte vara före starttiden.',
       kunneIkkeOprette: 'Kunde inte skapa evenemanget.',
       kunneIkkeGemme: 'Kunde inte spara evenemanget.',
       kunneIkkeAflyse: 'Kunde inte ändra evenemangets status.',

@@ -42,7 +42,7 @@ export const vsv: VOrdbog = {
     feedback: 'Moderera ärenden + städning',
     forum: 'Trådar, kategorier och regler',
     anmeldelser: 'Anmälda privata meddelanden',
-    kontakt: 'Privata förfrågningar till personalen',
+    kontakt: 'Privata förfrågningar till teamet',
     rapport: 'Sammanställ Zeekr-rapport (PDF/CSV)',
     aktivitet: 'Mönster över tid',
     adgange: 'Användare och roller',
@@ -98,8 +98,8 @@ export const vsv: VOrdbog = {
     loestHvordan: 'Löst hur?',
     loestIOta: '✅ Löst i OTA',
     loestIOtaTitle: 'Zeekr har åtgärdat det i en mjukvaruuppdatering',
-    afklaret: '💬 Klarlagt',
-    afklaretTitle: 'Avslutat utan OTA-fix, t.ex. felinformerad användare eller klarlagt i en kommentar',
+    afklaret: '💬 Utrett',
+    afklaretTitle: 'Avslutat utan OTA-fix, t.ex. felinformerad användare eller utrett i en kommentar',
     markerLoest: '✅ Markera som löst',
     rediger: '✏️ Redigera',
     slet: '🗑 Ta bort',
@@ -123,7 +123,7 @@ export const vsv: VOrdbog = {
     dublet: 'Dubblett',
     original: 'Original',
     flyttet: (s, d, k, b) =>
-      `${s} ${s === 1 ? 'röst' : 'röster'} flyttade` +
+      `${s} ${s === 1 ? 'röst flyttad' : 'röster flyttade'}` +
       (d > 0 ? ` (${d} från samma bil ${d === 1 ? 'borttagen' : 'borttagna'})` : '') +
       ` · ${k} ${k === 1 ? 'kommentar' : 'kommentarer'} · ${b} ${b === 1 ? 'bild' : 'bilder'}`,
     af: (navn, dato) => `${navn ?? 'Okänd'} · ${dato}`,
@@ -165,14 +165,14 @@ export const vsv: VOrdbog = {
     laast: 'Låst',
     svar: (n) => `${n} svar`,
     visninger: (n) => (n === 1 ? '1 visning' : `${n} visningar`),
-    fjernFastgoer: 'Lossa',
+    fjernFastgoer: 'Ta bort fästning',
     fastgoer: '📌 Fäst',
     laasOp: 'Lås upp',
     laas: '🔒 Lås',
     fjernTraad: '🗑 Ta bort tråd',
     fjernTraadSubmit: 'Ta bort tråd + meddela',
     iTraad: 'i',
-    aabning: '(start)',
+    aabning: '(startinlägg)',
     aabningsIndlaeg: 'Startinlägg - använd "Ta bort tråd"',
     fjern: '🗑 Ta bort',
     fjernIndlaegSubmit: 'Ta bort inlägg + meddela',
@@ -241,7 +241,7 @@ export const vsv: VOrdbog = {
     henvendelser: 'Förfrågningar',
     ingenEndnuTaeller: 'inga än',
     intro:
-      'Privata meddelanden från ägare via kontaktsidan - klagomål på en användare, säkerhet/personuppgifter eller något personligt. Syns bara för personalen.',
+      'Privata meddelanden från ägare via kontaktsidan - klagomål på en användare, säkerhet/personuppgifter eller något personligt. Syns bara för teamet.',
     behandlet: 'Hanterad',
     markerUbehandlet: '↩ Markera som ohanterad',
     markerBehandlet: '✓ Markera som hanterad',
@@ -267,7 +267,7 @@ export const vsv: VOrdbog = {
     deploy: (roligst, travlest) =>
       `🔧 Deploy-tidpunkt: lugnast runt kl. ${roligst}${
         travlest ? ` (mest trafik kl. ${travlest})` : ''
-      } - de lugna timmarna är säkrast att deploya (kort driftstopp drabbar färre).`,
+      } - de lugna timmarna är säkrast att deploya (kort driftstopp drabbar färst).`,
     serverNote:
       '💡 Det här är gemenskapens aktivitet (användare som använder sajten) - inte serverns CPU/minne. Den faktiska serverbelastningen ser du i Coolifys egen övervakning av applikationen.',
   },
@@ -276,8 +276,8 @@ export const vsv: VOrdbog = {
     adgangeTitel: 'Behörigheter',
     titel: 'Användare',
     intro: (erAdmin) =>
-      `Översikt över alla registrerade användare. Sök och filtrera, och agera på en användare: varna eller stäng av${
-        erAdmin ? ', bannlys, häv eller anonymisera' : ''
+      `Översikt över alla registrerade användare. Sök och filtrera, och vidta åtgärder mot en användare: varna eller stäng av${
+        erAdmin ? ', bannlys, häv spärr eller anonymisera' : ''
       }. Varje åtgärd ger användaren ett officiellt meddelande med anledningen och hamnar i modereringsloggen.`,
     dage: (n) => (n === 1 ? '1 dag' : `${n} dagar`),
     aktiv: 'Aktiv',
@@ -300,7 +300,7 @@ export const vsv: VOrdbog = {
     maalErAdmin: 'En admin kan inte sanktioneras - ta bort admin-rollen först.',
     kontoAnonymiseret: 'Kontot är anonymiserat.',
     sendAdvarsel: 'Skicka varning',
-    varighed: 'Längd:',
+    varighed: 'Varaktighet:',
     suspenderSubmit: 'Stäng av + meddela',
     banForklaring:
       'Permanent skrivspärr. Användaren kan fortfarande läsa men inte bidra. Kan hävas igen.',
@@ -363,18 +363,18 @@ export const vsv: VOrdbog = {
         titel: 'Vad är Zeekr Garage',
         blokke: [
           {
-            p: 'Zeekr Garage är en oberoende, inofficiell gemenskap för Zeekr-ägare i Norden. Sajten har två halvor: **feedback-tavlan**, där ägare rapporterar fel och önskemål och andra trycker "jag med" för att lägga en röst (ett _ärende_), och **forumet**, där man pratar (trådar och svar).',
+            p: 'Zeekr Garage är en oberoende, inofficiell gemenskap för Zeekr-ägare i Norden. Sajten har två halvor: **feedback-tavlan**, där ägare rapporterar fel och önskemål (ett _ärende_) och andra trycker "jag med" för att ge sin röst, och **forumet**, där man pratar (trådar och svar).',
           },
           {
-            p: 'Poängen med alltihop: de bästa, mest bekräftade ärendena samlas i en **rapport till Zeekr** - professionell, strukturerad ägarfeedback. Ju renare och mer civiliserad tavla och forum, desto starkare blir rapporten. Det är det modereringen tjänar - inte att patrullera, utan att hålla signalen skarp.',
+            p: 'Poängen med alltihop: de bästa, mest bekräftade ärendena samlas i en **rapport till Zeekr** - professionell, strukturerad ägarfeedback. Ju renare och sakligare tavlan och forumet är, desto starkare blir rapporten. Det är det modereringen är till för - inte att patrullera, utan att hålla signalen skarp.',
           },
-          { p: '**Verkstaden** (här) är bakom kulisserna, där det arbetet sker.' },
+          { p: '**Verkstaden** (här) är backstage, där det arbetet görs.' },
           {
             liste: [
               {
                 navn: 'Var forumrapporterna kommer ifrån',
                 tekst:
-                  'Användarna trycker ⚑ ute i själva forumet; det flaggade innehållet hamnar i rapportkön högst upp på fliken Forum. (Blanda inte ihop de två sorternas "rapport": en _forumrapport_ är en anmälan från en användare - _rapporten till Zeekr_ är den samlade feedbacken som skickas vidare.)',
+                  'Användarna trycker ⚑ ute i själva forumet; det flaggade innehållet hamnar i rapportkön högst upp på fliken Forum. (Blanda inte ihop de två sorterna av "rapport": en _forumrapport_ är en anmälan från en användare - _rapporten till Zeekr_ är den samlade feedbacken som skickas vidare.)',
               },
             ],
           },
@@ -385,7 +385,7 @@ export const vsv: VOrdbog = {
         titel: 'Så hänger Verkstaden ihop',
         blokke: [
           {
-            p: 'Verkstaden är bakom kulisserna på Zeekr Garage - här håller vi forumet och feedback-ärendena civiliserade och användbara, så att den feedback ägarna ger blir en stark rapport till Zeekr.',
+            p: 'Verkstaden är Zeekr Garages backstage - här håller vi forumet och feedback-ärendena sakliga och användbara, så att den feedback ägarna ger blir en stark rapport till Zeekr.',
           },
           {
             p: 'Som moderator sköter du det dagliga: forumrapporter, trådar och inlägg, anmälda meddelanden, privata förfrågningar, feedback-ärenden och varningar/avstängningar. Den här manualen täcker allt.',
@@ -426,19 +426,19 @@ export const vsv: VOrdbog = {
           {
             situationer: [
               {
-                naar: 'Ett inlägg eller en tråd är otrevlig eller ett personangrepp',
+                naar: 'Ett inlägg eller en tråd är otrevlig eller innehåller personangrepp',
                 tekst:
                   'Är det redan anmält: fliken Forum → rapportkön överst → 🗑 Ta bort med anledning (eller 🛡 Varna författaren). Annars: Forummoderering → sök fram tråden/inlägget → 🗑 Ta bort med anledning. Författaren får automatiskt ett meddelande.',
               },
               {
-                naar: 'En användare spammar eller fortsätter',
+                naar: 'En användare spammar eller ger sig inte',
                 tekst:
                   'Behörigheter → hitta användaren → 🛡 Varna först; fortsätter det, ⏸ Stäng av (välj antal dagar).',
               },
               {
                 naar: 'Två trådar om samma fel (dubblett)',
                 tekst:
-                  'Forummoderering → Ta bort den ena med anledningen Dubblett, och skriv länken till originalet i förtydligandefältet.',
+                  'Forummoderering → Ta bort den ena med anledningen Dubblett, och skriv länken till originalet i fritextfältet.',
               },
               {
                 naar: 'Ett privat meddelande har anmälts',
@@ -446,7 +446,7 @@ export const vsv: VOrdbog = {
                   'Fliken Anmälningar → läs det → ✓ Markera som hanterad, eller 🗑 Ta bort meddelande om det bryter mot reglerna.',
               },
               {
-                naar: 'En ägare har skrivit till personalen via Kontakt',
+                naar: 'En ägare har skrivit till teamet via Kontakt',
                 tekst:
                   'Fliken Kontakt → läs förfrågan, svara ev. via e-postlänken (om personen har angett en e-post) → ✓ Markera som hanterad.',
               },
@@ -490,12 +490,12 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Klassificera',
                 tekst:
-                  'De fyra rullgardinerna sätter Status, Allvar, Kategori och Språk (ärendets originalspråk - ändra det om den automatiska igenkänningen blev fel). Det sparas direkt.',
+                  'De fyra rullgardinsmenyerna sätter Status, Allvar, Kategori och Språk (ärendets originalspråk - ändra det om den automatiska igenkänningen blev fel). Det sparas direkt.',
               },
               {
                 navn: 'Markera som löst',
                 tekst:
-                  'Tryck _✅ Markera som löst_ och välj antingen _Löst i OTA_ (Zeekr har åtgärdat det i en uppdatering) eller _💬 Klarlagt_ (avslutat utan OTA-fix, t.ex. ett missförstått ärende).',
+                  'Tryck _✅ Markera som löst_ och välj antingen _Löst i OTA_ (Zeekr har åtgärdat det i en uppdatering) eller _💬 Utrett_ (avslutat utan OTA-fix, t.ex. ett missförstått ärende).',
               },
               {
                 navn: 'Redigera',
@@ -529,7 +529,7 @@ export const vsv: VOrdbog = {
               {
                 navn: '🗑 Ta bort tråd/inlägg',
                 tekst:
-                  'Välj en anledning (förvald till rapportens egen) + ev. förtydligande, och tryck _Ta bort + meddela_. Tar bort innehållet, meddelar författaren och markerar rapporten som hanterad i ett svep.',
+                  'Välj en anledning (förvald till rapportens egen anledning) + ev. förtydligande, och tryck _Ta bort + meddela_. Tar bort innehållet, meddelar författaren och markerar rapporten som hanterad i ett svep.',
               },
               {
                 navn: '🛡 Varna författaren',
@@ -555,7 +555,7 @@ export const vsv: VOrdbog = {
           {
             liste: [
               {
-                navn: '📌 Fäst / Lossa',
+                navn: '📌 Fäst / Ta bort fästning',
                 tekst: 'Lägger tråden överst i sin kategori. 📌 vid rubriken = redan fäst.',
               },
               { navn: '🔒 Lås / Lås upp', tekst: 'Låser för nya svar. 🔒 vid rubriken = redan låst.' },
@@ -591,7 +591,7 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Sortera + flytta',
                 tekst:
-                  'Pilarna sorterar om kategorin i gruppen; rullgardinen flyttar den till en annan grupp; pilarna vid gruppens rubrik sorterar om själva grupperna.',
+                  'Pilarna sorterar om kategorin i gruppen; rullgardinsmenyn flyttar den till en annan grupp; pilarna vid gruppens rubrik sorterar om själva grupperna.',
               },
               {
                 navn: 'Lås',
@@ -645,7 +645,7 @@ export const vsv: VOrdbog = {
         titel: 'Kontakt - privata förfrågningar',
         blokke: [
           {
-            p: 'Meddelanden som inloggade ägare har skickat till personalen via kontaktsidan - t.ex. ett klagomål på en annan användare, säkerhet/personuppgifter eller något personligt. Bara personalen ser dem. Varje kort visar avsändare, ämne, meddelande och ev. en svarsadress.',
+            p: 'Meddelanden som inloggade ägare har skickat till teamet via kontaktsidan - t.ex. ett klagomål på en annan användare, säkerhet/personuppgifter eller något personligt. Bara teamet ser dem. Varje kort visar avsändare, ämne, meddelande och ev. en svarsadress.',
           },
           {
             liste: [
@@ -680,7 +680,7 @@ export const vsv: VOrdbog = {
               {
                 navn: 'På/av',
                 tekst:
-                  '_Inkludér kommentarer_ (utan den markerade lösningen - Zeekr ska få felet, inte lösningen runt det) och _Kun nye + eskalerende_.',
+                  '_Inkludér kommentarer_ (utan den markerade lösningen - Zeekr ska få felet, inte workarounden) och _Kun nye + eskalerende_.',
               },
               {
                 navn: 'Forhåndsvis PDF / CSV',

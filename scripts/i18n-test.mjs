@@ -738,7 +738,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
     ['kontakt', { emne: 'Fejl på siden' },
       ['Ny henvendelse via Kontakt: "Fejl på siden"', 'Nytt ärende via Kontakt: "Fejl på siden"', 'New message via Contact: "Fejl på siden"']],
     ['ota', { version: '3.0.4' },
-      ['Ny software til din Zeekr: 3.0.4', 'Ny programvara till din Zeekr: 3.0.4', 'New software for your Zeekr: 3.0.4']],
+      ['Ny software til din Zeekr: 3.0.4', 'Ny mjukvara till din Zeekr: 3.0.4', 'New software for your Zeekr: 3.0.4']],
     ['moderation', { v: 'fjern_traad', titel: 'Bremser', grund: 'dublet' },
       ['Din tråd "Bremser" blev fjernet - grund: dublet', 'Din tråd "Bremser" har tagits bort - anledning: dubblett', 'Your thread "Bremser" was removed - reason: duplicate']],
     ['moderation', { v: 'fjern_indlaeg', titel: 'Bremser', grund: 'off-topic', fritekst: 'Se reglerne' },
