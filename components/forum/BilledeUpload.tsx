@@ -10,6 +10,7 @@ import {
   forumBilledeUrl,
 } from '@/lib/billeder';
 import { useOrdbog } from '@/lib/i18n/klient';
+import { rensBillede, type RensetBillede } from '@/lib/billede-rens';
 
 type Item = { path: string; url: string };
 
@@ -63,11 +64,24 @@ export default function BilledeUpload({
         setFejl(tb.forStort);
         continue;
       }
-      const ext = (f.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-      const path = `${user.id}/${crypto.randomUUID()}.${ext}`;
+      // P57: tegn billedet om, så GPS/EXIF ikke følger med. Fejler det, uploades
+      // originalen IKKE (den kunne have GPS med).
+      let renset: RensetBillede;
+      try {
+        renset = await rensBillede(f, MAKS_BYTES);
+      } catch (e: any) {
+        console.error('Billede: rensning', e?.message ?? e);
+        setFejl(tb.kunneIkkeBehandle);
+        continue;
+      }
+      if (renset.blob.size > MAKS_BYTES) {
+        setFejl(tb.forStort);
+        continue;
+      }
+      const path = `${user.id}/${crypto.randomUUID()}.${renset.ext}`;
       const { error } = await sb.storage
         .from(bucket)
-        .upload(path, f, { contentType: f.type, upsert: false });
+        .upload(path, renset.blob, { contentType: renset.type, upsert: false });
       if (error) {
         setFejl(tb.uploadFejlede(error.message));
         continue;

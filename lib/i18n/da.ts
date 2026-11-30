@@ -696,6 +696,7 @@ export const da = {
     logIndUpload: 'Log ind for at uploade billeder.',
     kunBilleder: 'Kun billeder (JPG, PNG, WebP, GIF).',
     forStort: 'Billedet er for stort (maks 5 MB).',
+    kunneIkkeBehandle: 'Billedet kunne ikke læses. Prøv et andet billede.',
     uploadFejlede: (fejl: string) => `Upload fejlede: ${fejl}`,
     uploader: 'Uploader…',
     tilfoej: 'Tilføj billede',

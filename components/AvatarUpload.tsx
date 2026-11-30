@@ -14,6 +14,7 @@ import {
   avatarUrl,
 } from '@/lib/billeder';
 import { useOrdbog } from '@/lib/i18n/klient';
+import { kvadratJpeg } from '@/lib/billede-rens';
 import type { Ordbog } from '@/lib/i18n';
 
 // Fejl gemmes som en vælger (ikke færdig tekst), så en synlig fejl skifter med
@@ -45,26 +46,8 @@ export default function AvatarUpload({
   const url = path ? avatarUrl(path) : null;
 
   // Tegn et center-beskaeret kvadrat af billedet paa et AVATAR_PX-lærred og
-  // giv en lille JPEG-blob tilbage.
-  async function tilKvadratBlob(file: File): Promise<Blob> {
-    const bitmap = await createImageBitmap(file);
-    const side = Math.min(bitmap.width, bitmap.height);
-    const sx = (bitmap.width - side) / 2;
-    const sy = (bitmap.height - side) / 2;
-    const canvas = document.createElement('canvas');
-    canvas.width = AVATAR_PX;
-    canvas.height = AVATAR_PX;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('canvas-2d');
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(bitmap, sx, sy, side, side, 0, 0, AVATAR_PX, AVATAR_PX);
-    bitmap.close?.();
-    const blob = await new Promise<Blob | null>((res) =>
-      canvas.toBlob(res, 'image/jpeg', AVATAR_KVALITET),
-    );
-    if (!blob) throw new Error('canvas-blob');
-    return blob;
-  }
+  // giv en lille JPEG-blob tilbage (P57: drejet efter EXIF, uden metadata).
+  const tilKvadratBlob = (file: File) => kvadratJpeg(file, AVATAR_PX, AVATAR_KVALITET);
 
   async function vaelg(files: FileList | null) {
     const file = files?.[0];

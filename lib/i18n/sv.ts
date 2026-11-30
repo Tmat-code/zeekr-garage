@@ -651,6 +651,7 @@ export const sv: Ordbog = {
     logIndUpload: 'Logga in för att ladda upp bilder.',
     kunBilleder: 'Endast bilder (JPG, PNG, WebP, GIF).',
     forStort: 'Bilden är för stor (max 5 MB).',
+    kunneIkkeBehandle: 'Bilden kunde inte läsas. Prova en annan bild.',
     uploadFejlede: (fejl) => `Uppladdningen misslyckades: ${fejl}`,
     uploader: 'Laddar upp…',
     tilfoej: 'Lägg till bild',

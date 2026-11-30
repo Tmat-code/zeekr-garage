@@ -650,6 +650,7 @@ export const en: Ordbog = {
     logIndUpload: 'Log in to upload images.',
     kunBilleder: 'Images only (JPG, PNG, WebP, GIF).',
     forStort: 'The image is too large (max 5 MB).',
+    kunneIkkeBehandle: 'The image could not be read. Try another image.',
     uploadFejlede: (fejl) => `Upload failed: ${fejl}`,
     uploader: 'Uploading…',
     tilfoej: 'Add image',
