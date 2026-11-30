@@ -14,6 +14,8 @@
 #
 # Valgfrit: læg et rigtigt telefonklip på Pixa og giv stien som argument:
 #   sudo bash /tmp/p59.sh /sti/til/klip.mov
+# Kun dit eget klip (springer de kunstige klip over, tager få minutter, sletter klippet bagefter):
+#   sudo P59_KUN_EGET=1 bash /tmp/p59.sh /tmp/eget-klip.mov
 #
 # Varighed: ca. 10-15 minutter. Kopiér blokken "P59 RESULTAT" til sidst og send den til Claude.
 
@@ -26,6 +28,9 @@ SITE=${P59_SITE:-https://zeekr-garage.dk/forum}
 EGET_KLIP=${1:-}
 LOKAL=${P59_LOKAL:-0}          # 1 = brug lokal ffmpeg i stedet for docker (kun til test af scriptet)
 KORT=${P59_KORT:-0}            # 1 = små klip (kun til test af scriptet)
+KUN_EGET=${P59_KUN_EGET:-0}    # 1 = mål kun det rigtige klip (argument 1)
+AMAP='-map 0:a:0?'             # hvilket lydspor der bruges (sættes for eget klip)
+TONEMAP=''                     # HDR -> almindelig video (sættes hvis klippet er HDR)
 IMG_FANDTES=1
 SAMPLER_PID=""
 
@@ -107,8 +112,8 @@ bench() { # <log>
 # Omkodning som i drift: H.264 MP4, længste side højst <max>, højst 30 fps, AAC, uden metadata/GPS
 omkod_args() { # <ind> <ud> <maks-px>
   local mx=$3
-  echo "-hide_banner -y -benchmark -i $1 -map 0:v:0 -map 0:a:0? -map_metadata -1 -map_chapters -1 \
--vf scale=w='if(gte(iw,ih),min($mx,iw),-2)':h='if(gte(iw,ih),-2,min($mx,ih))',fps=30 \
+  echo "-hide_banner -y -benchmark -i $1 -map 0:v:0 $AMAP -map_metadata -1 -map_chapters -1 \
+-vf ${TONEMAP:+$TONEMAP,}scale=w='if(gte(iw,ih),min($mx,iw),-2)':h='if(gte(iw,ih),-2,min($mx,ih))',fps=30 \
 -c:v libx264 -preset veryfast -crf 26 -profile:v high -pix_fmt yuv420p \
 -c:a aac -b:a 128k -ac 2 -movflags +faststart $2"
 }
@@ -176,6 +181,42 @@ if [ "$LOKAL" != 1 ]; then
   note "ffmpeg: $(ff ver 0 -hide_banner -version 2>/dev/null | head -1 | cut -c1-40), image $(docker image inspect -f '{{.Size}}' "$IMG" | awk '{printf "%d MB", $1/1048576}')"
 fi
 
+# ---------- 1b. Kun eget klip ----------
+info() { fp -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height -of compact=p=0:nk=1 "$1" 2>/dev/null | tr '\n' ' '; }
+gps_i() { fp -v error -show_entries format_tags -of default=nw=1 "$1" 2>/dev/null | grep -ci 'location' ; }
+if [ "$KUN_EGET" = 1 ]; then
+  [ -n "$EGET_KLIP" ] && [ -f "$EGET_KLIP" ] || { echo "Klippet findes ikke: '$EGET_KLIP'"; exit 1; }
+  KC="klipC.${EGET_KLIP##*.}"; cp "$EGET_KLIP" "$DIR/$KC"
+  note "Eget klip: $(du -k "$EGET_KLIP" | awk '{printf "%.1f MB", $1/1024}')"
+  while IFS= read -r l; do note "  spor: $l"; done < <(fp -v error -show_entries stream=index,codec_type,codec_name,profile,width,height,pix_fmt,color_transfer,color_primaries,avg_frame_rate,channels -of compact=p=0 "$KC" 2>/dev/null)
+  note "  varighed/bitrate: $(fp -v error -show_entries format=duration,bit_rate -of compact=p=0 "$KC" 2>/dev/null) | GPS-felter: $(gps_i "$KC")"
+  # lyd: første AAC-spor (iPhones rumlige lyd ligger i et andet format)
+  aidx=$(fp -v error -select_streams a -show_entries stream=index,codec_name -of csv=p=0 "$KC" 2>/dev/null | awk -F, '$2=="aac"{print $1; exit}')
+  if [ -n "$aidx" ]; then AMAP="-map 0:$aidx"; else AMAP='-map 0:a:0?'; fi
+  note "  lydspor der bruges: ${aidx:-første (intet AAC fundet)}"
+  trc=$(fp -v error -select_streams v:0 -show_entries stream=color_transfer -of csv=p=0 "$KC" 2>/dev/null)
+  ff e0 0 -hide_banner -y -i "$KC" -map 0:v:0 $AMAP -c copy -map_metadata -1 -map_chapters -1 -movflags +faststart ud-e0.mp4 > "$DIR/log-e0" 2>&1
+  note "E0 kun metadata fjernet | GPS-felter bagefter: $(gps_i ud-e0.mp4)"
+  case "$trc" in
+    arib-std-b67|smpte2084)
+      TM='zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p'
+      note "  HDR fundet ($trc) - måler med og uden omregning af farver"
+      TONEMAP=''; maal_en E2 "eget klip -> 720p UDEN HDR-omregning, loft 2" 2 "$KC" 1280
+      TONEMAP=$TM; maal_en E1 "eget klip -> 720p MED HDR-omregning, loft 2 (drift)" 2 "$KC" 1280
+      ;;
+    *) note "  ikke HDR (${trc:-ukendt})"; maal_en E1 "eget klip -> 720p, loft 2 (drift)" 2 "$KC" 1280 ;;
+  esac
+  note "E1-resultat: $(fp -v error -show_entries stream=codec_name,width,height,pix_fmt,color_transfer:format=duration,size -of compact=p=0:nk=1 ud-E1.mp4 2>/dev/null | tr '\n' ' ')| GPS-felter: $(gps_i ud-E1.mp4)"
+  case "$EGET_KLIP" in /tmp/*) rm -f "$EGET_KLIP" && note "  originalen $EGET_KLIP slettet";; esac
+  log "Rydder op ..."
+  trap - EXIT; ryd_op
+  note "Oprydning: $([ -e "$DIR" ] && echo 'MAPPE FINDES STADIG' || echo '0 filer, mappen væk') | test-containere tilbage: $([ "$LOKAL" = 1 ] && echo 0 || docker ps -aq --filter 'name=p59-' | wc -l) | $([ "$LOKAL" = 1 ] && echo '(lokal test)' || { [ "$IMG_FANDTES" = 0 ] && { docker image inspect "$IMG" >/dev/null 2>&1 && echo 'IMAGE FINDES STADIG' || echo 'image fjernet'; } || echo 'image fandtes i forvejen - urørt'; })"
+  echo; echo "=========== P59 EGET KLIP ($(date '+%d-%m %H:%M')) ==========="
+  for l in "${RES[@]}"; do echo "$l"; done
+  echo "=========== SLUT ==========="
+  exit 0
+fi
+
 # ---------- 2. Test-klip (måles ikke) ----------
 if [ "$KORT" = 1 ]; then A_S=4; B_S=2; B_LOOP=1; B_RES=1280x720; else A_S=30; B_S=10; B_LOOP=5; B_RES=3840x2160; fi
 GPS='+55.6200+011.9200/'
@@ -195,8 +236,6 @@ ff genb 0 -hide_banner -y \
 ff loopb 0 -hide_banner -y -stream_loop "$B_LOOP" -i klipB10.mov -c copy -map_metadata 0 -movflags use_metadata_tags klipB.mov > "$DIR/log-loopb" 2>&1 || { tail -5 "$DIR/log-loopb"; exit 1; }
 rm -f "$DIR/klipB10.mov"
 
-info() { fp -v error -show_entries format=duration,size,bit_rate:stream=codec_name,width,height -of compact=p=0:nk=1 "$1" 2>/dev/null | tr '\n' ' '; }
-gps_i() { fp -v error -show_entries format_tags -of default=nw=1 "$1" 2>/dev/null | grep -ci 'location' ; }
 note "Klip A: $(info klipA.mov)| GPS-felter: $(gps_i klipA.mov)"
 note "Klip B: $(info klipB.mov)| GPS-felter: $(gps_i klipB.mov)"
 if [ -n "$EGET_KLIP" ]; then
