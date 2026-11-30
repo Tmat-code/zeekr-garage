@@ -114,7 +114,7 @@ omkod_args() { # <ind> <ud> <maks-px>
   local mx=$3
   echo "-hide_banner -y -benchmark -i $1 -map 0:v:0 $AMAP -map_metadata -1 -map_chapters -1 \
 -vf ${TONEMAP:+$TONEMAP,}scale=w='if(gte(iw,ih),min($mx,iw),-2)':h='if(gte(iw,ih),-2,min($mx,ih))',fps=30 \
--c:v libx264 -preset veryfast -crf 26 -profile:v high -pix_fmt yuv420p \
+-c:v libx264 -preset veryfast -crf 26 -profile:v high -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
 -c:a aac -b:a 128k -ac 2 -movflags +faststart $2"
 }
 
@@ -194,7 +194,8 @@ if [ "$KUN_EGET" = 1 ]; then
   aidx=$(fp -v error -select_streams a -show_entries stream=index,codec_name -of csv=p=0 "$KC" 2>/dev/null | awk -F, '$2=="aac"{print $1; exit}')
   if [ -n "$aidx" ]; then AMAP="-map 0:$aidx"; else AMAP='-map 0:a:0?'; fi
   note "  lydspor der bruges: ${aidx:-første (intet AAC fundet)}"
-  trc=$(fp -v error -select_streams v:0 -show_entries stream=color_transfer -of csv=p=0 "$KC" 2>/dev/null)
+  trc=$(fp -v error -select_streams v:0 -show_entries stream=color_transfer -of default=nw=1:nk=1 "$KC" 2>/dev/null | head -1 | tr -d ',[:space:]')
+  note "  zscale (til HDR-omregning) findes i ffmpeg: $(ff filt 0 -hide_banner -filters 2>/dev/null | grep -c ' zscale ')"
   ff e0 0 -hide_banner -y -i "$KC" -map 0:v:0 $AMAP -c copy -map_metadata -1 -map_chapters -1 -movflags +faststart ud-e0.mp4 > "$DIR/log-e0" 2>&1
   note "E0 kun metadata fjernet | GPS-felter bagefter: $(gps_i ud-e0.mp4)"
   case "$trc" in
