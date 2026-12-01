@@ -385,6 +385,39 @@ export const da = {
     sammenlagtOriginal: 'den samlede melding',
   },
 
+  // P63: "Stadig der / Rettet for mig" efter en OTA (holdes adskilt fra "mig med")
+  otaSvar: {
+    titel: 'Er fejlen stadig der efter din seneste opdatering?',
+    intro: 'Vælg din version og svar. Det tæller ikke som "mig med".',
+    model: 'Model:',
+    minVersion: 'Min version:',
+    ikkeHer: 'Min version står ikke her',
+    tilListen: 'Vælg fra listen',
+    skrivVersion: 'Skriv din version:',
+    versionPh: 'fx OS 3.0.6',
+    gemmesSom: (v: string) => `Gemmes som: ${v}`,
+    formatHjaelp: 'Skriv versionen som tal med punktum, fx OS 3.0.6 eller OTA 5.',
+    stadig: 'Stadig der',
+    rettet: 'Rettet for mig',
+    ditSvar: (svar: string, v: string) => `Du har svaret "${svar}" for ${v}.`,
+    fjern: 'Fjern mit svar',
+    linje: (v: string, stadig: number, rettet: number) =>
+      `${v}: stadig der hos ${stadig} · rettet hos ${rettet}`,
+    ikkeLagtInd: '(meldt af ejere, ikke lagt ind endnu)',
+    kunEjere: (modeller: string) => `Kun ejere af ${modeller} kan svare.`,
+    logInd: 'Log ind',
+    forAtSvare: ' for at svare, hvis du ejer modellen.',
+    fejl: {
+      logInd: 'Log ind for at svare.',
+      spaerret: 'Din konto kan ikke svare lige nu.',
+      ikkeAktivt: 'Spørgsmålet er lukket for denne melding.',
+      ikkeEjer: 'Kun ejere af modellen kan svare.',
+      ugyldigVersion: 'Skriv versionen som tal med punktum, fx OS 3.0.6 eller OTA 5.',
+      forMange: 'Du har svaret på for mange versioner på denne melding.',
+      ukendt: 'Noget gik galt. Prøv igen.',
+    },
+  },
+
   kommentarer: {
     titel: (n: number) => `💬 Byggemøde (${n})`,
     intro:

@@ -2,6 +2,7 @@ import { getAlleSoftwareUpdates } from '@/lib/ota';
 import { getModels } from '@/lib/queries';
 import { erAdmin } from '@/lib/admin';
 import OtaStyring from '@/components/admin/OtaStyring';
+import { hentOtaSvarLister } from '@/lib/ota-svar';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'OTA-historik - Værkstedet' };
@@ -20,7 +21,11 @@ export default async function AdminOtaSide() {
     );
   }
 
-  const [opdateringer, modeller] = await Promise.all([getAlleSoftwareUpdates(), getModels()]);
+  const [opdateringer, modeller, otaLister] = await Promise.all([
+    getAlleSoftwareUpdates(),
+    getModels(),
+    hentOtaSvarLister(), // P63: versioner ejerne har skrevet
+  ]);
 
   return (
     <div className="space-y-6">
@@ -33,13 +38,16 @@ export default async function AdminOtaSide() {
         </div>
         <p className="mb-4 text-sm text-grafit-500">
           Log en software-/OTA-opdatering: vælg hvilke modeller den gælder, skriv version og dato,
-          og indsæt changeloggen som ren tekst - én linje bliver ét punkt. Samme opdatering kan
+          og indsæt changeloggen som ren tekst - én linje bliver ét punkt. Versionen skrives altid
+          på samme måde (fx OS 3.0.5, OS 2.2a eller OTA 5), og når du lægger en ny version ind,
+          får åbne fejl på modellen spørgsmålet "Stadig der / Rettet for mig". Samme opdatering kan
           dække flere modeller på én gang. {opdateringer.length}{' '}
           {opdateringer.length === 1 ? 'opslag' : 'opslag'} i alt.
         </p>
         <OtaStyring
           opdateringer={opdateringer}
           modeller={modeller.map((m) => ({ id: m.id, slug: m.slug, name: m.name }))}
+          ejerVersioner={otaLister.ikkeLagtInd}
         />
       </section>
     </div>

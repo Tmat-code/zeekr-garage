@@ -209,7 +209,9 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               </Situation>
               <Situation naar="Der er kommet en ny OTA/software-opdatering">
                 OTA-fanen → vælg model(ler), version + dato, og indsæt changeloggen (én linje bliver
-                ét punkt).
+                ét punkt). Versionen skrives fx OS 3.0.5, OS 2.2a eller OTA 5 - formularen viser
+                hvordan den gemmes. Åbne fejl på modellen får så selv spørgsmålet "Stadig der /
+                Rettet for mig", og svarene ses på Feedback-fanen under "Efter OTA".
               </Situation>
               <Situation naar="Et nyt link skal på links-siden">
                 Links-fanen → opret linket i den rigtige gruppe (evt. med model-tag).

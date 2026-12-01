@@ -3,17 +3,20 @@
 import { useState, useTransition } from 'react';
 import type { SoftwareUpdate } from '@/lib/types';
 import { opretOta, retOta, sletOta, type OtaInput } from '@/app/admin/ota-actions';
+import { tolkVersion } from '@/lib/ota-version';
+import type { OtaUkendtVersion } from '@/lib/ota-svar-lister';
 
 type ModelOpt = { id: string; slug: string; name: string };
 
 function useKoer() {
   const [pending, start] = useTransition();
   const [fejl, setFejl] = useState<string | null>(null);
-  const koer = (fn: () => Promise<void>) => {
+  const koer = (fn: () => Promise<void | { fejl: string }>) => {
     setFejl(null);
     start(async () => {
       try {
-        await fn();
+        const r = await fn();
+        if (r && 'fejl' in r) setFejl(r.fejl);
       } catch (e: any) {
         setFejl(e?.message ?? 'Noget gik galt.');
       }
@@ -105,12 +108,15 @@ function OtaForm({
   gemLabel,
   onGem,
   onAnnuller,
+  ejerVersioner = [],
 }: {
   modeller: ModelOpt[];
   start: { version: string; releasedAt: string; changelog: string; note: string; modelIds: string[] };
   gemLabel: string;
-  onGem: (input: OtaInput) => Promise<void>;
+  onGem: (input: OtaInput) => Promise<void | { fejl: string }>;
   onAnnuller?: () => void;
+  // P63: versioner ejerne har skrevet, som ikke er lagt ind endnu
+  ejerVersioner?: OtaUkendtVersion[];
 }) {
   const { pending, fejl, koer } = useKoer();
   const [version, setVersion] = useState(start.version);
@@ -120,7 +126,12 @@ function OtaForm({
   const [valgte, setValgte] = useState<string[]>(start.modelIds);
 
   const punkter = splitPunkter(changelog);
-  const kanGemme = !!version.trim() && punkter.length > 0 && valgte.length > 0 && !!releasedAt;
+  // P63: versionen skal følge den faste regel; vis hvordan den gemmes.
+  const tolket = tolkVersion(version);
+  const kanGemme = !!tolket && punkter.length > 0 && valgte.length > 0 && !!releasedAt;
+  const ejerSvar = tolket
+    ? ejerVersioner.filter((u) => u.noegle === tolket.noegle && valgte.includes(u.modelId))
+    : [];
 
   return (
     <div className={`space-y-3 ${pending ? 'opacity-60' : ''}`}>
@@ -135,8 +146,22 @@ function OtaForm({
             className="input"
             value={version}
             onChange={(e) => setVersion(e.target.value)}
-            placeholder="fx Zeekr OS 3.0.4"
+            placeholder="fx OS 3.0.5"
           />
+          <p className="mt-1 text-xs text-grafit-500">
+            {tolket ? (
+              <>Gemmes som: <span className="font-mono font-semibold text-grafit-800">{tolket.visning}</span></>
+            ) : version.trim() ? (
+              <span className="text-kobber-700">Skriv fx OS 3.0.5, OS 2.2a eller OTA 5 (tal med punktum).</span>
+            ) : (
+              'Fx OS 3.0.5, OS 2.2a eller OTA 5.'
+            )}
+          </p>
+          {ejerSvar.map((u) => (
+            <p key={u.modelId} className="mt-0.5 text-xs text-kobber-700">
+              {kort(u.modelNavn)}: {u.svar} svar fra ejere på {u.visning} kommer med automatisk.
+            </p>
+          ))}
         </div>
         <div>
           <label className="mb-1 block text-xs font-medium text-grafit-500">Dato</label>
@@ -199,7 +224,13 @@ function OtaForm({
   );
 }
 
-function NytOpslag({ modeller }: { modeller: ModelOpt[] }) {
+function NytOpslag({
+  modeller,
+  ejerVersioner,
+}: {
+  modeller: ModelOpt[];
+  ejerVersioner: OtaUkendtVersion[];
+}) {
   const [aaben, setAaben] = useState(false);
   // Remount formularen ved hver aabning, saa felterne (incl. dagens dato) nulstilles.
   const [n, setN] = useState(0);
@@ -218,8 +249,10 @@ function NytOpslag({ modeller }: { modeller: ModelOpt[] }) {
         modeller={modeller}
         start={{ version: '', releasedAt: iDag(), changelog: '', note: '', modelIds: [] }}
         gemLabel="Opret"
+        ejerVersioner={ejerVersioner}
         onGem={async (input) => {
-          await opretOta(input);
+          const r = await opretOta(input);
+          if (r) return r;
           setAaben(false);
         }}
         onAnnuller={() => setAaben(false)}
@@ -228,7 +261,15 @@ function NytOpslag({ modeller }: { modeller: ModelOpt[] }) {
   );
 }
 
-function OtaRaekke({ u, modeller }: { u: SoftwareUpdate; modeller: ModelOpt[] }) {
+function OtaRaekke({
+  u,
+  modeller,
+  ejerVersioner,
+}: {
+  u: SoftwareUpdate;
+  modeller: ModelOpt[];
+  ejerVersioner: OtaUkendtVersion[];
+}) {
   const { pending, fejl, koer } = useKoer();
   const [redigerer, setRedigerer] = useState(false);
   const [bekraeftSlet, setBekraeftSlet] = useState(false);
@@ -246,8 +287,10 @@ function OtaRaekke({ u, modeller }: { u: SoftwareUpdate; modeller: ModelOpt[] })
             modelIds: idFraSlugs(u, modeller),
           }}
           gemLabel="Gem"
+          ejerVersioner={ejerVersioner}
           onGem={async (input) => {
-            await retOta(u.id, input);
+            const r = await retOta(u.id, input);
+            if (r) return r;
             setRedigerer(false);
           }}
           onAnnuller={() => setRedigerer(false)}
@@ -315,13 +358,21 @@ function OtaRaekke({ u, modeller }: { u: SoftwareUpdate; modeller: ModelOpt[] })
 export default function OtaStyring({
   opdateringer,
   modeller,
+  ejerVersioner = [],
 }: {
   opdateringer: SoftwareUpdate[];
   modeller: ModelOpt[];
+  ejerVersioner?: OtaUkendtVersion[];
 }) {
   return (
     <div className="space-y-4">
-      <NytOpslag modeller={modeller} />
+      {ejerVersioner.length > 0 && (
+        <div className="rounded-xl border border-kobber-300 bg-kobber-50 p-3 text-sm text-kobber-900">
+          <span className="font-semibold">Ejere har meldt versioner, der ikke står her endnu:</span>{' '}
+          {ejerVersioner.map((u) => `${kort(u.modelNavn)} ${u.visning} (${u.svar} svar)`).join(', ')}
+        </div>
+      )}
+      <NytOpslag modeller={modeller} ejerVersioner={ejerVersioner} />
       {opdateringer.length === 0 ? (
         <p className="rounded-xl border border-dashed border-grafit-200 bg-grafit-50 p-4 text-sm text-grafit-400">
           Ingen OTA-opslag endnu. Opret det første ovenfor.
@@ -329,7 +380,7 @@ export default function OtaStyring({
       ) : (
         <div className="space-y-2">
           {opdateringer.map((u) => (
-            <OtaRaekke key={u.id} u={u} modeller={modeller} />
+            <OtaRaekke key={u.id} u={u} modeller={modeller} ejerVersioner={ejerVersioner} />
           ))}
         </div>
       )}

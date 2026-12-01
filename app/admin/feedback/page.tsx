@@ -11,6 +11,8 @@ import { hentAutoOprydning } from '@/lib/auto-oprydning';
 import AktivitetFeed from '@/components/admin/AktivitetFeed';
 import { hentSprog } from '@/lib/i18n/server';
 import { vordbog } from '@/lib/i18n/vaerksted';
+import OtaSvarPanel from '@/components/admin/OtaSvarPanel';
+import { hentOtaSvarLister } from '@/lib/ota-svar';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,12 +22,13 @@ export async function generateMetadata() {
 }
 
 export default async function AdminFeedbackSide() {
-  const [raaIssues, aktivitet, kanAdmin, sprog, sammenlagte] = await Promise.all([
+  const [raaIssues, aktivitet, kanAdmin, sprog, sammenlagte, otaLister] = await Promise.all([
     getIssues(),
     getFeedbackAktivitet(12),
     erAdmin(),
     hentSprog(),
     getSammenlaegninger(50),
+    hentOtaSvarLister(),
   ]);
   // P43: titlernes oversættelser med, så "Læg sammen"-søgningen finder en
   // original på tværs af sprog (svensk dublet -> dansk original).
@@ -36,6 +39,13 @@ export default async function AdminFeedbackSide() {
 
   return (
     <div className="space-y-6">
+      {/* P63: ejernes svar efter en OTA */}
+      <section className="rounded-2xl border border-grafit-200 bg-grafit-50 p-5 sm:p-6" id="efter-ota">
+        <h2 className="mb-1 text-lg font-semibold text-grafit-900">🔄 {v.otaSvar.titel}</h2>
+        <p className="mb-4 text-sm text-grafit-500">{v.otaSvar.intro}</p>
+        <OtaSvarPanel lister={otaLister} />
+      </section>
+
       <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5 sm:p-6">
         <div className="mb-4 flex items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold text-grafit-900">{v.feedback.alleMeldinger}</h2>

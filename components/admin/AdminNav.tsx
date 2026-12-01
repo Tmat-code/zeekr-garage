@@ -40,10 +40,12 @@ function erAktiv(pathname: string, href: string): boolean {
 
 export default function AdminNav({
   aabneRapporter = 0,
+  otaSvarAntal = 0,
   erAdmin = false,
   erSuperadmin = false,
 }: {
   aabneRapporter?: number;
+  otaSvarAntal?: number;
   erAdmin?: boolean;
   erSuperadmin?: boolean;
 }) {
@@ -60,7 +62,15 @@ export default function AdminNav({
       {faner.map((f) => {
         const aktiv = erAktiv(pathname, f.href);
         // Åbne forum-rapporter -> kobber-badge på Forum-fanen.
-        const badge = f.href === '/admin/forum' && aabneRapporter > 0 ? aabneRapporter : 0;
+        // P63: fejl/versioner på listerne efter OTA -> badge på Feedback-fanen.
+        const badge =
+          f.href === '/admin/forum' && aabneRapporter > 0
+            ? aabneRapporter
+            : f.href === '/admin/feedback' && otaSvarAntal > 0
+              ? otaSvarAntal
+              : 0;
+        const badgeTitel =
+          f.href === '/admin/feedback' ? v.otaSvar.badge(badge) : v.nav.aabneRapporter(badge);
         return (
           <Link
             key={f.href}
@@ -76,7 +86,7 @@ export default function AdminNav({
             {v.nav[f.label]}
             {badge > 0 && (
               <span
-                title={v.nav.aabneRapporter(badge)}
+                title={badgeTitel}
                 className="ml-0.5 inline-flex min-w-[1.05rem] items-center justify-center rounded-full bg-kobber-600 px-1 text-[10px] font-bold leading-4 text-white">
                 {badge > 9 ? '9+' : badge}
               </span>

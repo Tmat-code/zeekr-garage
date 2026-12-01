@@ -75,6 +75,24 @@ export const ven: VOrdbog = {
     alle: 'All',
   },
 
+  // P63
+  otaSvar: {
+    titel: 'After OTA: what do owners report?',
+    intro: 'Owners\' answers to "Still there / Fixed for me". Does not count as "me too". The newest answered version per report and model is used.',
+    mangeRettet: 'Many report fixed',
+    mangeRettetIntro: 'Candidates for "Fixed in OTA" (at least 3 fixed and more fixed than still there).',
+    stadigDer: 'Still there',
+    stadigDerIntro: 'Candidates for the next Zeekr report (at least 2 still there).',
+    ikkeLagtInd: 'Versions reported by owners',
+    ikkeLagtIndIntro: 'Typed by owners but not on the OTA page yet. Add the version and the answers are included automatically.',
+    ingen: 'None right now.',
+    tal: (stadig: number, rettet: number) => `still there ${stadig} · fixed ${rettet}`,
+    svarPaa: (svar: number, meldinger: number) =>
+      `${svar} ${svar === 1 ? 'answer' : 'answers'} on ${meldinger} ${meldinger === 1 ? 'report' : 'reports'}`,
+    loestIOta: 'Fixed in OTA',
+    markeret: 'Marked as fixed in OTA.',
+    badge: (n: number) => `${n} on the lists after OTA`,
+  },
   feedback: {
     alleMeldinger: 'All issues',
     senesteAktivitet: 'Latest feedback activity',
@@ -515,6 +533,9 @@ export const ven: VOrdbog = {
             ],
           },
           { note: 'The tab also shows "Latest feedback activity" (new issues and confirmations).' },
+          {
+            note: 'At the top: "After OTA" with three lists based on owners\' answers to "Still there / Fixed for me" (the question appears by itself on open bugs when a newer OTA is added for the model). "Many report fixed" has a button for Fixed in OTA. The number on the Feedback tab is the count on the lists. The answers do not count as "me too".',
+          },
         ],
       },
       {

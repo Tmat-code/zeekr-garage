@@ -363,6 +363,39 @@ export const sv: Ordbog = {
     sammenlagtOriginal: 'det samlade ärendet',
   },
 
+  // P63
+  otaSvar: {
+    titel: 'Finns felet kvar efter din senaste uppdatering?',
+    intro: 'Välj din version och svara. Det räknas inte som "jag med".',
+    model: 'Modell:',
+    minVersion: 'Min version:',
+    ikkeHer: 'Min version finns inte här',
+    tilListen: 'Välj från listan',
+    skrivVersion: 'Skriv din version:',
+    versionPh: 't.ex. OS 3.0.6',
+    gemmesSom: (v: string) => `Sparas som: ${v}`,
+    formatHjaelp: 'Skriv versionen som siffror med punkt, t.ex. OS 3.0.6 eller OTA 5.',
+    stadig: 'Finns kvar',
+    rettet: 'Åtgärdat för mig',
+    ditSvar: (svar: string, v: string) => `Du har svarat "${svar}" för ${v}.`,
+    fjern: 'Ta bort mitt svar',
+    linje: (v: string, stadig: number, rettet: number) =>
+      `${v}: finns kvar hos ${stadig} · åtgärdat hos ${rettet}`,
+    ikkeLagtInd: '(rapporterad av ägare, inte inlagd än)',
+    kunEjere: (modeller: string) => `Endast ägare av ${modeller} kan svara.`,
+    logInd: 'Logga in',
+    forAtSvare: ' för att svara, om du äger modellen.',
+    fejl: {
+      logInd: 'Logga in för att svara.',
+      spaerret: 'Ditt konto kan inte svara just nu.',
+      ikkeAktivt: 'Frågan är stängd för det här ärendet.',
+      ikkeEjer: 'Endast ägare av modellen kan svara.',
+      ugyldigVersion: 'Skriv versionen som siffror med punkt, t.ex. OS 3.0.6 eller OTA 5.',
+      forMange: 'Du har svarat på för många versioner i det här ärendet.',
+      ukendt: 'Något gick fel. Försök igen.',
+    },
+  },
+
   kommentarer: {
     titel: (n) => `💬 Byggmöte (${n})`,
     intro:

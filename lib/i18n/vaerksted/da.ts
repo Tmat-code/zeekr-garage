@@ -95,6 +95,24 @@ export const vda = {
     alle: 'Alle',
   },
 
+  // P63: ejernes svar efter en OTA (Feedback-fanen)
+  otaSvar: {
+    titel: 'Efter OTA: hvad melder ejerne?',
+    intro: 'Ejernes svar på "Stadig der / Rettet for mig". Tæller ikke som "mig med". Der ses på den nyeste version, der er svaret på, pr. melding og model.',
+    mangeRettet: 'Mange melder rettet',
+    mangeRettetIntro: 'Kandidater til "Løst i OTA" (mindst 3 rettet og flere rettet end stadig der).',
+    stadigDer: 'Stadig der',
+    stadigDerIntro: 'Kandidater til næste Zeekr-rapport (mindst 2 stadig der).',
+    ikkeLagtInd: 'Versioner ejere har meldt',
+    ikkeLagtIndIntro: 'Skrevet af ejere, men står ikke på OTA-siden endnu. Lægger du versionen ind, kommer svarene med af sig selv.',
+    ingen: 'Ingen lige nu.',
+    tal: (stadig: number, rettet: number) => `stadig der ${stadig} · rettet ${rettet}`,
+    svarPaa: (svar: number, meldinger: number) =>
+      `${svar} ${svar === 1 ? 'svar' : 'svar'} på ${meldinger} ${meldinger === 1 ? 'melding' : 'meldinger'}`,
+    loestIOta: 'Løst i OTA',
+    markeret: 'Markeret som løst i OTA.',
+    badge: (n: number) => `${n} på listerne efter OTA`,
+  },
   feedback: {
     alleMeldinger: 'Alle meldinger',
     senesteAktivitet: 'Seneste feedback-aktivitet',
@@ -537,6 +555,9 @@ export const vda = {
             ],
           },
           { note: 'Fanen viser også "Seneste feedback-aktivitet" (nye meldinger og bekræftelser).' },
+          {
+            note: 'Øverst: "Efter OTA" med tre lister ud fra ejernes svar på "Stadig der / Rettet for mig" (spørgsmålet kommer af sig selv på åbne fejl, når der lægges en nyere OTA ind for modellen). "Mange melder rettet" har en knap til Løst i OTA. Tallet på Feedback-fanen er antallet på listerne. Svarene tæller ikke som "mig med".',
+          },
         ],
       },
       {

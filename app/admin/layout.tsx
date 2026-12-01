@@ -2,6 +2,8 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { adminKontekst, rolleErAdmin, rolleErModerator, rolleErSuperadmin } from '@/lib/admin';
 import { getAabneRapporterAntal } from '@/lib/queries-admin';
+import { hentOtaSvarLister } from '@/lib/ota-svar';
+import { antalIOtaLister } from '@/lib/ota-svar-lister';
 import AdminNav from '@/components/admin/AdminNav';
 import { hentVOrdbog } from '@/lib/i18n/vaerksted/server';
 
@@ -15,7 +17,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     redirect('/');
   }
 
-  const [aabneRapporter, v] = await Promise.all([getAabneRapporterAntal(), hentVOrdbog()]);
+  const [aabneRapporter, v, otaLister] = await Promise.all([
+    getAabneRapporterAntal(),
+    hentVOrdbog(),
+    hentOtaSvarLister(), // P63: tal på Feedback-fanen
+  ]);
   const rolleLabel = (v.roller as Record<string, string>)[rolle ?? ''] ?? rolle;
 
   return (
@@ -55,6 +61,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="mb-6 border-b border-grafit-200 pb-4">
         <AdminNav
           aabneRapporter={aabneRapporter}
+          otaSvarAntal={antalIOtaLister(otaLister)}
           erAdmin={rolleErAdmin(rolle)}
           erSuperadmin={rolleErSuperadmin(rolle)}
         />

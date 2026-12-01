@@ -13,6 +13,8 @@ import { StatusTag, SeverityTag, PlatformSignal } from '@/components/Tags';
 import ConfirmButton from '@/components/ConfirmButton';
 import Kommentarer from '@/components/Kommentarer';
 import MedieMosaik from '@/components/MedieMosaik';
+import OtaSvarBoks from '@/components/OtaSvarBoks';
+import { hentOtaSvarKontekst } from '@/lib/ota-svar';
 import type { Metadata } from 'next';
 import { metaBeskrivelse, sideMeta } from '@/lib/seo';
 
@@ -100,6 +102,8 @@ export default async function MeldingSide({ params }: { params: { id: string } }
   const erModerator = rolleErModerator(ctx.rolle);
   const isLoggedIn = !!ctx.user;
   const naeste = `/melding/${issue.id}`;
+  // P63: "Stadig der / Rettet for mig" - hentes live, ikke fra cachen.
+  const otaSvar = await hentOtaSvarKontekst(issue, userCars, isLoggedIn);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
@@ -189,6 +193,10 @@ export default async function MeldingSide({ params }: { params: { id: string } }
             </span>
           ))}
         </div>
+      )}
+
+      {otaSvar && (
+        <OtaSvarBoks issueId={issue.id} kontekst={otaSvar} isLoggedIn={isLoggedIn} naeste={naeste} />
       )}
 
       {/* Byggemøde */}

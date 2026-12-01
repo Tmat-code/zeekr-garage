@@ -362,6 +362,39 @@ export const en: Ordbog = {
     sammenlagtOriginal: 'the combined report',
   },
 
+  // P63
+  otaSvar: {
+    titel: 'Is the bug still there after your latest update?',
+    intro: 'Pick your version and answer. This does not count as "me too".',
+    model: 'Model:',
+    minVersion: 'My version:',
+    ikkeHer: 'My version is not listed',
+    tilListen: 'Pick from the list',
+    skrivVersion: 'Type your version:',
+    versionPh: 'e.g. OS 3.0.6',
+    gemmesSom: (v: string) => `Saved as: ${v}`,
+    formatHjaelp: 'Type the version as numbers with dots, e.g. OS 3.0.6 or OTA 5.',
+    stadig: 'Still there',
+    rettet: 'Fixed for me',
+    ditSvar: (svar: string, v: string) => `You answered "${svar}" for ${v}.`,
+    fjern: 'Remove my answer',
+    linje: (v: string, stadig: number, rettet: number) =>
+      `${v}: still there for ${stadig} · fixed for ${rettet}`,
+    ikkeLagtInd: '(reported by owners, not added yet)',
+    kunEjere: (modeller: string) => `Only owners of ${modeller} can answer.`,
+    logInd: 'Log in',
+    forAtSvare: ' to answer if you own the model.',
+    fejl: {
+      logInd: 'Log in to answer.',
+      spaerret: 'Your account cannot answer right now.',
+      ikkeAktivt: 'The question is closed for this report.',
+      ikkeEjer: 'Only owners of the model can answer.',
+      ugyldigVersion: 'Type the version as numbers with dots, e.g. OS 3.0.6 or OTA 5.',
+      forMange: 'You have answered for too many versions on this report.',
+      ukendt: 'Something went wrong. Please try again.',
+    },
+  },
+
   kommentarer: {
     titel: (n) => `💬 Site meeting (${n})`,
     intro:

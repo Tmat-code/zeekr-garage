@@ -5,6 +5,7 @@ import { revaliderForumCache } from '@/lib/forum-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
 import { erAdmin } from '@/lib/admin';
 import { planlaegOtaOversaettelse } from '@/lib/ota-oversaet';
+import { tolkVersion } from '@/lib/ota-version';
 
 // OTA-opslag er admin-only (som P17/P18/P19). RPC'erne er selv er_admin()-gatede;
 // vi dobbelt-gater her, saa en ikke-admin faar en ren fejl uden et RPC-kald.
@@ -16,6 +17,7 @@ function revalider() {
   revaliderForumCache(); // P49: modelforummets "Nyeste OS"-note er cachet
   revalidatePath('/software');
   revalidatePath('/admin/ota');
+  revalidatePath('/admin/feedback'); // P63: listerne efter OTA
 }
 
 // U1b: læg sv/en-oversættelserne af OTA-noterne i baggrunds-køen efter et gem,
@@ -43,44 +45,62 @@ export type OtaInput = {
   modelIds: string[];
 };
 
-function valider(input: OtaInput): string {
-  if (!input.version.trim()) throw new Error('Giv opslaget en version.');
+// P63: fejl RETURNERES som tekst (dansk, OTA-fanen er dansk efter U6), så de
+// også vises i produktion, hvor Next skjuler teksten i en kastet fejl.
+export type OtaSvar = { fejl: string } | void;
+
+const VERSION_FEJL = 'Skriv versionen som fx OS 3.0.5, OS 2.2a eller OTA 5 (tal med punktum).';
+
+function valider(input: OtaInput): { cl: string; version: string } | { fejl: string } {
+  const v = tolkVersion(input.version);
+  if (!v) return { fejl: VERSION_FEJL };
   const cl = normChangelog(input.changelog);
-  if (!cl) throw new Error('Changeloggen må ikke være tom.');
-  if (!input.modelIds || input.modelIds.length === 0) throw new Error('Vælg mindst én model.');
-  if (!input.releasedAt) throw new Error('Vælg en dato.');
-  return cl;
+  if (!cl) return { fejl: 'Changeloggen må ikke være tom.' };
+  if (!input.modelIds || input.modelIds.length === 0) return { fejl: 'Vælg mindst én model.' };
+  if (!input.releasedAt) return { fejl: 'Vælg en dato.' };
+  return { cl, version: v.visning };
 }
 
-export async function opretOta(input: OtaInput): Promise<void> {
+function dbFejl(besked: string): { fejl: string } {
+  if (besked.includes('findes allerede')) return { fejl: 'Versionen findes allerede for en af de valgte modeller.' };
+  if (besked.includes('software_updates_version_regel')) return { fejl: VERSION_FEJL };
+  console.error('[ota] DB-fejl:', besked);
+  return { fejl: 'Noget gik galt. Prøv igen.' };
+}
+
+export async function opretOta(input: OtaInput): Promise<OtaSvar> {
   await kraevAdmin();
-  const cl = valider(input);
+  const val = valider(input);
+  if ('fejl' in val) return val;
+  const { cl, version } = val;
   const sb = supabaseServer();
   const { error } = await sb.rpc('admin_opret_ota', {
-    p_version: input.version.trim(),
+    p_version: version,
     p_released_at: input.releasedAt,
     p_changelog: cl,
     p_note: input.note.trim(),
     p_model_ids: input.modelIds,
   });
-  if (error) throw new Error(error.message);
+  if (error) return dbFejl(error.message);
   revalider();
   forvarm();
 }
 
-export async function retOta(id: string, input: OtaInput): Promise<void> {
+export async function retOta(id: string, input: OtaInput): Promise<OtaSvar> {
   await kraevAdmin();
-  const cl = valider(input);
+  const val = valider(input);
+  if ('fejl' in val) return val;
+  const { cl, version } = val;
   const sb = supabaseServer();
   const { error } = await sb.rpc('admin_ret_ota', {
     p_id: id,
-    p_version: input.version.trim(),
+    p_version: version,
     p_released_at: input.releasedAt,
     p_changelog: cl,
     p_note: input.note.trim(),
     p_model_ids: input.modelIds,
   });
-  if (error) throw new Error(error.message);
+  if (error) return dbFejl(error.message);
   revalider();
   forvarm();
 }

@@ -75,6 +75,24 @@ export const vsv: VOrdbog = {
     alle: 'Alla',
   },
 
+  // P63
+  otaSvar: {
+    titel: 'Efter OTA: vad rapporterar ägarna?',
+    intro: 'Ägarnas svar på "Finns kvar / Åtgärdat för mig". Räknas inte som "jag med". Den senaste versionen som besvarats per ärende och modell används.',
+    mangeRettet: 'Många rapporterar åtgärdat',
+    mangeRettetIntro: 'Kandidater till "Löst i OTA" (minst 3 åtgärdat och fler åtgärdat än finns kvar).',
+    stadigDer: 'Finns kvar',
+    stadigDerIntro: 'Kandidater till nästa Zeekr-rapport (minst 2 finns kvar).',
+    ikkeLagtInd: 'Versioner ägare har rapporterat',
+    ikkeLagtIndIntro: 'Skrivna av ägare men finns inte på OTA-sidan än. Lägger du in versionen följer svaren med automatiskt.',
+    ingen: 'Inga just nu.',
+    tal: (stadig: number, rettet: number) => `finns kvar ${stadig} · åtgärdat ${rettet}`,
+    svarPaa: (svar: number, meldinger: number) =>
+      `${svar} ${svar === 1 ? 'svar' : 'svar'} i ${meldinger} ${meldinger === 1 ? 'ärende' : 'ärenden'}`,
+    loestIOta: 'Löst i OTA',
+    markeret: 'Markerat som löst i OTA.',
+    badge: (n: number) => `${n} på listorna efter OTA`,
+  },
   feedback: {
     alleMeldinger: 'Alla ärenden',
     senesteAktivitet: 'Senaste feedback-aktivitet',
@@ -514,6 +532,9 @@ export const vsv: VOrdbog = {
             ],
           },
           { note: 'Fliken visar också "Senaste feedback-aktivitet" (nya ärenden och bekräftelser).' },
+          {
+            note: 'Överst: "Efter OTA" med tre listor utifrån ägarnas svar på "Finns kvar / Åtgärdat för mig" (frågan dyker upp av sig själv på öppna fel när en nyare OTA läggs in för modellen). "Många rapporterar åtgärdat" har en knapp till Löst i OTA. Siffran på Feedback-fliken är antalet på listorna. Svaren räknas inte som "jag med".',
+          },
         ],
       },
       {
