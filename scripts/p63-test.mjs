@@ -69,18 +69,21 @@ const l = bygOtaSvarLister([
   r('c', 'm1', '3.0.5', 1, 0),        // ... nyeste tæller: 1 stadig -> ingen liste
   r('d', 'm1', '3.0.5', 2, 0),        // stadig der
   r('e', 'm1', '3.0.5', 1, 2),        // under begge tærskler
-  r('f', 'm1', '3.0.6', 0, 4, false), // skrevet version, ikke lagt ind -> mange rettet + ikke lagt ind
+  r('f', 'm1', '3.0.6', 0, 4, false), // skrevet version, ikke lagt ind -> KUN ikke lagt ind
   r('g', 'm1', '3.0.6', 1, 0, false), // samme ukendte version på en anden melding
   r('a', 'm2', '1.5', 5, 0),          // samme melding, anden model -> stadig der
   r('h', 'm1', '3.0.10', 2, 0),       // 3.0.10 er nyere end 3.0.9
   r('h', 'm1', '3.0.9', 0, 5),
+  r('i', 'm1', '3.0.5', 2, 0),        // live-fund 1-12: rigtig OTA med 2 stadig ...
+  r('i', 'm1', '3.0.7', 1, 0, false), // ... må ikke skubbes ud af en nyere selvskrevet
 ]);
-t('mange rettet', l.mangeRettet.map((p) => p.issueId + p.visning), ['fOS 3.0.6', 'aOS 3.0.5']);
-t('stadig der', l.stadigDer.map((p) => p.issueId + p.modelNavn), ['aZeekr 001', 'bZeekr 7GT', 'dZeekr 7GT', 'hZeekr 7GT']);
+t('mange rettet', l.mangeRettet.map((p) => p.issueId + p.visning), ['aOS 3.0.5']);
+t('stadig der', l.stadigDer.map((p) => p.issueId + p.modelNavn), ['aZeekr 001', 'bZeekr 7GT', 'dZeekr 7GT', 'hZeekr 7GT', 'iZeekr 7GT']);
 t('ikke lagt ind', l.ikkeLagtInd.map((u) => [u.modelNavn, u.visning, u.svar, u.meldinger, u.modelId, u.noegle]), [
+  ['Zeekr 7GT', 'OS 3.0.7', 1, 1, 'm1', '3.0.7'],
   ['Zeekr 7GT', 'OS 3.0.6', 5, 2, 'm1', '3.0.6'],
 ]);
-t('antal', antalIOtaLister(l), 7);
+t('antal', antalIOtaLister(l), 8);
 t('tom', bygOtaSvarLister([]), { mangeRettet: [], stadigDer: [], ikkeLagtInd: [] });
 
 // 4) SQL-paritet: samme cases gennem public.ota_version_noegle/visning

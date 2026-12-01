@@ -78,7 +78,7 @@ export const vsv: VOrdbog = {
   // P63
   otaSvar: {
     titel: 'Efter OTA: vad rapporterar ägarna?',
-    intro: 'Ägarnas svar på "Finns kvar / Åtgärdat för mig". Räknas inte som "jag med". Den senaste versionen som besvarats per ärende och modell används.',
+    intro: 'Ägarnas svar på "Finns kvar / Åtgärdat för mig". Räknas inte som "jag med". Listorna använder den senaste versionen från OTA-sidan som besvarats, per ärende och modell.',
     mangeRettet: 'Många rapporterar åtgärdat',
     mangeRettetIntro: 'Kandidater till "Löst i OTA" (minst 3 åtgärdat och fler åtgärdat än finns kvar).',
     stadigDer: 'Finns kvar',

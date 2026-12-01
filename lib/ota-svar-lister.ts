@@ -1,7 +1,10 @@
 // P63: Værkstedets tre lister ud fra ota_svar_oversigt(). Ren funktion (testes
 // i scripts/p63-test.mjs).
 //
-// For hver (melding, model) ses KUN på den nyeste version, ejerne har svaret på:
+// For hver (melding, model) ses KUN på den nyeste version, der står på OTA-siden
+// og er svaret på (live-fund 1-12: en selvskrevet version med få svar må ikke
+// skubbe en rigtig OTA med flere svar ud af listerne). Selvskrevne versioner
+// tæller først med, når Torben lægger dem ind:
 //  - "Mange melder rettet": mindst 3 rettet OG flere rettet end stadig der
 //  - "Stadig der": ellers, mindst 2 stadig der
 //  - "Versioner ejere har meldt": versioner ejerne har skrevet, som ikke står
@@ -52,6 +55,7 @@ export type OtaSvarLister = {
 export function bygOtaSvarLister(raekker: OtaSvarRaekke[]): OtaSvarLister {
   const nyeste = new Map<string, OtaSvarRaekke>();
   for (const r of raekker) {
+    if (!r.lagtInd) continue;
     const k = `${r.issueId}|${r.modelId}`;
     const f = nyeste.get(k);
     if (!f || sammenlignNoegle(r.noegle, f.noegle) < 0) nyeste.set(k, r);

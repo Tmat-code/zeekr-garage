@@ -98,7 +98,7 @@ export const vda = {
   // P63: ejernes svar efter en OTA (Feedback-fanen)
   otaSvar: {
     titel: 'Efter OTA: hvad melder ejerne?',
-    intro: 'Ejernes svar på "Stadig der / Rettet for mig". Tæller ikke som "mig med". Der ses på den nyeste version, der er svaret på, pr. melding og model.',
+    intro: 'Ejernes svar på "Stadig der / Rettet for mig". Tæller ikke som "mig med". Listerne ser på den nyeste version fra OTA-siden, der er svaret på, pr. melding og model.',
     mangeRettet: 'Mange melder rettet',
     mangeRettetIntro: 'Kandidater til "Løst i OTA" (mindst 3 rettet og flere rettet end stadig der).',
     stadigDer: 'Stadig der',

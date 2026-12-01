@@ -78,7 +78,7 @@ export const ven: VOrdbog = {
   // P63
   otaSvar: {
     titel: 'After OTA: what do owners report?',
-    intro: 'Owners\' answers to "Still there / Fixed for me". Does not count as "me too". The newest answered version per report and model is used.',
+    intro: 'Owners\' answers to "Still there / Fixed for me". Does not count as "me too". The lists use the newest answered version from the OTA page, per report and model.',
     mangeRettet: 'Many report fixed',
     mangeRettetIntro: 'Candidates for "Fixed in OTA" (at least 3 fixed and more fixed than still there).',
     stadigDer: 'Still there',
