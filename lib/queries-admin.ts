@@ -843,12 +843,38 @@ export type Sammenlaegning = {
   antal_droppede: number;
   antal_kommentarer: number;
   antal_billeder: number;
+  // P63c: OTA-svar flyttet med (P63b gemmer dem i `flyttet`); 0 for ældre rækker.
+  antal_ota_svar: number;
+  antal_droppede_ota_svar: number;
 };
 
 // RPC'en gater selv på er_moderator(). Fejl (fx migrationen ikke kørt) -> tom liste.
+// P63c: OTA-antallet læses fra tabellen (moderatorer må læse den - P43-policy),
+// så RPC'en ikke skal ændres. Fejler opslaget, vises 0.
 export async function getSammenlaegninger(graense = 50): Promise<Sammenlaegning[]> {
   const sb = supabaseServer();
   const { data, error } = await sb.rpc('feedback_sammenlaegninger', { p_limit: graense });
   if (error || !data) return [];
-  return data as Sammenlaegning[];
+  const rows = data as Omit<Sammenlaegning, 'antal_ota_svar' | 'antal_droppede_ota_svar'>[];
+  const ota = new Map<number, { o: number; od: number }>();
+  if (rows.length > 0) {
+    const { data: fl } = await sb
+      .from('issue_sammenlaegninger')
+      .select('id, ota:flyttet->ota_svar, droppede:flyttet->droppede_ota_svar')
+      .in(
+        'id',
+        rows.map((r) => r.id),
+      );
+    for (const r of (fl ?? []) as { id: number; ota: unknown; droppede: unknown }[]) {
+      ota.set(Number(r.id), {
+        o: Array.isArray(r.ota) ? r.ota.length : 0,
+        od: Array.isArray(r.droppede) ? r.droppede.length : 0,
+      });
+    }
+  }
+  return rows.map((r) => ({
+    ...r,
+    antal_ota_svar: ota.get(Number(r.id))?.o ?? 0,
+    antal_droppede_ota_svar: ota.get(Number(r.id))?.od ?? 0,
+  }));
 }

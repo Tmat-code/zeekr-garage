@@ -156,14 +156,16 @@ export const vda = {
     stemmer: (n: number) => `${n} ${n === 1 ? 'stemme' : 'stemmer'}`,
     sammenlagtTitel: 'Sammenlagte dubletter',
     sammenlagtIntro:
-      'Dubletter der er lagt ind under en original. De er skjult overalt (board, søgning, rapport). Fortryd flytter stemmer, kommentarer og billeder tilbage.',
+      'Dubletter der er lagt ind under en original. De er skjult overalt (board, søgning, rapport). Fortryd flytter stemmer, kommentarer, billeder og OTA-svar tilbage.',
     ingenSammenlagte: 'Ingen sammenlagte dubletter.',
     dublet: 'Dublet',
     original: 'Original',
-    flyttet: (s: number, d: number, k: number, b: number) =>
+    flyttet: (s: number, d: number, k: number, b: number, o: number, od: number) =>
       `${s} ${s === 1 ? 'stemme' : 'stemmer'} flyttet` +
       (d > 0 ? ` (${d} fra samme bil fjernet)` : '') +
-      ` · ${k} ${k === 1 ? 'kommentar' : 'kommentarer'} · ${b} ${b === 1 ? 'billede' : 'billeder'}`,
+      ` · ${k} ${k === 1 ? 'kommentar' : 'kommentarer'} · ${b} ${b === 1 ? 'billede' : 'billeder'}` +
+      ` · ${o} OTA-svar` +
+      (od > 0 ? ` (${od} fra samme ejer fjernet)` : ''),
     af: (navn: string | null, dato: string) => `${navn ?? 'Ukendt'} · ${dato}`,
     fortrydKnap: '↩ Fortryd',
     fortrydSpoerg: 'Fortryd sammenlægningen?',

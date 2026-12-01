@@ -136,14 +136,16 @@ export const vsv: VOrdbog = {
     stemmer: (n) => `${n} ${n === 1 ? 'röst' : 'röster'}`,
     sammenlagtTitel: 'Ihopslagna dubbletter',
     sammenlagtIntro:
-      'Dubbletter som har lagts under ett original. De är dolda överallt (tavlan, sökningen, rapporten). Ångra flyttar tillbaka röster, kommentarer och bilder.',
+      'Dubbletter som har lagts under ett original. De är dolda överallt (tavlan, sökningen, rapporten). Ångra flyttar tillbaka röster, kommentarer, bilder och OTA-svar.',
     ingenSammenlagte: 'Inga ihopslagna dubbletter.',
     dublet: 'Dubblett',
     original: 'Original',
-    flyttet: (s, d, k, b) =>
+    flyttet: (s, d, k, b, o, od) =>
       `${s} ${s === 1 ? 'röst flyttad' : 'röster flyttade'}` +
       (d > 0 ? ` (${d} från samma bil ${d === 1 ? 'borttagen' : 'borttagna'})` : '') +
-      ` · ${k} ${k === 1 ? 'kommentar' : 'kommentarer'} · ${b} ${b === 1 ? 'bild' : 'bilder'}`,
+      ` · ${k} ${k === 1 ? 'kommentar' : 'kommentarer'} · ${b} ${b === 1 ? 'bild' : 'bilder'}` +
+      ` · ${o} OTA-svar` +
+      (od > 0 ? ` (${od} från samma ägare ${od === 1 ? 'borttaget' : 'borttagna'})` : ''),
     af: (navn, dato) => `${navn ?? 'Okänd'} · ${dato}`,
     fortrydKnap: '↩ Ångra',
     fortrydSpoerg: 'Ångra sammanslagningen?',

@@ -136,14 +136,16 @@ export const ven: VOrdbog = {
     stemmer: (n) => `${n} ${n === 1 ? 'vote' : 'votes'}`,
     sammenlagtTitel: 'Merged duplicates',
     sammenlagtIntro:
-      'Duplicates merged into an original. They are hidden everywhere (board, search, report). Undo moves the votes, comments and images back.',
+      'Duplicates merged into an original. They are hidden everywhere (board, search, report). Undo moves the votes, comments, images and OTA answers back.',
     ingenSammenlagte: 'No merged duplicates.',
     dublet: 'Duplicate',
     original: 'Original',
-    flyttet: (s, d, k, b) =>
+    flyttet: (s, d, k, b, o, od) =>
       `${s} ${s === 1 ? 'vote' : 'votes'} moved` +
       (d > 0 ? ` (${d} from the same car removed)` : '') +
-      ` · ${k} ${k === 1 ? 'comment' : 'comments'} · ${b} ${b === 1 ? 'image' : 'images'}`,
+      ` · ${k} ${k === 1 ? 'comment' : 'comments'} · ${b} ${b === 1 ? 'image' : 'images'}` +
+      ` · ${o} ${o === 1 ? 'OTA answer' : 'OTA answers'}` +
+      (od > 0 ? ` (${od} from the same owner removed)` : ''),
     af: (navn, dato) => `${navn ?? 'Unknown'} · ${dato}`,
     fortrydKnap: '↩ Undo',
     fortrydSpoerg: 'Undo the merge?',

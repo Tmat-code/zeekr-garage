@@ -24,7 +24,8 @@ export const runtime = 'nodejs'; // pdfkit kræver Node + filsystem til font-dat
 const GRAFIT = '#17191d';
 const KOBBER = '#c2683f';
 const GRAA = '#656e7a';
-const GROEN = '#4f6f4a';
+// P63c: mørk kobber (som ">> siden sidste rapport") - ingen grøn i rapporten.
+const KOBBER_MOERK = '#8a4028';
 
 // Foto-bevis (P37): billed-mål i PDF'en.
 const BILLED_HOEJDE = 90; // fast højde pr. thumbnail (px)
@@ -144,18 +145,21 @@ export async function GET(req: Request) {
 
       const delta = deltaTekst(f, sprog);
       if (delta) {
-        doc.fontSize(9).font(PDF_FONT_FED).fillColor('#8a4028').text(`>> ${delta}`, 58, doc.y + 2, { width: sideBredde });
+        doc.fontSize(9).font(PDF_FONT_FED).fillColor(KOBBER_MOERK).text(`>> ${delta}`, 58, doc.y + 2, { width: sideBredde });
         doc.moveDown(0.2);
       }
 
       const bilBekr = f.variant_fordeling.reduce((s, r) => s + r.n, 0);
       if (bilBekr > 0) {
         const br = f.variant_fordeling.map((r) => `${r.n}× ${r.variant}`).join(', ');
+        // P63c: label i mørk kobber, tal + varianter i grafit.
         doc
           .fontSize(10)
           .font(PDF_FONT_FED)
-          .fillColor(GROEN)
-          .text(`${t.metaLabels.bilBekraeftet}: ${bilBekr}  -  ${br}`, 58, doc.y + 2, { width: sideBredde });
+          .fillColor(KOBBER_MOERK)
+          .text(`${t.metaLabels.bilBekraeftet}: `, 58, doc.y + 2, { width: sideBredde, continued: true })
+          .fillColor(GRAFIT)
+          .text(`${bilBekr}  -  ${br}`);
         doc.moveDown(0.2);
       }
 

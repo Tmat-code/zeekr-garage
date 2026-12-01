@@ -49,7 +49,14 @@ function Kort({ s }: { s: Sammenlaegning }) {
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-grafit-100 pt-3">
         <span className="flex-1 text-xs text-grafit-500">
-          {f.flyttet(s.antal_stemmer, s.antal_droppede, s.antal_kommentarer, s.antal_billeder)}
+          {f.flyttet(
+            s.antal_stemmer,
+            s.antal_droppede,
+            s.antal_kommentarer,
+            s.antal_billeder,
+            s.antal_ota_svar,
+            s.antal_droppede_ota_svar,
+          )}
           <span className="text-grafit-400"> · {f.af(s.aktoer_navn, dato)}</span>
         </span>
         {spoerg ? (
