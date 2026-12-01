@@ -397,7 +397,7 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
         </p>
         <Afsnit titel="Tråde" />
         <Liste>
-          <Punkt navn="📌 Fastgør / Fjern fastgør.">
+          <Punkt navn="📌 Fastgør / Fjern fastgør">
             Sætter tråden øverst i sin kategori. 📌 ved titlen = allerede fastgjort.
           </Punkt>
           <Punkt navn="🔒 Lås / Lås op">

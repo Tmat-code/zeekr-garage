@@ -608,7 +608,7 @@ export const vda = {
           {
             liste: [
               {
-                navn: '📌 Fastgør / Fjern fastgør.',
+                navn: '📌 Fastgør / Fjern fastgør',
                 tekst: 'Sætter tråden øverst i sin kategori. 📌 ved titlen = allerede fastgjort.',
               },
               { navn: '🔒 Lås / Lås op', tekst: 'Låser for nye svar. 🔒 ved titlen = allerede låst.' },
