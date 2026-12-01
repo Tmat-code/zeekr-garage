@@ -120,7 +120,8 @@ export default function LinksVisning({
         </div>
       )}
 
-      <div className="mt-6 flex flex-col gap-2.5">
+      {/* P64: mindste-hoejde, saa footeren ligger under skaermkanten og ikke hopper op og ned, naar grupperne foldes. */}
+      <div className="mt-6 flex min-h-[75vh] flex-col gap-2.5">
         {samlet.map(({ gruppe, raekker }) => {
           const synlige = raekker.map(filtrer).filter((r): r is Raekke => r !== null);
           if (synlige.length === 0) return null;
