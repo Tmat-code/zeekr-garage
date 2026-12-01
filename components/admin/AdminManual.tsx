@@ -140,7 +140,7 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               suspensioner.{' '}
               <span className="font-medium text-grafit-900">Admin</span> kan alt det samme
               plus strukturen bagved: links, OTA, modeller, den officielle Zeekr-rapport,
-              oprydning og forside-beskeden - derfor ser du alt herunder. Hvem der er moderator
+              oprydning, videoerne og forside-beskeden - derfor ser du alt herunder. Hvem der er moderator
               eller admin styres af superadmin.
             </p>
         {superadmin && (
@@ -157,7 +157,8 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
             {superadmin
               ? 'Overblik, Feedback, Rapport, Forum, Links, OTA, Anmeldelser, Kontakt, Aktivitet, Adgange, Audit, Manual'
               : 'Overblik, Feedback, Rapport, Forum, Links, OTA, Anmeldelser, Kontakt, Aktivitet, Adgange, Manual'}
-            . Forum-fanen får et lille kobber-tal, når der er åbne rapporter.
+            . Forum-fanen får et lille kobber-tal, når der er åbne rapporter, og Feedback-fanen,
+            når ejerne har svaret efter en OTA.
           </Punkt>
           <Punkt navn="Grundregel">
             Hver handling, der rammer en bruger - fjern med grund, advarsel, suspension - sender
@@ -167,6 +168,13 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
           <Punkt navn="Grunde">
             De faste grunde er Dublet, Tone / personangreb, Off-topic, Spam og Andet. Du kan altid
             uddybe i fritekst-feltet.
+          </Punkt>
+          <Punkt navn="Sprog">
+            Admin-manualen og editorerne (kategorier, regler, links, OTA, forside-besked, rapport) er
+            på dansk. Kategorier, regler, links og forside-beskeden har felter til svensk og engelsk
+            - står de tomme, vises den danske tekst, og &quot;🌐 mangler sv/en&quot; viser hvor.
+            OTA-noterne maskinoversættes. Resten af Værkstedet og moderator-manualen følger
+            brugerens sprog.
           </Punkt>
         </Liste>
       </Kort>
@@ -195,11 +203,23 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
             reglerne.
           </Situation>
           <Situation naar="En melding er klassificeret forkert eller skal strammes op">
-            Feedback-fanen → ret Status/Alvor/Kategori på rækken, eller ✏️ Redigér titel og
+            Feedback-fanen → ret Status/Alvor/Kategori/Sprog på rækken, eller ✏️ Redigér titel og
             beskrivelse under ⋯-menuen.
           </Situation>
           <Situation naar="Zeekr har rettet en fejl i en opdatering">
-            Feedback-fanen → find meldingen → ✓ Markér løst → Løst i OTA.
+            Feedback-fanen → find meldingen → ✓ Markér løst → Løst i OTA. Melder mange ejere
+            &quot;Rettet for mig&quot;, står meldingen også under &quot;Efter OTA&quot; øverst med
+            en knap til det.
+          </Situation>
+          <Situation naar="Samme fejl er meldt to gange (fx på dansk og svensk)">
+            Feedback-fanen → ⋯ på den nyeste/mindste → 🔗 Læg sammen med... → vælg originalen. Så
+            samles stemmerne på én melding over for Zeekr.
+          </Situation>
+          <Situation naar="En ejer har skrevet til staben via Kontakt">
+            Kontakt-fanen → læs henvendelsen, svar evt. via mail-linket → ✓ Markér behandlet.
+          </Situation>
+          <Situation naar="En tråd i et modelforum ligger i det forkerte emne">
+            Åbn tråden → 🔧 Moderering → vælg det rigtige emne → Flyt.
           </Situation>
           {admin && (
             <>
@@ -220,8 +240,10 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
                 Forum-fanen → Tilføj model - den får automatisk sit eget forum under Modellerne.
               </Situation>
               <Situation naar="En bruger skal fjernes helt">
-                Adgange → 👤 Anonymisér (rydder persondata, men beholder biler og bekræftelser - det
-                er QA-signalet). Der er bevidst ingen hard-delete.
+                Brugeren kan selv slette sin konto under Min garage (Forlad garagen). Skal du gøre
+                det for dem: Adgange → 👤 Anonymisér - samme oprydning, men med sanktion og navn i
+                loggen. Indholdet bliver stående uden navn (QA-signalet). Der er bevidst ingen
+                hard-delete.
               </Situation>
             </>
           )}
@@ -244,8 +266,9 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
       <Kort ikon="📊" titel="Overblik (forsiden)">
         <p>
           Landingssiden i Værkstedet. Tal-tiles for Feedback (meldinger, bekræftelser, åbne, løst i
-          OTA) og Forum (kategorier, tråde, indlæg), plus et genvejs-gitter til alle fladerne. Rent
-          overblik - du handler ikke her.
+          OTA) og Forum (kategorier, tråde, indlæg), plus et genvejs-gitter til alle fladerne.
+          Bekræftelser tæller også stemmerne fra bugherrer.dk med - &quot;heraf N på Zeekr
+          Garage&quot; er garagens egne. Rent overblik - du handler ikke her.
         </p>
         {admin && (
           <>
@@ -257,7 +280,8 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
                 skifter selv til tiden. Der vises kun én ad gangen: den der startede senest. En
                 besked uden slut kører, til du trykker <em>Stop nu</em>, og kommer frem igen, når en
                 nyere besked slutter. Listen viser <em>Vises nu</em>, <em>Kommende</em> og{' '}
-                <em>Udløbne</em>, hver med <em>Ret</em> og <em>Slet</em>.
+                <em>Udløbne</em>, hver med <em>Ret</em> og <em>Slet</em>. Teksten har felter til
+                svensk og engelsk - står de tomme, ser alle den danske.
               </AdminPunkt>
             </Liste>
           </>
@@ -274,7 +298,8 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
         <Afsnit titel="Sådan gør du" />
         <Liste>
           <Punkt navn="Klassificér">
-            De tre dropdowns sætter Status, Alvor og Kategori. Det gemmer med det samme.
+            De fire dropdowns sætter Status, Alvor, Kategori og Sprog (meldingens originalsprog -
+            ret det, hvis den automatiske genkendelse ramte forkert). Det gemmer med det samme.
           </Punkt>
           <Punkt navn="Markér løst">
             Tryk <em>✓ Markér løst</em> og vælg enten <em>Løst i OTA</em> (Zeekr har rettet det i
@@ -288,13 +313,28 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
             Under ⋯-menuen, med en bekræftelse. Sletningen er uoprettelig og fjerner også meldingens
             billeder.
           </Punkt>
+          <Punkt navn="Læg sammen">
+            Under ⋯-menuen på DUBLETTEN: søg originalen frem (også på svensk/engelsk titel) og
+            bekræft. Stemmer flyttes med én pr. bil, kommentarer, billeder og OTA-svar flyttes, og
+            dubletten skjules overalt. Den står under <em>Sammenlagte dubletter</em>, hvor{' '}
+            <em>↩ Fortryd</em> lægger alt tilbage. En importeret bugherrer-melding kan ikke være
+            dubletten før cutover.
+          </Punkt>
         </Liste>
+        <Afsnit titel="Efter OTA (øverst på fanen)" />
+        <p>
+          Når der lægges en nyere OTA ind for en model, spørger åbne fejl selv ejerne &quot;Stadig
+          der / Rettet for mig&quot;. Svarene samles i tre lister: <em>Mange melder rettet</em>{' '}
+          (med en knap til Løst i OTA), <em>Stadig der</em> (kandidater til næste rapport) og
+          versioner ejerne har meldt, som ikke står på OTA-siden endnu. Tallet på Feedback-fanen er
+          antallet på listerne. Svarene tæller ikke som &quot;mig med&quot;.
+        </p>
         <p className="text-grafit-500">
           Fanen viser også &quot;Seneste feedback-aktivitet&quot; (nye meldinger og bekræftelser).
         </p>
         {admin && (
           <>
-            <Afsnit titel="Oprydning (nederst på fanen)" />
+            <Afsnit titel="Oprydning og videoer (nederst på fanen)" />
             <Liste>
               <AdminPunkt navn="Oprydning - stemmer">
                 Fjern &quot;mig med&quot;-stemmer fra før en dato, fx test-klik fra før lanceringen.
@@ -308,6 +348,12 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
                 også automatisk hver nat ca. kl. 04 (video-arbejderen) - finder den mere end 50 filer,
                 sletter den intet og skriver &quot;STOPPET&quot; ved knappen. Status for sidste kørsel
                 står ved knappen.
+              </AdminPunkt>
+              <AdminPunkt navn="Videoer i forummet">
+                Viser hvor meget forummets videoer fylder i Cloudflare R2 i forhold til loftet (8
+                GB), og hvor mange der står i kø eller er fejlet. Når loftet er nået, tager siden
+                ikke imod flere videoer. En video slettes i R2, når den fjernes under ✏️ Ret, eller
+                når indlægget slettes helt. Fjernes et indlæg med grund, skjules videoen bare med det.
               </AdminPunkt>
             </Liste>
           </>
@@ -372,10 +418,60 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
         </p>
       </Kort>
 
+      <Kort ikon="🧵" titel="Forum - emner i modelfora">
+        <p>
+          Hvert modelforum (under Modellerne) er delt i 10 faste emner, så det ikke bliver ét langt
+          feed. Man vælger emne først og ser så trådene i det. De generelle rum har ingen emner.
+        </p>
+        <Liste>
+          <Punkt navn="Ny tråd">I et modelforum skal man vælge et emne, før tråden kan oprettes.</Punkt>
+          <Punkt navn="Flyt emne">
+            Ligger en tråd forkert: åbn tråden → 🔧 Moderering → vælg emne → <em>Flyt</em>.
+            Forfatteren kan også selv flytte sin tråd, men aldrig fjerne emnet. Et emneskift kan
+            fortrydes i Audit.
+          </Punkt>
+          <Punkt navn="Feedback er adskilt">
+            Forummet har ingen &quot;mig med&quot;. Er en tråd i virkeligheden en fejl, så brug{' '}
+            <em>→ Opret som feedback</em> på tråden.
+          </Punkt>
+        </Liste>
+      </Kort>
+
+      <Kort ikon="🔧" titel="Forum - moderering inde på forummet">
+        <p>
+          Inde i en tråd ser stab en 🔧 Moderering-linje under trådens indhold, og ekstra knapper på
+          hvert indlæg.
+        </p>
+        <Afsnit titel="På tråden" />
+        <Liste>
+          <Punkt navn="→ Opret som feedback">
+            Åbner Meld en fejl udfyldt med trådens titel og første indlæg, så en rigtig fejl kommer
+            på feedback-boardet.
+          </Punkt>
+          <Punkt navn="📌 Fastgør / 🔒 Lås / 🗑 Fjern tråd">
+            Det samme som på Forum-fanen, bare direkte på tråden.
+          </Punkt>
+          <Punkt navn="Flyt emne">Kun i modelfora - se kortet om emner.</Punkt>
+        </Liste>
+        <Afsnit titel="På et indlæg" />
+        <Liste>
+          <Punkt navn="✏️ Ret">
+            Du kan rette andres indlæg: teksten, fjerne billeder og fjerne videoen.
+          </Punkt>
+          <Punkt navn="🗑 Fjern">Med grund + besked. Billeder og video forsvinder med indlægget.</Punkt>
+          <Punkt navn="🧑 Fjern avatar">Fjerner et upassende profilbillede, med grund + besked.</Punkt>
+        </Liste>
+        <p className="text-grafit-500">
+          Videoer omkodes efter upload (uden GPS) og viser &quot;Videoen behandles ...&quot; imens.
+          Kunne en video ikke behandles, ser kun forfatteren og staben beskeden.
+        </p>
+      </Kort>
+
       <Kort ikon="🗂️" titel="Forum - kategorier">
         <p>
           Opret, omdøb, flyt mellem grupper, sortér og lås kategorier - direkte her, uden at gå i
-          databasen.
+          databasen. Navn, beskrivelse og gruppe-overskrift har felter til svensk og engelsk - står
+          de tomme, vises den danske tekst, og &quot;🌐 mangler sv/en&quot; viser hvor.
         </p>
         <Liste>
           <Punkt navn="Ny kategori">
@@ -400,7 +496,9 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
       <Kort ikon="📜" titel="Forum - regler">
         <p>
           De fælles spilleregler for forummet. Rediger teksten og gem - så slår den igennem på{' '}
-          <span className="font-mono text-grafit-600">/forum/regler</span> med det samme.
+          <span className="font-mono text-grafit-600">/forum/regler</span> med det samme. Under
+          teksten er der felter til svensk og engelsk - står de tomme, ser svenske og engelske
+          læsere den danske tekst.
         </p>
       </Kort>
 
@@ -421,6 +519,22 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               Et link kan tagges med en model; links uden model gælder alle. Model-filteret på
               links-siden dukker op af sig selv, når mindst to modeller har links.
             </Punkt>
+            <Punkt navn="Sprog">
+              Navn og gruppe-overskrift har felter til svensk og engelsk (&quot;🌐 mangler sv/en&quot;
+              viser hvor).
+            </Punkt>
+          </Liste>
+          <Afsnit titel="Sådan ser links-siden ud" />
+          <Liste>
+            <Punkt navn="Foldbare grupper">
+              Fra start er kun den første gruppe åben; vælger man en model, foldes alle ud.
+            </Punkt>
+            <Punkt navn="Samme link til flere modeller">
+              Links i samme gruppe med samme navn og kilde, der hver har præcis én model, vises som
+              én række med en knap pr. model (fx &quot;Officiel modelside: 9X 7X 7GT X 001&quot;).
+              Læg dem derfor ind som ét link pr. model med ens navn og kilde. Et link med flere
+              modeller eller ingen model står for sig selv.
+            </Punkt>
           </Liste>
         </Kort>
       )}
@@ -438,7 +552,9 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               Samme opdatering kan dække flere modeller på én gang (mindst én kræves).
             </AdminPunkt>
             <AdminPunkt navn="Version + dato">
-              Skriv versionen (fx Zeekr OS 3.0.4); datoen er forudfyldt til i dag.
+              Skriv versionen som fx OS 3.0.5, OS 2.2a eller OTA 5 - &quot;Gemmes som&quot; viser,
+              hvordan den bliver gemt, så den står ens hver gang. Andre skrivemåder afvises, og
+              samme version kan ikke ligge to gange på en model. Datoen er forudfyldt til i dag.
             </AdminPunkt>
             <AdminPunkt navn="Changelog">
               Indsæt changeloggen som ren tekst - én linje bliver ét punkt, med live-preview mens du
@@ -446,8 +562,20 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
             </AdminPunkt>
             <AdminPunkt navn="Ret / slet">Hvert opslag kan rettes eller slettes fra listen.</AdminPunkt>
           </Liste>
+          <Afsnit titel="Efter en ny OTA" />
+          <Liste>
+            <AdminPunkt navn="Stadig der / Rettet for mig">
+              Åbne fejl på modellen, meldt før opdateringen, spørger selv ejerne. Svarene ses på
+              Feedback-fanen under &quot;Efter OTA&quot; og som en linje i rapporten.
+            </AdminPunkt>
+            <AdminPunkt navn="Versioner ejerne har meldt">
+              Har ejere svaret på en version, der ikke står her endnu, vises den i en boks øverst
+              på listen. Lægger du versionen ind, kommer svarene med af sig selv.
+            </AdminPunkt>
+          </Liste>
           <p className="text-grafit-500">
             Et nyt opslag sender en klokke-notifikation til ejere af de ramte modeller (ikke alle).
+            Noten maskinoversættes til svensk og engelsk på /software.
           </p>
         </Kort>
       )}
@@ -471,12 +599,30 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
         </Liste>
       </Kort>
 
+      {/* Kontakt */}
+      <Kort ikon="📨" titel="Kontakt - private henvendelser">
+        <p>
+          Beskeder som indloggede ejere har sendt til staben via Kontakt-siden - fx en klage over en
+          anden bruger, sikkerhed/persondata eller noget personligt. Kun staben ser dem. Hvert kort
+          viser afsender, emne, besked og evt. en svar-mail.
+        </p>
+        <Liste>
+          <Punkt navn="✓ Markér behandlet">
+            Behandlede henvendelser bliver stående nedtonet (kan sættes tilbage til ubehandlet).
+            Ubehandlede står øverst.
+          </Punkt>
+          <Punkt navn="Svar">
+            Klik på mail-adressen, hvis personen har angivet en. Svar ellers via en privat besked.
+          </Punkt>
+        </Liste>
+      </Kort>
+
       {/* Rapport */}
       <Kort ikon="📮" titel="Rapport til Zeekr">
         <p>
           Her samles ejernes meldinger til den rapport, der er hele pointen med sitet. Øverst ser du
-          &quot;Siden sidste rapport&quot; (hvor meget nyt der er kommet) og nederst en log over,
-          hvem der har downloadet rapporter.
+          &quot;Siden sidste rapport&quot; (hvor meget nyt der er kommet, og hvornår der sidst blev
+          sendt til Zeekr og af hvem) og nederst en log over, hvem der har downloadet rapporter.
         </p>
         <Afsnit titel="Forhåndsvisning" />
         <Liste>
@@ -496,6 +642,11 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
             konfigureret, er rapporterne kun på dansk.
           </Punkt>
         </Liste>
+        <p className="text-grafit-500">
+          Har ejerne svaret efter en OTA, får fejlen en ekstra linje i rapporten (PDF, CSV og på
+          fanen), fx &quot;Efter OS 3.0.5 (7GT): stadig til stede hos 5, rettet hos 2&quot;. Kun den
+          nyeste version fra OTA-siden tæller med.
+        </p>
         {admin ? (
           <>
             <Afsnit titel="Officiel rapport" />
@@ -541,13 +692,19 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               </AdminPunkt>
               <AdminPunkt navn="✓ Ophæv spærring">Løfter en suspension eller et ban.</AdminPunkt>
               <AdminPunkt navn="👤 Anonymisér">
-                Rydder persondata (navn, e-mail, VIN/noter) og spærrer permanent. Biler,
-                bekræftelser og forum-indlæg bevares (de er QA-signalet), men bliver forfatterløse.
-                Kan ikke fortrydes.
+                Rydder persondata (navn, e-mail, profilbillede, VIN/noter), spærrer permanent og
+                logger personen ud på alle enheder - samme oprydning som når en bruger selv forlader
+                garagen. Biler, stemmer, meldinger og forum-indlæg bevares (de er QA-signalet), men
+                står som &quot;Ejer&quot; uden navn. Kan ikke fortrydes.
               </AdminPunkt>
             </>
           ) : null}
         </Liste>
+        <p className="text-grafit-500">
+          En bruger kan selv slette sin konto nederst i Min garage (Forlad garagen). Så står
+          indholdet som &quot;Ejer&quot; uden navn, og kontoen vises som anonymiseret her. Den kan
+          ikke advares eller suspenderes. Stab skal have fjernet sin rolle først.
+        </p>
         {superadmin ? (
           <>
             <Afsnit titel="Roller og invitationer (kun dig som superadmin)" />

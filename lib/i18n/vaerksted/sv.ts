@@ -415,7 +415,7 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Navigering',
                 tekst:
-                  'Flikraden överst följer sidorna: Översikt, Feedback, Rapport, Forum, Anmälningar, Kontakt, Aktivitet, Behörigheter och Manual. Fliken Forum får en liten kopparsiffra när det finns öppna rapporter.',
+                  'Flikraden överst följer sidorna: Översikt, Feedback, Rapport, Forum, Anmälningar, Kontakt, Aktivitet, Behörigheter och Manual. Fliken Forum får en liten kopparsiffra när det finns öppna rapporter, och fliken Feedback när ägarna har svarat efter en OTA.',
               },
               {
                 navn: 'Grundregel',
@@ -430,7 +430,7 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Språk',
                 tekst:
-                  'Verkstaden följer ditt språk (väljs i sidfoten eller i Mitt garage). Användarnas innehåll - ärenden, inlägg, meddelanden, förfrågningar - visas på det språk det är skrivet på. Kategori- och regelredigeraren på fliken Forum och fliken Rapport finns bara på danska.',
+                  'Verkstaden följer ditt språk (väljs i sidfoten eller i Mitt garage). Användarnas innehåll - ärenden, inlägg, meddelanden, förfrågningar - visas på det språk det är skrivet på. Fliken Rapport finns bara på danska. Kategori- och regelredigeraren på fliken Forum är på danska, men har fält för svenska och engelska.',
               },
             ],
           },
@@ -484,6 +484,14 @@ export const vsv: VOrdbog = {
                 tekst:
                   'Fliken Feedback → ⋯ på det nyaste/minsta → 🔗 Slå ihop med... → välj originalet. Då samlas rösterna på ett ärende inför Zeekr.',
               },
+              {
+                naar: 'En tråd i ett modellforum ligger i fel ämne',
+                tekst: 'Öppna tråden → 🔧 Moderering → välj rätt ämne → Flytta.',
+              },
+              {
+                naar: 'En bild eller en video i ett inlägg ska bort, men resten får stå kvar',
+                tekst: 'Öppna tråden → ✏️ Redigera på inlägget → ta bort bilden eller tryck Ta bort video → spara. Ska hela inlägget bort, använd 🗑 Ta bort med anledning.',
+              },
             ],
           },
         ],
@@ -493,7 +501,7 @@ export const vsv: VOrdbog = {
         titel: 'Översikt (startsidan)',
         blokke: [
           {
-            p: 'Startsidan i Verkstaden. Siffror för Feedback (ärenden, bekräftelser, öppna, lösta i OTA) och Forum (kategorier, trådar, inlägg), plus ett rutnät med genvägar till alla sidor. Ren översikt - du agerar inte här.',
+            p: 'Startsidan i Verkstaden. Siffror för Feedback (ärenden, bekräftelser, öppna, lösta i OTA) och Forum (kategorier, trådar, inlägg), plus ett rutnät med genvägar till alla sidor. Bekräftelser räknar även rösterna från bugherrer.dk - "varav N på Zeekr Garage" är garagets egna. Ren översikt - du agerar inte här.',
           },
         ],
       },
@@ -529,7 +537,7 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Slå ihop',
                 tekst:
-                  'Under ⋯-menyn på DUBBLETTEN: sök fram originalet (även på dansk/engelsk rubrik) och bekräfta. Röster flyttas med en per bil, kommentarer och bilder flyttas, och dubbletten döljs överallt. Den står under _Ihopslagna dubbletter_ längst ned, där _↩ Ångra_ lägger tillbaka allt. Ett importerat bugherrer-ärende kan inte vara dubbletten före cutover.',
+                  'Under ⋯-menyn på DUBBLETTEN: sök fram originalet (även på dansk/engelsk rubrik) och bekräfta. Röster flyttas med en per bil, kommentarer, bilder och OTA-svar flyttas, och dubbletten döljs överallt. Den står under _Ihopslagna dubbletter_ längst ned, där _↩ Ångra_ lägger tillbaka allt. Ett importerat bugherrer-ärende kan inte vara dubbletten före cutover.',
               },
             ],
           },
@@ -601,11 +609,49 @@ export const vsv: VOrdbog = {
         ],
       },
       {
+        ikon: '🧵',
+        titel: 'Forum - ämnen i modellforum',
+        blokke: [
+          { p: 'Varje modellforum (under Modellerne) är indelat i 10 fasta ämnen, så att det inte blir ett enda långt flöde. Man väljer ämne först och ser sedan trådarna i det. De allmänna rummen har inga ämnen.' },
+          {
+            liste: [
+              { navn: 'Ny tråd', tekst: 'I ett modellforum måste man välja ett ämne innan tråden kan skapas.' },
+              { navn: 'Flytta ämne', tekst: 'Ligger en tråd fel: öppna tråden → 🔧 Moderering → välj ämne → _Flytta_. Författaren kan också själv flytta sin tråd, men aldrig ta bort ämnet.' },
+              { navn: 'Feedback hålls isär', tekst: 'Forumet har inget "jag med". Är en tråd egentligen ett fel, använd _→ Skapa som feedback_ på tråden.' },
+            ],
+          },
+        ],
+      },
+      {
+        ikon: '🔧',
+        titel: 'Forum - moderering inne i forumet',
+        blokke: [
+          { p: 'Inne i en tråd ser du som moderator en 🔧 Moderering-rad under trådens innehåll, och extra knappar på varje inlägg.' },
+          { afsnit: 'På tråden' },
+          {
+            liste: [
+              { navn: '→ Skapa som feedback', tekst: 'Öppnar Rapportera ett fel ifyllt med trådens innehåll, så att ett riktigt fel hamnar på feedback-tavlan.' },
+              { navn: '📌 Fäst / 🔒 Lås / 🗑 Ta bort tråd', tekst: 'Samma som på fliken Forum, bara direkt på tråden.' },
+              { navn: 'Flytta ämne', tekst: 'Bara i modellforum - se kortet om ämnen.' },
+            ],
+          },
+          { afsnit: 'På ett inlägg' },
+          {
+            liste: [
+              { navn: '✏️ Redigera', tekst: 'Du kan redigera andras inlägg: texten, ta bort bilder och ta bort videon.' },
+              { navn: '🗑 Ta bort', tekst: 'Med anledning + meddelande. Bilder och video försvinner med inlägget.' },
+              { navn: '🧑 Ta bort avatar', tekst: 'Tar bort en olämplig profilbild, med anledning + meddelande.' },
+            ],
+          },
+          { note: 'Videor konverteras efter uppladdning och visas med "Videon bearbetas ..." under tiden. Om en video inte kunde bearbetas ser bara författaren och teamet meddelandet.' },
+        ],
+      },
+      {
         ikon: '🗂️',
         titel: 'Forum - kategorier',
         blokke: [
           {
-            p: 'Skapa, byt namn, flytta mellan grupper, sortera och lås kategorier - direkt här, utan att gå in i databasen. (Redigeraren är på danska.)',
+            p: 'Skapa, byt namn, flytta mellan grupper, sortera och lås kategorier - direkt här, utan att gå in i databasen. (Redigeraren är på danska. Namn och beskrivning har fält för svenska och engelska - är de tomma visas den danska texten, och "🌐 mangler sv/en" visar var.)',
           },
           {
             liste: [
@@ -635,7 +681,7 @@ export const vsv: VOrdbog = {
         titel: 'Forum - regler',
         blokke: [
           {
-            p: 'Forumets gemensamma spelregler. Redigera texten och spara - då slår den igenom på `/forum/regler` direkt. (Redigeraren och reglerna är på danska.)',
+            p: 'Forumets gemensamma spelregler. Redigera texten och spara - då slår den igenom på `/forum/regler` direkt. (Redigeraren är på danska. Under texten finns fält för svenska och engelska - är de tomma ser svenska och engelska läsare den danska texten.)',
           },
         ],
       },
@@ -716,6 +762,7 @@ export const vsv: VOrdbog = {
               },
             ],
           },
+          { note: 'Har ägarna svarat efter en OTA får felet en extra rad i rapporten (PDF, CSV och på fliken), t.ex. "Efter OS 3.0.5 (7GT): kvarstår hos 5, åtgärdat hos 2". Bara den nyaste versionen från OTA-sidan räknas.' },
         ],
       },
       {
@@ -745,6 +792,7 @@ export const vsv: VOrdbog = {
               },
             ],
           },
+          { note: 'Står författaren som "Ägare" utan namn har personen raderat sitt konto (Lämna garaget) eller blivit anonymiserad. Innehållet står kvar och kan modereras som allt annat, men kontot kan inte varnas eller stängas av.' },
         ],
       },
     ],

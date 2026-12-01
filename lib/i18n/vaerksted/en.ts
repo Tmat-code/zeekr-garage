@@ -416,7 +416,7 @@ export const ven: VOrdbog = {
               {
                 navn: 'Navigation',
                 tekst:
-                  'The row of tabs at the top follows the pages: Overview, Feedback, Report, Forum, Flagged, Contact, Activity, Access and Manual. The Forum tab gets a small copper number when there are open reports.',
+                  'The row of tabs at the top follows the pages: Overview, Feedback, Report, Forum, Flagged, Contact, Activity, Access and Manual. The Forum tab gets a small copper number when there are open reports, and the Feedback tab when owners have answered after an OTA.',
               },
               {
                 navn: 'Ground rule',
@@ -431,7 +431,7 @@ export const ven: VOrdbog = {
               {
                 navn: 'Language',
                 tekst:
-                  'The Workshop follows your language (chosen in the footer or in My garage). User content - issues, posts, messages, enquiries - is shown in the language it was written in. The category and rules editors on the Forum tab and the Report tab are in Danish only.',
+                  'The Workshop follows your language (chosen in the footer or in My garage). User content - issues, posts, messages, enquiries - is shown in the language it was written in. The Report tab is in Danish only. The category and rules editors on the Forum tab are in Danish, but have fields for Swedish and English.',
               },
             ],
           },
@@ -485,6 +485,14 @@ export const ven: VOrdbog = {
                 tekst:
                   'Feedback tab → ⋯ on the newest/smallest one → 🔗 Merge into... → pick the original. The votes then add up on one issue for Zeekr.',
               },
+              {
+                naar: 'A thread in a model forum is in the wrong topic',
+                tekst: 'Open the thread → 🔧 Moderation → pick the right topic → Move.',
+              },
+              {
+                naar: 'An image or a video in a post must go, but the rest can stay',
+                tekst: 'Open the thread → ✏️ Edit on the post → remove the image or press Remove video → save. If the whole post must go, use 🗑 Remove with a reason.',
+              },
             ],
           },
         ],
@@ -494,7 +502,7 @@ export const ven: VOrdbog = {
         titel: 'Overview (the front page)',
         blokke: [
           {
-            p: 'The landing page of the Workshop. Number tiles for Feedback (issues, confirmations, open, fixed in OTA) and Forum (categories, threads, posts), plus a grid of shortcuts to every page. A plain overview - you don\'t act here.',
+            p: 'The landing page of the Workshop. Number tiles for Feedback (issues, confirmations, open, fixed in OTA) and Forum (categories, threads, posts), plus a grid of shortcuts to every page. Confirmations also count the votes from bugherrer.dk - "of which N on Zeekr Garage" are the garage\'s own. A plain overview - you don\'t act here.',
           },
         ],
       },
@@ -530,7 +538,7 @@ export const ven: VOrdbog = {
               {
                 navn: 'Merge',
                 tekst:
-                  'In the ⋯ menu on the DUPLICATE: search for the original (also by its Danish/Swedish title) and confirm. Votes move with one per car, comments and images move, and the duplicate is hidden everywhere. It is listed under _Merged duplicates_ at the bottom, where _↩ Undo_ puts everything back. An imported bugherrer issue cannot be the duplicate before cutover.',
+                  'In the ⋯ menu on the DUPLICATE: search for the original (also by its Danish/Swedish title) and confirm. Votes move with one per car, comments, images and OTA answers move, and the duplicate is hidden everywhere. It is listed under _Merged duplicates_ at the bottom, where _↩ Undo_ puts everything back. An imported bugherrer issue cannot be the duplicate before cutover.',
               },
             ],
           },
@@ -601,11 +609,49 @@ export const ven: VOrdbog = {
         ],
       },
       {
+        ikon: '🧵',
+        titel: 'Forum - topics in model forums',
+        blokke: [
+          { p: 'Each model forum (under Modellerne) is split into 10 fixed topics, so it does not turn into one long feed. You pick a topic first and then see its threads. The general rooms have no topics.' },
+          {
+            liste: [
+              { navn: 'New thread', tekst: 'In a model forum a topic must be chosen before the thread can be created.' },
+              { navn: 'Move topic', tekst: 'If a thread is in the wrong place: open the thread → 🔧 Moderation → pick a topic → _Move_. The author can also move their own thread, but never remove the topic.' },
+              { navn: 'Feedback is kept separate', tekst: 'The forum has no "me too". If a thread is really a bug, use _→ Create as feedback_ on the thread.' },
+            ],
+          },
+        ],
+      },
+      {
+        ikon: '🔧',
+        titel: 'Forum - moderating on the forum itself',
+        blokke: [
+          { p: 'Inside a thread you see, as a moderator, a 🔧 Moderation row below the thread, and extra buttons on each post.' },
+          { afsnit: 'On the thread' },
+          {
+            liste: [
+              { navn: '→ Create as feedback', tekst: 'Opens Report a bug filled in with the thread, so a real bug ends up on the feedback board.' },
+              { navn: '📌 Pin / 🔒 Lock / 🗑 Remove thread', tekst: 'The same as on the Forum tab, just right on the thread.' },
+              { navn: 'Move topic', tekst: 'Model forums only - see the card about topics.' },
+            ],
+          },
+          { afsnit: 'On a post' },
+          {
+            liste: [
+              { navn: '✏️ Edit', tekst: 'You can edit other people\'s posts: the text, remove images and remove the video.' },
+              { navn: '🗑 Remove', tekst: 'With a reason + a message. Images and video go with the post.' },
+              { navn: '🧑 Remove avatar', tekst: 'Removes an inappropriate profile picture, with a reason + a message.' },
+            ],
+          },
+          { note: 'Videos are converted after upload and show "The video is being processed ..." meanwhile. If a video could not be processed, only the author and the staff see the message.' },
+        ],
+      },
+      {
         ikon: '🗂️',
         titel: 'Forum - categories',
         blokke: [
           {
-            p: 'Create, rename, move between groups, sort and lock categories - right here, without going into the database. (The editor is in Danish.)',
+            p: 'Create, rename, move between groups, sort and lock categories - right here, without going into the database. (The editor is in Danish. Name and description have fields for Swedish and English - if they are empty, the Danish text is shown, and "🌐 mangler sv/en" shows where.)',
           },
           {
             liste: [
@@ -635,7 +681,7 @@ export const ven: VOrdbog = {
         titel: 'Forum - rules',
         blokke: [
           {
-            p: "The forum's shared ground rules. Edit the text and save - it takes effect on `/forum/regler` straight away. (The editor and the rules are in Danish.)",
+            p: "The forum's shared ground rules. Edit the text and save - it takes effect on `/forum/regler` straight away. (The editor is in Danish. Below the text there are fields for Swedish and English - if they are empty, Swedish and English readers see the Danish text.)",
           },
         ],
       },
@@ -711,6 +757,7 @@ export const ven: VOrdbog = {
               },
             ],
           },
+          { note: 'If owners have answered after an OTA, the bug gets an extra line in the report (PDF, CSV and on the tab), e.g. "After OS 3.0.5 (7GT): still present for 5, fixed for 2". Only the newest version from the OTA page counts.' },
         ],
       },
       {
@@ -740,6 +787,7 @@ export const ven: VOrdbog = {
               },
             ],
           },
+          { note: 'If the author is shown as "Owner" with no name, the person has deleted their account (Leave the garage) or has been anonymised. The content stays and can be moderated like anything else, but the account cannot be warned or suspended.' },
         ],
       },
     ],

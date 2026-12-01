@@ -438,7 +438,7 @@ export const vda = {
               {
                 navn: 'Navigation',
                 tekst:
-                  'Fane-rækken øverst følger fladerne: Overblik, Feedback, Rapport, Forum, Anmeldelser, Kontakt, Aktivitet, Adgange og Manual. Forum-fanen får et lille kobber-tal, når der er åbne rapporter.',
+                  'Fane-rækken øverst følger fladerne: Overblik, Feedback, Rapport, Forum, Anmeldelser, Kontakt, Aktivitet, Adgange og Manual. Forum-fanen får et lille kobber-tal, når der er åbne rapporter, og Feedback-fanen, når ejerne har svaret efter en OTA.',
               },
               {
                 navn: 'Grundregel',
@@ -453,7 +453,7 @@ export const vda = {
               {
                 navn: 'Sprog',
                 tekst:
-                  'Værkstedet følger dit sprog (vælges i sidefoden eller i Min garage). Brugernes indhold - meldinger, indlæg, beskeder, henvendelser - står på det sprog, det er skrevet på. Kategori- og regel-editoren på Forum-fanen og Rapport-fanen er kun på dansk.',
+                  'Værkstedet følger dit sprog (vælges i sidefoden eller i Min garage). Brugernes indhold - meldinger, indlæg, beskeder, henvendelser - står på det sprog, det er skrevet på. Rapport-fanen er kun på dansk. Kategori- og regel-editoren på Forum-fanen er på dansk, men har felter til svensk og engelsk.',
               },
             ],
           },
@@ -507,6 +507,14 @@ export const vda = {
                 tekst:
                   'Feedback-fanen → ⋯ på den nyeste/mindste → 🔗 Læg sammen med... → vælg originalen. Så samles stemmerne på én melding over for Zeekr.',
               },
+              {
+                naar: 'En tråd i et modelforum ligger i det forkerte emne',
+                tekst: 'Åbn tråden → 🔧 Moderering → vælg det rigtige emne → Flyt.',
+              },
+              {
+                naar: 'Et billede eller en video i et indlæg skal væk, men resten må gerne blive',
+                tekst: 'Åbn tråden → ✏️ Ret på indlægget → fjern billedet eller tryk Fjern video → gem. Skal hele indlægget væk, så brug 🗑 Fjern med grund.',
+              },
             ],
           },
         ],
@@ -516,7 +524,7 @@ export const vda = {
         titel: 'Overblik (forsiden)',
         blokke: [
           {
-            p: 'Landingssiden i Værkstedet. Tal-tiles for Feedback (meldinger, bekræftelser, åbne, løst i OTA) og Forum (kategorier, tråde, indlæg), plus et genvejs-gitter til alle fladerne. Rent overblik - du handler ikke her.',
+            p: 'Landingssiden i Værkstedet. Tal-tiles for Feedback (meldinger, bekræftelser, åbne, løst i OTA) og Forum (kategorier, tråde, indlæg), plus et genvejs-gitter til alle fladerne. Bekræftelser tæller også stemmerne fra bugherrer.dk med - "heraf N på Zeekr Garage" er garagens egne. Rent overblik - du handler ikke her.',
           },
         ],
       },
@@ -552,7 +560,7 @@ export const vda = {
               {
                 navn: 'Læg sammen',
                 tekst:
-                  'Under ⋯-menuen på DUBLETTEN: søg originalen frem (også på svensk/engelsk titel) og bekræft. Stemmer flyttes med én pr. bil, kommentarer og billeder flyttes, og dubletten skjules overalt. Står under _Sammenlagte dubletter_ nederst, hvor _↩ Fortryd_ lægger alt tilbage. En importeret bugherrer-melding kan ikke være dubletten før cutover.',
+                  'Under ⋯-menuen på DUBLETTEN: søg originalen frem (også på svensk/engelsk titel) og bekræft. Stemmer flyttes med én pr. bil, kommentarer, billeder og OTA-svar flyttes, og dubletten skjules overalt. Står under _Sammenlagte dubletter_ nederst, hvor _↩ Fortryd_ lægger alt tilbage. En importeret bugherrer-melding kan ikke være dubletten før cutover.',
               },
             ],
           },
@@ -623,11 +631,49 @@ export const vda = {
         ],
       },
       {
+        ikon: '🧵',
+        titel: 'Forum - emner i modelfora',
+        blokke: [
+          { p: 'Hvert modelforum (under Modellerne) er delt i 10 faste emner, så det ikke bliver ét langt feed. Man vælger emne først og ser så trådene i det. De generelle rum har ingen emner.' },
+          {
+            liste: [
+              { navn: 'Ny tråd', tekst: 'I et modelforum skal man vælge et emne, før tråden kan oprettes.' },
+              { navn: 'Flyt emne', tekst: 'Ligger en tråd forkert: åbn tråden → 🔧 Moderering → vælg emne → _Flyt_. Forfatteren kan også selv flytte sin tråd, men aldrig fjerne emnet.' },
+              { navn: 'Feedback er adskilt', tekst: 'Forummet har ingen "mig med". Er en tråd i virkeligheden en fejl, så brug _→ Opret som feedback_ på tråden.' },
+            ],
+          },
+        ],
+      },
+      {
+        ikon: '🔧',
+        titel: 'Forum - moderering inde på forummet',
+        blokke: [
+          { p: 'Inde i en tråd ser du som moderator en 🔧 Moderering-linje under trådens indhold, og ekstra knapper på hvert indlæg.' },
+          { afsnit: 'På tråden' },
+          {
+            liste: [
+              { navn: '→ Opret som feedback', tekst: 'Åbner Meld en fejl udfyldt med trådens indhold, så en rigtig fejl kommer på feedback-boardet.' },
+              { navn: '📌 Fastgør / 🔒 Lås / 🗑 Fjern tråd', tekst: 'Det samme som på Forum-fanen, bare direkte på tråden.' },
+              { navn: 'Flyt emne', tekst: 'Kun i modelfora - se kortet om emner.' },
+            ],
+          },
+          { afsnit: 'På et indlæg' },
+          {
+            liste: [
+              { navn: '✏️ Ret', tekst: 'Du kan rette andres indlæg: teksten, fjerne billeder og fjerne videoen.' },
+              { navn: '🗑 Fjern', tekst: 'Med grund + besked. Billeder og video forsvinder med indlægget.' },
+              { navn: '🧑 Fjern avatar', tekst: 'Fjerner et upassende profilbillede, med grund + besked.' },
+            ],
+          },
+          { note: 'Videoer omkodes efter upload og vises med "Videoen behandles ..." imens. Kunne en video ikke behandles, ser kun forfatteren og staben beskeden.' },
+        ],
+      },
+      {
         ikon: '🗂️',
         titel: 'Forum - kategorier',
         blokke: [
           {
-            p: 'Opret, omdøb, flyt mellem grupper, sortér og lås kategorier - direkte her, uden at gå i databasen. (Editoren er på dansk.)',
+            p: 'Opret, omdøb, flyt mellem grupper, sortér og lås kategorier - direkte her, uden at gå i databasen. (Editoren er på dansk. Navn og beskrivelse har felter til svensk og engelsk - står de tomme, vises den danske tekst, og "🌐 mangler sv/en" viser hvor.)',
           },
           {
             liste: [
@@ -657,7 +703,7 @@ export const vda = {
         titel: 'Forum - regler',
         blokke: [
           {
-            p: 'De fælles spilleregler for forummet. Rediger teksten og gem - så slår den igennem på `/forum/regler` med det samme. (Editoren og reglerne er på dansk.)',
+            p: 'De fælles spilleregler for forummet. Rediger teksten og gem - så slår den igennem på `/forum/regler` med det samme. (Editoren er på dansk. Under teksten er der felter til svensk og engelsk - står de tomme, ser svenske og engelske læsere den danske tekst.)',
           },
         ],
       },
@@ -732,6 +778,7 @@ export const vda = {
               },
             ],
           },
+          { note: 'Har ejerne svaret efter en OTA, får fejlen en ekstra linje i rapporten (PDF, CSV og på fanen), fx "Efter OS 3.0.5 (7GT): stadig til stede hos 5, rettet hos 2". Kun den nyeste version fra OTA-siden tæller med.' },
         ],
       },
       {
@@ -761,6 +808,7 @@ export const vda = {
               },
             ],
           },
+          { note: 'Står forfatteren som "Ejer" uden navn, har personen slettet sin konto (Forlad garagen) eller er blevet anonymiseret. Indholdet bliver stående og kan modereres som alt andet, men kontoen kan ikke advares eller suspenderes.' },
         ],
       },
     ] as ManualKort[],
