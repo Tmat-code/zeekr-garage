@@ -34,5 +34,11 @@ på disken), ikke i `/tmp` (= RAM på Pixa).
 Valgfrie: `R2_UPLOAD_BUCKET` (`zeekr-video-upload`), `R2_PUBLIC_BUCKET`
 (`zeekr-video`), `INTERVAL_SEK` (10), `OPRYDNING_MIN` (10).
 
+Oprettet 1-12-2026 som `zeekr-video-worker`. Coolify lægger selv et sslip-domæne på - harmløst (arbejderen lytter ikke).
+
+## Cloudflare-cache
+
+Færdige filer sendes med `immutable` (1 år). En Cache Rule på zonen (`P59 videoer - max 2 timer i Cloudflare-cache`, Edge TTL 7200 s) sikrer, at en fjernet video forsvinder fra Cloudflares cache inden for ca. 2 timer. Hurtigere: Caching -> Configuration -> Custom Purge -> Hostname `video.zeekr-garage.dk`.
+
 Loggen viser ved start `zscale (HDR): ja`. Står der NEJ, vil iPhone-videoer se
 blege ud - så skal image'et have en ffmpeg med libzimg.
