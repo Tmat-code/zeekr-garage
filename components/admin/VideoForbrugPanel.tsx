@@ -35,7 +35,7 @@ export default async function VideoForbrugPanel() {
         <h2 className="text-lg font-semibold text-grafit-900">Videoer i forummet (Cloudflare R2)</h2>
       </div>
       <p className="mb-3 text-sm text-grafit-500">
-        {r.antal} {r.antal === 1 ? 'video' : 'videoer'} fylder {stoerrelse(bytes)} af loftet på {stoerrelse(loft)}
+        {r.antal} {r.antal === 1 ? 'video' : 'videoer'} fylder {stoerrelse(bytes)} af loftet på {stoerrelse(loft)}{' '}
         (gratis op til 10 GB). Når loftet er nået, tager siden ikke imod flere videoer.
       </p>
       <div className="h-2 w-full overflow-hidden rounded-full bg-grafit-100">
