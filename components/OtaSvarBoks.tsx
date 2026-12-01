@@ -92,7 +92,13 @@ export default function OtaSvarBoks({
     start(async () => {
       const r = await fjernOtaSvar(issueId, model.modelId, mitSvar.noegle);
       if (!r.ok) setFejl(r.fejl);
-      else router.refresh();
+      else {
+        // En selvskrevet version forsvinder fra listen, når svaret fjernes.
+        if (!model.versioner.some((v) => v.noegle === mitSvar.noegle)) {
+          setValg(model.versioner[0]?.noegle ?? ANDEN);
+        }
+        router.refresh();
+      }
     });
   }
 
