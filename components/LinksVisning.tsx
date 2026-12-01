@@ -139,12 +139,18 @@ export default function LinksVisning({
                   <span className="font-display text-base font-bold text-grafit-900">{gruppe.titel}</span>
                   <span className="flex shrink-0 items-center gap-3">
                     <span className="text-sm font-normal text-grafit-500">{t.links.antal(synlige.length)}</span>
-                    <span
+                    <svg
                       aria-hidden="true"
-                      className={`text-sm text-kobber-600 transition-transform ${aaben ? 'rotate-180' : ''}`}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.25"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={`h-5 w-5 text-kobber-600 transition-transform ${aaben ? 'rotate-180' : ''}`}
                     >
-                      ▾
-                    </span>
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
                   </span>
                 </button>
               </h2>
