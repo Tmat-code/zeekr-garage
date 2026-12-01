@@ -13,7 +13,8 @@ import {
   TYPE_FILNAVN,
   rapportKategoriLabel,
 } from '@/lib/rapport-i18n';
-import { getRapportFejl, getRapportKommentarer, getRapportBilleder, grupperEfterKategori } from '@/lib/rapport';
+import { getRapportFejl, getRapportKommentarer, getRapportBilleder, getRapportOtaLinjer, grupperEfterKategori } from '@/lib/rapport';
+import { otaLinjerTekst } from '@/lib/ota-rapport-linje';
 import { oversaetFejl } from '@/lib/oversaet';
 import { forberedPdfFont, saniterPdfTekst, PDF_FONT, PDF_FONT_FED, PDF_FONT_KURSIV } from '@/lib/pdf-font';
 
@@ -63,6 +64,8 @@ export async function GET(req: Request) {
   const kommMap = medKommentarer
     ? await getRapportKommentarer(fejl.map((f) => f.id), sprog)
     : {};
+  // P63b: ejernes svar efter nyeste OTA pr. model.
+  const otaMap = await getRapportOtaLinjer(fejl.map((f) => f.id));
 
   // Foto-bevis (P37): download alle billed-bytes server-side FØR PDF-genereringen,
   // fordi pdfkit-tegningen nedenfor er synkron (doc.image kræver en Buffer i hånden).
@@ -153,6 +156,15 @@ export async function GET(req: Request) {
           .font(PDF_FONT_FED)
           .fillColor(GROEN)
           .text(`${t.metaLabels.bilBekraeftet}: ${bilBekr}  -  ${br}`, 58, doc.y + 2, { width: sideBredde });
+        doc.moveDown(0.2);
+      }
+
+      // P63b: "Efter OS 3.0.5 (7GT): stadig til stede hos 5, rettet hos 2" -
+      // én linje pr. model, grafit med en kobber-streg foran.
+      for (const linje of otaLinjerTekst(otaMap[f.id], sprog)) {
+        const y = doc.y + 2;
+        doc.rect(58, y + 1, 3, 9).fill(KOBBER);
+        doc.fontSize(10).font(PDF_FONT_FED).fillColor(GRAFIT).text(linje, 66, y, { width: sideBredde - 8 });
         doc.moveDown(0.2);
       }
 

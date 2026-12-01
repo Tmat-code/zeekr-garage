@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { adminKontekst, rolleErAdmin } from '@/lib/admin';
-import { getRapportOverblik, getRapportLog, getRapportFejl } from '@/lib/rapport';
+import { getRapportOverblik, getRapportLog, getRapportFejl, getRapportOtaLinjer } from '@/lib/rapport';
+import { otaLinjerTekst } from '@/lib/ota-rapport-linje';
 import RapportPanel from '@/components/admin/RapportPanel';
 
 export const dynamic = 'force-dynamic';
@@ -25,6 +26,8 @@ export default async function RapportSide() {
     getRapportFejl('begge', true, 15),
   ]);
   const erAdmin = rolleErAdmin(rolle);
+  // P63b: ejernes svar efter nyeste OTA (samme linje som i PDF/CSV).
+  const otaMap = await getRapportOtaLinjer(aendrede.map((f) => f.id));
 
   return (
     <div className="space-y-6">
@@ -67,9 +70,16 @@ export default async function RapportSide() {
               return (
                 <li key={f.id} className="flex items-center gap-3 py-2 text-sm">
                   <span className="chip bg-kobber-100 text-kobber-800">{ny ? 'NY' : `+${vaekst}`}</span>
-                  <Link href={`/melding/${f.id}`} className="min-w-0 flex-1 truncate font-medium text-grafit-800 hover:text-kobber-700">
-                    {f.title}
-                  </Link>
+                  <div className="min-w-0 flex-1">
+                    <Link href={`/melding/${f.id}`} className="block truncate font-medium text-grafit-800 hover:text-kobber-700">
+                      {f.title}
+                    </Link>
+                    {otaLinjerTekst(otaMap[f.id], 'da').map((linje) => (
+                      <p key={linje} className="mt-0.5 border-l-2 border-kobber-400 pl-2 text-xs text-grafit-600">
+                        {linje}
+                      </p>
+                    ))}
+                  </div>
                   <span className="shrink-0 tabular-nums text-grafit-400">▲ {f.stemmer}</span>
                 </li>
               );

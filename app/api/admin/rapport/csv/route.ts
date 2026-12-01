@@ -9,7 +9,8 @@ import {
   erGyldigRapportType,
   rapportKategoriLabel,
 } from '@/lib/rapport-i18n';
-import { getRapportFejl, getRapportKommentarer, getRapportBilleder, grupperEfterKategori } from '@/lib/rapport';
+import { getRapportFejl, getRapportKommentarer, getRapportBilleder, getRapportOtaLinjer, grupperEfterKategori } from '@/lib/rapport';
+import { otaLinjerTekst } from '@/lib/ota-rapport-linje';
 import { oversaetFejl } from '@/lib/oversaet';
 
 export const dynamic = 'force-dynamic';
@@ -37,6 +38,8 @@ export async function GET(req: Request) {
   // bucketen er offentligt nåelig. Kun når toggle er slået til (kolonnen udelades
   // ellers, så default-CSV'en er uændret).
   const billederMap = medBilleder ? await getRapportBilleder(fejl.map((f) => f.id)) : {};
+  // P63b: ejernes svar efter nyeste OTA pr. model ("Efter OTA"-kolonnen).
+  const otaMap = await getRapportOtaLinjer(fejl.map((f) => f.id));
 
   function esc(v: string | number): string {
     return `"${String(v).replace(/"/g, '""')}"`;
@@ -68,6 +71,7 @@ export async function GET(req: Request) {
         f.phone_model ?? '',
         f.phone_os ?? '',
         oversaetStatus(f.status, sprog),
+        otaLinjerTekst(otaMap[f.id], sprog).join('  |  '),
         f.description,
         f.created_at,
         kommentarer,

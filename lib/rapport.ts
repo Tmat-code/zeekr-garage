@@ -5,6 +5,7 @@ import type { KommentarInput } from '@/lib/rapport-kommentar-cache';
 import { ISSUE_CATEGORIES } from '@/lib/config';
 import { erKildesprog, type Kildesprog } from '@/lib/kildesprog';
 import { meldBilledeUrl, MELD_MAKS_BILLEDER } from '@/lib/billeder';
+import { vaelgNyesteOtaLinjer, type OtaRapportLinje } from '@/lib/ota-rapport-linje';
 
 export type RapportFejl = {
   id: string;
@@ -228,6 +229,29 @@ export async function getRapportBilleder(
     if (liste.length < MELD_MAKS_BILLEDER) liste.push(meldBilledeUrl(r.path));
   }
   return map;
+}
+
+// P63b: ejernes svar efter en OTA pr. melding (kun versioner fra OTA-siden,
+// kun den nyeste pr. model). Mangler migrationen, eller fejler kaldet, gives
+// ingen linjer - rapporten virker som før.
+export async function getRapportOtaLinjer(
+  issueIds: string[],
+): Promise<Record<string, OtaRapportLinje[]>> {
+  if (issueIds.length === 0) return {};
+  const sb = supabaseServer();
+  const { data, error } = await sb.rpc('rapport_ota_svar', { p_issue_ids: issueIds });
+  if (error || !data) return {};
+  return vaelgNyesteOtaLinjer(
+    (data as any[]).map((r) => ({
+      issueId: r.issue_id,
+      modelId: r.model_id,
+      modelNavn: r.model_navn ?? '',
+      noegle: r.version_noegle,
+      visning: r.version_visning ?? r.version_noegle,
+      stadig: Number(r.stadig ?? 0),
+      rettet: Number(r.rettet ?? 0),
+    })),
+  );
 }
 
 export type RapportLogPost = {
