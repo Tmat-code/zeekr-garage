@@ -264,7 +264,7 @@ export default function LoginForm({
       )}
 
       {fejl && <p className="text-sm font-medium text-kobber-700">{fejl}</p>}
-      {info && <p className="text-sm font-medium text-loest">{info}</p>}
+      {info && <p className="text-sm font-medium text-grafit-700">✓ {info}</p>}
 
       <button type="submit" disabled={busy} className="btn-primary">
         {busy ? k.vent : mode === 'opret' ? k.opretKonto : mode === 'glemt' ? k.sendNulstil : k.logInd}

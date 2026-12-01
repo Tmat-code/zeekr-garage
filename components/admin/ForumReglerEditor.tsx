@@ -97,7 +97,7 @@ export default function ForumReglerEditor({
 
         <span className="flex-1" />
 
-        {gemt && !fejl && <span className="text-xs text-loest">Gemt.</span>}
+        {gemt && !fejl && <span className="text-xs text-grafit-700">✓ Gemt.</span>}
 
         <button
           className="btn-primary !py-2 text-sm"

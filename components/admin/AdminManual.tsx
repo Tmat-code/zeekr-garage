@@ -199,7 +199,7 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
             beskrivelse under ⋯-menuen.
           </Situation>
           <Situation naar="Zeekr har rettet en fejl i en opdatering">
-            Feedback-fanen → find meldingen → ✅ Markér løst → Løst i OTA.
+            Feedback-fanen → find meldingen → ✓ Markér løst → Løst i OTA.
           </Situation>
           {admin && (
             <>
@@ -277,7 +277,7 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
             De tre dropdowns sætter Status, Alvor og Kategori. Det gemmer med det samme.
           </Punkt>
           <Punkt navn="Markér løst">
-            Tryk <em>✅ Markér løst</em> og vælg enten <em>Løst i OTA</em> (Zeekr har rettet det i
+            Tryk <em>✓ Markér løst</em> og vælg enten <em>Løst i OTA</em> (Zeekr har rettet det i
             en opdatering) eller <em>💬 Afklaret</em> (afsluttet uden et OTA-fix, fx en misforstået
             melding).
           </Punkt>
@@ -539,7 +539,7 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               <AdminPunkt navn="⛔ Ban">
                 Permanent skrive-spærre (kan ophæves igen). Brugeren kan læse, men ikke bidrage.
               </AdminPunkt>
-              <AdminPunkt navn="✅ Ophæv spærring">Løfter en suspension eller et ban.</AdminPunkt>
+              <AdminPunkt navn="✓ Ophæv spærring">Løfter en suspension eller et ban.</AdminPunkt>
               <AdminPunkt navn="👤 Anonymisér">
                 Rydder persondata (navn, e-mail, VIN/noter) og spærrer permanent. Biler,
                 bekræftelser og forum-indlæg bevares (de er QA-signalet), men bliver forfatterløse.

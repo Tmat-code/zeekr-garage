@@ -213,7 +213,7 @@ export default function MeldFlow({
                   </button>
                 </div>
               ) : (
-                <div className="rounded-xl border border-loest/40 bg-loest/5 p-4">
+                <div className="rounded-xl border border-grafit-200 bg-grafit-50 p-4">
                   <p className="font-semibold text-grafit-800">{m.ingenMatch(erOenske)}</p>
                   <button onClick={() => setTrin(naesteEfterSoeg)} className="btn-primary mt-3">
                     {m.fortsaet}

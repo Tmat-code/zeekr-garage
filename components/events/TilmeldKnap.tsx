@@ -77,7 +77,7 @@ export default function TilmeldKnap({
         <div>
           <p className="font-semibold text-grafit-900">🚗 {t.tilmeldte(signupCount)}</p>
           {tilmeldt && (
-            <p className="text-sm" style={{ color: '#4f6f4a' }}>
+            <p className="text-sm text-kobber-700">
               {t.tilmeld.duErMed}
             </p>
           )}

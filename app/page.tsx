@@ -149,8 +149,8 @@ export default async function Forside() {
           <div className="relative">
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="font-display text-2xl font-bold tracking-tight">{f.forumTitel}</h2>
-              <span className="chip bg-loest/20 text-grafit-50 ring-1 ring-inset ring-loest/50">
-                <span className="text-[#8fd48a]" aria-hidden="true">●</span> {f.liveNu}
+              <span className="chip bg-kobber-700/25 text-grafit-50 ring-1 ring-inset ring-kobber-500/50">
+                <span className="text-kobber-300" aria-hidden="true">●</span> {f.liveNu}
               </span>
             </div>
             <p className="mt-3 max-w-xl text-grafit-300">
@@ -199,7 +199,7 @@ export default async function Forside() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2.5">
                 <h2 className="font-display text-xl font-bold tracking-tight text-grafit-900">{f.feedbackTitel}</h2>
-                <span className="chip shrink-0 bg-loest/10 text-loest ring-1 ring-inset ring-loest/25">
+                <span className="chip shrink-0 bg-kobber-50 text-kobber-700 ring-1 ring-inset ring-kobber-700/25">
                   ● {f.liveNu}
                 </span>
               </div>

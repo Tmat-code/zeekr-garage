@@ -176,8 +176,8 @@ export default function RapportPanel({ erAdmin }: { erAdmin: boolean }) {
           forb.total === 0 ? (
             <p className="mt-2 text-sm text-grafit-500">Intet at forberede i det valgte udvalg.</p>
           ) : forb.gjort >= forb.total ? (
-            <p className="mt-2 text-sm text-loest">
-              Oversættelse forberedt - {forb.total}/{forb.total} klar. Rapporten henter nu fra cache.
+            <p className="mt-2 text-sm text-grafit-700">
+              ✓ Oversættelse forberedt - {forb.total}/{forb.total} klar. Rapporten henter nu fra cache.
             </p>
           ) : (
             <div className="mt-2">
@@ -274,7 +274,7 @@ export default function RapportPanel({ erAdmin }: { erAdmin: boolean }) {
             {!oversat.konfigureret ? (
               <span className="text-grafit-500">Ingen oversætter-motor konfigureret (hverken NLLB_URL eller LIBRETRANSLATE_URL) - rapporter er kun på dansk.</span>
             ) : oversat.ok ? (
-              <span className="text-loest">OK · {motorNavn(oversat.motor)} ({oversat.vaert}): &quot;{oversat.prove?.kilde}&quot; → &quot;{oversat.prove?.resultat}&quot;</span>
+              <span className="text-grafit-700">✓ OK · {motorNavn(oversat.motor)} ({oversat.vaert}): &quot;{oversat.prove?.kilde}&quot; → &quot;{oversat.prove?.resultat}&quot;</span>
             ) : (
               <span className="text-kobber-700">Kunne ikke nå {motorNavn(oversat.motor)} ({oversat.vaert}): {oversat.fejl}</span>
             )}
@@ -305,7 +305,7 @@ export default function RapportPanel({ erAdmin }: { erAdmin: boolean }) {
         </div>
       )}
 
-      {besked && <p className="mt-2 text-sm text-loest">{besked}</p>}
+      {besked && <p className="mt-2 text-sm text-grafit-700">✓ {besked}</p>}
       {fejl && <p className="mt-2 text-sm text-kobber-700">{fejl}</p>}
     </section>
   );

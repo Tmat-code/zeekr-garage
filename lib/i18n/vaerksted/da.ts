@@ -134,11 +134,11 @@ export const vda = {
     ingenKategori: '- ingen -',
     sletSpoerg: 'Slet denne melding?',
     loestHvordan: 'Løst hvordan?',
-    loestIOta: '✅ Løst i OTA',
+    loestIOta: '✓ Løst i OTA',
     loestIOtaTitle: 'Zeekr har rettet det i en software-opdatering',
     afklaret: '💬 Afklaret',
     afklaretTitle: 'Afsluttet uden OTA-fix, fx fejlinformeret bruger eller afklaret i en kommentar',
-    markerLoest: '✅ Markér løst',
+    markerLoest: '✓ Markér løst',
     rediger: '✏️ Redigér',
     slet: '🗑 Slet',
     // P43: sammenlæg dubletter
@@ -334,7 +334,7 @@ export const vda = {
     advar: '🛡 Advar',
     suspender: '⏸ Suspendér',
     ban: '⛔ Ban',
-    ophaev: '✅ Ophæv spærring',
+    ophaev: '✓ Ophæv spærring',
     anonymiser: '👤 Anonymisér',
     egenKonto: 'Du kan ikke sanktionere din egen konto.',
     maalErAdmin: 'En admin kan ikke sanktioneres - fjern admin-rollen først.',
@@ -500,7 +500,7 @@ export const vda = {
               },
               {
                 naar: 'Zeekr har rettet en fejl i en opdatering',
-                tekst: 'Feedback-fanen → find meldingen → ✅ Markér løst → Løst i OTA.',
+                tekst: 'Feedback-fanen → find meldingen → ✓ Markér løst → Løst i OTA.',
               },
               {
                 naar: 'Samme fejl er meldt to gange (fx på dansk og svensk)',
@@ -538,7 +538,7 @@ export const vda = {
               {
                 navn: 'Markér løst',
                 tekst:
-                  'Tryk _✅ Markér løst_ og vælg enten _Løst i OTA_ (Zeekr har rettet det i en opdatering) eller _💬 Afklaret_ (afsluttet uden et OTA-fix, fx en misforstået melding).',
+                  'Tryk _✓ Markér løst_ og vælg enten _Løst i OTA_ (Zeekr har rettet det i en opdatering) eller _💬 Afklaret_ (afsluttet uden et OTA-fix, fx en misforstået melding).',
               },
               {
                 navn: 'Redigér',

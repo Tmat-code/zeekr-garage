@@ -77,7 +77,7 @@ export default function VisningsnavnForm({ initial }: { initial: string }) {
         <button className="btn-primary" disabled={busy || uaendret} onClick={gem}>
           {busy ? g.gemmer : g.gemNavn}
         </button>
-        {gemt && <span className="text-sm text-loest">{g.gemt}</span>}
+        {gemt && <span className="text-sm text-grafit-700">✓ {g.gemt}</span>}
         {fejl && <span className="text-sm text-kobber-700">{fejl}</span>}
       </div>
     </div>

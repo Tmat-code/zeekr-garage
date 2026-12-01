@@ -456,7 +456,7 @@ function GruppeBlok({
             Gem gruppe-navn
           </button>
         )}
-        {ovGemt && !ovAendret && !fejl && <span className="self-center text-xs text-loest">Gemt.</span>}
+        {ovGemt && !ovAendret && !fejl && <span className="self-center text-xs text-grafit-700">✓ Gemt.</span>}
       </div>
       {fejl && <p className="mb-2 text-xs text-kobber-700">{fejl}</p>}
       <div className="space-y-2">

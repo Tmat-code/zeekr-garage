@@ -157,7 +157,7 @@ function BrugerRaekke({
           )}
           {erAdmin && spaerret && (
             <button
-              className="rounded-lg border border-grafit-200 px-2.5 py-1 font-medium text-grafit-500 hover:border-loest hover:text-loest"
+              className="rounded-lg border border-grafit-200 px-2.5 py-1 font-medium text-grafit-500 hover:border-kobber-500 hover:text-kobber-700"
               disabled={pending}
               onClick={() => koer(() => ophaevBruger(b.id))}
             >

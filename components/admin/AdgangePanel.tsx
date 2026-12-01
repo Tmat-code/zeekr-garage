@@ -156,7 +156,7 @@ export default function AdgangePanel({
           </button>
         </div>
 
-        {besked && <p className="mt-2 text-sm text-loest">{besked}</p>}
+        {besked && <p className="mt-2 text-sm text-grafit-700">✓ {besked}</p>}
         {fejl && <p className="mt-2 text-sm text-kobber-700">{fejl}</p>}
       </section>
 

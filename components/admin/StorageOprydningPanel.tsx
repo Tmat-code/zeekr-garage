@@ -95,7 +95,7 @@ export default function StorageOprydningPanel({ auto }: { auto?: { tekst: string
         )}
       </div>
 
-      {resultat && <p className="mt-2 text-sm text-loest">{resultat}</p>}
+      {resultat && <p className="mt-2 text-sm text-grafit-700">✓ {resultat}</p>}
       {fejl && <p className="mt-2 text-sm text-kobber-700">{fejl}</p>}
     </section>
   );

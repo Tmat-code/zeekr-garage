@@ -67,7 +67,7 @@ export const STATUS_STYLE: Record<Status, { label: string; chip: string; ikon: s
   bekraeftet: { label: da.config.status.bekraeftet, chip: 'bg-kobber-500 text-white', ikon: '✓' },
   sendt_til_zeekr: { label: da.config.status.sendt_til_zeekr, chip: 'bg-grafit-900 text-white', ikon: '→' },
   afklaret: { label: da.config.status.afklaret, chip: 'bg-grafit-200 text-grafit-700', ikon: '💬' },
-  loest_i_ota: { label: da.config.status.loest_i_ota, chip: 'bg-loest text-white', ikon: '✓' },
+  loest_i_ota: { label: da.config.status.loest_i_ota, chip: 'bg-white text-kobber-700 ring-1 ring-inset ring-kobber-700', ikon: '✓' },
 };
 
 // --- Feedback-kategorier (bil-subsystemer, "de 9 spande") ---

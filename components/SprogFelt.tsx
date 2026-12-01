@@ -62,7 +62,7 @@ export default function SprogFelt({ gemtSprog }: { gemtSprog: UiSprog | null }) 
         <button className="btn-primary" disabled={venter || (valgt === aktuelt && valgt === paaProfil)} onClick={gem}>
           {venter ? t.sprog.gemmer : t.sprog.gem}
         </button>
-        {gemt && <span className="text-sm text-loest">{t.sprog.gemt}</span>}
+        {gemt && <span className="text-sm text-grafit-700">✓ {t.sprog.gemt}</span>}
         {fejl && <span className="text-sm text-kobber-700">{t.sprog.fejl}</span>}
       </div>
     </div>

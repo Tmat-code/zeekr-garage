@@ -114,11 +114,11 @@ export const vsv: VOrdbog = {
     ingenKategori: '- ingen -',
     sletSpoerg: 'Ta bort det här ärendet?',
     loestHvordan: 'Löst hur?',
-    loestIOta: '✅ Löst i OTA',
+    loestIOta: '✓ Löst i OTA',
     loestIOtaTitle: 'Zeekr har åtgärdat det i en mjukvaruuppdatering',
     afklaret: '💬 Utrett',
     afklaretTitle: 'Avslutat utan OTA-fix, t.ex. felinformerad användare eller utrett i en kommentar',
-    markerLoest: '✅ Markera som löst',
+    markerLoest: '✓ Markera som löst',
     rediger: '✏️ Redigera',
     slet: '🗑 Ta bort',
     // P43: slå ihop dubbletter
@@ -314,7 +314,7 @@ export const vsv: VOrdbog = {
     advar: '🛡 Varna',
     suspender: '⏸ Stäng av',
     ban: '⛔ Bannlys',
-    ophaev: '✅ Häv spärren',
+    ophaev: '✓ Häv spärren',
     anonymiser: '👤 Anonymisera',
     egenKonto: 'Du kan inte sanktionera ditt eget konto.',
     maalErAdmin: 'En admin kan inte sanktioneras - ta bort admin-rollen först.',
@@ -477,7 +477,7 @@ export const vsv: VOrdbog = {
               },
               {
                 naar: 'Zeekr har åtgärdat ett fel i en uppdatering',
-                tekst: 'Fliken Feedback → hitta ärendet → ✅ Markera som löst → Löst i OTA.',
+                tekst: 'Fliken Feedback → hitta ärendet → ✓ Markera som löst → Löst i OTA.',
               },
               {
                 naar: 'Samma fel är rapporterat två gånger (t.ex. på danska och svenska)',
@@ -515,7 +515,7 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Markera som löst',
                 tekst:
-                  'Tryck _✅ Markera som löst_ och välj antingen _Löst i OTA_ (Zeekr har åtgärdat det i en uppdatering) eller _💬 Utrett_ (avslutat utan OTA-fix, t.ex. ett missförstått ärende).',
+                  'Tryck _✓ Markera som löst_ och välj antingen _Löst i OTA_ (Zeekr har åtgärdat det i en uppdatering) eller _💬 Utrett_ (avslutat utan OTA-fix, t.ex. ett missförstått ärende).',
               },
               {
                 navn: 'Redigera',

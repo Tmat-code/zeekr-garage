@@ -37,8 +37,6 @@ const config: Config = {
           800: '#703626',
           900: '#5d2f22',
         },
-        // Daempet groen - KUN til "loest i OTA"-status (ikke neon, ikke Claude-groen).
-        loest: '#4f6f4a',
       },
       fontFamily: {
         // Archivo (industriel grotesk) til display/overskrifter - automotive, teknisk.

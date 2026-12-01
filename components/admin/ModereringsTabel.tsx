@@ -28,7 +28,6 @@ import {
   samlDublet,
 } from '@/app/admin/actions';
 
-const LOEST_GROEN = '#4f6f4a';
 const selectKlasse =
   'rounded-lg border border-grafit-300 bg-white px-2 py-1 text-sm text-grafit-900';
 
@@ -494,8 +493,7 @@ function Raekke({ issue, alle }: { issue: IssueRow; alle: IssueRow[] }) {
             <span className="flex flex-wrap items-center gap-1">
               <span className="mr-1 text-xs text-grafit-500">{f.loestHvordan}</span>
               <button
-                className="rounded-lg border px-2.5 py-1 text-sm font-medium hover:bg-grafit-50"
-                style={{ borderColor: LOEST_GROEN, color: LOEST_GROEN }}
+                className="rounded-lg border border-kobber-700 px-2.5 py-1 text-sm font-medium text-kobber-700 hover:bg-grafit-50"
                 disabled={pending}
                 onClick={() => koer(() => markerLoest(issue.id), () => setMarkerer(false))}
                 title={f.loestIOtaTitle}
@@ -523,8 +521,7 @@ function Raekke({ issue, alle }: { issue: IssueRow; alle: IssueRow[] }) {
             <div className="flex items-center gap-2">
               {kanLoeses && (
                 <button
-                  className="rounded-lg border px-2.5 py-1 text-sm font-medium hover:bg-grafit-50"
-                  style={{ borderColor: LOEST_GROEN, color: LOEST_GROEN }}
+                  className="rounded-lg border border-kobber-700 px-2.5 py-1 text-sm font-medium text-kobber-700 hover:bg-grafit-50"
                   disabled={pending}
                   onClick={() => setMarkerer(true)}
                 >

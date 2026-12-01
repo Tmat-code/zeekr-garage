@@ -187,7 +187,7 @@ function HaendelseRaekke({
                 : 'Kan ikke fortrydes automatisk'}
           </span>
         )}
-        {kvit && <span className="text-xs text-loest">{kvit}</span>}
+        {kvit && <span className="text-xs text-grafit-700">✓ {kvit}</span>}
         {fejl && <span className="text-xs text-kobber-700">{fejl}</span>}
       </div>
     </div>

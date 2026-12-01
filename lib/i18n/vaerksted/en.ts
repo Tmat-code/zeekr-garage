@@ -114,11 +114,11 @@ export const ven: VOrdbog = {
     ingenKategori: '- none -',
     sletSpoerg: 'Delete this issue?',
     loestHvordan: 'Resolved how?',
-    loestIOta: '✅ Fixed in OTA',
+    loestIOta: '✓ Fixed in OTA',
     loestIOtaTitle: 'Zeekr has fixed it in a software update',
     afklaret: '💬 Clarified',
     afklaretTitle: 'Closed without an OTA fix, e.g. a misinformed user or clarified in a comment',
-    markerLoest: '✅ Mark resolved',
+    markerLoest: '✓ Mark resolved',
     rediger: '✏️ Edit',
     slet: '🗑 Delete',
     // P43: merge duplicates
@@ -315,7 +315,7 @@ export const ven: VOrdbog = {
     advar: '🛡 Warn',
     suspender: '⏸ Suspend',
     ban: '⛔ Ban',
-    ophaev: '✅ Lift restriction',
+    ophaev: '✓ Lift restriction',
     anonymiser: '👤 Anonymise',
     egenKonto: 'You cannot sanction your own account.',
     maalErAdmin: 'An admin cannot be sanctioned - remove the admin role first.',
@@ -478,7 +478,7 @@ export const ven: VOrdbog = {
               },
               {
                 naar: 'Zeekr has fixed a bug in an update',
-                tekst: 'Feedback tab → find the issue → ✅ Mark resolved → Fixed in OTA.',
+                tekst: 'Feedback tab → find the issue → ✓ Mark resolved → Fixed in OTA.',
               },
               {
                 naar: 'The same bug has been reported twice (e.g. in Danish and Swedish)',
@@ -516,7 +516,7 @@ export const ven: VOrdbog = {
               {
                 navn: 'Mark resolved',
                 tekst:
-                  'Press _✅ Mark resolved_ and choose either _Fixed in OTA_ (Zeekr fixed it in an update) or _💬 Clarified_ (closed without an OTA fix, e.g. a misunderstood issue).',
+                  'Press _✓ Mark resolved_ and choose either _Fixed in OTA_ (Zeekr fixed it in an update) or _💬 Clarified_ (closed without an OTA fix, e.g. a misunderstood issue).',
               },
               {
                 navn: 'Edit',

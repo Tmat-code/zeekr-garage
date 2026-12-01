@@ -79,7 +79,7 @@ export default function SkiftMailForm({ nuvaerende }: { nuvaerende: string }) {
       </div>
 
       {sendt ? (
-        <p className="rounded-lg bg-loest/10 px-3 py-2 text-sm text-grafit-700 ring-1 ring-inset ring-loest/25">
+        <p className="rounded-lg bg-grafit-50 px-3 py-2 text-sm text-grafit-700 ring-1 ring-inset ring-grafit-200">
           {g.mailSendtFoer}
           <b>{g.mailSendtNye}</b>
           {g.mailSendtEfter}

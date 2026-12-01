@@ -46,7 +46,7 @@ function KommentarKort({
   return (
     <div
       className={`rounded-xl border p-4 ${
-        k.is_solution ? 'border-l-4 border-l-[#4f6f4a] border-grafit-200 bg-grafit-50' : 'border-grafit-200 bg-white'
+        k.is_solution ? 'border-l-4 border-l-kobber-500 border-grafit-200 bg-grafit-50' : 'border-grafit-200 bg-white'
       }`}
     >
       <div className="flex items-center justify-between gap-2">
@@ -58,7 +58,7 @@ function KommentarKort({
       </div>
 
       {k.is_solution && (
-        <span className="mt-1 inline-block text-xs font-semibold" style={{ color: '#4f6f4a' }}>
+        <span className="mt-1 inline-block text-xs font-semibold text-kobber-700">
           {k_.markeretLoesning}
         </span>
       )}
@@ -116,8 +116,7 @@ function KommentarKort({
           )}
           {erModerator && (
             <button
-              className="font-medium"
-              style={{ color: '#4f6f4a' }}
+              className="font-medium text-kobber-700"
               disabled={pending}
               onClick={() => koer(() => markerLoesning(k.id, issueId, !k.is_solution))}
             >
