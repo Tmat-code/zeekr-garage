@@ -182,6 +182,7 @@ export const en: Ordbog = {
     intro:
       'Things we use ourselves as Zeekr owners: official from Zeekr, tests and specs, buying and accessories, and a few practical bits. Filter by your model to see what fits your car - links without a model apply to all.',
     note: 'We do not earn anything from any of the links. External pages open in a new tab.',
+    antal: (n: number) => (n === 1 ? '1 link' : `${n} links`),
   },
 
   software: {

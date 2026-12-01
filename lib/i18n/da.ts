@@ -196,6 +196,7 @@ export const da = {
     intro:
       'Ting vi selv bruger som Zeekr-ejere: officielt fra Zeekr, test og specs, køb og tilbehør, og lidt praktisk. Filtrér på din model, så du ser det, der passer til netop din bil - links uden model gælder alle.',
     note: 'Vi tjener ikke på nogen af linkene. Eksterne sider åbner i et nyt faneblad.',
+    antal: (n: number) => (n === 1 ? '1 link' : `${n} links`),
   },
 
   software: {

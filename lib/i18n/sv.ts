@@ -183,6 +183,7 @@ export const sv: Ordbog = {
     intro:
       'Saker vi själva använder som Zeekr-ägare: officiellt från Zeekr, tester och specifikationer, köp och tillbehör, och lite praktiskt. Filtrera på din modell, så ser du det som passar just din bil - länkar utan modell gäller alla.',
     note: 'Vi tjänar inget på någon av länkarna. Externa sidor öppnas i en ny flik.',
+    antal: (n: number) => (n === 1 ? '1 länk' : `${n} länkar`),
   },
 
   software: {
