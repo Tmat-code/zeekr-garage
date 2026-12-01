@@ -300,7 +300,10 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               <AdminPunkt navn="Forældreløse billed-filer">
                 Rydder billed-filer uden reference (fortrudte uploads, rester fra slettede
                 meldinger) i forum-, meld-, avatar- og besked-bucketen. Filer under et døgn gamle
-                spares. Tryk <em>Vis antal</em>, så <em>Ryd N filer</em>. Kan ikke fortrydes.
+                spares. Tryk <em>Vis antal</em>, så <em>Ryd N filer</em>. Kan ikke fortrydes. Kører
+                også automatisk hver nat ca. kl. 04 (video-arbejderen) - finder den mere end 50 filer,
+                sletter den intet og skriver &quot;STOPPET&quot; ved knappen. Status for sidste kørsel
+                står ved knappen.
               </AdminPunkt>
             </Liste>
           </>

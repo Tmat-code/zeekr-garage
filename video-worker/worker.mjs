@@ -22,10 +22,25 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { AwsClient } from 'aws4fetch';
+import {
+  lavKlient,
+  koerOprydning,
+  cphNu,
+  skalKoere,
+  hentStatus,
+  gemStatus,
+  LOFT,
+  MIN_ALDER_TIMER,
+  KOERSELS_TIME,
+} from './billed-oprydning.mjs';
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto; // Node 18
 
 const env = (n, d = '') => (process.env[n] ?? d).trim();
+const tal = (n, d) => {
+  const v = Number(env(n, String(d)));
+  return Number.isFinite(v) ? v : d;
+};
 const CFG = {
   supabaseUrl: env('SUPABASE_URL').replace(/\/+$/, ''),
   serviceKey: env('SUPABASE_SERVICE_ROLE_KEY'),
@@ -37,6 +52,12 @@ const CFG = {
   arbejde: env('ARBEJDSMAPPE', '/arbejde'),
   intervalMs: Number(env('INTERVAL_SEK', '10')) * 1000,
   oprydningMs: Number(env('OPRYDNING_MIN', '10')) * 60 * 1000,
+  // P61: natlig oprydning af forældreløse billed-filer.
+  billedTime: tal('BILLED_OPRYD_TIME', KOERSELS_TIME),
+  billedLoft: tal('BILLED_OPRYD_LOFT', LOFT),
+  // Kun til test: lavere alder (aldrig under 1 time) + kør én gang ved start.
+  billedMinAlder: Math.max(1, tal('BILLED_OPRYD_MIN_ALDER_TIMER', MIN_ALDER_TIMER)),
+  billedVedStart: env('BILLED_OPRYD_VED_START') === '1',
 };
 export const GRAENSER = {
   maksBytes: 300 * 1024 * 1024,
@@ -333,6 +354,41 @@ async function oprydning() {
 }
 
 // --------------------------------------------------------------------------
+// P61: forældreløse billed-filer, én gang pr. nat (ca. kl. 04 dansk tid)
+// --------------------------------------------------------------------------
+let billedSidsteDato = null; // dansk dato for seneste færdige kørsel (ok/stoppet)
+let billedNaesteTjek = 0;
+let billedTvingVedStart = CFG.billedVedStart;
+
+async function billedOprydningHvisTid() {
+  if (Date.now() < billedNaesteTjek) return;
+  billedNaesteTjek = Date.now() + 60 * 1000; // tjek højst én gang i minuttet
+  const k = lavKlient({ url: CFG.supabaseUrl, noegle: CFG.serviceKey });
+  const nu = cphNu();
+  if (!billedTvingVedStart && !skalKoere(nu, billedSidsteDato, CFG.billedTime)) return;
+  billedTvingVedStart = false;
+  const t0 = Date.now();
+  let status;
+  try {
+    const r = await koerOprydning(k, { loft: CFG.billedLoft, minAlderTimer: CFG.billedMinAlder });
+    status = { version: 1, tid: new Date().toISOString(), dato: nu.dato, ...r, fejl: null, varighedMs: Date.now() - t0 };
+    billedSidsteDato = nu.dato;
+    log(
+      r.udfald === 'stoppet'
+        ? `billed-oprydning STOPPET: ${r.fundet} filer fundet (loft ${r.loft}) - intet slettet`
+        : `billed-oprydning: ${r.fjernet} af ${r.fundet} filer fjernet`,
+      JSON.stringify(r.pr),
+    );
+  } catch (e) {
+    // Fejl (fx storage nede): prøv igen om en time, samme nat.
+    billedNaesteTjek = Date.now() + 60 * 60 * 1000;
+    status = { version: 1, tid: new Date().toISOString(), dato: nu.dato, udfald: 'fejl', fundet: 0, fjernet: 0, loft: CFG.billedLoft, fejl: String(e?.message ?? e).slice(0, 300) };
+    log('billed-oprydning fejlede (prøver igen om en time)', status.fejl);
+  }
+  await gemStatus(k, status).catch((e) => log('billed-oprydning: status ikke gemt', e.message));
+}
+
+// --------------------------------------------------------------------------
 // Løkken
 // --------------------------------------------------------------------------
 const sov = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -353,9 +409,22 @@ async function main() {
   const filtre = await koer('ffmpeg', ['-hide_banner', '-filters'], 30000).catch(() => '');
   log(`video-arbejder klar. zscale (HDR): ${/\bzscale\b/.test(filtre) ? 'ja' : 'NEJ - iPhone-HDR vil se forkert ud'}`);
 
+  // P61: hvornår kørte billed-oprydningen sidst? (så en genstart ikke kører den igen)
+  try {
+    const st = await hentStatus(lavKlient({ url: CFG.supabaseUrl, noegle: CFG.serviceKey }));
+    if (st && st.udfald !== 'fejl' && typeof st.dato === 'string') billedSidsteDato = st.dato;
+  } catch (e) {
+    log('billed-oprydning: kunne ikke læse status', e.message);
+  }
+  log(
+    `billed-oprydning: hver nat fra kl. ${CFG.billedTime} (loft ${CFG.billedLoft}, alder ${CFG.billedMinAlder} t)` +
+      `, sidst ${billedSidsteDato ?? 'aldrig'}${CFG.billedVedStart ? ', kører nu (test)' : ''}`,
+  );
+
   let sidsteOprydning = 0;
   while (!stop) {
     try {
+      await billedOprydningHvisTid();
       if (Date.now() - sidsteOprydning > CFG.oprydningMs) {
         sidsteOprydning = Date.now();
         await oprydning();

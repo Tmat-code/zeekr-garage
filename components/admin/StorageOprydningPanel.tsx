@@ -9,7 +9,8 @@ function ord(n: number): string {
 
 type OprydTal = { forum: number; meld: number; avatar: number; besked: number };
 
-export default function StorageOprydningPanel() {
+// P61: `auto` = status for den natlige automatiske oprydning (video-arbejderen).
+export default function StorageOprydningPanel({ auto }: { auto?: { tekst: string; advarsel: boolean } }) {
   const [antal, setAntal] = useState<OprydTal | null>(null);
   const [resultat, setResultat] = useState<string | null>(null);
   const [fejl, setFejl] = useState<string | null>(null);
@@ -56,8 +57,19 @@ export default function StorageOprydningPanel() {
         Billed-filer uden reference - typisk uploads der blev fortrudt i skrive-/redigér-boksen,
         eller rester fra slettede meldinger. Dækker forum-, meld-, avatar- og besked-billeder. Filer yngre end
         et døgn spares (en upload kan stadig være på vej). Viser antal først; sletning{' '}
-        <strong>kan ikke fortrydes</strong>.
+        <strong>kan ikke fortrydes</strong>. Oprydningen kører også automatisk hver nat ca. kl. 04 med de
+        samme regler - men stopper uden at slette, hvis den finder mere end 50 filer.
       </p>
+
+      {auto && (
+        <p
+          className={`mb-3 rounded-lg px-3 py-2 text-sm ${
+            auto.advarsel ? 'bg-kobber-50 text-kobber-800' : 'bg-grafit-50 text-grafit-700'
+          }`}
+        >
+          {auto.tekst}
+        </p>
+      )}
 
       <div className="flex flex-wrap items-center gap-3">
         <button className="btn-ghost !py-2 text-sm" disabled={pending} onClick={visAntal}>

@@ -14,7 +14,7 @@ RUN apt-get update \
 WORKDIR /app
 COPY package.json ./
 RUN npm install --omit=dev --no-audit --no-fund && npm cache clean --force
-COPY worker.mjs ./
+COPY worker.mjs billed-oprydning.mjs ./
 
 # Midlertidige filer på disken (Coolify: persistent volume på /arbejde), IKKE /tmp.
 VOLUME ["/arbejde"]

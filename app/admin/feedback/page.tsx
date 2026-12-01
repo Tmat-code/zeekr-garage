@@ -7,6 +7,7 @@ import SammenlagteListe from '@/components/admin/SammenlagteListe';
 import OprydningPanel from '@/components/admin/OprydningPanel';
 import StorageOprydningPanel from '@/components/admin/StorageOprydningPanel';
 import VideoForbrugPanel from '@/components/admin/VideoForbrugPanel';
+import { hentAutoOprydning } from '@/lib/auto-oprydning';
 import AktivitetFeed from '@/components/admin/AktivitetFeed';
 import { hentSprog } from '@/lib/i18n/server';
 import { vordbog } from '@/lib/i18n/vaerksted';
@@ -30,6 +31,8 @@ export default async function AdminFeedbackSide() {
   // original på tværs af sprog (svensk dublet -> dansk original).
   const issues = await medTitelOversaettelser(raaIssues);
   const v = vordbog(sprog);
+  // P61: status for den natlige automatiske billed-oprydning (kun admin ser panelet).
+  const autoOprydning = kanAdmin ? await hentAutoOprydning() : undefined;
 
   return (
     <div className="space-y-6">
@@ -59,7 +62,7 @@ export default async function AdminFeedbackSide() {
       {/* Oprydnings-værktøjerne er admin-kun - skjult for moderatorer. */}
       {kanAdmin && <OprydningPanel />}
 
-      {kanAdmin && <StorageOprydningPanel />}
+      {kanAdmin && <StorageOprydningPanel auto={autoOprydning} />}
 
       {kanAdmin && <VideoForbrugPanel />}
     </div>
