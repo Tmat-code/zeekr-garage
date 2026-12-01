@@ -662,6 +662,12 @@ export const sv: Ordbog = {
     standardAlt: 'Bild',
     aabn: (nr, alt) => `Öppna ${alt.toLowerCase()} ${nr}`,
     luk: 'Stäng bild',
+    // P60: mosaik + helskärm med bläddring
+    forrige: 'Föregående',
+    naeste: 'Nästa',
+    nrAf: (nr, iAlt) => `${nr} av ${iAlt}`,
+    visFlere: (n) => `Visa ${n} till`,
+    afspilVideo: 'Spela upp video',
     profilbillede: (navn) => (navn ? `${navn}s profilbild` : 'Profilbild'),
   },
   video: {

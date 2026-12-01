@@ -12,7 +12,7 @@ import OversatTitel from '@/components/OversatTitel';
 import { StatusTag, SeverityTag, PlatformSignal } from '@/components/Tags';
 import ConfirmButton from '@/components/ConfirmButton';
 import Kommentarer from '@/components/Kommentarer';
-import BilledeGalleri from '@/components/BilledeGalleri';
+import MedieMosaik from '@/components/MedieMosaik';
 import type { Metadata } from 'next';
 import { metaBeskrivelse, sideMeta } from '@/lib/seo';
 
@@ -156,7 +156,7 @@ export default async function MeldingSide({ params }: { params: { id: string } }
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-grafit-400">
               {issue.type === 'fejl' ? md.fotoBevis : md.billeder}
             </h3>
-            <BilledeGalleri
+            <MedieMosaik
               billeder={issue.billeder}
               alt={issue.type === 'fejl' ? md.fotoBevis : md.billede}
             />

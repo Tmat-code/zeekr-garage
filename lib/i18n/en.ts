@@ -661,6 +661,12 @@ export const en: Ordbog = {
     standardAlt: 'Image',
     aabn: (nr, alt) => `Open ${alt.toLowerCase()} ${nr}`,
     luk: 'Close image',
+    // P60: mosaic + full screen with paging
+    forrige: 'Previous',
+    naeste: 'Next',
+    nrAf: (nr, iAlt) => `${nr} of ${iAlt}`,
+    visFlere: (n) => `Show ${n} more`,
+    afspilVideo: 'Play video',
     profilbillede: (navn) => (navn ? `${navn}'s profile picture` : 'Profile picture'),
   },
   video: {

@@ -8,9 +8,8 @@ import type { ForumIndlaeg } from '@/lib/types';
 import GarageBadge from '@/components/forum/GarageBadge';
 import Avatar from '@/components/forum/Avatar';
 import BilledeUpload from '@/components/forum/BilledeUpload';
-import BilledeGalleri from '@/components/BilledeGalleri';
+import MedieMosaik from '@/components/MedieMosaik';
 import VideoUpload from '@/components/forum/VideoUpload';
-import VideoVisning from '@/components/forum/VideoVisning';
 import { MAKS_ANTAL, forumBilledeUrl } from '@/lib/billeder';
 import {
   svar,
@@ -363,14 +362,18 @@ function IndlaegKort({
         </>
       )}
 
-      {!redigerer && p.billeder.length > 0 && (
-        <div className="mt-2">
-          <BilledeGalleri billeder={p.billeder} alt={f.billedeIIndlaeg} />
+      {/* P60: billeder + evt. video som en lav mosaik (højst 3 fremme, resten bag "+N").
+          Kun video: afspiller som i P59. Fejlet video: kun forfatter/stab ser beskeden. */}
+      {!redigerer && (p.billeder.length > 0 || p.video) && (
+        <div className={p.billeder.length > 0 ? 'mt-2' : ''}>
+          <MedieMosaik
+            billeder={p.billeder}
+            video={p.video}
+            visFejl={minEgen || erModerator}
+            alt={f.billedeIIndlaeg}
+          />
         </div>
       )}
-
-      {/* P59: video (afspiller, "behandles ..." eller - kun for forfatter/stab - fejl) */}
-      {!redigerer && p.video && <VideoVisning video={p.video} visFejl={minEgen || erModerator} />}
 
       {!redigerer && (kanSvarePaa || kanRette || kanSkrive || kanRapportere || kanFjernAvatar) && (
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">

@@ -15,8 +15,9 @@ import { useOrdbog } from '@/lib/i18n/klient';
 const INTERVAL_MS = 8000;
 const MAKS_VENT_MS = 20 * 60 * 1000;
 
-export default function VideoVisning({ video, visFejl }: { video: ForumVideo; visFejl: boolean }) {
-  const t = useOrdbog().video;
+// P60: status-tjekket er trukket ud, så mosaikkens video-flise (MedieMosaik)
+// også skifter fra "behandles" til klar uden genindlæsning.
+export function useVideoStatus(video: ForumVideo): ForumVideo {
   const [v, setV] = useState<ForumVideo>(video);
   const startRef = useRef(Date.now());
 
@@ -47,12 +48,19 @@ export default function VideoVisning({ video, visFejl }: { video: ForumVideo; vi
     };
   }, [venter, v]);
 
+  return v;
+}
+
+export default function VideoVisning({ video, visFejl }: { video: ForumVideo; visFejl: boolean }) {
+  const t = useOrdbog().video;
+  const v = useVideoStatus(video);
+
   const staaende = !!v.bredde && !!v.hoejde && v.hoejde > v.bredde;
   const forhold = v.bredde && v.hoejde ? `${v.bredde} / ${v.hoejde}` : staaende ? '9 / 16' : '16 / 9';
 
   if (v.status === 'klar' && v.url) {
     return (
-      <div className={`mt-2 overflow-hidden rounded-xl bg-grafit-900 ${staaende ? 'max-w-xs' : 'max-w-2xl'}`}>
+      <div className={`mt-2 overflow-hidden rounded-xl bg-grafit-900 ${staaende ? 'max-w-xs' : 'max-w-md'}`}>
         <video
           className="block max-h-[70vh] w-full"
           style={{ aspectRatio: forhold }}
@@ -77,7 +85,7 @@ export default function VideoVisning({ video, visFejl }: { video: ForumVideo; vi
 
   return (
     <div
-      className={`relative mt-2 overflow-hidden rounded-xl bg-grafit-800 ${staaende ? 'max-w-xs' : 'max-w-2xl'}`}
+      className={`relative mt-2 overflow-hidden rounded-xl bg-grafit-800 ${staaende ? 'max-w-xs' : 'max-w-md'}`}
       style={{ aspectRatio: forhold }}
     >
       {v.poster && (

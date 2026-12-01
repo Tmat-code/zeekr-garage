@@ -708,6 +708,12 @@ export const da = {
     standardAlt: 'Billede',
     aabn: (nr: number, alt: string) => `Åbn ${alt.toLowerCase()} ${nr}`,
     luk: 'Luk billede',
+    // P60: mosaik + fuldskærm med bladring
+    forrige: 'Forrige',
+    naeste: 'Næste',
+    nrAf: (nr: number, iAlt: number) => `${nr} af ${iAlt}`,
+    visFlere: (n: number) => `Vis ${n} mere`,
+    afspilVideo: 'Afspil video',
     profilbillede: (navn: string | null) => (navn ? `${navn}s profilbillede` : 'Profilbillede'),
   },
   // P59: små videoer i forummet (VideoUpload, VideoVisning, fejl fra video_opret/video_koble).
