@@ -3,11 +3,17 @@ import { supabaseServer } from '@/lib/supabase/server';
 // P59: hvor meget plads forum-videoerne bruger hos Cloudflare R2 (admin-kun,
 // dansk som de andre oprydningsværktøjer). Loftet på 8 GB ligger i databasen
 // (video_opret): når det er nået, tager siden ikke imod flere videoer.
-function gb(bytes: number): string {
-  return (bytes / 1024 / 1024 / 1024).toLocaleString('da-DK', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+// Under 1000 MB vises MB (ellers står der "0,00 GB" for få klip), derover GB.
+const MB = 1024 * 1024;
+const GB = 1024 * MB;
+function stoerrelse(bytes: number): string {
+  const tal = (v: number, dec: number) =>
+    v.toLocaleString('da-DK', { minimumFractionDigits: 0, maximumFractionDigits: dec });
+  if (bytes < 1000 * MB) {
+    const mb = bytes / MB;
+    return `${tal(mb, mb < 10 ? 1 : 0)} MB`;
+  }
+  return `${tal(bytes / GB, 2)} GB`;
 }
 
 export default async function VideoForbrugPanel() {
@@ -29,7 +35,7 @@ export default async function VideoForbrugPanel() {
         <h2 className="text-lg font-semibold text-grafit-900">Videoer i forummet (Cloudflare R2)</h2>
       </div>
       <p className="mb-3 text-sm text-grafit-500">
-        {r.antal} {r.antal === 1 ? 'video' : 'videoer'} fylder {gb(bytes)} GB af loftet på {gb(loft)} GB
+        {r.antal} {r.antal === 1 ? 'video' : 'videoer'} fylder {stoerrelse(bytes)} af loftet på {stoerrelse(loft)}
         (gratis op til 10 GB). Når loftet er nået, tager siden ikke imod flere videoer.
       </p>
       <div className="h-2 w-full overflow-hidden rounded-full bg-grafit-100">
