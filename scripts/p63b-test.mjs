@@ -48,7 +48,7 @@ t('en', otaLinjeTekst(l, 'en'), 'After OS 3.0.5 (7GT): still present for 5, fixe
 t('ingen linjer', otaLinjerTekst(undefined, 'da'), []);
 t('to linjer', otaLinjerTekst(ud.A, 'en').length, 2);
 for (const s of ['da', 'sv', 'en']) {
-  t(`ingen lange tankestreger (${s})`, /[–—]/.test(otaLinjeTekst(l, s)), false);
+  t(`ingen lange tankestreger (${s})`, /[\u2013\u2014]/.test(otaLinjeTekst(l, s)), false);
 }
 
 // 4) CSV-kolonnerne: "Efter OTA" står efter Status på alle tre sprog, og
