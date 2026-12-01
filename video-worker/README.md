@@ -13,6 +13,12 @@ Omkoder forum-videoer for Zeekr Garage. Kører på Pixa som egen ressource i Coo
 Ingen video går gennem tunnelen. Midlertidige filer ligger i `/arbejde` (volume
 på disken), ikke i `/tmp` (= RAM på Pixa).
 
+4. P61: én gang pr. nat (fra ca. kl. 04 dansk tid) rydder den forældreløse
+   billed-filer (forum/meld/avatar/besked) med samme regler som knappen i
+   Værkstedet. Over 50 filer = intet slettes. Status gemmes i den private
+   storage-bucket `drift` (`billed-oprydning.json`) og vises i Værkstedet.
+   Kode: `billed-oprydning.mjs`.
+
 ## Coolify
 
 - Ny ressource fra repoet, base directory `/video-worker`, build pack Dockerfile.
@@ -32,7 +38,10 @@ på disken), ikke i `/tmp` (= RAM på Pixa).
 | `R2_SECRET_ACCESS_KEY` | R2-API-nøglen (Torben sætter den selv) |
 
 Valgfrie: `R2_UPLOAD_BUCKET` (`zeekr-video-upload`), `R2_PUBLIC_BUCKET`
-(`zeekr-video`), `INTERVAL_SEK` (10), `OPRYDNING_MIN` (10).
+(`zeekr-video`), `INTERVAL_SEK` (10), `OPRYDNING_MIN` (10),
+`BILLED_OPRYD_TIME` (4), `BILLED_OPRYD_LOFT` (50).
+Kun til test (skal IKKE stå til daglig): `BILLED_OPRYD_VED_START=1` (kør ved
+hver start), `BILLED_OPRYD_MIN_ALDER_TIMER` (aldrig under 1).
 
 Oprettet 1-12-2026 som `zeekr-video-worker`. Coolify lægger selv et sslip-domæne på - harmløst (arbejderen lytter ikke).
 
