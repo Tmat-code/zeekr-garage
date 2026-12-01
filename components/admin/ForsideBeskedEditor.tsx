@@ -107,7 +107,7 @@ export default function ForsideBeskedEditor({
   function Raekke({ b, rolle }: { b: PlanlagtBesked; rolle: 'vises' | 'skjult' | 'kommende' | 'udloebet' }) {
     const chip =
       rolle === 'vises'
-        ? { tekst: '● Vises på forsiden nu', klasse: 'bg-loest text-white' }
+        ? { tekst: '● Vises på forsiden nu', klasse: 'bg-kobber-600 text-white' }
         : rolle === 'skjult'
           ? { tekst: 'Kører, men en nyere vises', klasse: 'bg-grafit-100 text-grafit-600' }
           : rolle === 'kommende'
@@ -278,7 +278,7 @@ export default function ForsideBeskedEditor({
         </button>
       )}
 
-      {kvit && !fejl && <p className="mt-2 text-xs text-loest">{kvit}</p>}
+      {kvit && !fejl && <p className="mt-2 text-xs text-grafit-600">{kvit}</p>}
       {fejl && <p className="mt-2 text-xs text-kobber-700">{fejl}</p>}
 
       <div className="mt-5 space-y-5">
