@@ -337,10 +337,66 @@ export async function getForsideBeskedRaw(): Promise<ForsideBesked> {
   };
 }
 
-// Til forsiden: kun hvis aktiv + har (dansk) tekst, ellers null (intet banner).
-// Teksten paa laeserens sprog; tomt sv/en-felt = dansk.
+// --- P62: planlagte forside-beskeder (site_announcements) ---
+// Flere beskeder med start + valgfri slut. Kun ÉN vises: den der kører nu og
+// startede senest ("nyeste start vinder"). Beregnes ved hver visning ud fra
+// tiden - forsiden er ikke cachet, så skiftet sker af sig selv til tiden.
+export type PlanlagtBesked = {
+  id: string;
+  message: string;
+  oversaettelser: Oversaettelser<'message'>;
+  starter: string; // ISO (UTC)
+  slutter: string | null; // null = ingen slut
+};
+
+function tilPlanlagt(r: any): PlanlagtBesked {
+  return {
+    id: r.id,
+    message: r.message ?? '',
+    oversaettelser: rensOversaettelser(r.oversaettelser, ['message'], OVERSAETTELSE_MAKS_BESKED),
+    starter: r.starter,
+    slutter: r.slutter ?? null,
+  };
+}
+
+// Mangler tabellen (migrationen ikke kørt), bruges den gamle enkelt-besked.
+function tabelMangler(error: any): boolean {
+  const t = `${error?.code ?? ''} ${error?.message ?? ''}`;
+  return t.includes('42P01') || t.includes('PGRST205') || t.includes('site_announcements');
+}
+
+// Til Værkstedet (admin): alle beskeder. RLS giver kun admin de kommende/udløbne.
+export async function getForsideBeskeder(): Promise<{ beskeder: PlanlagtBesked[]; klar: boolean }> {
+  const sb = supabaseServer();
+  const { data, error } = await sb
+    .from('site_announcements')
+    .select('id, message, oversaettelser, starter, slutter') // i18n-ok (kolonner)
+    .order('starter', { ascending: false });
+  if (error) return { beskeder: [], klar: !tabelMangler(error) };
+  return { beskeder: (data ?? []).map(tilPlanlagt), klar: true };
+}
+
+// Til forsiden: den besked der kører nu (nyeste start), på læserens sprog;
+// tomt sv/en-felt = dansk. null = intet banner.
 export async function getForsideBesked(sprog: UiSprog = 'da'): Promise<string | null> {
-  const b = await getForsideBeskedRaw();
-  if (!b.active || !b.message.trim()) return null;
+  const sb = supabaseServer();
+  const nu = new Date().toISOString();
+  const { data, error } = await sb
+    .from('site_announcements')
+    .select('id, message, oversaettelser, starter, slutter') // i18n-ok (kolonner)
+    .lte('starter', nu)
+    .or(`slutter.is.null,slutter.gt."${nu}"`)
+    .order('starter', { ascending: false })
+    .order('created_at', { ascending: false })
+    .limit(1);
+  if (error) {
+    if (!tabelMangler(error)) return null;
+    const b = await getForsideBeskedRaw(); // før migrationen: den gamle singleton
+    if (!b.active || !b.message.trim()) return null;
+    return lokaliserTekst(b.message, b.oversaettelser, 'message', sprog, OVERSAETTELSE_MAKS_BESKED);
+  }
+  const r = data?.[0];
+  if (!r || !String(r.message ?? '').trim()) return null;
+  const b = tilPlanlagt(r);
   return lokaliserTekst(b.message, b.oversaettelser, 'message', sprog, OVERSAETTELSE_MAKS_BESKED);
 }

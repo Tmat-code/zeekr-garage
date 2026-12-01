@@ -1,4 +1,4 @@
-import { getForsideBeskedRaw } from '@/lib/queries';
+import { getForsideBeskeder } from '@/lib/queries';
 import { getAdminStats, getForumOverblik } from '@/lib/queries-admin';
 import { erAdmin } from '@/lib/admin';
 import Overblik from '@/components/admin/Overblik';
@@ -17,7 +17,7 @@ export default async function AdminForside() {
   const [stats, forum, besked, kanAdmin, v] = await Promise.all([
     getAdminStats(),
     getForumOverblik(),
-    getForsideBeskedRaw(),
+    getForsideBeskeder(),
     erAdmin(),
     hentVOrdbog(),
   ]);
@@ -29,7 +29,7 @@ export default async function AdminForside() {
       <Genveje v={v} erAdmin={kanAdmin} />
 
       {/* Forside-beskeden er admin-kun - skjult for moderatorer. */}
-      {kanAdmin && <ForsideBeskedEditor initial={besked} />}
+      {kanAdmin && <ForsideBeskedEditor beskeder={besked.beskeder} klar={besked.klar} />}
     </div>
   );
 }

@@ -26,7 +26,8 @@ const TABEL_LABEL: Record<string, string> = {
   link_groups: 'Link-gruppe',
   profiles: 'Profil / rolle',
   forum_reports: 'Rapport',
-  site_announcement: 'Forside-besked',
+  site_announcement: 'Forside-besked (gammel)',
+  site_announcements: 'Forside-besked',
   messages: 'Besked',
   issue_sammenlaegninger: 'Feedback-sammenlægning',
 };

@@ -250,10 +250,12 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
             <Afsnit titel="Forside-besked" />
             <Liste>
               <AdminPunkt navn="Forside-besked">
-                Nederst kan du skrive en besked øverst på det offentlige site (fx &quot;nu sendt en
-                rapport til Zeekr&quot;). Skriv teksten, og tryk <em>Tænd</em> for at vise den eller{' '}
-                <em>Sluk</em> for at skjule den igen. <em>Gem ændringer</em> gemmer teksten uden at
-                ændre tænd/sluk.
+                Nederst kan du lægge beskeder ind til toppen af forsiden - også på forhånd. Tryk{' '}
+                <em>+ Ny besked</em>, skriv teksten og vælg start og evt. slut (dansk tid). Forsiden
+                skifter selv til tiden. Der vises kun én ad gangen: den der startede senest. En
+                besked uden slut kører, til du trykker <em>Stop nu</em>, og kommer frem igen, når en
+                nyere besked slutter. Listen viser <em>Vises nu</em>, <em>Kommende</em> og{' '}
+                <em>Udløbne</em>, hver med <em>Ret</em> og <em>Slet</em>.
               </AdminPunkt>
             </Liste>
           </>

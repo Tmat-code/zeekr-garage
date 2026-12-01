@@ -11,6 +11,7 @@ import { erAdmin, erSuperadmin } from '@/lib/admin';
 import { rensOversaettelser, OVERSAETTELSE_MAKS_BESKED, type Oversaettelser } from '@/lib/i18n/indhold';
 import type { AlleBruger } from '@/lib/queries-admin';
 import { supabaseService } from '@/lib/supabase/service';
+import { dkInputTilIso } from '@/lib/dk-tid';
 import {
   BILLED_SPOR,
   BESKED_SPOR,
@@ -145,30 +146,83 @@ export async function rydForaeldreloeseFiler(): Promise<OprydTal> {
   };
 }
 
-// --- Forside-besked (kun admin) ---
-// U7: `oversaettelser` = sv/en ({sv:{message}, en:{message}}); undefined = røres ikke.
-export async function gemForsideBesked(
-  message: string,
-  active: boolean,
-  oversaettelser?: Oversaettelser<'message'>,
-): Promise<void> {
-  if (!(await erAdmin())) throw new Error('Kun admin kan ændre forside-beskeden.');
+// --- P62: planlagte forside-beskeder (kun admin) ---
+// Start/slut kommer som "YYYY-MM-DDTHH:MM" i DANSK tid og gemmes som UTC.
+// Returnerer { ok, fejl } (Next skjuler kastede fejl i produktion, jf. P48).
+export type ForsideSvar = { ok: true } | { ok: false; fejl: string };
+
+async function forsideAdmin() {
+  if (!(await erAdmin())) return null;
   const sb = supabaseServer();
   const {
     data: { user },
   } = await sb.auth.getUser();
-  const { error } = await sb
-    .from('site_announcement')
-    .update({
-      message: message.trim() || null,
-      active,
-      updated_at: new Date().toISOString(),
-      updated_by: user?.id ?? null,
-      ...(oversaettelser !== undefined
-        ? { oversaettelser: rensOversaettelser(oversaettelser, ['message'], OVERSAETTELSE_MAKS_BESKED) }
-        : {}),
-    })
-    .eq('id', 1);
-  if (error) throw new Error(error.message);
+  return { sb, uid: user?.id ?? null };
+}
+
+function forsidePeriode(starter: string, slutter: string | null):
+  | { ok: true; starter: string; slutter: string | null }
+  | { ok: false; fejl: string } {
+  const s = dkInputTilIso(starter);
+  if (!s) return { ok: false, fejl: 'Vælg en gyldig start (dato og klokkeslæt).' };
+  if (!slutter || !slutter.trim()) return { ok: true, starter: s, slutter: null };
+  const e = dkInputTilIso(slutter);
+  if (!e) return { ok: false, fejl: 'Slut er ikke en gyldig dato og klokkeslæt.' };
+  if (new Date(e) <= new Date(s)) return { ok: false, fejl: 'Slut skal ligge efter start.' };
+  return { ok: true, starter: s, slutter: e };
+}
+
+export async function gemPlanlagtBesked(input: {
+  id?: string | null;
+  message: string;
+  oversaettelser: Oversaettelser<'message'>;
+  starter: string;
+  slutter: string | null;
+}): Promise<ForsideSvar> {
+  const a = await forsideAdmin();
+  if (!a) return { ok: false, fejl: 'Kun admin kan ændre forside-beskeder.' };
+  const message = (input.message ?? '').trim();
+  if (!message) return { ok: false, fejl: 'Skriv en besked.' };
+  if (message.length > OVERSAETTELSE_MAKS_BESKED)
+    return { ok: false, fejl: `Beskeden må højst være ${OVERSAETTELSE_MAKS_BESKED} tegn.` };
+  const p = forsidePeriode(input.starter, input.slutter);
+  if (!p.ok) return p;
+  const raekke = {
+    message,
+    oversaettelser: rensOversaettelser(input.oversaettelser, ['message'], OVERSAETTELSE_MAKS_BESKED),
+    starter: p.starter,
+    slutter: p.slutter,
+    updated_at: new Date().toISOString(),
+    updated_by: a.uid,
+  };
+  const { error } = input.id
+    ? await a.sb.from('site_announcements').update(raekke).eq('id', input.id)
+    : await a.sb.from('site_announcements').insert({ ...raekke, created_by: a.uid });
+  if (error) return { ok: false, fejl: 'Kunne ikke gemme beskeden. Prøv igen.' };
   revalider();
+  return { ok: true };
+}
+
+// "Stop nu": slut sættes til nu, så beskeden forsvinder med det samme.
+export async function stopPlanlagtBesked(id: string): Promise<ForsideSvar> {
+  const a = await forsideAdmin();
+  if (!a) return { ok: false, fejl: 'Kun admin kan ændre forside-beskeder.' };
+  const nu = new Date().toISOString();
+  const { error } = await a.sb
+    .from('site_announcements')
+    .update({ slutter: nu, updated_at: nu, updated_by: a.uid })
+    .eq('id', id)
+    .lte('starter', nu);
+  if (error) return { ok: false, fejl: 'Kunne ikke stoppe beskeden. Prøv igen.' };
+  revalider();
+  return { ok: true };
+}
+
+export async function sletPlanlagtBesked(id: string): Promise<ForsideSvar> {
+  const a = await forsideAdmin();
+  if (!a) return { ok: false, fejl: 'Kun admin kan ændre forside-beskeder.' };
+  const { error } = await a.sb.from('site_announcements').delete().eq('id', id);
+  if (error) return { ok: false, fejl: 'Kunne ikke slette beskeden. Prøv igen.' };
+  revalider();
+  return { ok: true };
 }

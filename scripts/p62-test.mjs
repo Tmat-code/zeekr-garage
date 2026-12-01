@@ -1,0 +1,20 @@
+// P62: test af dansk tid <-> UTC. Kør: TZ=UTC node scripts/p62-test.mjs <sti til bundtet dk-tid.mjs>
+const { dkInputTilIso, isoTilDkInput, visDkTid } = await import(process.argv[2]);
+let ok = 0, fejl = 0;
+const t = (navn, fik, vent) => { if (fik === vent) ok++; else { fejl++; console.log(`FEJL ${navn}: fik ${fik} ventede ${vent}`); } };
+t('vinter', dkInputTilIso('2026-12-15T20:00'), '2026-12-15T19:00:00.000Z');
+t('sommer', dkInputTilIso('2026-07-01T00:00'), '2026-06-30T22:00:00.000Z');
+t('dagen før sommertid', dkInputTilIso('2027-03-27T12:00'), '2027-03-27T11:00:00.000Z');
+t('efter sommertid', dkInputTilIso('2027-03-28T04:00'), '2027-03-28T02:00:00.000Z');
+t('sommertid-hul 02.30 rykkes', dkInputTilIso('2027-03-28T02:30'), '2027-03-28T01:30:00.000Z');
+t('vintertid-skift 03.30', dkInputTilIso('2026-10-25T03:30'), '2026-10-25T02:30:00.000Z');
+t('midnat nytår', dkInputTilIso('2027-01-01T00:00'), '2026-12-31T23:00:00.000Z');
+t('ugyldig dato', dkInputTilIso('2026-02-31T10:00'), null);
+t('tom', dkInputTilIso(''), null);
+t('skrald', dkInputTilIso('i morgen'), null);
+t('tilbage vinter', isoTilDkInput('2026-12-15T19:00:00.000Z'), '2026-12-15T20:00');
+t('tilbage sommer', isoTilDkInput('2026-06-30T22:00:00.000Z'), '2026-07-01T00:00');
+for (const s of ['2026-12-01T13:05', '2026-08-15T23:59', '2027-03-28T03:00', '2026-10-25T01:59']) t(`rundtur ${s}`, isoTilDkInput(dkInputTilIso(s)), s);
+t('visning', visDkTid('2026-12-15T19:00:00.000Z'), '15. dec. 2026 kl. 20.00');
+t('visning sommer', visDkTid('2026-06-30T22:05:00.000Z'), '1. jul. 2026 kl. 00.05');
+console.log(`${ok}/${ok + fejl}`); process.exit(fejl ? 1 : 0);
