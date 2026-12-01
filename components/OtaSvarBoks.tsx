@@ -49,10 +49,20 @@ export default function OtaSvarBoks({
   const [valg, setValg] = useState(startValg);
   const [skrevet, setSkrevet] = useState('');
 
+  // Versioner jeg har svaret på, som ikke står på OTA-siden, skal også kunne vælges.
+  const valgListe = model
+    ? [
+        ...model.versioner,
+        ...mine
+          .filter((s) => s.modelId === model.modelId && !model.versioner.some((v) => v.noegle === s.noegle))
+          .map((s) => ({ noegle: s.noegle, visning: s.visning })),
+      ]
+    : [];
+
   const tolket = valg === ANDEN ? tolkVersion(skrevet) : null;
   const valgtNoegle = valg === ANDEN ? tolket?.noegle ?? null : valg;
   const valgtVisning =
-    valg === ANDEN ? tolket?.visning ?? null : model?.versioner.find((v) => v.noegle === valg)?.visning ?? null;
+    valg === ANDEN ? tolket?.visning ?? null : valgListe.find((v) => v.noegle === valg)?.visning ?? null;
   const mitSvar = model && valgtNoegle
     ? mine.find((s) => s.modelId === model.modelId && s.noegle === valgtNoegle)
     : undefined;
@@ -86,15 +96,6 @@ export default function OtaSvarBoks({
     });
   }
 
-  // Versioner jeg har svaret på, som ikke står på OTA-siden, skal også kunne vælges.
-  const valgListe = model
-    ? [
-        ...model.versioner,
-        ...mine
-          .filter((s) => s.modelId === model.modelId && !model.versioner.some((v) => v.noegle === s.noegle))
-          .map((s) => ({ noegle: s.noegle, visning: s.visning })),
-      ]
-    : [];
 
   const svarKnap = (s: 'stadig' | 'rettet') => {
     const aktiv = mitSvar?.svar === s;
