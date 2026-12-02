@@ -90,12 +90,6 @@ export default async function Forside() {
         </div>
 
         <div className="relative mx-auto max-w-5xl px-4 pt-16 pb-0 sm:pt-24">
-          {besked && (
-            <div className="mb-8 rounded-xl border border-kobber-500/30 bg-kobber-500/10 px-5 py-4 text-grafit-100">
-              <p className="whitespace-pre-line">{besked}</p>
-            </div>
-          )}
-
           <div className="max-w-2xl">
             <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
               {f.heroLinje1}
@@ -119,6 +113,13 @@ export default async function Forside() {
                 {f.aabnForum}
               </Link>
             </div>
+            {/* P66c: velkomsten (forside-beskeden) står nu under knapperne som en
+                lille boks, så man først ser hvad garagen er. Teksten rettes i Værkstedet. */}
+            {besked && (
+              <div className="mt-6 max-w-xl rounded-lg border border-kobber-500/30 bg-kobber-500/10 px-4 py-2.5 text-sm text-grafit-100">
+                <p className="whitespace-pre-line">{besked}</p>
+              </div>
+            )}
             <p className="mt-5 text-sm text-grafit-500">
               {f.heroNote}
             </p>
