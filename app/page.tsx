@@ -7,6 +7,8 @@ import { getMeldingerCachet } from '@/lib/melding-cache';
 import { StatusTag } from '@/components/Tags';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { titelPaaSprog } from '@/lib/titel-oversaet-kerne';
+import { getNyesteTraadeForsideCachet } from '@/lib/forum-cache';
+import { relativTid } from '@/lib/i18n/format';
 
 // Altid frisk fra databasen (offentlig læsning, ingen statisk caching).
 export const dynamic = 'force-dynamic';
@@ -47,6 +49,8 @@ export default async function Forside() {
     .sort((a, b) => b.confirmations - a.confirmations || b.created_at.localeCompare(a.created_at))
     .slice(0, 3);
   const forumModeller = models.length ? models : [];
+  // P66e: op til 5 tråde med seneste aktivitet (3 på mobil); 0 = ingen liste.
+  const nyesteTraade = await getNyesteTraadeForsideCachet(sprog);
 
   // P66d: seneste OTA (egne modeller hvis man har bil, ellers nyeste for alle;
   // kun de første 60 dage). Regler + test: lib/forside-ota.ts, scripts/p66d-test.mjs.
@@ -215,6 +219,31 @@ export default async function Forside() {
             <p className="mt-3 max-w-xl text-grafit-300">
               {f.forumTekst}
             </p>
+
+            {nyesteTraade.length > 0 && (
+              <div className="mt-6 max-w-2xl">
+                <p className="text-xs font-semibold uppercase tracking-wider text-grafit-400">{f.nyesteTraade}</p>
+                <div className="mt-1 divide-y divide-grafit-800 border-t border-grafit-800">
+                  {nyesteTraade.map((tr, i) => (
+                    <Link
+                      key={tr.id}
+                      href={`/forum/${tr.kategoriSlug}/${tr.slug}`}
+                      className={`${i >= 3 ? 'hidden sm:flex' : 'flex'} items-center gap-3 py-2.5 transition-colors hover:bg-grafit-800/60`}
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-medium text-grafit-50">{tr.title}</span>
+                        <span className="mt-0.5 block truncate text-xs text-grafit-400">
+                          {tr.kategoriNavn} · {relativTid(tr.lastPostAt, sprog)}
+                        </span>
+                      </span>
+                      <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-kobber-300">
+                        {tr.replyCount} {t.forum.svarLabel(tr.replyCount)}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="mt-6 flex flex-wrap gap-2">
               {forumModeller.map((m) => (

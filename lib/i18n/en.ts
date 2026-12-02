@@ -137,6 +137,7 @@ export const en: Ordbog = {
     liveNu: 'Live now',
     forumTekst:
       'The heart of the community: everyday chat, questions and guides - with a dedicated forum for each model, plus charging, software, accessories and life as an owner. Same login as the rest of the site.',
+    nyesteTraade: 'Latest in the forum', // P66e
     flereRum: '+ more rooms →',
     opretProfil: 'Create a profile to join the conversation →',
     feedbackTitel: 'Feedback',

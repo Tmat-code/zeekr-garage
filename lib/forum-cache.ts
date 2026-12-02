@@ -8,6 +8,7 @@ import {
   getKategori,
   getKategoriListe,
   getModelEjerTal,
+  getNyesteTraadeForside,
   getTraad,
   getTraadAabningsTekst,
   getTraade,
@@ -107,4 +108,10 @@ export const getNyesteOsPrModelCachet = cachet(
       }),
     );
   },
+);
+
+// P66e: forsidens "Nyeste i forummet" (pr. sprog pga. rummets navn). Samme tag
+// som resten af forummet, så et nyt svar/en ny tråd ses ved næste visning.
+export const getNyesteTraadeForsideCachet = cachet('forside-nyeste', (sb, sprog: UiSprog) =>
+  getNyesteTraadeForside(sprog, 5, sb),
 );

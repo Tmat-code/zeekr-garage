@@ -467,3 +467,51 @@ export async function getIndlaeg(threadId: string, sb: SupabaseClient = supabase
 
   return poster;
 }
+
+// --- P66e: nyeste tråde til forsidens forum-kort ---
+// Seneste aktivitet (last_post_at) på tværs af alle rum; fjernede og
+// fastgjorte tråde holdes ude, og det samme gør Community-regler (Torben 2-12).
+// Rummets navn på læserens sprog; trådens titel som forfatteren skrev den
+// (som forum-listerne). Ingen migration - reply_count/last_post_at findes.
+export const FORSIDE_UDELAD_KATEGORIER = ['regler'];
+
+export type ForsideTraad = {
+  id: string;
+  slug: string;
+  title: string;
+  lastPostAt: string;
+  replyCount: number;
+  kategoriSlug: string;
+  kategoriNavn: string;
+};
+
+export async function getNyesteTraadeForside(
+  sprog: UiSprog = 'da',
+  antal = 5,
+  sb: SupabaseClient = supabaseServer(),
+): Promise<ForsideTraad[]> {
+  const byg = (ekstra: string) =>
+    sb
+      .from('forum_threads')
+      .select(`id, slug, title, last_post_at, reply_count, kategori:forum_categories ( slug, name${ekstra} )`)
+      .eq('is_removed', false)
+      .eq('is_pinned', false)
+      .order('last_post_at', { ascending: false })
+      .limit(antal + 10);
+  let { data, error } = await byg(', oversaettelser'); // i18n-ok (kolonne)
+  if (error && String(error.message ?? '').includes('oversaettelser')) ({ data } = await byg(''));
+
+  return ((data ?? []) as any[])
+    .filter((r) => r.kategori && !FORSIDE_UDELAD_KATEGORIER.includes(r.kategori.slug))
+    .slice(0, antal)
+    .map((r) => ({
+      id: r.id,
+      slug: r.slug,
+      title: r.title,
+      lastPostAt: r.last_post_at,
+      replyCount: r.reply_count ?? 0,
+      kategoriSlug: r.kategori.slug,
+      kategoriNavn:
+        oversatFelt(r.kategori.name ?? '', laesKategoriOversaettelser(r.kategori.oversaettelser), sprog, 'name') ?? '',
+    }));
+}

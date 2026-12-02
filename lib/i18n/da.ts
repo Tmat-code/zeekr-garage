@@ -152,6 +152,7 @@ export const da = {
     liveNu: 'Live nu',
     forumTekst:
       'Fællesskabets hjerte: hverdagssnak, spørgsmål og guides - med et eget forum for hver model, plus opladning, software, tilbehør og livet som ejer. Samme login som resten af siden.',
+    nyesteTraade: 'Nyeste i forummet', // P66e
     flereRum: '+ flere rum →',
     opretProfil: 'Opret profil for at skrive med →',
     feedbackTitel: 'Feedback',

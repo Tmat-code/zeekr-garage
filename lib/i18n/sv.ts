@@ -138,6 +138,7 @@ export const sv: Ordbog = {
     liveNu: 'Live nu',
     forumTekst:
       'Gemenskapens hjärta: vardagsprat, frågor och guider - med ett eget forum för varje modell, plus laddning, mjukvara, tillbehör och livet som ägare. Samma inloggning som resten av sidan.',
+    nyesteTraade: 'Senaste i forumet', // P66e
     flereRum: '+ fler rum →',
     opretProfil: 'Skapa en profil för att skriva med →',
     feedbackTitel: 'Feedback',
