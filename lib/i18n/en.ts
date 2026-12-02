@@ -16,8 +16,6 @@ export const en: Ordbog = {
   },
 
   ramme: {
-    underOpbygning: (navn) =>
-      `${navn} is under construction - new content and features are added continuously.`,
     tagline: 'unofficial owner community',
     disclaimer: (domaene) =>
       `${domaene} is an unofficial, independent owner community. The site is not affiliated with, sponsored or endorsed by ZEEKR, Geely or their subsidiaries.`,

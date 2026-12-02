@@ -63,17 +63,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // først begynder på det, når sproget er fundet. Header awaiter samme svar.
   getUlaestAntal().catch(() => undefined);
   const sprog = await hentSprog();
-  const t = ordbog(sprog);
   return (
     <html lang={sprog}>
       <body className="flex min-h-screen flex-col">
         <SprogProvider sprog={sprog}>
-          <div className="bg-grafit-900 text-grafit-300">
-            <div className="mx-auto flex max-w-5xl items-center justify-center gap-2 px-4 py-1.5 text-center text-xs">
-              <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-kobber-500" aria-hidden="true" />
-              <span>{t.ramme.underOpbygning(SITE.name)}</span>
-            </div>
-          </div>
           <Header />
           <main className="flex-1 overflow-x-clip">{children}</main>
           <Footer />

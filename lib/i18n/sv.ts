@@ -17,8 +17,6 @@ export const sv: Ordbog = {
   },
 
   ramme: {
-    underOpbygning: (navn) =>
-      `${navn} är under uppbyggnad - nytt innehåll och nya funktioner kommer löpande.`,
     tagline: 'inofficiell ägargemenskap',
     disclaimer: (domaene) =>
       `${domaene} är en inofficiell, oberoende ägargemenskap. Sidan är inte knuten till, sponsrad av eller godkänd av ZEEKR, Geely eller deras dotterbolag.`,

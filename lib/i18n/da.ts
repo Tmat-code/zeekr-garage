@@ -30,8 +30,6 @@ export const da = {
   },
 
   ramme: {
-    underOpbygning: (navn: string) =>
-      `${navn} er under opbygning - nyt indhold og funktioner kommer løbende.`,
     tagline: 'uofficielt ejer-community',
     disclaimer: (domaene: string) =>
       `${domaene} er et uofficielt, uafhængigt ejer-community. Siden er ikke tilknyttet, sponsoreret eller godkendt af ZEEKR, Geely eller deres datterselskaber.`,
