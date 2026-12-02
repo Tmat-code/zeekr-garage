@@ -537,7 +537,7 @@ export const da = {
     ejereIGaragen: (n: number) => `${n} ${n === 1 ? 'ejer' : 'ejere'} i Garagen`,
     biler: (n: number) => `${n} ${n === 1 ? 'bil' : 'biler'}`,
     nyesteOs: 'Nyeste OS:',
-    seHistorik: 'se historik →',
+    seHistorik: 'se hvad der er nyt →',
     ingenTraade: 'Ingen tråde endnu.',
     vaerFoersteTraad: 'Vær den første til at starte en →',
     fastgjort: 'Fastgjort',

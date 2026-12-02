@@ -504,7 +504,7 @@ export const sv: Ordbog = {
     ejereIGaragen: (n) => `${n} ägare i Garaget`,
     biler: (n) => `${n} ${n === 1 ? 'bil' : 'bilar'}`,
     nyesteOs: 'Senaste OS:',
-    seHistorik: 'se historik →',
+    seHistorik: 'se vad som är nytt →',
     ingenTraade: 'Inga trådar än.',
     vaerFoersteTraad: 'Bli först med att starta en →',
     fastgjort: 'Fäst',

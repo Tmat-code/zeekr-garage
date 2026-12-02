@@ -503,7 +503,7 @@ export const en: Ordbog = {
     ejereIGaragen: (n) => `${n} ${n === 1 ? 'owner' : 'owners'} in the Garage`,
     biler: (n) => `${n} ${n === 1 ? 'car' : 'cars'}`,
     nyesteOs: 'Latest OS:',
-    seHistorik: 'see history →',
+    seHistorik: "see what's new →",
     ingenTraade: 'No threads yet.',
     vaerFoersteTraad: 'Be the first to start one →',
     fastgjort: 'Pinned',
