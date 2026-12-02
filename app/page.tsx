@@ -171,10 +171,11 @@ export default async function Forside() {
         </div>
       </section>
 
-      {/* P66d: SENESTE OTA - smal stribe mellem toppen og forummet (én linje pr. OTA) */}
-      {otaLinjer.length > 0 && (
+      {/* P66d + P66f: én boks med kobber-ramme - OTA-linje(r) øverst, næste event nederst
+          (Torben 2-12: to forskellige bokse så underlige ud sammen). Ingen af delene = ingen boks. */}
+      {(otaLinjer.length > 0 || (naesteEvent && eventBrik)) && (
         <section className="mx-auto max-w-5xl px-4 pt-8">
-          <div className="divide-y divide-grafit-100 rounded-xl border-2 border-kobber-500 bg-white">
+          <div className="divide-y divide-grafit-100 overflow-hidden rounded-xl border-2 border-kobber-500 bg-white">
             {otaLinjer.map((ota) => (
               <div
                 key={`${ota.version}-${ota.slug}`}
@@ -203,46 +204,42 @@ export default async function Forside() {
                 </span>
               </div>
             ))}
+            {naesteEvent && eventBrik && (
+            <Link
+              href={`/events/${naesteEvent.slug}`}
+              className="group flex flex-col gap-3 px-4 py-3 transition-colors hover:bg-grafit-50 sm:flex-row sm:items-center sm:gap-4"
+            >
+              <span className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+                <span
+                  className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-grafit-900 text-white"
+                  aria-hidden="true"
+                >
+                  <span className="text-[10px] font-semibold uppercase leading-tight text-kobber-300">{eventBrik.ugedag}</span>
+                  <span className="font-display text-lg font-extrabold leading-none">{eventBrik.dag}</span>
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-grafit-500">{f.eventMaerke}</span>
+                  <span className="block truncate text-sm font-semibold text-grafit-900">{naesteEvent.title}</span>
+                  <span className="mt-0.5 block text-sm text-grafit-600">
+                    {datoTid(naesteEvent.startsAt, sprog)}
+                    {naesteEvent.location ? ` · ${naesteEvent.location}` : ''}
+                    {` · ${t.events.tilmeldte(naesteEvent.signupCount)}`}
+                  </span>
+                </span>
+              </span>
+              <span className="flex shrink-0 flex-wrap items-center gap-3 text-sm font-semibold">
+                {eventTilmeldt && (
+                  <span className="chip bg-kobber-50 text-kobber-800 ring-1 ring-inset ring-kobber-700/25">
+                    {t.events.tilmeld.duErMed}
+                  </span>
+                )}
+                <span className="text-kobber-700 group-hover:text-kobber-600">
+                  {eventTilmeldt ? f.eventSe : f.eventSeOgMeld} →
+                </span>
+              </span>
+            </Link>
+            )}
           </div>
-        </section>
-      )}
-
-      {/* P66f: NÆSTE EVENT - smal stribe under OTA (kun når der er et kommende event med dato) */}
-      {naesteEvent && eventBrik && (
-        <section className={`mx-auto max-w-5xl px-4 ${otaLinjer.length > 0 ? 'pt-3' : 'pt-8'}`}>
-          <Link
-            href={`/events/${naesteEvent.slug}`}
-            className="group flex flex-col gap-3 rounded-xl border border-grafit-200 bg-white px-4 py-3 shadow-[inset_4px_0_0_#8a4028] transition-colors hover:border-kobber-500 sm:flex-row sm:items-center sm:gap-4"
-          >
-            <span className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
-              <span
-                className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-grafit-900 text-white"
-                aria-hidden="true"
-              >
-                <span className="text-[10px] font-semibold uppercase leading-tight text-kobber-300">{eventBrik.ugedag}</span>
-                <span className="font-display text-lg font-extrabold leading-none">{eventBrik.dag}</span>
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-semibold uppercase tracking-wider text-grafit-500">{f.eventMaerke}</span>
-                <span className="block truncate text-sm font-semibold text-grafit-900">{naesteEvent.title}</span>
-                <span className="mt-0.5 block text-sm text-grafit-600">
-                  {datoTid(naesteEvent.startsAt, sprog)}
-                  {naesteEvent.location ? ` · ${naesteEvent.location}` : ''}
-                  {` · ${t.events.tilmeldte(naesteEvent.signupCount)}`}
-                </span>
-              </span>
-            </span>
-            <span className="flex shrink-0 flex-wrap items-center gap-3 text-sm font-semibold">
-              {eventTilmeldt && (
-                <span className="chip bg-kobber-50 text-kobber-800 ring-1 ring-inset ring-kobber-700/25">
-                  {t.events.tilmeld.duErMed}
-                </span>
-              )}
-              <span className="text-kobber-700 group-hover:text-kobber-600">
-                {eventTilmeldt ? f.eventSe : f.eventSeOgMeld} →
-              </span>
-            </span>
-          </Link>
         </section>
       )}
 
