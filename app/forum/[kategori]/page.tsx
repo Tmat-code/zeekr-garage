@@ -17,6 +17,7 @@ import ModelBadge from '@/components/forum/ModelBadge';
 import { TraadListe, TraadRaekke } from '@/components/forum/TraadRaekke';
 import TraadSoegeForm from '@/components/forum/TraadSoegeForm';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
+import { zeekrManual } from '@/lib/zeekr-manual';
 
 export const dynamic = 'force-dynamic';
 
@@ -90,6 +91,9 @@ export default async function KategoriSide({
   // deres model (admin_opret_model indsaetter begge med samme slug), saa OTA-
   // gruppen matches paa slug. Vises kun naar modellen har mindst eet OTA-opslag.
   const nyesteOs = kat.modelId ? otaHistorik[kat.slug] ?? null : null;
+  // P68: Zeekrs officielle manual (nyeste årgang, læserens sprog). null for
+  // modeller uden manual hos Zeekr (9X, 001 Sport Edition) -> ingen linje.
+  const manual = kat.modelId ? zeekrManual(kat.slug, sprog) : null;
   const erModerator = rolleErModerator(ctx.rolle);
   const isLoggedIn = !!ctx.user;
   const kanOprette = isLoggedIn && (!kat.isLocked || erModerator);
@@ -168,6 +172,23 @@ export default async function KategoriSide({
           </span>
           <span className="ml-auto shrink-0 font-medium text-kobber-700">{f.seHistorik}</span>
         </Link>
+      )}
+
+      {/* P68: link til Zeekrs brugermanual - egen linje under Nyeste OS (Torben 2-12, forslag B). */}
+      {manual && (
+        <a
+          href={manual.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl border border-grafit-200 bg-white px-4 py-2.5 text-sm text-grafit-700 transition-colors hover:border-kobber-300 hover:bg-kobber-50"
+        >
+          <span aria-hidden="true">📖</span>
+          <span>
+            {f.manual} <span className="font-semibold text-grafit-900">{manual.navn} {manual.aar}</span>{' '}
+            <span className="text-grafit-500">{f.manualOfficiel}</span>
+          </span>
+          <span className="ml-auto shrink-0 font-medium text-kobber-700">{f.manualAabn}</span>
+        </a>
       )}
 
       {/* Søg i dette forum (scopet til rummet; udvid til alle fora på resultatsiden) */}
