@@ -8,7 +8,8 @@ import { StatusTag } from '@/components/Tags';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { titelPaaSprog } from '@/lib/titel-oversaet-kerne';
 import { getNyesteTraadeForsideCachet } from '@/lib/forum-cache';
-import { relativTid } from '@/lib/i18n/format';
+import { relativTid, datoTid, datoBrik } from '@/lib/i18n/format';
+import { getNaesteEvent, getMinTilmelding } from '@/lib/events';
 
 // Altid frisk fra databasen (offentlig læsning, ingen statisk caching).
 export const dynamic = 'force-dynamic';
@@ -21,7 +22,7 @@ function kortModel(navn: string) {
 }
 
 export default async function Forside() {
-  const [models, issues, user, besked, t, otaGrupper, mineBiler] = await Promise.all([
+  const [models, issues, user, besked, t, otaGrupper, mineBiler, naesteEvent] = await Promise.all([
     getModels(),
     getMeldingerCachet(), // P53: cachet (inkl. titel-oversættelser)
     getCurrentUser(),
@@ -29,6 +30,7 @@ export default async function Forside() {
     hentOrdbog(),
     getSoftwareHistorikPerModel(), // P66d
     getMyCars(), // P66d: [] når man er logget ud
+    getNaesteEvent(), // P66f
   ]);
   const f = t.forside;
 
@@ -51,6 +53,10 @@ export default async function Forside() {
   const forumModeller = models.length ? models : [];
   // P66e: op til 5 tråde med seneste aktivitet (3 på mobil); 0 = ingen liste.
   const nyesteTraade = await getNyesteTraadeForsideCachet(sprog);
+
+  // P66f: er man logget ind og allerede tilmeldt, står "Du er med" i stedet for "meld dig til".
+  const eventTilmeldt = naesteEvent && user ? (await getMinTilmelding(naesteEvent.id)).tilmeldt : false;
+  const eventBrik = naesteEvent?.startsAt ? datoBrik(naesteEvent.startsAt, sprog) : null;
 
   // P66d: seneste OTA (egne modeller hvis man har bil, ellers nyeste for alle;
   // kun de første 60 dage). Regler + test: lib/forside-ota.ts, scripts/p66d-test.mjs.
@@ -201,8 +207,47 @@ export default async function Forside() {
         </section>
       )}
 
+      {/* P66f: NÆSTE EVENT - smal stribe under OTA (kun når der er et kommende event med dato) */}
+      {naesteEvent && eventBrik && (
+        <section className={`mx-auto max-w-5xl px-4 ${otaLinjer.length > 0 ? 'pt-3' : 'pt-8'}`}>
+          <Link
+            href={`/events/${naesteEvent.slug}`}
+            className="group flex flex-col gap-3 rounded-xl border border-grafit-200 bg-white px-4 py-3 shadow-[inset_4px_0_0_#8a4028] transition-colors hover:border-kobber-500 sm:flex-row sm:items-center sm:gap-4"
+          >
+            <span className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+              <span
+                className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-grafit-900 text-white"
+                aria-hidden="true"
+              >
+                <span className="text-[10px] font-semibold uppercase leading-tight text-kobber-300">{eventBrik.ugedag}</span>
+                <span className="font-display text-lg font-extrabold leading-none">{eventBrik.dag}</span>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-semibold uppercase tracking-wider text-grafit-500">{f.eventMaerke}</span>
+                <span className="block truncate text-sm font-semibold text-grafit-900">{naesteEvent.title}</span>
+                <span className="mt-0.5 block text-sm text-grafit-600">
+                  {datoTid(naesteEvent.startsAt, sprog)}
+                  {naesteEvent.location ? ` · ${naesteEvent.location}` : ''}
+                  {` · ${t.events.tilmeldte(naesteEvent.signupCount)}`}
+                </span>
+              </span>
+            </span>
+            <span className="flex shrink-0 flex-wrap items-center gap-3 text-sm font-semibold">
+              {eventTilmeldt && (
+                <span className="chip bg-kobber-50 text-kobber-800 ring-1 ring-inset ring-kobber-700/25">
+                  {t.events.tilmeld.duErMed}
+                </span>
+              )}
+              <span className="text-kobber-700 group-hover:text-kobber-600">
+                {eventTilmeldt ? f.eventSe : f.eventSeOgMeld} →
+              </span>
+            </span>
+          </Link>
+        </section>
+      )}
+
       {/* FORUM - det bærende rum (live) */}
-      <section className={`mx-auto max-w-5xl px-4 ${otaLinjer.length > 0 ? 'pt-6' : 'pt-14'}`}>
+      <section className={`mx-auto max-w-5xl px-4 ${otaLinjer.length > 0 || naesteEvent ? 'pt-6' : 'pt-14'}`}>
         <div className="relative overflow-hidden rounded-2xl bg-grafit-900 p-6 text-white ring-1 ring-grafit-800 sm:p-9">
           <div
             className="absolute right-0 top-0 h-48 w-48"

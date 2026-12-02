@@ -169,6 +169,10 @@ export const da = {
       n === 1 ? `1 åben ${modeller}-fejl venter på svar.` : `${n} åbne ${modeller}-fejl venter på svar.`,
     otaSeNyt: 'Se hvad der er nyt',
     otaSvar: 'Stadig der / Rettet for mig',
+    // P66f: næste event
+    eventMaerke: 'Næste event',
+    eventSeOgMeld: 'Se event og meld dig til',
+    eventSe: 'Se event',
     trinSoeg: 'Søg først',
     trinBekraeft: 'Bekræft sammen',
     trinSend: 'Send til Zeekr',

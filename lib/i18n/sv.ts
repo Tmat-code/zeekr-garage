@@ -154,6 +154,10 @@ export const sv: Ordbog = {
       n === 1 ? `1 öppet ${modeller}-fel väntar på svar.` : `${n} öppna ${modeller}-fel väntar på svar.`,
     otaSeNyt: 'Se vad som är nytt',
     otaSvar: 'Finns kvar / Åtgärdat för mig',
+    // P66f: nästa evenemang
+    eventMaerke: 'Nästa evenemang',
+    eventSeOgMeld: 'Se evenemanget och anmäl dig',
+    eventSe: 'Se evenemanget',
     trinSoeg: 'Sök först',
     trinBekraeft: 'Bekräfta tillsammans',
     trinSend: 'Skicka till Zeekr',

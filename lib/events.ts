@@ -82,6 +82,23 @@ export async function getEvent(slug: string): Promise<EventDetalje | null> {
   return { ...base, deltagere, opdateringer };
 }
 
+// P66f: forsidens "næste event" = det tidligste ikke-aflyste event MED dato,
+// der ikke er startet endnu (samme grænse som /events' "Kommende").
+// Events uden dato (planlægges) vises ikke på forsiden. null = intet at vise.
+export async function getNaesteEvent(): Promise<EventRow | null> {
+  const sb = supabaseServer();
+  const { data } = await sb
+    .from('events')
+    .select(EVENT_SELECT)
+    .eq('is_cancelled', false)
+    .not('starts_at', 'is', null)
+    .gte('starts_at', new Date().toISOString())
+    .order('starts_at', { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  return data ? mapEvent(data) : null;
+}
+
 // Er den aktuelle bruger tilmeldt dette event?
 export async function getMinTilmelding(eventId: string): Promise<MinTilmelding> {
   const sb = supabaseServer();

@@ -26,6 +26,16 @@ export function datoTid(iso: string | null, sprog: UiSprog = 'da'): string {
   });
 }
 
+// P66f: kalender-brikken på forsiden ("lør" + "14") i dansk tid.
+export function datoBrik(iso: string, sprog: UiSprog = 'da'): { ugedag: string; dag: string } {
+  const d = new Date(iso);
+  const ugedag = d
+    .toLocaleDateString(DATO_LOCALE[sprog], { weekday: 'short', timeZone: TZ })
+    .replace(/\.$/, '');
+  const dag = d.toLocaleDateString(DATO_LOCALE[sprog], { day: 'numeric', timeZone: TZ }).replace(/\.$/, '');
+  return { ugedag, dag };
+}
+
 // 'YYYY-MM-DD' -> kort dato uden tid ("27. nov. 2026"). Middag for at undgå
 // tz-dagskift. Ugyldig værdi gives tilbage som den er.
 export function datoKort(isoDato: string, sprog: UiSprog = 'da'): string {

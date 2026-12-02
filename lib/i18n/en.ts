@@ -153,6 +153,10 @@ export const en: Ordbog = {
       n === 1 ? `1 open ${modeller} bug is waiting for an answer.` : `${n} open ${modeller} bugs are waiting for an answer.`,
     otaSeNyt: "See what's new",
     otaSvar: 'Still there / Fixed for me',
+    // P66f: next event
+    eventMaerke: 'Next event',
+    eventSeOgMeld: 'See event and sign up',
+    eventSe: 'See event',
     trinSoeg: 'Search first',
     trinBekraeft: 'Confirm together',
     trinSend: 'Send to Zeekr',
