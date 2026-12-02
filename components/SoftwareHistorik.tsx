@@ -22,12 +22,14 @@ function VersionBlok({
   toggle,
   forumHref,
   modelLabel,
+  fremhaevet,
 }: {
   u: SoftwareUpdate;
   aaben: boolean;
   toggle: () => void;
   forumHref: string;
   modelLabel: string;
+  fremhaevet?: boolean;
 }) {
   const t = useOrdbog();
   const sprog = useSprog();
@@ -39,7 +41,10 @@ function VersionBlok({
   const punkter = brugOversat ? oversat.punkter : u.punkter;
   const note = brugOversat ? oversat.note : u.note;
   return (
-    <div className="overflow-hidden">
+    <div
+      id={`ota-${u.id}`}
+      className={`scroll-mt-24 overflow-hidden ${fremhaevet ? 'border-l-4 border-kobber-500 bg-kobber-50/40' : ''}`}
+    >
       <button
         type="button"
         onClick={toggle}
@@ -119,15 +124,21 @@ function VersionBlok({
 export default function SoftwareHistorik({
   modeller,
   startModel,
+  startOta,
 }: {
   modeller: OtaModelHistorik[];
   startModel?: string; // P66d: /software?model=<slug> fra forsidens OTA-stribe
+  startOta?: string; // P66d: &ota=<id> - kun den version åben + fremhævet + rullet til
 }) {
   const t = useOrdbog();
   const [valgt, setValgt] = useState<string | null>(startModel ?? null); // null = Alle
   // Aabne versioner (id'er). Nyeste pr. model er aaben som udgangspunkt.
   const [aabne, setAabne] = useState<Set<string>>(() => {
     const s = new Set<string>();
+    if (startOta) {
+      s.add(startOta);
+      return s;
+    }
     for (const m of modeller) if (m.opdateringer[0]) s.add(m.opdateringer[0].id);
     return s;
   });
@@ -194,6 +205,7 @@ export default function SoftwareHistorik({
                 toggle={() => toggle(u.id)}
                 forumHref={`/forum/${m.slug}`}
                 modelLabel={kort(m.name)}
+                fremhaevet={u.id === startOta}
               />
             ))}
           </div>

@@ -13,7 +13,7 @@ export async function generateMetadata() {
 export default async function SoftwareSide({
   searchParams,
 }: {
-  searchParams?: { model?: string };
+  searchParams?: { model?: string; ota?: string };
 }) {
   // U1b: changelog-punkter + noter er skrevet paa dansk og maskinoversaettes til
   // laeserens sprog (rapportens pipeline, cachet) - originalen et klik vaek.
@@ -43,6 +43,9 @@ export default async function SoftwareSide({
       <SoftwareHistorik
         modeller={modeller}
         startModel={modeller.some((m) => m.slug === searchParams?.model) ? searchParams!.model! : undefined}
+        startOta={
+          modeller.some((m) => m.opdateringer.some((u) => u.id === searchParams?.ota)) ? searchParams!.ota! : undefined
+        }
       />
     </main>
   );

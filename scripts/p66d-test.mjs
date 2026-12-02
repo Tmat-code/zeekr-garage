@@ -35,43 +35,61 @@ const M = [
   m('fejl', 'ny', '2026-11-18T12:00:00Z', 'zeekr-7gt'),
 ];
 
-// 1) logget ud: nyeste på tværs = 7GT OS 3.0.4 (7X's 2.2 er udgivet tidligere)
+const en = (r) => (r.length === 1 ? r[0] : { flere: r.length });
+
+// 1) logget ud: én linje, nyeste på tværs = 7GT OS 3.0.4 (7X's 2.2 er udgivet tidligere)
 const r1 = vaelgForsideOta(G, M, null, NU);
-t('ud version', r1?.version, 'OS 3.0.4');
-t('ud modeller', r1?.modeller, [{ slug: 'zeekr-7gt', name: 'Zeekr 7GT' }]);
-t('ud tal', r1?.aabne, 3);
+t('ud antal linjer', r1.length, 1);
+t('ud id', r1[0]?.id, 'a');
+t('ud version', r1[0]?.version, 'OS 3.0.4');
+t('ud modeller', r1[0]?.modeller, [{ slug: 'zeekr-7gt', name: 'Zeekr 7GT' }]);
+t('ud tal', r1[0]?.aabne, 3);
 
 // 2) 7X-ejer: OS 2.2 er fra 30-7 -> over 60 dage -> intet (ingen udfyldning)
-t('7X-ejer gammel', vaelgForsideOta(G, M, ['zeekr-7x'], NU), null);
+t('7X-ejer gammel', vaelgForsideOta(G, M, ['zeekr-7x'], NU), []);
 
-// 3) 7GT + 7X-ejer: 7GT vinder
-t('to biler', vaelgForsideOta(G, M, ['zeekr-7x', 'zeekr-7gt'], NU)?.version, 'OS 3.0.4');
+// 3) 7GT + 7X-ejer, kun 7GT frisk -> én linje (7GT)
+t('to biler, én frisk', vaelgForsideOta(G, M, ['zeekr-7x', 'zeekr-7gt'], NU).map((x) => x.version), ['OS 3.0.4']);
 
 // 4) ejer af model uden OTA -> intet
-t('X-ejer', vaelgForsideOta(G, M, ['zeekr-x'], NU), null);
+t('X-ejer', vaelgForsideOta(G, M, ['zeekr-x'], NU), []);
 
 // 5) tom liste ([]) = som logget ud
-t('tom liste', vaelgForsideOta(G, M, [], NU)?.version, 'OS 3.0.4');
+t('tom liste', en(vaelgForsideOta(G, M, [], NU)).version, 'OS 3.0.4');
 
 // 6) 60-dages-grænsen: 18-11 + 60 dage = 17-1-2027 vises, 18-1 ikke
-t('dag 60', vaelgForsideOta(G, M, null, new Date('2027-01-17T22:30:00Z'))?.version, 'OS 3.0.4'); // 23.30 dansk tid
-t('dag 61', vaelgForsideOta(G, M, null, new Date('2027-01-17T23:30:00Z')), null); // 00.30 dansk tid 18-1
+t('dag 60', en(vaelgForsideOta(G, M, null, new Date('2027-01-17T22:30:00Z'))).version, 'OS 3.0.4'); // 23.30 dansk tid
+t('dag 61', vaelgForsideOta(G, M, null, new Date('2027-01-17T23:30:00Z')), []); // 00.30 dansk tid 18-1
 
-// 7) én OTA på to modeller -> begge vises, tal over begge
+// 7) én OTA på to modeller -> én linje med begge, tal over begge
 const fælles = { id: 'f', version: 'OS 9.9', releasedAt: '2026-12-01', createdAt: '2026-12-01T09:00:00+00:00' };
 const G2 = [{ ...g7x, opdateringer: [fælles] }, { ...g7gt, opdateringer: [fælles] }];
 const r7 = vaelgForsideOta(G2, M, null, NU);
-t('fælles modeller', r7?.modeller.map((x) => x.slug), ['zeekr-7x', 'zeekr-7gt']);
-t('fælles tal', r7?.aabne, 6); // 7GT: ny, sendt, bekraeftet, 2 x samme dag (før 1-12) ... + 7X ny
-t('fælles 7GT-ejer', vaelgForsideOta(G2, M, ['zeekr-7gt'], NU)?.modeller.map((x) => x.slug), ['zeekr-7gt']);
+t('fælles linjer', r7.length, 1);
+t('fælles modeller', r7[0]?.modeller.map((x) => x.slug), ['zeekr-7x', 'zeekr-7gt']);
+t('fælles tal', r7[0]?.aabne, 6);
+t('fælles 7GT-ejer', en(vaelgForsideOta(G2, M, ['zeekr-7gt'], NU)).modeller.map((x) => x.slug), ['zeekr-7gt']);
+t('fælles ejer af begge = én linje', vaelgForsideOta(G2, M, ['zeekr-7gt', 'zeekr-7x'], NU).length, 1);
 
 // 8) samme udgivelsesdato -> sidst lagt ind vinder
 const s1 = { id: 's1', version: 'OS 1', releasedAt: '2026-11-30', createdAt: '2026-11-30T08:00:00+00:00' };
 const s2 = { id: 's2', version: 'OS 2', releasedAt: '2026-11-30', createdAt: '2026-11-30T09:00:00+00:00' };
-t('tie', vaelgForsideOta([{ ...g7gt, opdateringer: [s1, s2] }], [], null, NU)?.version, 'OS 2');
+t('tie', en(vaelgForsideOta([{ ...g7gt, opdateringer: [s1, s2] }], [], null, NU)).version, 'OS 2');
 
 // 9) ingen OTA'er
-t('ingen', vaelgForsideOta([], M, null, NU), null);
+t('ingen', vaelgForsideOta([], M, null, NU), []);
+
+// 10) Torben 2-12: ejer af 7GT + 7X, begge med hver sin friske OTA -> to linjer, nyeste først
+const x7ny = { id: 'x', version: 'OS 2.3', releasedAt: '2026-11-25', createdAt: '2026-11-25T09:00:00+00:00' };
+const G3 = [{ ...g7x, opdateringer: [x7ny, ...g7x.opdateringer] }, g7gt, gX];
+const r10 = vaelgForsideOta(G3, M, ['zeekr-7gt', 'zeekr-7x'], NU);
+t('to friske = to linjer', r10.map((x) => [x.version, x.modeller.map((m) => m.slug)]), [
+  ['OS 2.3', ['zeekr-7x']],
+  ['OS 3.0.4', ['zeekr-7gt']],
+]);
+t('to friske tal', r10.map((x) => x.aabne), [2, 3]); // 7X: ny 1-11 + sendt 1-10
+// logget ud ser stadig kun én (den nyeste = 7X OS 2.3)
+t('to friske, logget ud', vaelgForsideOta(G3, M, null, NU).map((x) => x.version), ['OS 2.3']);
 
 console.log(`p66d-test: ${ok} ok, ${fejl} fejl`);
 if (fejl) process.exit(1);
