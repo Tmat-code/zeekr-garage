@@ -146,6 +146,7 @@ export const en: Ordbog = {
     feedbackTekst:
       'Already up and running: report bugs and wishes, confirm them together and vote up the most important ones. We collect them in constructive reports to Zeekr.',
     ingenMeldinger: 'Nothing reported yet - be the first to report something.',
+    mestBekraeftede: 'Most confirmed',
     trinSoeg: 'Search first',
     trinBekraeft: 'Confirm together',
     trinSend: 'Send to Zeekr',

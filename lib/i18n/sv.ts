@@ -147,6 +147,7 @@ export const sv: Ordbog = {
     feedbackTekst:
       'Är redan igång: rapportera fel och önskemål, bekräfta dem tillsammans och rösta upp de viktigaste. Vi samlar dem i konstruktiva rapporter till Zeekr.',
     ingenMeldinger: 'Inga ärenden än - bli den första att rapportera något.',
+    mestBekraeftede: 'Mest bekräftade',
     trinSoeg: 'Sök först',
     trinBekraeft: 'Bekräfta tillsammans',
     trinSend: 'Skicka till Zeekr',

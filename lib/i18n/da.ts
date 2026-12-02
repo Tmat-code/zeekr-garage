@@ -161,6 +161,7 @@ export const da = {
     feedbackTekst:
       'Kører allerede: meld fejl og ønsker, bekræft dem sammen, og stem de vigtigste op. Vi samler dem i konstruktive rapporter til Zeekr.',
     ingenMeldinger: 'Ingen meldinger endnu - vær den første til at melde noget ind.',
+    mestBekraeftede: 'Mest bekræftede',
     trinSoeg: 'Søg først',
     trinBekraeft: 'Bekræft sammen',
     trinSend: 'Send til Zeekr',

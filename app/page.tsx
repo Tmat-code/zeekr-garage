@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getModels, getCurrentUser, getForsideBesked } from '@/lib/queries';
 import { getMeldingerCachet } from '@/lib/melding-cache';
-import { TYPE_META } from '@/lib/config';
+import { StatusTag } from '@/components/Tags';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { titelPaaSprog } from '@/lib/titel-oversaet-kerne';
 
@@ -31,11 +31,16 @@ export default async function Forside() {
     modeller: models.length,
     sendt: issues.filter((i) => i.status === 'sendt_til_zeekr').length,
   };
-  // U3b: de seneste meldingers titler på læserens sprog (cachet oversættelse;
-  // ellers originalen). Ingen "vis original" her - et klik åbner meldingen.
+  // P66a: de 3 FEJL med flest bekræftelser (alle statusser, også afsluttede),
+  // i stedet for de 3 nyeste. Ved lige mange vinder den nyeste.
+  // U3b: titlerne på læserens sprog (cachet oversættelse; ellers originalen).
+  // Ingen "vis original" her - et klik åbner meldingen.
   // P53: titlerne følger allerede med fra meldinger-cachen.
   const sprog = await hentSprog();
-  const seneste = issues.slice(0, 3);
+  const mestBekraeftede = issues
+    .filter((i) => i.type === 'fejl')
+    .sort((a, b) => b.confirmations - a.confirmations || b.created_at.localeCompare(a.created_at))
+    .slice(0, 3);
   const forumModeller = models.length ? models : [];
 
   return (
@@ -211,33 +216,39 @@ export default async function Forside() {
               {f.feedbackTekst}
             </p>
 
-            {seneste.length > 0 ? (
-              <div className="mt-5 divide-y divide-grafit-100 border-t border-grafit-100">
-                {seneste.map((i) => {
-                  const meta = TYPE_META[i.type];
-                  const m = i.models[0];
-                  return (
-                    <Link
-                      key={i.id}
-                      href={`/melding/${i.id}`}
-                      className="flex items-center gap-3 py-3 hover:bg-grafit-50"
-                    >
-                      <span className={`chip ${meta.chip}`}>{t.config.type[i.type].badge}</span>
-                      <span className="min-w-0 flex-1 truncate text-sm font-medium text-grafit-800">
-                        {titelPaaSprog(i, sprog) ?? i.title}
-                      </span>
-                      {m && (
-                        <span className="shrink-0 font-mono text-xs text-grafit-400">
-                          {kortModel(m.name)}
-                          {i.models.length > 1 ? ` +${i.models.length - 1}` : ''}
+            {mestBekraeftede.length > 0 ? (
+              <div className="mt-5 border-t border-grafit-100 pt-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-grafit-500">{f.mestBekraeftede}</p>
+                <div className="mt-1 divide-y divide-grafit-100">
+                  {mestBekraeftede.map((i) => {
+                    const m = i.models[0];
+                    return (
+                      <Link
+                        key={i.id}
+                        href={`/melding/${i.id}`}
+                        className="flex items-center gap-3 py-3 hover:bg-grafit-50"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-medium text-grafit-800">
+                            {titelPaaSprog(i, sprog) ?? i.title}
+                          </span>
+                          <span className="mt-1 flex flex-wrap items-center gap-2">
+                            {m && (
+                              <span className="font-mono text-xs text-grafit-400">
+                                {kortModel(m.name)}
+                                {i.models.length > 1 ? ` +${i.models.length - 1}` : ''}
+                              </span>
+                            )}
+                            {i.status !== 'ny' && <StatusTag status={i.status} />}
+                          </span>
                         </span>
-                      )}
-                      <span className="shrink-0 font-mono text-sm font-semibold tabular-nums text-grafit-700">
-                        ▲ {i.confirmations}
-                      </span>
-                    </Link>
-                  );
-                })}
+                        <span className="shrink-0 font-mono text-sm font-semibold tabular-nums text-grafit-700">
+                          ▲ {i.confirmations}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
               </div>
             ) : (
               <p className="mt-5 border-t border-grafit-100 pt-4 text-sm text-grafit-400">
