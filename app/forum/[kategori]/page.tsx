@@ -80,7 +80,7 @@ export default async function KategoriSide({
     getTraadeCachet(kat.id, null),
     adminKontekst(),
     kat.modelId ? getModelEjerTalCachet() : Promise.resolve({} as Record<string, ModelEjerTal>),
-    kat.modelId ? getNyesteOsPrModelCachet() : Promise.resolve({} as Record<string, string | null>),
+    kat.modelId ? getNyesteOsPrModelCachet() : Promise.resolve({} as Record<string, { version: string; id: string } | null>),
     hentOrdbog(),
   ]);
   const f = t.forum;
@@ -155,15 +155,16 @@ export default async function KategoriSide({
 
       {/* Nyeste OS (P27 follow-up): additivt indgangspunkt til OTA-historikken,
           dér hvor ejeren allerede står. Vises kun når modellen har mindst ét
-          OTA-opslag; linker til hele /software (ingen filter, afklaret 24-11). */}
+          OTA-opslag. P66d (Torben 2-12, "1:1" med forsiden): linker til præcis
+          den version - modellen valgt, kun den foldet ud + fremhævet + rullet til. */}
       {nyesteOs && (
         <Link
-          href="/software"
+          href={`/software?model=${kat.slug}&ota=${nyesteOs.id}#ota-${nyesteOs.id}`}
           className="mt-4 flex items-center gap-2 rounded-xl border border-kobber-200 bg-kobber-50 px-4 py-2.5 text-sm text-kobber-900 transition-colors hover:border-kobber-300 hover:bg-kobber-100"
         >
           <span aria-hidden="true">📦</span>
           <span>
-            {f.nyesteOs} <span className="font-semibold">{nyesteOs}</span>
+            {f.nyesteOs} <span className="font-semibold">{nyesteOs.version}</span>
           </span>
           <span className="ml-auto shrink-0 font-medium text-kobber-700">{f.seHistorik}</span>
         </Link>

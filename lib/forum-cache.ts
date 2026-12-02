@@ -94,10 +94,17 @@ export const getModelEjerTalCachet = cachet('ejertal', (sb) => getModelEjerTal(s
 export const getForumReglerCachet = cachet('regler', (sb, sprog: UiSprog) => getForumRegler(sprog, sb));
 
 // Modelsidens "Nyeste OS"-note: kun model-slug -> nyeste version (lille svar).
+// P66d: + OTA'ens id, så "Nyeste OS"-boksen i model-forummet åbner præcis den
+// version på /software (som forsidens OTA-stribe). Ny cache-nøgle, da formen er ændret.
 export const getNyesteOsPrModelCachet = cachet(
-  'nyeste-os',
-  async (sb): Promise<Record<string, string | null>> => {
+  'nyeste-os-v2',
+  async (sb): Promise<Record<string, { version: string; id: string } | null>> => {
     const historik = await getSoftwareHistorikPerModel(sb);
-    return Object.fromEntries(historik.map((m) => [m.slug, m.nyesteVersion]));
+    return Object.fromEntries(
+      historik.map((m) => {
+        const u = m.opdateringer[0];
+        return [m.slug, u ? { version: u.version, id: u.id } : null];
+      }),
+    );
   },
 );
