@@ -17,7 +17,11 @@ export async function generateMetadata() {
 // Altid frisk fra databasen (offentlig læsning, ingen statisk caching).
 export const dynamic = 'force-dynamic';
 
-export default async function FeedbackSide() {
+export default async function FeedbackSide({
+  searchParams,
+}: {
+  searchParams?: { model?: string; type?: string };
+}) {
   // P53: meldingerne (inkl. titler på alle sprog - visning + søgning på tværs
   // af sprog) kommer fra meldinger-cachen; mine "mig med" + biler hentes live.
   const [models, issues, myCounts, user, userCars, t] = await Promise.all([
@@ -53,6 +57,8 @@ export default async function FeedbackSide() {
           userCars={userCars}
           myCounts={myCounts}
           isLoggedIn={!!user}
+          startModel={models.some((m) => m.slug === searchParams?.model) ? searchParams!.model! : undefined}
+          startType={searchParams?.type === 'fejl' || searchParams?.type === 'oenske' ? searchParams.type : undefined}
         />
       </section>
     </div>

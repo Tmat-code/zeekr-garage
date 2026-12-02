@@ -10,7 +10,11 @@ export async function generateMetadata() {
   return { title: t.software.titel, description: t.software.metaBeskrivelse, alternates: { canonical: '/software' } };
 }
 
-export default async function SoftwareSide() {
+export default async function SoftwareSide({
+  searchParams,
+}: {
+  searchParams?: { model?: string };
+}) {
   // U1b: changelog-punkter + noter er skrevet paa dansk og maskinoversaettes til
   // laeserens sprog (rapportens pipeline, cachet) - originalen et klik vaek.
   const [raa, t, sprog] = await Promise.all([getSoftwareHistorikPerModel(), hentOrdbog(), hentSprog()]);
@@ -36,7 +40,10 @@ export default async function SoftwareSide() {
         {sw.noteEfter}
       </p>
 
-      <SoftwareHistorik modeller={modeller} />
+      <SoftwareHistorik
+        modeller={modeller}
+        startModel={modeller.some((m) => m.slug === searchParams?.model) ? searchParams!.model! : undefined}
+      />
     </main>
   );
 }

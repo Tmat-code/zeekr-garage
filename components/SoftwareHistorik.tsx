@@ -116,9 +116,15 @@ function VersionBlok({
   );
 }
 
-export default function SoftwareHistorik({ modeller }: { modeller: OtaModelHistorik[] }) {
+export default function SoftwareHistorik({
+  modeller,
+  startModel,
+}: {
+  modeller: OtaModelHistorik[];
+  startModel?: string; // P66d: /software?model=<slug> fra forsidens OTA-stribe
+}) {
   const t = useOrdbog();
-  const [valgt, setValgt] = useState<string | null>(null); // null = Alle
+  const [valgt, setValgt] = useState<string | null>(startModel ?? null); // null = Alle
   // Aabne versioner (id'er). Nyeste pr. model er aaben som udgangspunkt.
   const [aabne, setAabne] = useState<Set<string>>(() => {
     const s = new Set<string>();

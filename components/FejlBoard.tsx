@@ -25,16 +25,21 @@ export default function FejlBoard({
   userCars,
   myCounts,
   isLoggedIn,
+  startModel,
+  startType,
 }: {
   issues: IssueRow[];
   models: Model[];
   userCars: GarageBil[];
   myCounts: Record<string, number>;
   isLoggedIn: boolean;
+  // P66d: forsidens OTA-stribe åbner listen med modellen + "fejl" valgt.
+  startModel?: string;
+  startType?: 'fejl' | 'oenske';
 }) {
   const [query, setQuery] = useState('');
-  const [modelSlug, setModelSlug] = useState<string | 'alle'>('alle');
-  const [typeFilter, setTypeFilter] = useState<TypeFilter>('alle');
+  const [modelSlug, setModelSlug] = useState<string | 'alle'>(startModel ?? 'alle');
+  const [typeFilter, setTypeFilter] = useState<TypeFilter>(startType ?? 'alle');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('aktive');
   const [kategoriFilter, setKategoriFilter] = useState<string>('alle');
   const [sort, setSort] = useState<Sortering>('stemmer');

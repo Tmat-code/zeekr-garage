@@ -160,6 +160,14 @@ export const da = {
       'Kører allerede: meld fejl og ønsker, bekræft dem sammen, og stem de vigtigste op. Vi samler dem i konstruktive rapporter til Zeekr.',
     ingenMeldinger: 'Ingen meldinger endnu - vær den første til at melde noget ind.',
     mestBekraeftede: 'Mest bekræftede',
+    // P66d: seneste OTA-striben
+    otaMaerke: 'Ny OTA',
+    otaLinje: (version: string, modeller: string, dato: string) => `${version} til ${modeller} - ${dato}`,
+    otaSpoerg: 'Er din fejl rettet?',
+    otaAabne: (n: number, modeller: string) =>
+      n === 1 ? `1 åben ${modeller}-fejl venter på svar.` : `${n} åbne ${modeller}-fejl venter på svar.`,
+    otaSeNyt: 'Se hvad der er nyt',
+    otaSvar: 'Stadig der / Rettet for mig',
     trinSoeg: 'Søg først',
     trinBekraeft: 'Bekræft sammen',
     trinSend: 'Send til Zeekr',

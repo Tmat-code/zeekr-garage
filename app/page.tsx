@@ -1,5 +1,8 @@
 import Link from 'next/link';
-import { getModels, getCurrentUser, getForsideBesked } from '@/lib/queries';
+import { getModels, getCurrentUser, getForsideBesked, getMyCars } from '@/lib/queries';
+import { getSoftwareHistorikPerModel } from '@/lib/ota';
+import { vaelgForsideOta } from '@/lib/forside-ota';
+import { datoKort } from '@/lib/i18n/format';
 import { getMeldingerCachet } from '@/lib/melding-cache';
 import { StatusTag } from '@/components/Tags';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
@@ -16,12 +19,14 @@ function kortModel(navn: string) {
 }
 
 export default async function Forside() {
-  const [models, issues, user, besked, t] = await Promise.all([
+  const [models, issues, user, besked, t, otaGrupper, mineBiler] = await Promise.all([
     getModels(),
     getMeldingerCachet(), // P53: cachet (inkl. titel-oversættelser)
     getCurrentUser(),
     hentSprog().then((s) => getForsideBesked(s)),
     hentOrdbog(),
+    getSoftwareHistorikPerModel(), // P66d
+    getMyCars(), // P66d: [] når man er logget ud
   ]);
   const f = t.forside;
 
@@ -42,6 +47,15 @@ export default async function Forside() {
     .sort((a, b) => b.confirmations - a.confirmations || b.created_at.localeCompare(a.created_at))
     .slice(0, 3);
   const forumModeller = models.length ? models : [];
+
+  // P66d: seneste OTA (egne modeller hvis man har bil, ellers nyeste for alle;
+  // kun de første 60 dage). Regler + test: lib/forside-ota.ts, scripts/p66d-test.mjs.
+  const egneSlugs = mineBiler.length
+    ? Array.from(new Set(mineBiler.map((b) => models.find((m) => m.id === b.modelId)?.slug).filter(Boolean) as string[]))
+    : null;
+  const ota = vaelgForsideOta(otaGrupper, issues, egneSlugs);
+  const otaModelTekst = ota ? ota.modeller.map((m) => kortModel(m.name)).join(', ') : '';
+  const otaSlug = ota?.modeller[0]?.slug;
 
   return (
     <div>
@@ -144,8 +158,37 @@ export default async function Forside() {
         </div>
       </section>
 
+      {/* P66d: SENESTE OTA - smal stribe mellem toppen og forummet */}
+      {ota && otaSlug && (
+        <section className="mx-auto max-w-5xl px-4 pt-8">
+          <div className="flex flex-col gap-2 rounded-xl border-2 border-kobber-500 bg-white px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4">
+            <span className="chip w-fit shrink-0 bg-kobber-50 text-kobber-800 ring-1 ring-inset ring-kobber-700/25">
+              {f.otaMaerke}
+            </span>
+            <span className="text-sm text-grafit-900">
+              {f.otaLinje(ota.version, otaModelTekst, datoKort(ota.releasedAt, sprog))}
+            </span>
+            {ota.aabne > 0 && (
+              <span className="text-sm text-grafit-500">
+                {f.otaSpoerg} {f.otaAabne(ota.aabne, otaModelTekst)}
+              </span>
+            )}
+            <span className="flex flex-col gap-1 text-sm font-semibold sm:ml-auto sm:flex-row sm:gap-4">
+              <Link href={`/software?model=${otaSlug}`} className="text-kobber-700 hover:text-kobber-600">
+                {f.otaSeNyt} →
+              </Link>
+              {ota.aabne > 0 && (
+                <Link href={`/feedback?model=${otaSlug}&type=fejl`} className="text-kobber-700 hover:text-kobber-600">
+                  {f.otaSvar} →
+                </Link>
+              )}
+            </span>
+          </div>
+        </section>
+      )}
+
       {/* FORUM - det bærende rum (live) */}
-      <section className="mx-auto max-w-5xl px-4 pt-14">
+      <section className={`mx-auto max-w-5xl px-4 ${ota && otaSlug ? 'pt-6' : 'pt-14'}`}>
         <div className="relative overflow-hidden rounded-2xl bg-grafit-900 p-6 text-white ring-1 ring-grafit-800 sm:p-9">
           <div
             className="absolute right-0 top-0 h-48 w-48"

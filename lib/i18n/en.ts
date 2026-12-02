@@ -145,6 +145,13 @@ export const en: Ordbog = {
       'Already up and running: report bugs and wishes, confirm them together and vote up the most important ones. We collect them in constructive reports to Zeekr.',
     ingenMeldinger: 'Nothing reported yet - be the first to report something.',
     mestBekraeftede: 'Most confirmed',
+    otaMaerke: 'New OTA',
+    otaLinje: (version: string, modeller: string, dato: string) => `${version} for ${modeller} - ${dato}`,
+    otaSpoerg: 'Is your bug fixed?',
+    otaAabne: (n: number, modeller: string) =>
+      n === 1 ? `1 open ${modeller} bug is waiting for an answer.` : `${n} open ${modeller} bugs are waiting for an answer.`,
+    otaSeNyt: "See what's new",
+    otaSvar: 'Still there / Fixed for me',
     trinSoeg: 'Search first',
     trinBekraeft: 'Confirm together',
     trinSend: 'Send to Zeekr',

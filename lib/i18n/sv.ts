@@ -146,6 +146,13 @@ export const sv: Ordbog = {
       'Är redan igång: rapportera fel och önskemål, bekräfta dem tillsammans och rösta upp de viktigaste. Vi samlar dem i konstruktiva rapporter till Zeekr.',
     ingenMeldinger: 'Inga ärenden än - bli den första att rapportera något.',
     mestBekraeftede: 'Mest bekräftade',
+    otaMaerke: 'Ny OTA',
+    otaLinje: (version: string, modeller: string, dato: string) => `${version} till ${modeller} - ${dato}`,
+    otaSpoerg: 'Är ditt fel åtgärdat?',
+    otaAabne: (n: number, modeller: string) =>
+      n === 1 ? `1 öppet ${modeller}-fel väntar på svar.` : `${n} öppna ${modeller}-fel väntar på svar.`,
+    otaSeNyt: 'Se vad som är nytt',
+    otaSvar: 'Finns kvar / Åtgärdat för mig',
     trinSoeg: 'Sök först',
     trinBekraeft: 'Bekräfta tillsammans',
     trinSend: 'Skicka till Zeekr',
