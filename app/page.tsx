@@ -175,7 +175,7 @@ export default async function Forside() {
           (Torben 2-12: to forskellige bokse så underlige ud sammen). Ingen af delene = ingen boks. */}
       {(otaLinjer.length > 0 || (naesteEvent && eventBrik)) && (
         <section className="mx-auto max-w-5xl px-4 pt-8">
-          <div className="divide-y divide-grafit-100 overflow-hidden rounded-xl border-2 border-kobber-500 bg-white">
+          <div className="divide-y divide-grafit-300 overflow-hidden rounded-xl border-2 border-kobber-500 bg-white">
             {otaLinjer.map((ota) => (
               <div
                 key={`${ota.version}-${ota.slug}`}
