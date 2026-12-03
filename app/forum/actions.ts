@@ -87,19 +87,32 @@ async function tilfoejBilleder(
 }
 
 // P59: er videoen en upload fra denne bruger, der venter på at blive koblet på
-// et indlæg? Tjekkes FØR indlægget oprettes, så en forkert video ikke efterlader
-// et halvt indlæg. RLS: brugeren ser kun sine egne ukoblede uploads.
-async function tjekVideoKlarTilKobling(
+// et indlæg? RLS: brugeren ser kun sine egne ukoblede uploads.
+// P59b: giver false i stedet for at kaste - så oprettes indlægget uden video og
+// får "videoen kom ikke med"-beskeden (en kastet fejl vises i produktion kun som
+// Nexts generiske engelske tekst). Fx når videoen er fjernet fra en anden fane.
+async function videoKlarTilKobling(
   sb: ReturnType<typeof supabaseServer>,
   videoId: string | null,
-): Promise<void> {
-  if (!videoId) return;
+): Promise<boolean> {
+  if (!videoId) return true;
   const { data } = await sb
     .from('forum_videoer')
     .select('id, status, post_id')
     .eq('id', videoId)
     .maybeSingle();
-  if (!data || (data as any).status !== 'uploader' || (data as any).post_id) {
+  const klar = !!data && (data as any).status === 'uploader' && !(data as any).post_id;
+  if (!klar) console.log(`[video] ikke klar til kobling: video=${videoId} raekke=${data ? `${(data as any).status}` : 'mangler'}`);
+  return klar;
+}
+
+// Ret (og et svar der KUN er en video): her er en kastet fejl stadig rigtigt,
+// for der er intet indlæg at oprette uden videoen.
+async function tjekVideoKlarTilKobling(
+  sb: ReturnType<typeof supabaseServer>,
+  videoId: string | null,
+): Promise<void> {
+  if (!(await videoKlarTilKobling(sb, videoId))) {
     throw new Error((await hentOrdbog()).video.fejl['findes-ikke']);
   }
 }
@@ -239,7 +252,7 @@ export async function opretTraad(
     emneVaerdi = emne;
   }
 
-  await tjekVideoKlarTilKobling(sb, videoId);
+  const videoKlar = await videoKlarTilKobling(sb, videoId);
 
   const slug = `${slugify(t)}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -263,7 +276,7 @@ export async function opretTraad(
   }
 
   await tilfoejBilleder(sb, aabning.id, user.id, billeder);
-  const koblet = await koblVideo(sb, videoId, aabning.id);
+  const koblet = videoKlar && (await koblVideo(sb, videoId, aabning.id));
   const videoMangler = await videoUdfald(sb, 'opretTraad', user.id, aabning.id, videoId, koblet);
   await opdaterLinkPreview(sb, b);
 
@@ -281,7 +294,7 @@ export async function svar(
   billeder: string[] = [],
   svarTilPostId: string | null = null,
   videoId: string | null = null,
-): Promise<{ videoMangler: boolean }> {
+): Promise<{ videoMangler: boolean; fejl?: 'findes-ikke' }> {
   const sb = supabaseServer();
   const {
     data: { user },
@@ -292,7 +305,10 @@ export async function svar(
   const harBilleder = (billeder ?? []).length > 0;
   if (!b && !harBilleder && !videoId) throw new Error(f.skrivSvarEllerBillede);
   if (b.length > 10000) throw new Error(f.svarForLangt);
-  await tjekVideoKlarTilKobling(sb, videoId);
+  const videoKlar = await videoKlarTilKobling(sb, videoId);
+  // Et svar der kun består af videoen: uden video er der intet at sende. Fejlen
+  // RETURNERES (en kastet fejl vises i produktion som Nexts generiske tekst).
+  if (!videoKlar && !b && !harBilleder) return { videoMangler: false, fejl: 'findes-ikke' };
 
   // Ét niveau (FB-stil): fladebalancér målet til et top-niveau-anker, så svaret
   // lander indrykket lige under det, man svarer på.
@@ -331,7 +347,7 @@ export async function svar(
   if (error || !post) return dbFejl(error);
 
   await tilfoejBilleder(sb, post.id, user.id, billeder);
-  const koblet = await koblVideo(sb, videoId, post.id);
+  const koblet = videoKlar && (await koblVideo(sb, videoId, post.id));
   const videoMangler = await videoUdfald(sb, 'svar', user.id, post.id, videoId, koblet);
   await opdaterLinkPreview(sb, b);
   revalider(kategoriSlug, traadSlug);

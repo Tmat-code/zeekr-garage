@@ -21,17 +21,19 @@ function tjek(b, t) {
 }
 
 const actions = laes('app/forum/actions.ts');
+const traad = laes('components/forum/ForumTraad.tsx');
 tjek(/videoUdfald\(sb, 'opretTraad'/.test(actions), 'opretTraad kalder ikke videoUdfald');
 tjek(/videoUdfald\(sb, 'svar'/.test(actions), 'svar kalder ikke videoUdfald');
 tjek(actions.includes("'?video=mangler'"), 'opretTraad sender ikke ?video=mangler');
-tjek(/Promise<\{ videoMangler: boolean \}>/.test(actions), 'svar giver ikke videoMangler tilbage');
+tjek(/Promise<\{ videoMangler: boolean; fejl\?: 'findes-ikke' \}>/.test(actions), 'svar giver ikke videoMangler tilbage');
+tjek(/const koblet = videoKlar && \(await koblVideo/.test(actions), 'en video der ikke er klar må ikke kaste ved ny tråd/svar');
+tjek(traad.includes('t.video.fejl[r.fejl]'), 'svar-feltet viser ikke den returnerede video-fejl');
 tjek(actions.includes('[video] ${hvor}'), 'log-linjen mangler i videoUdfald');
 tjek(/\.eq\('status', 'uploader'\)[\s\S]*?\.is\('post_id', null\)/.test(actions), 'hængende-tjekket mangler');
 
 const side = laes('app/forum/[kategori]/[traad]/page.tsx');
 tjek(side.includes("searchParams?.video === 'mangler'") && side.includes('<VideoManglerBesked'), 'tråd-siden viser ikke beskeden');
 
-const traad = laes('components/forum/ForumTraad.tsx');
 tjek(traad.includes('r?.videoMangler') && traad.includes('t.video.manglerSvar'), 'svar-feltet viser ikke beskeden');
 
 const upload = laes('components/forum/VideoUpload.tsx');

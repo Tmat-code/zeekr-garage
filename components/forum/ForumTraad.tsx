@@ -595,6 +595,11 @@ export default function ForumTraad({
     setVideoMangler(false);
     koer(async () => {
       const r = await svar(threadId, kategoriSlug, traadSlug, ny, svarBilleder, svarTil?.id ?? null, svarVideo);
+      if (r?.fejl) {
+        // P59b: kun en video, og den findes ikke længere - intet sendt.
+        setFejl(t.video.fejl[r.fejl]);
+        return;
+      }
       setVideoMangler(!!r?.videoMangler);
       setNy('');
       setSvarBilleder([]);
