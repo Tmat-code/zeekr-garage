@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { annullerVideoUpload, startVideoUpload } from '@/app/forum/video-actions';
+import { annullerVideoUpload, startVideoUpload, tjekVideoUpload } from '@/app/forum/video-actions';
 import { VIDEO_MAKS_BYTES, VIDEO_MAKS_SEKUNDER } from '@/lib/video';
 import { useOrdbog } from '@/lib/i18n/klient';
 
@@ -106,7 +106,10 @@ export default function VideoUpload({
     }
     idRef.current = r.data.id;
 
-    const ok = await new Promise<boolean>((resolve) => {
+    // P59b: `udfald` = hvad browseren så. 'ok' = 2xx. 'afbrudt' = brugeren trykkede
+    // ×. Alt andet (netfejl, status 0, timeout, 5xx) -> spørg serveren om filen
+    // alligevel ligger helt i R2, før vi opgiver.
+    const udfald = await new Promise<string>((resolve) => {
       const xhr = new XMLHttpRequest();
       xhrRef.current = xhr;
       xhr.open('PUT', r.data.url);
@@ -115,11 +118,17 @@ export default function VideoUpload({
       xhr.upload.onprogress = (e) => {
         if (e.lengthComputable) setPct(Math.min(99, Math.floor((e.loaded / e.total) * 100)));
       };
-      xhr.onload = () => resolve(xhr.status >= 200 && xhr.status < 300);
-      xhr.onerror = () => resolve(false);
-      xhr.onabort = () => resolve(false);
+      xhr.onload = () => resolve(xhr.status >= 200 && xhr.status < 300 ? 'ok' : `status=${xhr.status}`);
+      xhr.onerror = () => resolve(`onerror status=${xhr.status}`);
+      xhr.ontimeout = () => resolve('timeout');
+      xhr.onabort = () => resolve('afbrudt');
       xhr.send(fil);
     });
+
+    let ok = udfald === 'ok';
+    if (!ok && udfald !== 'afbrudt' && aktuel()) {
+      ok = await tjekVideoUpload(r.data.id, udfald).catch(() => false);
+    }
 
     if (!ok || !aktuel()) {
       // Afbrudt med × (allerede nulstillet) eller fejlet.

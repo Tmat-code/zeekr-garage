@@ -731,6 +731,9 @@ export const sv: Ordbog = {
     behandles: 'Videon bearbetas ... Det brukar ta 1-2 minuter.',
     fejlet: 'Videon kunde inte bearbetas. Redigera inlägget för att ta bort den och försöka igen.',
     videoIIndlaeg: 'Video i inlägget',
+    manglerTraad: 'Tråden är skapad, men videon kom inte med. Prova Redigera - Lägg till video.',
+    manglerSvar: 'Svaret är skickat, men videon kom inte med. Prova Redigera - Lägg till video.',
+    lukBesked: 'Stäng meddelandet',
     fejl: {
       'log-ind': 'Logga in för att ladda upp en video.',
       spaerret: 'Ditt konto kan inte ladda upp videor just nu.',

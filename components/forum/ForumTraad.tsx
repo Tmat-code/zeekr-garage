@@ -524,6 +524,8 @@ export default function ForumTraad({
   const [svarBilleder, setSvarBilleder] = useState<string[]>([]);
   const [billedNulstil, setBilledNulstil] = useState(0);
   const [fejl, setFejl] = useState<string | null>(null);
+  // P59b: svaret kom ind, men videoen kom ikke med.
+  const [videoMangler, setVideoMangler] = useState(false);
   // Hvilket indlæg svarer vi på? null = top-svar til tråden.
   const [svarTil, setSvarTil] = useState<{ id: string; navn: string } | null>(null);
   // Hvilke svar-grupper er foldet UD (ellers pakket bag "Vis N svar").
@@ -590,8 +592,10 @@ export default function ForumTraad({
   }
 
   function send() {
+    setVideoMangler(false);
     koer(async () => {
-      await svar(threadId, kategoriSlug, traadSlug, ny, svarBilleder, svarTil?.id ?? null, svarVideo);
+      const r = await svar(threadId, kategoriSlug, traadSlug, ny, svarBilleder, svarTil?.id ?? null, svarVideo);
+      setVideoMangler(!!r?.videoMangler);
       setNy('');
       setSvarBilleder([]);
       setSvarVideo(null);
@@ -757,7 +761,12 @@ export default function ForumTraad({
               >
                 {f.sendSvar}
               </button>
-              {fejl && <span className="text-sm text-kobber-700">{fejl}</span>}
+{fejl && <span className="text-sm text-kobber-700">{fejl}</span>}
+              {videoMangler && !fejl && (
+                <span role="status" className="text-sm text-kobber-700">
+                  {t.video.manglerSvar}
+                </span>
+              )}
             </div>
           </div>
         ) : (

@@ -779,6 +779,10 @@ export const da = {
     behandles: 'Videoen behandles ... Det tager normalt 1-2 minutter.',
     fejlet: 'Videoen kunne ikke behandles. Ret indlægget for at fjerne den og prøve igen.',
     videoIIndlaeg: 'Video i indlægget',
+    // P59b: indlægget kom ind, men videoen blev ikke koblet på.
+    manglerTraad: 'Tråden er oprettet, men videoen kom ikke med. Prøv Ret - Tilføj video.',
+    manglerSvar: 'Svaret er sendt, men videoen kom ikke med. Prøv Ret - Tilføj video.',
+    lukBesked: 'Luk besked',
     fejl: {
       'log-ind': 'Log ind for at lægge en video op.',
       spaerret: 'Din konto kan ikke lægge videoer op lige nu.',

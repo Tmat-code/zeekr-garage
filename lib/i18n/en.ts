@@ -730,6 +730,9 @@ export const en: Ordbog = {
     behandles: 'The video is being processed ... This usually takes 1-2 minutes.',
     fejlet: 'The video could not be processed. Edit the post to remove it and try again.',
     videoIIndlaeg: 'Video in the post',
+    manglerTraad: "The thread was created, but the video didn't come through. Try Edit - Add video.",
+    manglerSvar: "Your reply was posted, but the video didn't come through. Try Edit - Add video.",
+    lukBesked: 'Close message',
     fejl: {
       'log-ind': 'Log in to upload a video.',
       spaerret: 'Your account cannot upload videos right now.',

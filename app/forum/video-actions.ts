@@ -2,7 +2,7 @@
 
 import { supabaseServer } from '@/lib/supabase/server';
 import { revaliderForumCache } from '@/lib/forum-cache-tag';
-import { signeretUploadUrl, videoSlaaetTil } from '@/lib/video-server';
+import { originalStoerrelse, signeretUploadUrl, videoSlaaetTil } from '@/lib/video-server';
 import { mapVideo, VIDEO_KOLONNER } from '@/lib/forum';
 import { VIDEO_MAKS_BYTES, videoFejlNoegle, videoFingeraftryk, type VideoFejl } from '@/lib/video';
 import type { ForumVideo } from '@/lib/types';
@@ -49,6 +49,38 @@ export async function startVideoUpload(
     await sb.from('forum_videoer').delete().eq('id', raekke.id);
     return { ok: false, fejl: 'upload' };
   }
+}
+
+// P59b: browseren fik ikke (et godt) svar på sin PUT til R2. Før siden opgiver,
+// spørger vi R2 om originalen faktisk ligger der i fuld størrelse - så er
+// uploaden lykkedes alligevel, og videoen kan komme med. Logger altid én linje.
+// `xhr` = hvad browseren så (fx "status=0", "onerror", "timeout").
+export async function tjekVideoUpload(id: string, xhr: string): Promise<boolean> {
+  if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/.test(id)) return false;
+  const sb = supabaseServer();
+  const {
+    data: { user },
+  } = await sb.auth.getUser();
+  if (!user) return false;
+  // RLS: brugeren ser kun sine egne ukoblede uploads.
+  const { data } = await sb
+    .from('forum_videoer')
+    .select('original_key, original_bytes, status, post_id')
+    .eq('id', id)
+    .maybeSingle();
+  const r = data as { original_key: string; original_bytes: number; status: string; post_id: string | null } | null;
+  if (!r || r.status !== 'uploader' || r.post_id) {
+    console.log(`[video] upload-tjek: bruger=${user.id} video=${id} xhr=${String(xhr).slice(0, 40)} raekke=mangler -> opgivet`);
+    return false;
+  }
+  const str = await originalStoerrelse(r.original_key);
+  const ok = typeof str === 'number' && str === Number(r.original_bytes);
+  console.log(
+    `[video] upload-tjek: bruger=${user.id} video=${id} xhr=${String(xhr).slice(0, 40)} ` +
+      `r2=${str === null ? 'ukendt' : str === 'mangler' ? 'mangler' : `${str}/${r.original_bytes} bytes`} ` +
+      `-> ${ok ? 'FINDES, uploaden reddet' : 'opgivet'}`,
+  );
+  return ok;
 }
 
 // Fortryd en upload, der endnu ikke er koblet på et indlæg (× i formularen,

@@ -12,6 +12,7 @@ import ForumTraad from '@/components/forum/ForumTraad';
 import TraadModeration from '@/components/forum/TraadModeration';
 import VisningPing from '@/components/forum/VisningPing';
 import EmneSkift from '@/components/forum/EmneSkift';
+import VideoManglerBesked from '@/components/forum/VideoManglerBesked';
 import { erForumEmne } from '@/lib/config';
 import { videoSlaaetTil } from '@/lib/video-server';
 
@@ -48,8 +49,10 @@ export async function generateMetadata({
 
 export default async function TraadSide({
   params,
+  searchParams,
 }: {
   params: { kategori: string; traad: string };
+  searchParams?: { video?: string };
 }) {
   // U7: kategorinavnet i brødkrummen på læserens sprog.
   const minSprog = await hentSprog();
@@ -104,6 +107,9 @@ export default async function TraadSide({
           </>
         )}
       </nav>
+
+      {/* P59b: tråden kom ind, men videoen kom ikke med. */}
+      {searchParams?.video === 'mangler' && isLoggedIn && <VideoManglerBesked />}
 
       {/* Titel + meta */}
       <div className="mt-3 flex flex-wrap items-center gap-1.5">

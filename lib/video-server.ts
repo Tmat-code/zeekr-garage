@@ -54,3 +54,24 @@ export async function signeretUploadUrl(
   );
   return signeret.url;
 }
+
+// P59b: findes originalen i den private upload-spand, og hvor stor er den?
+// Bruges når browseren ikke fik svar på sin PUT (net tabt på vejen), før siden
+// opgiver uploaden. null = kunne ikke spørge (fx netfejl mod R2).
+export async function originalStoerrelse(noegle: string): Promise<number | 'mangler' | null> {
+  try {
+    const aws = new AwsClient({
+      accessKeyId: KEY_ID,
+      secretAccessKey: SECRET,
+      service: 's3',
+      region: 'auto',
+    });
+    const svar = await aws.fetch(`${ENDPOINT}/${UPLOAD_BUCKET}/${noegle}`, { method: 'HEAD' });
+    if (svar.status === 404) return 'mangler';
+    if (!svar.ok) return null;
+    const n = Number(svar.headers.get('content-length'));
+    return Number.isFinite(n) ? n : null;
+  } catch {
+    return null;
+  }
+}

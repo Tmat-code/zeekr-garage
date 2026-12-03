@@ -105,22 +105,73 @@ async function tjekVideoKlarTilKobling(
 }
 
 // P59: kobl videoen på det nye/rettede indlæg (status -> 'venter', arbejderen
-// tager den). Fejler det (sjældent - tjekket ovenfor), står indlægget uden video.
+// tager den). Giver true hvis koblingen lykkedes (eller der ingen video var).
+// kast=true (Ret): en fejl vises som fejl. Ellers (ny tråd/svar) står indlægget,
+// og P59b viser "videoen kom ikke med" (se videoUdfald).
 async function koblVideo(
   sb: ReturnType<typeof supabaseServer>,
   videoId: string | null,
   postId: string,
   kast = false,
-): Promise<void> {
-  if (!videoId) return;
+): Promise<boolean> {
+  if (!videoId) return true;
   const { error } = await sb.rpc('video_koble', { p_video: videoId, p_post: postId });
-  if (!error) return;
+  if (!error) return true;
   console.error('[forum] video_koble:', error.message);
   if (kast) {
     const t = await hentOrdbog();
     const n = videoFejlNoegle(error.message);
     throw new Error(n ? t.video.fejl[n] : t.faellesFejl.nogetGikGalt);
   }
+  return false;
+}
+
+// P59b (Android-test 3-12): en video var lagt helt op i R2, men tråden kom ind
+// UDEN video og uden besked. Her afgøres om videoen "mangler":
+//  (a) der var et videoId, men koblingen fejlede, eller
+//  (b) der kom INTET videoId, men brugeren har en upload fra den seneste halve
+//      time, der stadig venter på at blive koblet (= det der skete 3-12).
+// I begge tilfælde fjernes de hængende uploads (arbejderen rydder R2), så
+// beskeden ikke kommer igen ved næste indlæg. Altid én log-linje, når der er en
+// video i spillet, så vi kan se hvad der skete i Coolify-loggen.
+async function videoUdfald(
+  sb: ReturnType<typeof supabaseServer>,
+  hvor: 'opretTraad' | 'svar',
+  userId: string,
+  postId: string,
+  videoId: string | null,
+  koblet: boolean,
+): Promise<boolean> {
+  let haengende: string[] = [];
+  try {
+    const siden = new Date(Date.now() - 30 * 60 * 1000).toISOString();
+    const { data } = await sb
+      .from('forum_videoer')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('status', 'uploader')
+      .is('post_id', null)
+      .gte('created_at', siden);
+    haengende = ((data ?? []) as { id: string }[]).map((r) => r.id);
+  } catch {
+    /* best-effort: kun til log + besked */
+  }
+  const mangler = (!!videoId && !koblet) || (!videoId && haengende.length > 0);
+  if (videoId || haengende.length > 0) {
+    console.log(
+      `[video] ${hvor}: bruger=${userId} indlaeg=${postId} videoId=${videoId ?? 'intet'} ` +
+        `koblet=${videoId ? (koblet ? 'ja' : 'NEJ') : '-'} haengende=${haengende.length}` +
+        (haengende.length ? ` (${haengende.join(',')})` : '') +
+        ` -> ${mangler ? 'VIDEO MANGLER (besked vist)' : 'ok'}`,
+    );
+  }
+  if (mangler) {
+    const ryd = [...haengende, ...(videoId && !koblet ? [videoId] : [])];
+    if (ryd.length) {
+      await sb.from('forum_videoer').delete().in('id', ryd).is('post_id', null);
+    }
+  }
+  return mangler;
 }
 
 // Dansk-venlig slug: æøå -> ae/oe/aa, resten normaliseres.
@@ -212,11 +263,13 @@ export async function opretTraad(
   }
 
   await tilfoejBilleder(sb, aabning.id, user.id, billeder);
-  await koblVideo(sb, videoId, aabning.id);
+  const koblet = await koblVideo(sb, videoId, aabning.id);
+  const videoMangler = await videoUdfald(sb, 'opretTraad', user.id, aabning.id, videoId, koblet);
   await opdaterLinkPreview(sb, b);
 
   revalider(kategoriSlug, traad.slug);
-  return `/forum/${kategoriSlug}/${traad.slug}`;
+  // P59b: tråd-siden viser "videoen kom ikke med", når ?video=mangler står på.
+  return `/forum/${kategoriSlug}/${traad.slug}${videoMangler ? '?video=mangler' : ''}`;
 }
 
 // Svar på en tråd.
@@ -228,7 +281,7 @@ export async function svar(
   billeder: string[] = [],
   svarTilPostId: string | null = null,
   videoId: string | null = null,
-): Promise<void> {
+): Promise<{ videoMangler: boolean }> {
   const sb = supabaseServer();
   const {
     data: { user },
@@ -278,9 +331,11 @@ export async function svar(
   if (error || !post) return dbFejl(error);
 
   await tilfoejBilleder(sb, post.id, user.id, billeder);
-  await koblVideo(sb, videoId, post.id);
+  const koblet = await koblVideo(sb, videoId, post.id);
+  const videoMangler = await videoUdfald(sb, 'svar', user.id, post.id, videoId, koblet);
   await opdaterLinkPreview(sb, b);
   revalider(kategoriSlug, traadSlug);
+  return { videoMangler };
 }
 
 // Ret et indlæg (RLS: egen eller moderator) - tekst OG billeder.
