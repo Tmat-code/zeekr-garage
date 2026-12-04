@@ -786,6 +786,7 @@ export const sv: Ordbog = {
     emailPh: 'du@exempel.se',
     // P75: stavehint ved Opret konto
     menteDu: (mail: string) => `Menade du ${mail}?`,
+    bekraeftSpam: 'Du får ett mejl med en länk som bekräftar kontot. Hittar du det inte, titta i skräpposten.',
     adgangskode: 'Lösenord',
     adgangskodePh: 'Minst 6 tecken',
     glemt: 'Glömt lösenordet?',
@@ -1004,6 +1005,8 @@ export const sv: Ordbog = {
       knap: 'Bekräfta mitt konto',
       ignorer:
         'Har du inte själv skapat ett konto hos Zeekr Garage kan du lugnt ignorera mejlet - ingenting händer.',
+      paamindelse:
+        'Det här är en påminnelse: ditt konto är ännu inte bekräftat. Om det inte bekräftas raderas det automatiskt 7 dagar efter att det skapades.',
     },
     nulstil: {
       emne: 'Återställ ditt lösenord - Zeekr Garage',

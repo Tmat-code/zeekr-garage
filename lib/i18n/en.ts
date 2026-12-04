@@ -785,6 +785,7 @@ export const en: Ordbog = {
     emailPh: 'you@example.com',
     // P75: stavehint ved Opret konto
     menteDu: (mail: string) => `Did you mean ${mail}?`,
+    bekraeftSpam: "You'll get an email with a link that confirms your account. Can't find it? Check your spam folder.",
     adgangskode: 'Password',
     adgangskodePh: 'At least 6 characters',
     glemt: 'Forgot password?',
@@ -1003,6 +1004,8 @@ export const en: Ordbog = {
       knap: 'Confirm my account',
       ignorer:
         "If you didn't create an account at Zeekr Garage yourself, you can safely ignore this email - nothing will happen.",
+      paamindelse:
+        "This is a reminder: your account hasn't been confirmed yet. If it isn't confirmed, it will be deleted automatically 7 days after it was created.",
     },
     nulstil: {
       emne: 'Reset your password - Zeekr Garage',

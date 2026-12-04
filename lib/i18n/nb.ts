@@ -782,6 +782,7 @@ export const nb: Ordbog = {
     email: 'E-post',
     emailPh: 'deg@eksempel.no',
     menteDu: (mail) => `Mente du ${mail}?`,
+    bekraeftSpam: 'Du får en e-post med en lenke som bekrefter kontoen. Finner du den ikke, så sjekk søppelposten.',
     adgangskode: 'Passord',
     adgangskodePh: 'Minst 6 tegn',
     glemt: 'Glemt passord?',
@@ -997,6 +998,8 @@ export const nb: Ordbog = {
       knap: 'Bekreft kontoen min',
       ignorer:
         'Har du ikke selv opprettet en konto hos Zeekr Garage, kan du trygt se bort fra e-posten - ingenting skjer.',
+      paamindelse:
+        'Dette er en påminnelse: kontoen din er ennå ikke bekreftet. Blir den ikke bekreftet, slettes den automatisk 7 dager etter at den ble opprettet.',
     },
     nulstil: {
       emne: 'Tilbakestill passordet ditt - Zeekr Garage',

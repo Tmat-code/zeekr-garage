@@ -252,6 +252,8 @@ export default function LoginForm({
             {k.menteDu(mailForslag)}
           </button>
         )}
+        {/* P79: mange konti bliver aldrig bekræftet - sig at mailen kan lande i spam. */}
+        {mode === 'opret' && <p className="mt-1 text-xs text-grafit-500">{k.bekraeftSpam}</p>}
       </div>
 
       {mode !== 'glemt' && (

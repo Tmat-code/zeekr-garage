@@ -62,7 +62,27 @@ const CFG = {
   // også). Finder den flere end loftet på én gang, slettes intet.
   ubekraeftetDage: Math.max(2, tal('UBEKRAEFTET_DAGE', 7)),
   ubekraeftetLoft: Math.max(1, tal('UBEKRAEFTET_LOFT', 20)),
+  // P79: én påmindelse til ubekræftede konti ca. 2 døgn efter oprettelsen.
+  // PAAMINDELSE: "fra" (standard - intet sendes), "til" (alle) eller en
+  // komma-liste med mails (kun dem - bruges til test med testkontoen).
+  paamindelse: parsePaamindelse(env('PAAMINDELSE', 'fra')),
+  paamindelseTimer: Math.max(24, tal('PAAMINDELSE_TIMER', 48)),
+  paamindelseLoft: Math.max(1, tal('PAAMINDELSE_LOFT', 5)),
 };
+
+// P79: "fra" | "til" | liste med mails (små bogstaver). Alt andet = fra.
+export function parsePaamindelse(v) {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (s === 'til') return { tilstand: 'til', kun: [] };
+  const kun = s.split(',').map((m) => m.trim()).filter((m) => m.includes('@'));
+  if (kun.length) return { tilstand: 'kun', kun };
+  return { tilstand: 'fra', kun: [] };
+}
+export function maaFaaPaamindelse(cfg, email) {
+  if (cfg.tilstand === 'til') return true;
+  if (cfg.tilstand === 'kun') return cfg.kun.includes(String(email ?? '').trim().toLowerCase());
+  return false;
+}
 export const GRAENSER = {
   maksBytes: 300 * 1024 * 1024,
   maksSek: 60,
@@ -380,6 +400,53 @@ async function ubekraeftetOprydning() {
 }
 
 // --------------------------------------------------------------------------
+// P79: én påmindelse pr. ubekræftet konto. Databasen vælger kontoerne (samme
+// gruppe som P75b sletter, PAAMINDELSE_TIMER timer til 6 dage gamle, ikke
+// påmindet før) og markerer FØR afsendelsen, så ingen får to. Mailen er GoTrues
+// egen bekræft-mail (nyt link, brugerens sprog) via /auth/v1/resend; flaget
+// `paamindelse` i user_metadata får skabelonen til at vise påmindelses-linjen
+// og fjernes straks efter. Mails logges aldrig.
+// --------------------------------------------------------------------------
+async function gensendBekraeft(email) {
+  const res = await fetch(`${CFG.supabaseUrl}/auth/v1/resend`, {
+    method: 'POST',
+    headers: {
+      apikey: CFG.serviceKey,
+      Authorization: `Bearer ${CFG.serviceKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ type: 'signup', email }),
+  });
+  if (!res.ok) throw new Error(`resend: ${res.status} ${(await res.text()).slice(0, 200)}`);
+}
+
+async function paamindelser() {
+  if (CFG.paamindelse.tilstand === 'fra') return;
+  try {
+    await rpc('p79_fjern_flag', {}); // rester fra en afbrudt kørsel
+    const kandidater = (await rpc('p79_paamindelse_kandidater', { p_timer: CFG.paamindelseTimer })) ?? [];
+    const valgt = kandidater.filter((k) => maaFaaPaamindelse(CFG.paamindelse, k.email)).slice(0, CFG.paamindelseLoft);
+    let sendt = 0;
+    let fejl = 0;
+    for (const k of valgt) {
+      if (!(await rpc('p79_tag_paamindelse', { p_user_id: k.id }))) continue;
+      try {
+        await gensendBekraeft(k.email);
+        sendt++;
+      } catch (e) {
+        fejl++;
+        log('påmindelse: afsendelse fejlede (prøves ikke igen)', e.message);
+      } finally {
+        await rpc('p79_fjern_flag', { p_user_id: k.id }).catch((e) => log('påmindelse: flag ikke fjernet', e.message));
+      }
+    }
+    if (sendt || fejl) log(`påmindelser: ${sendt} sendt${fejl ? `, ${fejl} fejlede` : ''} (${kandidater.length} ventede)`);
+  } catch (e) {
+    log('påmindelser fejlede', e.message);
+  }
+}
+
+// --------------------------------------------------------------------------
 // P61: forældreløse billed-filer, én gang pr. nat (ca. kl. 04 dansk tid)
 // --------------------------------------------------------------------------
 let billedSidsteDato = null; // dansk dato for seneste færdige kørsel (ok/stoppet)
@@ -447,6 +514,10 @@ async function main() {
       `, sidst ${billedSidsteDato ?? 'aldrig'}${CFG.billedVedStart ? ', kører nu (test)' : ''}`,
   );
   log(`ubekræftede konti: fjernes efter ${CFG.ubekraeftetDage} dage (loft ${CFG.ubekraeftetLoft}), tjek hvert ${CFG.oprydningMs / 60000}. min`);
+  log(
+    `påmindelser: ${CFG.paamindelse.tilstand === 'kun' ? `kun ${CFG.paamindelse.kun.length} test-mail(s)` : CFG.paamindelse.tilstand}` +
+      ` (efter ${CFG.paamindelseTimer} t, højst ${CFG.paamindelseLoft} pr. kørsel)`,
+  );
 
   let sidsteOprydning = 0;
   while (!stop) {
@@ -456,6 +527,7 @@ async function main() {
         sidsteOprydning = Date.now();
         await oprydning();
         await ubekraeftetOprydning();
+        await paamindelser();
       }
       const jobs = (await rpc('video_tag_job')) ?? [];
       const job = Array.isArray(jobs) ? jobs[0] : jobs;

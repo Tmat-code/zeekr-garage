@@ -836,6 +836,8 @@ export const da = {
     emailPh: 'dig@eksempel.dk',
     // P75: stavehint ved Opret konto
     menteDu: (mail: string) => `Mente du ${mail}?`,
+    // P79: under e-mail-feltet ved Opret konto.
+    bekraeftSpam: 'Du får en mail med et link, som bekræfter kontoen. Kan du ikke finde den, så kig i spam.',
     adgangskode: 'Adgangskode',
     adgangskodePh: 'Mindst 6 tegn',
     glemt: 'Glemt password?',
@@ -1078,6 +1080,9 @@ export const da = {
       knap: 'Bekræft min konto',
       ignorer:
         'Har du ikke selv oprettet en konto hos Zeekr Garage, kan du roligt ignorere mailen - der sker ikke noget.',
+      // P79: kun i påmindelsen (video-arbejderen, ca. 2 døgn efter oprettelsen).
+      paamindelse:
+        'Dette er en påmindelse: din konto er endnu ikke bekræftet. Bliver den ikke bekræftet, slettes den automatisk 7 dage efter oprettelsen.',
     },
     nulstil: {
       emne: 'Nulstil dit password - Zeekr Garage',

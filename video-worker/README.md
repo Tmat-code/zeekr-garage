@@ -42,6 +42,10 @@ Valgfrie: `R2_UPLOAD_BUCKET` (`zeekr-video-upload`), `R2_PUBLIC_BUCKET`
 `BILLED_OPRYD_TIME` (4), `BILLED_OPRYD_LOFT` (50),
 `UBEKRAEFTET_DAGE` (7, mindst 2) og `UBEKRAEFTET_LOFT` (20) - P75b: ubekræftede
 konti fjernes efter 7 dage; findes flere end loftet på én gang, slettes intet.
+`PAAMINDELSE` (`fra`) - P79: én påmindelse (bekræft-mailen med nyt link) til
+ubekræftede konti efter `PAAMINDELSE_TIMER` (48) timer, højst `PAAMINDELSE_LOFT`
+(5) pr. kørsel. `fra` = intet sendes, `til` = alle, en komma-liste med mails =
+kun dem (test).
 Kun til test (skal IKKE stå til daglig): `BILLED_OPRYD_VED_START=1` (kør ved
 hver start), `BILLED_OPRYD_MIN_ALDER_TIMER` (aldrig under 1).
 

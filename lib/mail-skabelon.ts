@@ -35,18 +35,24 @@ const LINK: Record<MailType, string> = {
 
 function html(type: MailType, sprog: UiSprog): string {
   const m = ORDBOGER[sprog].mail;
-  const t: { titel: string; intro: string; knap: string; ignorer: string; note?: string } = m[type];
+  const t: { titel: string; intro: string; knap: string; ignorer: string; note?: string; paamindelse?: string } = m[type];
   const link = LINK[type];
   // Kun mail-skift har en ekstra note (sendt kun til den nye adresse, ét klik).
   const note = t.note
     ? `\n      <p style="margin:0 0 14px;color:#6b7280;font-size:13px;">${t.note}</p>` // i18n-ok
+    : '';
+  // P79: kun bekræft-mailen har en påmindelses-linje, og den vises kun når
+  // video-arbejderen har sat `paamindelse` i user_metadata lige før gensendelsen
+  // (fjernes igen straks efter). Uden flaget renderes mailen byte-identisk som før.
+  const paamindelse = t.paamindelse
+    ? `{{ if $.Data.paamindelse }}\n      <p style="margin:0 0 14px;padding:10px 12px;background:#fef3c7;border-radius:9px;font-size:14px;">${t.paamindelse}</p>{{ end }}` // i18n-ok
     : '';
   // Ramme-HTML (ingen tekst - teksterne kommer fra ordbogen).
   return /* i18n-ok */ `<!doctype html>
 <html lang="${sprog}">
   <body style="margin:0;padding:24px;background:#f5f5f4;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1f2937;line-height:1.55;">
     <div style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #e7e5e4;border-radius:14px;padding:28px;">
-      <h2 style="margin:0 0 12px;font-size:20px;">${t.titel}</h2>
+      <h2 style="margin:0 0 12px;font-size:20px;">${t.titel}</h2>${paamindelse}
       <p style="margin:0 0 18px;">${t.intro}</p>
       <p style="margin:0 0 22px;">
         <a href="${link}"
