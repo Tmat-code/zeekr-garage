@@ -42,7 +42,7 @@ export function VaekstBoks({ v, f, stor }: { v: Vaekst; f: Ordbog['forside']; st
         <path d={sti.linje} fill="none" stroke="#d67c4f" strokeWidth="2" />
       </svg>
       <div className="mt-1.5 flex justify-between text-xs text-grafit-400">
-        <span>{f.vaekstFor30}</span>
+        <span>{v.fraStart ? f.vaekstSidenStart : f.vaekstFor30}</span>
         <span>{f.vaekstIDag}</span>
       </div>
       {v.nye > 0 && (

@@ -31,16 +31,33 @@ const K = [
 const v = beregnVaekst(K, NU);
 t('i alt', v.ialt, 5);
 t('nye 7 dage (dansk dato-kant)', v.nye, 2);
-t('kurve 30 punkter', v.kurve.length, 30);
+t('kurve 30 punkter (første medlem > 30 dage)', v.kurve.length, 30);
+t('ikke fraStart', v.fraStart, false);
 t('kurve sidste = i alt', v.kurve[29], 5);
 t('kurve første (5-11) = kun den gamle', v.kurve[0], 1);
 t('kurve 27-11 (indeks 22)', v.kurve[22], 3);
 t('kurve 28-11 (indeks 23)', v.kurve[23], 4);
 t('kurve går aldrig ned', v.kurve.every((x, i) => i === 0 || x >= v.kurve[i - 1]), true);
 
+// første medlem 20-11 -> kurve fra 20-11 til 4-12 = 15 punkter, "siden start"
+const K2 = [k('t@x.dk', '2026-11-20T10:00:00Z'), k('u@x.dk', '2026-12-02T10:00:00Z'), k('v@x.dk', '2026-12-04T08:00:00Z')];
+const v2 = beregnVaekst(K2, NU);
+t('fra start: 15 punkter', v2.kurve.length, 15);
+t('fra start: flag', v2.fraStart, true);
+t('fra start: første punkt = 1', v2.kurve[0], 1);
+t('fra start: kurve', v2.kurve, [1,1,1,1,1,1,1,1,1,1,1,1,2,2,3]);
+// første medlem i går -> mindst 7 punkter
+const v3 = beregnVaekst([k('w@x.dk', '2026-12-03T10:00:00Z')], NU);
+t('min 7 punkter', v3.kurve.length, 7);
+t('min 7: start 0', v3.kurve, [0,0,0,0,0,1,1]);
+t('min 7: fraStart', v3.fraStart, true);
+// præcis 30 dage (5-11) -> 30 punkter, fraStart
+const v4 = beregnVaekst([k('z@x.dk', '2026-11-05T10:00:00Z')], NU);
+t('30 dage: 30 punkter + fraStart', [v4.kurve.length, v4.fraStart], [30, true]);
 const tom = beregnVaekst([], NU);
 t('tom: 0 / 0', [tom.ialt, tom.nye], [0, 0]);
 t('tom: flad kurve', tom.kurve.every((x) => x === 0), true);
+t('tom: 7 punkter', tom.kurve.length, 7);
 
 const s = kurveSti([0, 10], 260, 64);
 t('sti start i bunden', s.linje.startsWith('M0 64'), true);

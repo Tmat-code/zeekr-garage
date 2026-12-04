@@ -8,20 +8,28 @@
 //    tæller ikke.
 //  - "Nye" = bekræftet de sidste 7 dage (dansk dato, i dag medregnet).
 //    0 nye = linjen skjules (siden viser kun det samlede tal).
-//  - Kurven = samlet antal ved udgangen af hver af de sidste 30 danske dage
-//    (bekræftelses-datoen tæller). Går derfor aldrig ned, undtagen hvis nogen
+//  - Kurven = samlet antal ved udgangen af hver dansk dag fra det første
+//    medlems bekræftelses-dato til i dag (Torben 4-12: ellers var 26 af 30
+//    dage flade) - højst 30 dage, mindst 7. Er første medlem inden for 30
+//    dage, står der "siden start" under kurven, ellers "for 30 dage siden". Går derfor aldrig ned, undtagen hvis nogen
 //    forlader garagen (så forsvinder de også bagud i kurven).
 
 export const VAEKST_DAGE = 30;
 export const VAEKST_NYE_DAGE = 7;
+export const VAEKST_MIN_DAGE = 7;
 
 export type VaekstKonto = { email?: string | null; email_confirmed_at?: string | null };
 
 export type Vaekst = {
   ialt: number;
   nye: number; // bekræftet de sidste 7 dage
-  kurve: number[]; // VAEKST_DAGE tal, ældste først, sidste = i dag
+  kurve: number[]; // 7-30 tal, ældste først, sidste = i dag
+  fraStart: boolean; // kurven starter ved første medlem (ikke 30 dage tilbage)
 };
+
+function dageMellem(fra: string, til: string): number {
+  return Math.round((Date.parse(til + 'T12:00:00Z') - Date.parse(fra + 'T12:00:00Z')) / 86400000);
+}
 
 // ISO-tidsstempel -> 'YYYY-MM-DD' i dansk tid.
 export function dkDato(iso: string | Date): string {
@@ -45,8 +53,13 @@ export function beregnVaekst(konti: VaekstKonto[], nu: Date = new Date()): Vaeks
   const idag = dkDato(nu);
   const datoer = konti.filter(taeller).map((k) => dkDato(k.email_confirmed_at as string));
   const nyeFra = minusDage(idag, VAEKST_NYE_DAGE - 1);
+  const foerste = datoer.length ? datoer.reduce((a, b) => (a < b ? a : b)) : idag;
+  // antal punkter = dage fra første medlem til i dag (begge med), 7-30
+  const spaend = dageMellem(foerste, idag) + 1;
+  const fraStart = spaend <= VAEKST_DAGE;
+  const punkter = Math.min(VAEKST_DAGE, Math.max(VAEKST_MIN_DAGE, spaend));
   const kurve: number[] = [];
-  for (let i = VAEKST_DAGE - 1; i >= 0; i--) {
+  for (let i = punkter - 1; i >= 0; i--) {
     const dag = minusDage(idag, i);
     kurve.push(datoer.filter((d) => d <= dag).length);
   }
@@ -54,6 +67,7 @@ export function beregnVaekst(konti: VaekstKonto[], nu: Date = new Date()): Vaeks
     ialt: datoer.length,
     nye: datoer.filter((d) => d >= nyeFra).length,
     kurve,
+    fraStart,
   };
 }
 
