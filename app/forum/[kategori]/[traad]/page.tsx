@@ -11,6 +11,7 @@ import { modelBadge } from '@/lib/model-badge';
 import ForumTraad from '@/components/forum/ForumTraad';
 import TraadModeration from '@/components/forum/TraadModeration';
 import VisningPing from '@/components/forum/VisningPing';
+import TraadLaestPing from '@/components/forum/TraadLaestPing';
 import EmneSkift from '@/components/forum/EmneSkift';
 import VideoManglerBesked from '@/components/forum/VideoManglerBesked';
 import { erForumEmne } from '@/lib/config';
@@ -80,6 +81,7 @@ export default async function TraadSide({
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <VisningPing threadId={traad.id} />
+      {ctx.user && ctx.user.id === traad.authorId && <TraadLaestPing threadId={traad.id} />}
 
       {/* Brødkrumme */}
       <nav className="flex flex-wrap items-center gap-1.5 text-sm text-grafit-500">

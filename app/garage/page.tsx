@@ -13,6 +13,8 @@ import AvatarUpload from '@/components/AvatarUpload';
 import SkiftMailForm from '@/components/SkiftMailForm';
 import SprogFelt from '@/components/SprogFelt';
 import ForladGaragen from '@/components/ForladGaragen';
+import SvarMailFelt from '@/components/SvarMailFelt';
+import { supabaseServer } from '@/lib/supabase/server';
 import { hentOrdbog, hentProfilSprog } from '@/lib/i18n/server';
 
 export const dynamic = 'force-dynamic';
@@ -34,6 +36,12 @@ export default async function GarageSide() {
     hentProfilSprog(),
     hentOrdbog(),
   ]);
+  // P73: mail ved svar - ingen række = til (standard).
+  const { data: svarMail } = await supabaseServer()
+    .from('svar_mail_indstilling')
+    .select('til')
+    .eq('user_id', user.id)
+    .maybeSingle();
 
   // Layout: på mobil én kolonne (kortene stakker i rækkefølgen avatar -> navn
   // -> biler -> mail, som før). På md+ et 2-kolonne-gitter inden for en
@@ -55,6 +63,7 @@ export default async function GarageSide() {
         <div>
           <MinGarageForm models={models} varianter={varianter} initialCars={biler} />
           <SkiftMailForm nuvaerende={user.email ?? ''} />
+          <SvarMailFelt initialTil={svarMail?.til !== false} />
         </div>
       </div>
 

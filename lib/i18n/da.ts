@@ -1258,6 +1258,35 @@ export const da = {
       nogetGikGalt: 'Noget gik galt. Prøv igen.',
     } satisfies Record<EventFejl, string>,
   },
+  // P73: mail ved svar i din tråd + feltet i Min garage + "Slå fra"-siden.
+  svarMail: {
+    emne: (titel: string) => `Nyt svar i din tråd "${titel}"`,
+    titel: 'Nyt svar i din tråd',
+    harSvaretI: (navn: string) => `${navn} har svaret i`,
+    enEjer: 'En ejer',
+    knap: 'Se svaret',
+    note: 'Kommer der flere svar, får du ikke flere mails om denne tråd, før du har været inde og læse den.',
+    hvorfor: 'Du får denne mail, fordi du har startet tråden på Zeekr Garage.',
+    slaaFra: 'Slå disse mails fra',
+    indstillinger: 'Indstillinger i Min garage',
+    billede: '[Billede]',
+    video: '[Video]',
+    // Min garage
+    feltTitel: 'Mail ved svar',
+    feltLabel: 'Send mig en mail, når nogen svarer i en tråd, jeg har startet',
+    feltHjaelp: 'Højst én mail pr. tråd, indtil du har været inde og læse den. Klokken på siden virker uanset hvad.',
+    gemt: 'Gemt.',
+    fejl: 'Kunne ikke gemme. Prøv igen.',
+    // "Slå fra"-siden (linket i mailen)
+    afmeldMetaTitel: 'Slå mails ved svar fra',
+    afmeldTitel: 'Slå mails ved svar fra',
+    afmeldTekst: 'Klik på knappen, så får du ikke flere mails, når nogen svarer i dine tråde. Klokken på siden virker stadig.',
+    afmeldKnap: 'Slå mails fra',
+    afmeldtTitel: 'Mails ved svar er slået fra',
+    afmeldtTekst: 'Du kan altid slå dem til igen i Min garage.',
+    tilGarage: 'Gå til Min garage',
+    ugyldigt: 'Linket virker ikke. Log ind og slå mails ved svar fra i Min garage.',
+  },
 };
 
 export type Ordbog = typeof da;

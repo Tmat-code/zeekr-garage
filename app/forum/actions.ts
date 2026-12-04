@@ -12,6 +12,7 @@ import { hentLinkPreview } from '@/lib/link-preview';
 import { hentOrdbog } from '@/lib/i18n/server';
 import { erForumEmne } from '@/lib/config';
 import { videoFejlNoegle } from '@/lib/video';
+import { sendSvarMail } from '@/lib/svar-mail-send';
 import {
   oversaetIndlaeg as _oversaetIndlaeg,
   sletIndlaegOversaettelser,
@@ -351,6 +352,9 @@ export async function svar(
   const videoMangler = await videoUdfald(sb, 'svar', user.id, post.id, videoId, koblet);
   await opdaterLinkPreview(sb, b);
   revalider(kategoriSlug, traadSlug);
+  // P73: mail til trådens forfatter (databasen afgør om). Ventes ikke på -
+  // svaret er gemt, og mailen må aldrig forsinke eller vælte det.
+  void sendSvarMail(post.id);
   return { videoMangler };
 }
 

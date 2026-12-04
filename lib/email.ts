@@ -39,3 +39,36 @@ export async function sendMailBcc(
     return { sent: 0, info: `fetch-fejl: ${String(e?.message ?? e).slice(0, 140)}` };
   }
 }
+
+// P73: én mail til én modtager (svar-mailen), med evt. ekstra headers
+// (List-Unsubscribe, så Gmail/Outlook selv kan vise "Afmeld"). Samme
+// graceful adfærd som sendMailBcc: ingen nøgle = intet sendt, aldrig en crash.
+export async function sendMailTil(
+  modtager: string,
+  subject: string,
+  html: string,
+  headers: Record<string, string> = {},
+): Promise<{ sent: number; info: string }> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return { sent: 0, info: 'RESEND_API_KEY mangler i miljøet' }; // i18n-ok (log)
+  if (typeof modtager !== 'string' || !modtager.includes('@')) {
+    return { sent: 0, info: 'ingen gyldig modtager-email' };
+  }
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${key}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ from: SENDER, to: [modtager], subject, html, headers }),
+    });
+    if (!res.ok) {
+      const txt = await res.text().catch(() => '');
+      return { sent: 0, info: `Resend ${res.status}: ${txt.slice(0, 180)}` }; // i18n-ok (log)
+    }
+    return { sent: 1, info: 'ok' };
+  } catch (e: any) {
+    return { sent: 0, info: `fetch-fejl: ${String(e?.message ?? e).slice(0, 140)}` };
+  }
+}

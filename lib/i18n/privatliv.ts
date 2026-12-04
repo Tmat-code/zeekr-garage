@@ -25,7 +25,7 @@ const da: PrivatlivTekst = {
   "metaTitel": "Privatliv & cookies",
   "titel": "Privatliv & cookies",
   "intro": "Zeekr Garage er et uofficielt, ikke-kommercielt ejer-community, drevet af en privatperson. Her står i almindeligt sprog, hvad vi gemmer om dig, hvorfor, og hvordan du sletter det.",
-  "opdateret": "Sidst opdateret: 30. november 2026",
+  "opdateret": "Sidst opdateret: 4. december 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -50,6 +50,7 @@ const da: PrivatlivTekst = {
             "**Det du skriver:** tråde, svar, fejlmeldinger, ønsker, kommentarer, billeder, videoer og \"mig med\"-stemmer. Det er offentligt.",
             "**Private beskeder:** kun synlige for dem i samtalen. Anmelder nogen en besked, kan staben læse den.",
             "**Andet:** notifikationer, tråde du følger, brugere du har blokeret, tilmeldinger til events og henvendelser via Kontakt.",
+            "**Mail ved svar:** svarer nogen i en tråd, du har startet, får du en mail med starten af svaret - højst én pr. tråd, indtil du har læst den. Du slår det fra i [Min garage](/garage) eller med linket i mailen.",
             "**Login-log:** når du logger ind, gemmes tidspunkt og hvilken konto - af sikkerhedshensyn. Selve siden gemmer ikke din IP-adresse - den ser kun Cloudflare (se nedenfor).",
             "**Moderation:** griber staben ind (fx skjuler et indlæg eller giver en advarsel), gemmes en intern log af det."
           ]
@@ -94,7 +95,7 @@ const da: PrivatlivTekst = {
           "type": "liste",
           "punkter": [
             "**Cloudflare** - al trafik til siden går igennem Cloudflare, som beskytter mod angreb. Cloudflare ser din IP-adresse og hvilke sider du besøger. Videoer fra forummet gemmes og afspilles fra Cloudflares lager (Cloudflare R2) i EU.",
-            "**Resend** - sender vores mails (bekræft konto, nulstil password, event-opdateringer). Resend ser din mailadresse og mailens indhold."
+            "**Resend** - sender vores mails (bekræft konto, nulstil password, event-opdateringer, svar i dine tråde). Resend ser din mailadresse og mailens indhold."
           ]
         },
         {
@@ -216,7 +217,7 @@ const sv: PrivatlivTekst = {
   "metaTitel": "Integritet & cookies",
   "titel": "Integritet & cookies",
   "intro": "Zeekr Garage är ett inofficiellt, icke-kommersiellt ägarcommunity som drivs av en privatperson. Här står det på vanlig svenska vad vi sparar om dig, varför, och hur du raderar det.",
-  "opdateret": "Senast uppdaterad: 30 november 2026",
+  "opdateret": "Senast uppdaterad: 4 december 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -241,6 +242,7 @@ const sv: PrivatlivTekst = {
             "**Det du skriver:** trådar, svar, felrapporter, önskemål, kommentarer, bilder, videor och \"jag med\"-röster. Det är offentligt.",
             "**Privata meddelanden:** syns bara för dem i konversationen. Anmäler någon ett meddelande kan teamet läsa det.",
             "**Övrigt:** notiser, trådar du följer, användare du har blockerat, anmälningar till events och meddelanden via Kontakt.",
+            "**Mejl vid svar:** om någon svarar i en tråd som du har startat får du ett mejl med början av svaret - högst ett per tråd tills du har läst den. Du stänger av det i [Mitt garage](/garage) eller med länken i mejlet.",
             "**Inloggningslogg:** när du loggar in sparas tidpunkt och vilket konto - av säkerhetsskäl. Själva sidan sparar inte din IP-adress - den ser bara Cloudflare (se nedan).",
             "**Moderering:** om teamet ingriper (t.ex. döljer ett inlägg eller ger en varning) sparas en intern logg över det."
           ]
@@ -285,7 +287,7 @@ const sv: PrivatlivTekst = {
           "type": "liste",
           "punkter": [
             "**Cloudflare** - all trafik till sidan går via Cloudflare, som skyddar mot attacker. Cloudflare ser din IP-adress och vilka sidor du besöker. Videor från forumet sparas och spelas upp från Cloudflares lagring (Cloudflare R2) i EU.",
-            "**Resend** - skickar våra mejl (bekräfta konto, återställ lösenord, event-uppdateringar). Resend ser din e-postadress och mejlets innehåll."
+            "**Resend** - skickar våra mejl (bekräfta konto, återställ lösenord, event-uppdateringar, svar i dina trådar). Resend ser din e-postadress och mejlets innehåll."
           ]
         },
         {
@@ -407,7 +409,7 @@ const en: PrivatlivTekst = {
   "metaTitel": "Privacy & cookies",
   "titel": "Privacy & cookies",
   "intro": "Zeekr Garage is an unofficial, non-commercial owner community run by a private individual. This page explains in plain English what we store about you, why, and how you delete it.",
-  "opdateret": "Last updated: 30 November 2026",
+  "opdateret": "Last updated: 4 December 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -432,6 +434,7 @@ const en: PrivatlivTekst = {
             "**What you write:** threads, replies, fault reports, wishes, comments, images, videos and \"me too\" votes. This is public.",
             "**Private messages:** only visible to the people in the conversation. If someone reports a message, the team can read it.",
             "**Other:** notifications, threads you follow, users you have blocked, event sign-ups and messages sent via Contact.",
+            "**Email on replies:** if someone replies in a thread you started, you get an email with the start of the reply - at most one per thread until you have read it. You turn it off in [My garage](/garage) or with the link in the email.",
             "**Login log:** when you log in, the time and which account are stored - for security. The site itself does not store your IP address - only Cloudflare sees it (see below).",
             "**Moderation:** if the team steps in (e.g. hides a post or gives a warning), an internal log of it is kept."
           ]
@@ -476,7 +479,7 @@ const en: PrivatlivTekst = {
           "type": "liste",
           "punkter": [
             "**Cloudflare** - all traffic to the site passes through Cloudflare, which protects against attacks. Cloudflare sees your IP address and which pages you visit. Videos from the forum are stored and played from Cloudflare's storage (Cloudflare R2) in the EU.",
-            "**Resend** - sends our emails (confirm account, reset password, event updates). Resend sees your email address and the content of the email."
+            "**Resend** - sends our emails (confirm account, reset password, event updates, replies in your threads). Resend sees your email address and the content of the email."
           ]
         },
         {
