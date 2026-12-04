@@ -17,6 +17,8 @@ import type {
   ForumSoegeResultat,
   ModelEjerTal,
 } from '@/lib/types';
+import { taelModelEjere } from '@/lib/forum-ejertal';
+import { hentMedlemsIder } from '@/lib/medlemmer';
 
 // Forfatter + bil (garage-badge) i ét embed. 3-niveau: forum_* -> profiles -> model/variant.
 // (Samme FK-hints som getMyCar bruger på profiles.)
@@ -89,40 +91,15 @@ export async function getKategoriNavnPrSlug(sprog: UiSprog): Promise<Map<string,
 // Returnerer model_id -> {ejere, biler, bekraeftelser}; kun modeller med data
 // optraeder i map'et.
 export async function getModelEjerTal(sb: SupabaseClient = supabaseServer()): Promise<Record<string, ModelEjerTal>> {
-  const [{ data: biler }, { data: bekr }] = await Promise.all([
+  const [{ data: biler }, { data: bekr }, medlemmer] = await Promise.all([
     sb.from('cars').select('owner_id, model_id'),
     sb.from('confirmations').select('model_id'),
+    hentMedlemsIder(),
   ]);
-
-  const ejereSet = new Map<string, Set<string>>(); // model_id -> distinkte owner_id
-  const bilerAntal = new Map<string, number>();
-  for (const c of (biler ?? []) as any[]) {
-    const mid = c.model_id as string | null;
-    if (!mid) continue;
-    bilerAntal.set(mid, (bilerAntal.get(mid) ?? 0) + 1);
-    if (c.owner_id) {
-      let s = ejereSet.get(mid);
-      if (!s) ejereSet.set(mid, (s = new Set<string>()));
-      s.add(c.owner_id as string);
-    }
-  }
-
-  const bekrAntal = new Map<string, number>();
-  for (const r of (bekr ?? []) as any[]) {
-    const mid = r.model_id as string | null;
-    if (!mid) continue;
-    bekrAntal.set(mid, (bekrAntal.get(mid) ?? 0) + 1);
-  }
-
-  const out: Record<string, ModelEjerTal> = {};
-  for (const mid of new Set<string>([...bilerAntal.keys(), ...bekrAntal.keys()])) {
-    out[mid] = {
-      ejere: ejereSet.get(mid)?.size ?? 0,
-      biler: bilerAntal.get(mid) ?? 0,
-      bekraeftelser: bekrAntal.get(mid) ?? 0,
-    };
-  }
-  return out;
+  // P82: kun biler fra medlemmer (bekræftede, ikke slettede - samme regel som
+  // medlemstallet på forsiden). null = kontolisten kunne ikke hentes -> tæl
+  // alle som før, så forummet aldrig vælter.
+  return taelModelEjere((biler ?? []) as any[], (bekr ?? []) as any[], medlemmer);
 }
 
 // --- Forummets forside: kategorier grupperet + optalte tal ---
