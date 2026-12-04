@@ -58,6 +58,10 @@ const CFG = {
   // Kun til test: lavere alder (aldrig under 1 time) + kør én gang ved start.
   billedMinAlder: Math.max(1, tal('BILLED_OPRYD_MIN_ALDER_TIMER', MIN_ALDER_TIMER)),
   billedVedStart: env('BILLED_OPRYD_VED_START') === '1',
+  // P75b: ubekræftede konti fjernes efter N dage (mindst 2 - databasen håndhæver det
+  // også). Finder den flere end loftet på én gang, slettes intet.
+  ubekraeftetDage: Math.max(2, tal('UBEKRAEFTET_DAGE', 7)),
+  ubekraeftetLoft: Math.max(1, tal('UBEKRAEFTET_LOFT', 20)),
 };
 export const GRAENSER = {
   maksBytes: 300 * 1024 * 1024,
@@ -354,6 +358,28 @@ async function oprydning() {
 }
 
 // --------------------------------------------------------------------------
+// P75b: ubekræftede konti (aldrig bekræftet, aldrig logget ind, ingen rolle,
+// intet indhold) fjernes efter UBEKRAEFTET_DAGE dage. Al kontrol sker i
+// databasen (p75_auto_ryd_ubekraeftede); her kaldes den bare.
+// --------------------------------------------------------------------------
+async function ubekraeftetOprydning() {
+  try {
+    const svar = await rpc('p75_auto_ryd_ubekraeftede', {
+      p_dage: CFG.ubekraeftetDage,
+      p_loft: CFG.ubekraeftetLoft,
+    });
+    const r = Array.isArray(svar) ? svar[0] : svar;
+    if (r?.stoppet) {
+      log(`ubekræftede konti STOPPET: ${r.fundet} fundet (loft ${CFG.ubekraeftetLoft}) - intet slettet`);
+    } else if (r?.fundet) {
+      log(`ubekræftede konti: ${r.slettet} af ${r.fundet} slettet (over ${CFG.ubekraeftetDage} dage)`);
+    }
+  } catch (e) {
+    log('ubekræftede konti: oprydning fejlede', e.message);
+  }
+}
+
+// --------------------------------------------------------------------------
 // P61: forældreløse billed-filer, én gang pr. nat (ca. kl. 04 dansk tid)
 // --------------------------------------------------------------------------
 let billedSidsteDato = null; // dansk dato for seneste færdige kørsel (ok/stoppet)
@@ -420,6 +446,7 @@ async function main() {
     `billed-oprydning: hver nat fra kl. ${CFG.billedTime} (loft ${CFG.billedLoft}, alder ${CFG.billedMinAlder} t)` +
       `, sidst ${billedSidsteDato ?? 'aldrig'}${CFG.billedVedStart ? ', kører nu (test)' : ''}`,
   );
+  log(`ubekræftede konti: fjernes efter ${CFG.ubekraeftetDage} dage (loft ${CFG.ubekraeftetLoft}), tjek hvert ${CFG.oprydningMs / 60000}. min`);
 
   let sidsteOprydning = 0;
   while (!stop) {
@@ -428,6 +455,7 @@ async function main() {
       if (Date.now() - sidsteOprydning > CFG.oprydningMs) {
         sidsteOprydning = Date.now();
         await oprydning();
+        await ubekraeftetOprydning();
       }
       const jobs = (await rpc('video_tag_job')) ?? [];
       const job = Array.isArray(jobs) ? jobs[0] : jobs;

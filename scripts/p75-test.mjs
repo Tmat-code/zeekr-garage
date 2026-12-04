@@ -76,8 +76,20 @@ for (const sp of ['da', 'sv', 'en']) {
   lig(`${sp}.menteDu`, /\bmenteDu:/.test(laes(`lib/i18n/${sp}.ts`)), true);
 }
 
+// P75b: arbejderen kalder den rigtige RPC med de rigtige parameter-navne
+const mig2 = laes('supabase/migrations/20261204140000_p75b_auto_ryd_ubekraeftede.sql');
+const worker = laes('video-worker/worker.mjs');
+lig('worker rpc', /rpc\('p75_auto_ryd_ubekraeftede'/.test(worker), true);
+lig('rpc i migration', /function public\.p75_auto_ryd_ubekraeftede\(p_dage int default 7, p_loft int default 20\)/.test(mig2), true);
+lig('worker p_dage', /p_dage: CFG\.ubekraeftetDage/.test(worker), true);
+lig('worker p_loft', /p_loft: CFG\.ubekraeftetLoft/.test(worker), true);
+lig('kaldes i løkken', /await oprydning\(\);\s*await ubekraeftetOprydning\(\);/.test(worker), true);
+lig('kun service_role', /grant execute on function public\.p75_auto_ryd_ubekraeftede\(int, int\) to service_role;/.test(mig2), true);
+lig('helper låst', /revoke all on function public\.p75_slet_konto\(uuid, text, uuid\) from public, anon, authenticated;/.test(mig2), true);
+for (const r of [...mig2.matchAll(/raise exception '([^']+)'/g)].map((m) => m[1])) lig(`nøgle ${r}`, !!vFejlFraDb(r), true);
+
 // Ingen lange tankestreger i de nye filer
-for (const f of ['lib/mail-forslag.ts', 'supabase/migrations/20261204130000_p75_slet_ubekraeftet.sql', 'scripts/p75-test.mjs']) {
+for (const f of ['lib/mail-forslag.ts', 'supabase/migrations/20261204140000_p75b_auto_ryd_ubekraeftede.sql', 'supabase/migrations/20261204130000_p75_slet_ubekraeftet.sql', 'scripts/p75-test.mjs']) {
   lig(`tankestreg ${f}`, /[\u2013\u2014]/.test(laes(f)), false);
 }
 

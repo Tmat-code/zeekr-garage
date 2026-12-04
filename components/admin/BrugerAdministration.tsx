@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { relativTid, DATO_LOCALE } from '@/lib/i18n/format';
 import { useSprog } from '@/lib/i18n/klient';
 import type { UiSprog } from '@/lib/i18n/sprog';
@@ -105,6 +105,16 @@ function BrugerRaekke({
       kilde,
     );
   }
+
+  // P75: kan kontoen ikke længere slettes (fx fået indhold, set efter "Søg"),
+  // lukkes et åbent slet-panel, så det ikke står tilbage uden knap.
+  useEffect(() => {
+    if (!b.kanSlettes && handling === 'slet') {
+      setHandling(null);
+      nulstilFejl();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [b.kanSlettes]);
 
   function toggle(h: Exclude<Handling, null>) {
     nulstilFejl();
@@ -264,7 +274,7 @@ function BrugerRaekke({
       )}
 
       {/* P75: slet en ubekræftet konto helt - inline to-trins. */}
-      {handling === 'slet' && (
+      {handling === 'slet' && b.kanSlettes && (
         <div className="mt-2 rounded-xl border border-kobber-300 bg-kobber-50 p-3">
           <p className="mb-2 text-sm text-kobber-900">{t.sletForklaring}</p>
           <div className="flex flex-wrap gap-2">

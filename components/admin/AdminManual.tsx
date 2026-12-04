@@ -697,6 +697,12 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
                 garagen. Biler, stemmer, meldinger og forum-indlæg bevares (de er QA-signalet), men
                 står som &quot;Ejer&quot; uden navn. Kan ikke fortrydes.
               </AdminPunkt>
+              <AdminPunkt navn="🗑 Slet konto">
+                Kun på konti med mærket &quot;Ikke bekræftet&quot;, som aldrig har været logget ind og
+                hverken har rolle, indhold eller stemmer (fx en tastefejl i mailen). Sletter kontoen
+                helt - mailen kan bruges igen. Sker også automatisk, når kontoen er over 7 dage
+                gammel (video-arbejderen tjekker hvert 10. min). Kan ikke fortrydes.
+              </AdminPunkt>
             </>
           ) : null}
         </Liste>

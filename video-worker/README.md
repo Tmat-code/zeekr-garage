@@ -39,7 +39,9 @@ på disken), ikke i `/tmp` (= RAM på Pixa).
 
 Valgfrie: `R2_UPLOAD_BUCKET` (`zeekr-video-upload`), `R2_PUBLIC_BUCKET`
 (`zeekr-video`), `INTERVAL_SEK` (10), `OPRYDNING_MIN` (10),
-`BILLED_OPRYD_TIME` (4), `BILLED_OPRYD_LOFT` (50).
+`BILLED_OPRYD_TIME` (4), `BILLED_OPRYD_LOFT` (50),
+`UBEKRAEFTET_DAGE` (7, mindst 2) og `UBEKRAEFTET_LOFT` (20) - P75b: ubekræftede
+konti fjernes efter 7 dage; findes flere end loftet på én gang, slettes intet.
 Kun til test (skal IKKE stå til daglig): `BILLED_OPRYD_VED_START=1` (kør ved
 hver start), `BILLED_OPRYD_MIN_ALDER_TIMER` (aldrig under 1).
 
