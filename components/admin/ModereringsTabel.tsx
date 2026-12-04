@@ -10,6 +10,7 @@ import {
   type Status,
   type Severity,
 } from '@/lib/config';
+import { efterCutover } from '@/lib/cutover';
 import { useOrdbog, useSprog } from '@/lib/i18n/klient';
 import { useVOrdbog } from '@/lib/i18n/vaerksted/klient';
 import { useVKoer } from '@/components/admin/useVKoer';
@@ -541,7 +542,8 @@ function Raekke({ issue, alle }: { issue: IssueRow; alle: IssueRow[] }) {
       )}
 
       {samler &&
-        (issue.importeret ? (
+        // P83: spærren for importerede meldinger løfter sig selv ved cutover (1-1-2027).
+        (issue.importeret && !efterCutover() ? (
           <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-grafit-200 bg-grafit-50 p-3 text-xs text-grafit-600">
             <span className="flex-1">{f.samlImporteret}</span>
             <button className="btn-ghost !px-2 !py-1 text-sm" onClick={() => setSamler(false)}>
