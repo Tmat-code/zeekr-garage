@@ -23,7 +23,9 @@ export function escapeHtml(s: string): string {
 // Robust mod RPC-formen: [{email, sprog}] - ukendt/manglende sprog -> da,
 // rækker uden gyldig mail droppes, samme mail kun én gang (første sprog vinder).
 export function grupperModtagere(rows: unknown): Record<UiSprog, string[]> {
-  const ud: Record<UiSprog, string[]> = { da: [], sv: [], en: [] };
+  // P77 N1: nb står med i tabellen, men listen SPROG har den ikke endnu -> en
+  // norsk modtager får dansk (som i dag). N3 tilføjer nb til SPROG.
+  const ud: Record<UiSprog, string[]> = { da: [], sv: [], en: [], nb: [] };
   const set = new Set<string>();
   for (const r of (Array.isArray(rows) ? rows : []) as any[]) {
     const email = typeof r?.email === 'string' ? r.email.trim() : '';

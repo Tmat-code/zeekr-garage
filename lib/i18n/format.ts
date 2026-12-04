@@ -8,7 +8,7 @@ import type { UiSprog } from './sprog';
 // Samme locales som rapportens DATO_LOCALE (lib/rapport-i18n.ts). Bevidst en
 // lokal kopi: format.ts bruges i klient-komponenter, og en import af
 // rapport-i18n ville trække hele rapportens tekst-tabel med i browser-bundlet.
-export const DATO_LOCALE: Record<UiSprog, string> = { da: 'da-DK', sv: 'sv-SE', en: 'en-GB' };
+export const DATO_LOCALE: Record<UiSprog, string> = { da: 'da-DK', sv: 'sv-SE', en: 'en-GB', nb: 'nb-NO' };
 
 const TZ = 'Europe/Copenhagen';
 

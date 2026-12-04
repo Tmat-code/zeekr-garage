@@ -11,7 +11,9 @@ import type { UiSprog } from '../sprog';
 
 export type { VOrdbog, ManualKort, ManualBlok } from './da';
 
-export const V_ORDBOGER: Record<UiSprog, VOrdbog> = { da: vda, sv: vsv, en: ven };
+// P77 N1: nb = engelsk indtil N5 (lib/i18n/vaerksted/nb.ts). Kan ikke nås,
+// mens norsk er slukket.
+export const V_ORDBOGER: Record<UiSprog, VOrdbog> = { da: vda, sv: vsv, en: ven, nb: ven };
 
 export function vordbog(sprog: UiSprog): VOrdbog {
   return V_ORDBOGER[sprog] ?? vda;

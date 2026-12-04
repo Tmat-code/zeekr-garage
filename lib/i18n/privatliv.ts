@@ -597,4 +597,5 @@ const en: PrivatlivTekst = {
   ]
 };
 
-export const PRIVATLIV: Record<UiSprog, PrivatlivTekst> = { da, sv, en };
+// P77 N1: nb = engelsk indtil N2. Kan ikke nås, mens norsk er slukket.
+export const PRIVATLIV: Record<UiSprog, PrivatlivTekst> = { da, sv, en, nb: en };

@@ -121,8 +121,10 @@ export function soegeTraef(
 // oversættelse - ellers null (vis originalen).
 export function titelPaaSprog(
   issue: { title: string; sprog: Kildesprog; titler: Partial<Record<Kildesprog, string>> },
-  laeser: Kildesprog,
+  laeser: Kildesprog | 'nb',
 ): string | null {
+  // P77 N1: titler på nb kommer i N4 - indtil da vises originalen.
+  if (laeser === 'nb') return null;
   if (issue.sprog === laeser) return null;
   const t = issue.titler[laeser];
   return t && t.trim() ? t : null;

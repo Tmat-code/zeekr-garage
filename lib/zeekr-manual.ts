@@ -31,6 +31,9 @@ const SPROG: Record<UiSprog, { site: string; kode: string; navn: string }> = {
   da: { site: 'da-dk', kode: 'da_DK', navn: 'Dansk' },
   sv: { site: 'sv-se', kode: 'sv_SE', navn: 'Svenska' },
   en: { site: 'en-se', kode: 'en_US', navn: 'English' },
+  // P77: Zeekrs norske site er nb-no med sprogkoden nb (IKKE nb_NO), fundet
+  // 4-12. Bruges først når norsk slås til (N4) - tjek da i Chrome (FÆLDE ovenfor).
+  nb: { site: 'nb-no', kode: 'nb', navn: 'Norsk' },
 };
 
 export function zeekrManual(

@@ -2,13 +2,27 @@
 // klient og enhedstests kan bruge dem. Selve opslaget af cookie/header/profil
 // sker i server.ts; HER bor kun reglerne (testbare).
 //
-// UI-sprog: da / sv / en. Norsk er bevidst IKKE et UI-sprog (parkeret 27-11):
-// nb/nn/no -> engelsk. Bemærk at reglen for TOM header afviger fra forum-knappens
-// `laeserSprog` (tom -> en): UI'et falder til dansk (sitets hjemsprog), så
-// crawlere og link-preview-bots ser den danske udgave.
+// UI-sprog: da / sv / en + norsk (bokmål, nb). Bemærk at reglen for TOM header
+// afviger fra forum-knappens `laeserSprog` (tom -> en): UI'et falder til dansk
+// (sitets hjemsprog), så crawlere og link-preview-bots ser den danske udgave.
+//
+// P77 N1 (4-12-2026): nb er med i mekanikken (typen, tabellerne pr. sprog,
+// DB'en), men SKJULT indtil N4: NORSK_SLAAET_TIL = false betyder at nb hverken
+// står i vælgeren, godtages fra cookie/profil/metadata eller vælges fra
+// browseren (nb/nn/no -> en som før). N4 slår kontakten til - det er den
+// eneste linje der skal ændres for at vise norsk.
 
-export const UI_SPROG = ['da', 'sv', 'en'] as const;
-export type UiSprog = (typeof UI_SPROG)[number];
+// Alle sprog sitet kender (rækkefølgen = vælgerens rækkefølge).
+export const ALLE_SPROG = ['da', 'sv', 'en', 'nb'] as const;
+export type UiSprog = (typeof ALLE_SPROG)[number];
+
+export const NORSK_SLAAET_TIL = false;
+
+// De AKTIVE sprog: dem man kan vælge, og de eneste der godtages fra cookie,
+// profil og metadata. Uden norsk indtil N4.
+export const UI_SPROG: readonly UiSprog[] = NORSK_SLAAET_TIL
+  ? ALLE_SPROG
+  : ALLE_SPROG.filter((s) => s !== 'nb');
 
 export const STANDARD_SPROG: UiSprog = 'da';
 
@@ -21,6 +35,7 @@ export const SPROG_EGET_NAVN: Record<UiSprog, string> = {
   da: 'Dansk',
   sv: 'Svenska',
   en: 'English',
+  nb: 'Norsk',
 };
 
 export function erUiSprog(s: unknown): s is UiSprog {
@@ -28,8 +43,9 @@ export function erUiSprog(s: unknown): s is UiSprog {
 }
 
 // Accept-Language -> UI-sprog. Tager det højest prioriterede sprog-tag (q-værdi,
-// stabil rækkefølge ved lighed): da* -> da, sv* -> sv, alt andet kendt (inkl.
-// norsk nb/nn/no og en) -> en. Tom/manglende header eller kun "*" -> da.
+// stabil rækkefølge ved lighed): da* -> da, sv* -> sv, norsk nb/nn/no -> nb når
+// norsk er slået til (ellers en), alt andet -> en. Tom/manglende header eller
+// kun "*" -> da.
 export function uiSprogFraHeader(acceptLanguage: string | null | undefined): UiSprog {
   const tags = (acceptLanguage ?? '')
     .split(',')
@@ -45,6 +61,9 @@ export function uiSprogFraHeader(acceptLanguage: string | null | undefined): UiS
   const primaer = tags[0].tag.split('-')[0];
   if (primaer === 'da') return 'da';
   if (primaer === 'sv') return 'sv';
+  if (primaer === 'nb' || primaer === 'nn' || primaer === 'no') {
+    return NORSK_SLAAET_TIL ? 'nb' : 'en';
+  }
   return 'en';
 }
 

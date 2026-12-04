@@ -158,7 +158,9 @@ export default async function TraadSide({
         isLoggedIn={isLoggedIn}
         isLocked={traad.isLocked}
         naeste={naeste}
-        minSprog={minSprog}
+        // P77 N1: forum-oversættelse til nb kommer i N4; nb kan ikke forekomme
+        // endnu (norsk er slukket), men typen kender den -> som engelsk.
+        minSprog={minSprog === 'nb' ? 'en' : minSprog}
         videoTilladt={videoSlaaetTil()}
       />
     </div>

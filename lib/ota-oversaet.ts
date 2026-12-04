@@ -105,7 +105,9 @@ export async function oversaetOtaHistorik(
   modeller: OtaModelHistorik[],
   sprog: UiSprog,
 ): Promise<OtaModelHistorik[]> {
-  if (sprog === 'da' || modeller.length === 0 || !oversaetterKonfigureret()) return modeller;
+  // P77 N1: OTA-noter på nb kommer i N4 - indtil da originalen (nb kan ikke
+  // forekomme, mens norsk er slukket).
+  if (sprog === 'da' || sprog === 'nb' || modeller.length === 0 || !oversaetterKonfigureret()) return modeller;
   const unikke = new Map<string, SoftwareUpdate>();
   for (const m of modeller) for (const u of m.opdateringer) unikke.set(u.id, u);
 

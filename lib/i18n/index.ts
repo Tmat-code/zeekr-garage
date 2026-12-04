@@ -10,7 +10,10 @@ import type { UiSprog } from './sprog';
 export type { Ordbog } from './da';
 export * from './sprog';
 
-export const ORDBOGER: Record<UiSprog, Ordbog> = { da, sv, en };
+// P77 N1: nb peger midlertidigt på den engelske ordbog (samme tekst som en
+// norsk browser ser i dag). Kan ikke nås, mens NORSK_SLAAET_TIL = false.
+// N2 erstatter den med lib/i18n/nb.ts.
+export const ORDBOGER: Record<UiSprog, Ordbog> = { da, sv, en, nb: en };
 
 export function ordbog(sprog: UiSprog): Ordbog {
   return ORDBOGER[sprog] ?? da;

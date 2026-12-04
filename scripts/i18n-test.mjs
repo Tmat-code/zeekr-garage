@@ -825,8 +825,8 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
     { email: 'a@x.dk', sprog: 'da' }, { email: 'b@x.se', sprog: 'sv' }, { email: 'c@x.com', sprog: 'en' },
     { email: 'd@x.no', sprog: 'nb' }, { email: 'e@x.dk', sprog: null }, { email: 'A@x.dk', sprog: 'sv' },
     { email: 'ikke-mail', sprog: 'sv' }, { sprog: 'en' }, null,
-  ]), { da: ['a@x.dk', 'd@x.no', 'e@x.dk'], sv: ['b@x.se'], en: ['c@x.com'] });
-  lig('U8 grupper tom/ugyldig', [EM.grupperModtagere(null), EM.grupperModtagere({})], [{ da: [], sv: [], en: [] }, { da: [], sv: [], en: [] }]);
+  ]), { da: ['a@x.dk', 'd@x.no', 'e@x.dk'], sv: ['b@x.se'], en: ['c@x.com'], nb: [] }); // P77: nb -> da indtil N3
+  lig('U8 grupper tom/ugyldig', [EM.grupperModtagere(null), EM.grupperModtagere({})], [{ da: [], sv: [], en: [], nb: [] }, { da: [], sv: [], en: [], nb: [] }]); // P77: nb-nøgle, altid tom indtil N3
   const a8 = { titel: 'Træf <Roskilde> & "kaffe"', tekst: 'Vi mødes kl. 10\nHusk <termokande>', link: 'https://zeekr-garage.dk/events/traef', domaene: 'zeekr-garage.dk', site: 'Zeekr Garage' };
   const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const gammel = `<p>Der er en ny opdatering til <strong>${esc(a8.titel)}</strong>:</p>` +
@@ -873,6 +873,28 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   lig('P50 flertal en', [en.forum.emneTraade(1), en.forum.emneTraade(3)], ['1 thread', '3 threads']);
   lig('P50 antal emner', [da.forum.antalEmner(10), sv.forum.antalEmner(10), en.forum.antalEmner(10)], ['10 emner', '10 ämnen', '10 topics']);
   lig('P50 bekræftelser-chippen er væk fra forum', 'bekraeftelser' in da.forum, false);
+}
+
+// --- P77 N1: norsk i mekanikken, men skjult ---
+{
+  lig('P77 ALLE_SPROG', [...sprog.ALLE_SPROG], ['da', 'sv', 'en', 'nb']);
+  lig('P77 norsk er slukket', sprog.NORSK_SLAAET_TIL, false);
+  lig('P77 vælgeren uden nb', [...sprog.UI_SPROG], ['da', 'sv', 'en']);
+  lig('P77 nb godtages ikke', sprog.erUiSprog('nb'), false);
+  lig('P77 eget navn nb', sprog.SPROG_EGET_NAVN.nb, 'Norsk');
+  lig('P77 eget navn til alle', Object.keys(sprog.SPROG_EGET_NAVN).sort(), [...sprog.ALLE_SPROG].sort());
+  lig('P77 cookie nb -> header', sprog.oploesSprog({ cookie: 'nb', header: 'sv' }), 'sv');
+  lig('P77 profil nb -> cookie', sprog.oploesSprog({ profil: 'nb', cookie: 'en', header: 'da' }), 'en');
+  lig('P77 profil nb + browser nb -> en', sprog.oploesSprog({ profil: 'nb', header: 'nb-NO' }), 'en');
+  lig('P77 synk: metadata nb ignoreres', sprog.synkPlan({ metadata: 'nb', cookie: 'da' }),
+    { saetCookie: null, saetProfil: 'da', saetMetadata: 'da' });
+  for (const h of ['nb', 'nb-NO', 'nn-NO', 'no', 'NB-no']) lig(`P77 header ${h} -> en`, H(h), 'en');
+  const idx = fs.readFileSync(path.join(ROD, 'lib/i18n/index.ts'), 'utf8');
+  lig('P77 ORDBOGER har nb', /nb: en \}/.test(idx), true);
+  const sql = fs.readFileSync(path.join(ROD, 'supabase/migrations/20261204160000_p77n1_norsk_grundlag.sql'), 'utf8');
+  lig('P77 migration: issues.sprog urørt', /issues_sprog|alter table public\.issues\b/.test(sql), false);
+  lig('P77 migration: ingen gamle sv/en-lister tilbage', /array\['sv', 'en'\]|in \('da', 'sv', 'en'\)/.test(sql), false);
+  lig('P77 migration: ingen lange tankestreger', /[–—]/.test(sql), false);
 }
 
 console.log(`\n${ok}/${ok + fejl} assertioner grønne.`);
