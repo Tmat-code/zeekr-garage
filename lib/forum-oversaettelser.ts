@@ -210,3 +210,112 @@ export const REGLER_EN = `Welcome to the Garage. Here are a few simple ground ru
 - Seen something that does not belong here? Write to a moderator.
 
 Thanks for helping keep a good atmosphere. Happy chatting!`;
+
+// --- P77 N4: norsk (bokmål, nb) -----------------------------------------------
+// Keyet på den danske tekst som sv/en ovenfor. SAMME tabel er seedet i
+// migrationen 20261204170000_p77n4_norsk_indhold.sql (kun hvor nb mangler) -
+// scripts/i18n-test.mjs tjekker at de to er ens. Ordvalg som lib/i18n/nb.ts
+// (Garasjen, Arrangementer, "Legg til i kalender", Treff, kjøreturer &
+// arrangementer). Model-fora mangler bevidst i KATEGORI_NAVNE_NB (samme navn).
+export const GRUPPE_LABELS_NB: Readonly<Record<string, string>> = {
+  Velkommen: 'Velkommen',
+  Modellerne: 'Modellene',
+  'Ejer-lounge': 'Eierlounge',
+  Teknik: 'Teknikk',
+  'Fællesskab': 'Fellesskap',
+  Marked: 'Marked',
+  'Om Zeekr Garage': 'Om Zeekr Garage',
+};
+
+export const KATEGORI_NAVNE_NB: Readonly<Record<string, string>> = {
+  'Præsentér dig': 'Presenter deg',
+  'Community-regler': 'Forumregler',
+  Guides: 'Guider',
+  'Køb, priser & levering': 'Kjøp, priser & levering',
+  'Anmeldelser & langtidstest': 'Anmeldelser & langtidstester',
+  'Billeder & videoer': 'Bilder & video',
+  'Bilpleje & detailing': 'Bilpleie & detailing',
+  'Forsikring, service & værksted': 'Forsikring, service & verksted',
+  'Opladning & rækkevidde': 'Lading & rekkevidde',
+  'Tilbehør & dele': 'Tilbehør & deler',
+  'App & infotainment': 'App & infotainment',
+  'Dæk, fælge & undervogn': 'Dekk, felger & understell',
+  'DIY & FAQ': 'DIY & FAQ',
+  'Træf, køreture & events': 'Treff, kjøreturer & arrangementer',
+  'Køb, salg & bytte': 'Kjøp, salg & bytte',
+  'Ønsker og idéer': 'Ønsker og ideer',
+  'Fejl og problemer på siden': 'Feil og problemer på siden',
+  'Nyt fra admin': 'Nytt fra admin',
+};
+
+export const KATEGORI_BESKRIVELSER_NB: Readonly<Record<string, string>> = {
+  'Ny her? Sig hej, og fortæl hvilken Zeekr du kører - eller drømmer om.':
+    'Ny her? Si hei, og fortell hvilken Zeekr du kjører - eller drømmer om.',
+  'Sådan holder vi en god, konstruktiv tone. Læs før du poster.':
+    'Slik holder vi en god, konstruktiv tone. Les før du poster.',
+  'Stab-skrevne guides og vejledninger. Spørgsmål er velkomne i svarene - selve guiderne skriver vi.':
+    'Guider og veiledninger skrevet av teamet. Spørsmål er velkomne i svarene - selve guidene skriver vi.',
+  'Bestilling, priser, leveringstider og dialog med forhandleren.':
+    'Bestilling, priser, leveringstider og dialog med forhandleren.',
+  'Dine indtryk efter uger og måneder bag rattet.': 'Dine inntrykk etter uker og måneder bak rattet.',
+  'Vis din bil frem - foto, clips og roadtrips.': 'Vis frem bilen din - bilder, klipp og roadtrips.',
+  'Vask, voks, coating, lakpleje og at holde bilen flot.':
+    'Vask, voks, coating, lakkpleie og å holde bilen pen.',
+  'Forsikringsvalg, serviceintervaller, garanti og værkstedserfaringer.':
+    'Valg av forsikring, serviceintervaller, garanti og verkstederfaringer.',
+  'Ladekurver, forbrug, vinter-rækkevidde og ladenetværk i Norden.':
+    'Ladekurver, forbruk, vinterrekkevidde og ladenettverk i Norden.',
+  'Måtter, tagbøjler, folie, originaldele og aftermarket.':
+    'Matter, takstativ, folie, originaldeler og ettermarked.',
+  'Zeekr-app, skærm, lyd, CarPlay/Android og smarte tips.':
+    'Zeekr-appen, skjerm, lyd, CarPlay/Android og smarte tips.',
+  'Sommer/vinter, dimensioner, fælge, affjedring og alt der ruller.':
+    'Sommer/vinter, dimensjoner, felger, fjæring og alt som ruller.',
+  'Gør-det-selv-guides, tips og svar på de spørgsmål der går igen.':
+    'Gjør-det-selv-guider, tips og svar på spørsmålene som går igjen.',
+  'Stedet hvor vi finder ud af at mødes: foreslå en køretur, luft en idé til et træf, find en dato der passer flest. Er planen moden? Så bliver den til et rigtigt event under "Events" i menuen - med tilmelding og "Føj til kalender", så ingen glemmer det.':
+    'Her finner vi ut av når og hvor vi møtes: foreslå en kjøretur, luft en idé til et treff, finn en dato som passer flest. Er planen klar? Da blir den et ordentlig arrangement under "Arrangementer" i menyen - med påmelding og "Legg til i kalender", så ingen glemmer det.',
+  'Markedsplads mellem ejere - brugte dele, tilbehør og biler. Privat, ikke erhverv.':
+    'Markedsplass mellom eiere - brukte deler, tilbehør og biler. Kun privatpersoner, ikke næringsdrivende.',
+  'Hvad kunne gøre zeekr-garage.dk bedre? Foreslå funktioner og forbedringer til selve siden. (Ønsker og fejl til din BIL hører hjemme under Feedback.)':
+    'Hva kunne gjort zeekr-garage.dk bedre? Foreslå funksjoner og forbedringer til selve siden. (Ønsker og feil på BILEN din hører hjemme under Feedback.)',
+  'Noget der ikke virker på selve siden - knapper, visning, login og lignende. (Fejl på din Zeekr meldes under Feedback.)':
+    'Noe som ikke virker på selve siden - knapper, visning, innlogging og lignende. (Feil på din Zeekr meldes inn under Feedback.)',
+  'Nyt om siden fra admin - hvad der er lavet, og hvad der er på vej. Kun admin opretter opslag; alle er velkomne i kommentarerne.':
+    'Nytt om siden fra admin - hva som er gjort, og hva som er på vei. Bare admin starter tråder; alle er velkomne til å svare.',
+};
+
+export const MODEL_BESKRIVELSE_NB = (navn: string) => `Alt om ${navn} - prat, spørsmål og erfaringer.`;
+
+// Forside-beskeden (P62, site_announcements) som den står live 4-12 (P66c-
+// teksten). Andre/nye beskeder får norsk i Værkstedet.
+export const FORSIDE_BESKED_NB: Readonly<Record<string, string>> = {
+  'Velkommen i garagen! 🚗 Ny her? Sig hej i Præsentér dig på forummet - fortæl hvilken Zeekr du kører.':
+    'Velkommen til garasjen! 🚗 Ny her? Si hei i Presenter deg på forumet - fortell hvilken Zeekr du kjører.',
+};
+
+export const REGLER_NB = `Velkommen til Garasjen. Her er noen enkle spilleregler, så forumet blir et hyggelig sted for alle Zeekr-eiere. (Moderatorene kan alltid endre teksten her.)
+
+## Tonen
+- Snakk ordentlig til hverandre - også når dere er uenige.
+- Vi er et konstruktivt eierfellesskap, ikke en klagemur. Vil du at bilen din skal bli bedre, så hjelp oss med å gjøre feedbacken god.
+- Ingen personangrep, hets eller nedlatende språk.
+
+## Hold trådene fokuserte
+- Skriv i riktig kategori - velg gjerne modellforumet hvis det handler om en bestemt modell.
+- Søk først - kanskje finnes det allerede en tråd om det.
+- Har du funnet en ekte feil? Meld den inn under Feedback, så samler vi den strukturert til Zeekr. En forumtråd forsvinner i mengden.
+
+## Bilder og personvern
+- Del gjerne bilder av bilen din, men vær forsiktig med skilter, VIN og andre personopplysninger.
+- Ikke del andres personopplysninger uten lov.
+
+## Marked
+- Kjøp, salg og bytte hører hjemme i Marked-kategorien.
+- Zeekr Garage er ikke part i handler mellom eiere - avtal det praktiske selv, og vær forsiktig.
+
+## Moderering
+- Moderatorene kan endre, låse eller fjerne innhold som bryter reglene.
+- Har du sett noe som ikke hører hjemme her? Skriv til en moderator.
+
+Takk for at du er med på å holde en god stemning. God prat!`;

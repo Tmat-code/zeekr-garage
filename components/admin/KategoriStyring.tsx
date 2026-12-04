@@ -169,7 +169,7 @@ function KategoriRaekke({
               <span className="shrink-0 text-xs text-grafit-400">{k.traade} tråde</span>
               {mangler && (
                 <span className="shrink-0 text-xs font-medium text-kobber-700" title="Svensk eller engelsk mangler - den danske tekst vises">
-                  🌐 mangler sv/en
+                  🌐 mangler sv/en/nb
                 </span>
               )}
             </div>

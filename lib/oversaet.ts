@@ -155,6 +155,7 @@ async function motorOversaet(tekster: string[], maal: string, _tvingLT = false):
   const BRUG_LT = true;
   const engelsk = await daTilEngelsk(tekster, BRUG_LT);
   if (maal === 'en') return engelsk;
+  if (maal === 'nb') return pivotTilNorsk(engelsk);
   return pivotTilSvensk(engelsk, maal, BRUG_LT);
 }
 
@@ -210,12 +211,21 @@ async function pivotTilSvensk(engelsk: string[], maal: string, _brugLT: boolean)
   return trinvisOversaet(engelsk, 'en', maal, [beskytTilSvensk, beskytBevar, UDEN_TOKENS]);
 }
 
+// P77 N4: en->nb-pivoten. Den svenske ordliste (EN_SV) passer ikke til norsk,
+// så kun BEVAR-tokens (versioner, akronymer, Zeekr-funktionsnavne) med fallback
+// uden tokens pr. sætning - samme trin B/C som den svenske pivot. da->nb går
+// altså gennem den danske ordliste (da->en) og så her, i stedet for LibreTranslates
+// egen ubeskyttede da->en->nb.
+async function pivotTilNorsk(engelsk: string[]): Promise<string[]> {
+  return trinvisOversaet(engelsk, 'en', 'nb', [beskytBevar, UDEN_TOKENS]);
+}
+
 // U3b: ikke-dansk kilde (sv/en) -> andet sprog UDEN den dansk-tunede ordliste.
 // Rensning (struktur, sprog-neutral), sætning-for-sætning, BEVAR-tokens
 // (versioner, akronymer, modelnavne - sprog-neutrale) med fallback uden tokens,
 // sprog-løs-værn. LibreTranslate pivoterer selv via engelsk hvor der ikke er en
 // direkte model (sv->da).
-async function udenOrdliste(tekster: string[], kilde: Kildesprog, maal: Kildesprog): Promise<string[]> {
+async function udenOrdliste(tekster: string[], kilde: Kildesprog, maal: Kildesprog | 'nb'): Promise<string[]> {
   return trinvisOversaet(tekster, kilde, maal, [beskytBevar, UDEN_TOKENS], rensKilde);
 }
 
@@ -224,16 +234,19 @@ async function udenOrdliste(tekster: string[], kilde: Kildesprog, maal: Kildespr
 //   da->sv: da->en + pivoten (EN_SV)
 //   en->sv: pivoten direkte
 //   sv->en, sv->da, en->da: udenOrdliste
+//   P77 N4 (kun som MÅL - nb er aldrig kildesprog): da->nb = da->en + norsk
+//   pivot, en->nb = norsk pivot, sv->nb = udenOrdliste (LT pivoterer selv).
 // Kaster hvis motoren fejler (kalderen beholder originalen).
 export async function oversaetFraKilde(
   tekster: string[],
   kilde: Kildesprog,
-  maal: Kildesprog,
+  maal: Kildesprog | 'nb',
 ): Promise<string[]> {
   if (tekster.length === 0) return [];
   if (kilde === maal) return [...tekster];
   if (kilde === 'da') return motorOversaet(tekster, maal);
   if (kilde === 'en' && maal === 'sv') return pivotTilSvensk(tekster, 'sv', true);
+  if (kilde === 'en' && maal === 'nb') return pivotTilNorsk(tekster);
   return udenOrdliste(tekster, kilde, maal);
 }
 
@@ -287,7 +300,7 @@ export async function ltDetekt(tekst: string): Promise<{ sprog: Kildesprog | nul
 // U1b: rapportens da->en/sv-pipeline (rensning, term-beskyttelse, ordliste/BEVAR,
 // sætning-for-sætning, sprog-løs-værn, BEVAR på pivoten) til ANDET dansk fagindhold
 // - OTA-noterne på /software. Kaster hvis motoren fejler (kalderen beholder dansk).
-export async function oversaetFraDansk(tekster: string[], maal: 'en' | 'sv'): Promise<string[]> {
+export async function oversaetFraDansk(tekster: string[], maal: 'en' | 'sv' | 'nb'): Promise<string[]> {
   if (tekster.length === 0) return [];
   return motorOversaet(tekster, maal);
 }

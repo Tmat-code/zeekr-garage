@@ -25,7 +25,7 @@ import { OTA_SELECT, tilUpdate } from '@/lib/ota';
 import type { UiSprog } from '@/lib/i18n/sprog';
 import type { OtaModelHistorik, SoftwareUpdate } from '@/lib/types';
 
-type Maal = 'sv' | 'en';
+type Maal = 'sv' | 'en' | 'nb';
 const KLUMP = 6; // opslag pr. motorkald i baggrunden - godt under LT's 30 s-timeout
 
 async function koerKerne(kilder: OtaKilde[], maal: Maal, maksNye: number): Promise<Map<string, OtaOversat>> {
@@ -84,7 +84,7 @@ async function varmSprog(maal: Maal): Promise<void> {
 // Læg sprog i køen (no-op for et sprog der allerede venter). `ventende` ryddes
 // når jobbet STARTER, så en ændring midt under et job giver et nyt job bagefter.
 // Kaldes af /software (ved cache-miss) og efter admin-gem af et OTA-opslag.
-export function planlaegOtaOversaettelse(sprog: readonly Maal[] = ['en', 'sv']): void {
+export function planlaegOtaOversaettelse(sprog: readonly Maal[] = ['en', 'sv', 'nb']): void {
   if (!oversaetterKonfigureret()) return;
   for (const maal of sprog) {
     if (ventende.has(maal)) continue;
@@ -105,9 +105,8 @@ export async function oversaetOtaHistorik(
   modeller: OtaModelHistorik[],
   sprog: UiSprog,
 ): Promise<OtaModelHistorik[]> {
-  // P77 N1: OTA-noter på nb kommer i N4 - indtil da originalen (nb kan ikke
-  // forekomme, mens norsk er slukket).
-  if (sprog === 'da' || sprog === 'nb' || modeller.length === 0 || !oversaetterKonfigureret()) return modeller;
+  // P77 N4: nb oversættes som sv/en (da->en + norsk pivot).
+  if (sprog === 'da' || modeller.length === 0 || !oversaetterKonfigureret()) return modeller;
   const unikke = new Map<string, SoftwareUpdate>();
   for (const m of modeller) for (const u of m.opdateringer) unikke.set(u.id, u);
 

@@ -8,7 +8,7 @@ import { INDHOLD_SPROG, type IndholdSprog, type Oversaettelser } from '@/lib/i18
 // kilden; her skrives svensk + engelsk. Tomt felt = dansk fallback på siden.
 // Admin-flade => editor-teksterne er bevidst danske (design 27-11, valg 2).
 
-const SPROG_LABEL: Record<IndholdSprog, string> = { sv: 'Svensk', en: 'Engelsk' };
+const SPROG_LABEL: Record<IndholdSprog, string> = { sv: 'Svensk', en: 'Engelsk', nb: 'Norsk' };
 
 export type OversaetFelt<F extends string> = {
   felt: F;
@@ -58,7 +58,7 @@ export default function OversaettelsesFelter<F extends string>({
         className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs text-grafit-600 hover:text-grafit-900"
       >
         <span>
-          🌐 Svensk + engelsk{' '}
+          🌐 Svensk + engelsk + norsk{' '}
           <span className={udfyldt === total ? 'text-grafit-400' : 'font-medium text-kobber-700'}>
             ({udfyldt}/{total} udfyldt)
           </span>

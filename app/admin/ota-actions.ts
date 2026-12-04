@@ -24,7 +24,7 @@ function revalider() {
 // så læserne på /software får dem fra cachen. Gemmet venter ikke på LibreTranslate,
 // og køen kører én oversættelse ad gangen (samme kø som /software bruger).
 function forvarm() {
-  planlaegOtaOversaettelse(['en', 'sv']);
+  planlaegOtaOversaettelse(['en', 'sv', 'nb']);
 }
 
 // Normalisér changelog: een linje pr. punkt, trimmet, tomme linjer fjernet.

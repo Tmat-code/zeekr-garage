@@ -52,9 +52,9 @@ lig('header da-DK med q', H('da-DK,da;q=0.9,en;q=0.8'), 'da');
 lig('header sv-SE', H('sv-SE,sv;q=0.9,en-US;q=0.8'), 'sv');
 lig('header sv-FI', H('sv-FI'), 'sv');
 lig('header en-US', H('en-US,en;q=0.9'), 'en');
-lig('header nb-NO -> en', H('nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en;q=0.5'), 'en');
-lig('header nn -> en', H('nn'), 'en');
-lig('header no -> en', H('no'), 'en');
+lig('header nb-NO -> nb (P77 N4)', H('nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en;q=0.5'), 'nb');
+lig('header nn -> nb (P77 N4)', H('nn'), 'nb');
+lig('header no -> nb (P77 N4)', H('no'), 'nb');
 lig('header de -> en', H('de-DE,de;q=0.9'), 'en');
 lig('header fi -> en', H('fi'), 'en');
 lig('header store bogstaver', H('SV-se'), 'sv');
@@ -70,17 +70,18 @@ lig('profil vinder over cookie+header', O({ profil: 'sv', cookie: 'en', header: 
 lig('cookie vinder over header', O({ profil: null, cookie: 'en', header: 'sv-SE' }), 'en');
 lig('header når ingen profil/cookie', O({ profil: null, cookie: null, header: 'sv-SE' }), 'sv');
 lig('fallback da', O({}), 'da');
-lig('ugyldig profil ignoreres', O({ profil: 'nb', cookie: 'sv', header: 'en' }), 'sv');
+lig('ugyldig profil ignoreres', O({ profil: 'de', cookie: 'sv', header: 'en' }), 'sv');
 lig('ugyldig cookie ignoreres', O({ cookie: 'xx', header: 'sv' }), 'sv');
 lig('manipuleret cookie ignoreres', O({ cookie: "da'; drop", header: '' }), 'da');
 lig('tom header -> da selv med ugyldig cookie', O({ cookie: '', header: '' }), 'da');
 lig('profil da slår cookie sv', O({ profil: 'da', cookie: 'sv' }), 'da');
-lig('nordmand uden valg -> en', O({ header: 'nb-NO' }), 'en');
+lig('nordmand uden valg -> nb (P77 N4)', O({ header: 'nb-NO' }), 'nb');
 lig('nordmand der har valgt dansk', O({ cookie: 'da', header: 'nb-NO' }), 'da');
 
 // --- erUiSprog ---
 lig('erUiSprog da', sprog.erUiSprog('da'), true);
-lig('erUiSprog nb', sprog.erUiSprog('nb'), false);
+lig('erUiSprog nb (P77 N4)', sprog.erUiSprog('nb'), true);
+lig('erUiSprog de', sprog.erUiSprog('de'), false);
 lig('erUiSprog tal', sprog.erUiSprog(1), false);
 
 // --- Login-synk-plan ---
@@ -100,7 +101,7 @@ lig('synk: tom profil, metadata vinder over cookie (P47h: link i anden browser)'
 lig('synk: tom profil, metadata = cookie -> kun profil',
   S({ profil: null, cookie: 'sv', metadata: 'sv' }), { saetCookie: null, saetProfil: 'sv', saetMetadata: null });
 lig('synk: tom profil, ugyldig metadata -> cookie',
-  S({ profil: null, cookie: 'da', metadata: 'nb' }), { saetCookie: null, saetProfil: 'da', saetMetadata: 'da' });
+  S({ profil: null, cookie: 'da', metadata: 'de' }), { saetCookie: null, saetProfil: 'da', saetMetadata: 'da' });
 lig('synk: profil sat slår stadig metadata',
   S({ profil: 'da', cookie: 'sv', metadata: 'sv' }), { saetCookie: 'da', saetProfil: null, saetMetadata: 'da' });
 lig('synk: intet kendt -> intet',
@@ -185,11 +186,11 @@ lig('felt null dansk -> null', F(null, { en: { kilde: 'x' } }, 'en', 'kilde'), n
 lig('felt ov null -> dansk', F('A', null, 'sv', 'navn'), 'A');
 
 lig('link ov navn+kilde', lo.linkOversaettelser('Fællesskab & erfaringer', 'Facebook-gruppe'),
-  { sv: { navn: 'Gemenskap & erfarenheter', kilde: 'Facebook-grupp' }, en: { navn: 'Community & experiences', kilde: 'Facebook group' } });
+  { sv: { navn: 'Gemenskap & erfarenheter', kilde: 'Facebook-grupp' }, en: { navn: 'Community & experiences', kilde: 'Facebook group' }, nb: { navn: 'Fellesskap & erfaringer', kilde: 'Facebook-gruppe' } });
 lig('link ov domæne-kilde urørt', lo.linkOversaettelser('Pris & info', 'viabiler.dk'),
-  { sv: { navn: 'Pris & info' }, en: { navn: 'Price & info' } });
+  { sv: { navn: 'Pris & info' }, en: { navn: 'Price & info' }, nb: { navn: 'Pris & info' } });
 lig('link ov ukendt', lo.linkOversaettelser('Noget nyt', 'x.dk'), {});
-lig('gruppe ov', lo.gruppeOversaettelser('Tilbehør & dele'), { sv: { titel: 'Tillbehör & delar' }, en: { titel: 'Accessories & parts' } });
+lig('gruppe ov', lo.gruppeOversaettelser('Tilbehør & dele'), { sv: { titel: 'Tillbehör & delar' }, en: { titel: 'Accessories & parts' }, nb: { titel: 'Tilbehør & deler' } });
 lig('gruppe ov ukendt', lo.gruppeOversaettelser('Leasing'), {});
 
 // Kode-fallback og migrationens seed er SAMME tabel (hver triple står i SQL'en).
@@ -900,20 +901,22 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   lig('P50 bekræftelser-chippen er væk fra forum', 'bekraeftelser' in da.forum, false);
 }
 
-// --- P77 N1: norsk i mekanikken, men skjult ---
+// --- P77 N1 + N4: norsk i mekanikken, slået TIL i N4 ---
 {
   lig('P77 ALLE_SPROG', [...sprog.ALLE_SPROG], ['da', 'sv', 'en', 'nb']);
-  lig('P77 norsk er slukket', sprog.NORSK_SLAAET_TIL, false);
-  lig('P77 vælgeren uden nb', [...sprog.UI_SPROG], ['da', 'sv', 'en']);
-  lig('P77 nb godtages ikke', sprog.erUiSprog('nb'), false);
+  lig('P77N4 norsk er slået til', sprog.NORSK_SLAAET_TIL, true);
+  lig('P77N4 vælgeren med nb sidst', [...sprog.UI_SPROG], ['da', 'sv', 'en', 'nb']);
+  lig('P77N4 nb godtages', sprog.erUiSprog('nb'), true);
+  lig('P77 nn/no er ikke UI-sprog', [sprog.erUiSprog('nn'), sprog.erUiSprog('no')], [false, false]);
   lig('P77 eget navn nb', sprog.SPROG_EGET_NAVN.nb, 'Norsk');
   lig('P77 eget navn til alle', Object.keys(sprog.SPROG_EGET_NAVN).sort(), [...sprog.ALLE_SPROG].sort());
-  lig('P77 cookie nb -> header', sprog.oploesSprog({ cookie: 'nb', header: 'sv' }), 'sv');
-  lig('P77 profil nb -> cookie', sprog.oploesSprog({ profil: 'nb', cookie: 'en', header: 'da' }), 'en');
-  lig('P77 profil nb + browser nb -> en', sprog.oploesSprog({ profil: 'nb', header: 'nb-NO' }), 'en');
-  lig('P77 synk: metadata nb ignoreres', sprog.synkPlan({ metadata: 'nb', cookie: 'da' }),
-    { saetCookie: null, saetProfil: 'da', saetMetadata: 'da' });
-  for (const h of ['nb', 'nb-NO', 'nn-NO', 'no', 'NB-no']) lig(`P77 header ${h} -> en`, H(h), 'en');
+  lig('P77N4 cookie nb vinder over header', sprog.oploesSprog({ cookie: 'nb', header: 'sv' }), 'nb');
+  lig('P77N4 profil nb vinder over cookie', sprog.oploesSprog({ profil: 'nb', cookie: 'en', header: 'da' }), 'nb');
+  lig('P77N4 profil sv + browser nb -> sv', sprog.oploesSprog({ profil: 'sv', header: 'nb-NO' }), 'sv');
+  lig('P77N4 synk: metadata nb bruges', sprog.synkPlan({ metadata: 'nb', cookie: 'da' }),
+    { saetCookie: 'nb', saetProfil: 'nb', saetMetadata: null });
+  for (const h of ['nb', 'nb-NO', 'nn-NO', 'no', 'NB-no', 'nn']) lig(`P77N4 header ${h} -> nb`, H(h), 'nb');
+  for (const [h, f] of [['da-DK', 'da'], ['sv-SE', 'sv'], ['en-GB', 'en'], ['de', 'en'], ['', 'da'], ['fi,nb;q=0.5', 'en']]) lig(`P77N4 header ${h || '(tom)'} uændret`, H(h), f);
   const idx = fs.readFileSync(path.join(ROD, 'lib/i18n/index.ts'), 'utf8');
   lig('P77 ORDBOGER har nb', /nb \}/.test(idx) && !/nb: en/.test(idx), true); // N2: rigtig nb-ordbog
   const sql = fs.readFileSync(path.join(ROD, 'supabase/migrations/20261204160000_p77n1_norsk_grundlag.sql'), 'utf8');
@@ -949,8 +952,58 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
     [...JSON.stringify(p.da).matchAll(/\]\((\/[a-z]+)\)/g)].map((m) => m[1]).sort());
   lig('P77N2 privatliv cookienavne urørte', p.nb.sektioner.find((s) => s.id === 'cookies').blokke.find((b) => b.type === 'tabel').raekker.map((r) => r[0]),
     p.da.sektioner.find((s) => s.id === 'cookies').blokke.find((b) => b.type === 'tabel').raekker.map((r) => r[0]));
-  // Norsk er stadig slukket (N4).
-  lig('P77N2 norsk stadig skjult', [sprog.NORSK_SLAAET_TIL, [...sprog.UI_SPROG]], [false, ['da', 'sv', 'en']]);
+}
+
+// --- P77 N4: norsk DB-indhold (migration 2) + maskinoversættelse ---
+{
+  fs.mkdirSync(TMP, { recursive: true });
+  const fo = await transpiler('lib/forum-oversaettelser.ts', 'forum-ov-n4');
+  const lo4 = await transpiler('lib/links-oversaettelser.ts', 'links-ov-n4');
+  const SQL4 = fs.readFileSync(path.join(ROD, 'supabase/migrations/20261204170000_p77n4_norsk_indhold.sql'), 'utf8');
+  const q4 = (x) => `'${x.replace(/'/g, "''")}'`;
+  const tabeller = { GRUPPE_LABELS_NB: fo.GRUPPE_LABELS_NB, KATEGORI_NAVNE_NB: fo.KATEGORI_NAVNE_NB,
+    KATEGORI_BESKRIVELSER_NB: fo.KATEGORI_BESKRIVELSER_NB, FORSIDE_BESKED_NB: fo.FORSIDE_BESKED_NB,
+    GRUPPE_TITLER_NB: lo4.GRUPPE_TITLER_NB, LINK_NAVNE_NB: lo4.LINK_NAVNE_NB, LINK_KILDER_NB: lo4.LINK_KILDER_NB };
+  const mangler4 = [];
+  let antal4 = 0;
+  for (const [navn, t] of Object.entries(tabeller)) {
+    for (const [d, n] of Object.entries(t)) {
+      antal4++;
+      if (!SQL4.includes(`(${q4(d)}, ${q4(n)})`)) mangler4.push(`${navn}: ${d}`);
+    }
+  }
+  lig('P77N4 seed i migration == kode-tabel', mangler4, []);
+  lig('P77N4 seed antal', (SQL4.match(/^\s+\('(?:[^']|'')*', '(?:[^']|'')*'\)/gm) ?? []).length, antal4);
+  // Alle danske nøgler fra sv/en-tabellerne har også nb (ingen glemt).
+  lig('P77N4 grupper/navne/beskrivelser dækket', [
+    Object.keys(fo.GRUPPE_LABELS).filter((k) => !fo.GRUPPE_LABELS_NB[k]),
+    Object.keys(fo.KATEGORI_NAVNE).filter((k) => !fo.KATEGORI_NAVNE_NB[k]),
+    Object.keys(fo.KATEGORI_BESKRIVELSER).filter((k) => !fo.KATEGORI_BESKRIVELSER_NB[k]),
+    Object.keys(lo4.GRUPPE_TITLER).filter((k) => !lo4.GRUPPE_TITLER_NB[k]),
+    Object.keys(lo4.LINK_NAVNE).filter((k) => !lo4.LINK_NAVNE_NB[k]),
+    Object.keys(lo4.LINK_KILDER).filter((k) => !lo4.LINK_KILDER_NB[k]),
+  ], [[], [], [], [], [], []]);
+  lig('P77N4 regler nb i migrationen', SQL4.includes(`$regler$${fo.REGLER_NB}$regler$`) && SQL4.includes(`$regler$${fo.REGLER_DA}$regler$`), true);
+  const struktur4 = (x) => x.split('\n').map((l) => (l.startsWith('## ') ? 'H' : l.startsWith('- ') ? 'P' : l.trim() ? 'T' : '_')).join('');
+  lig('P77N4 regler nb samme struktur som dansk', struktur4(fo.REGLER_NB), struktur4(fo.REGLER_DA));
+  const [nbFoer, nbEfter] = fo.MODEL_BESKRIVELSE_NB('§').split('§');
+  lig('P77N4 model-skabelon i trigger', SQL4.includes(`'${nbFoer}' || new.name || '${nbEfter}'`), true);
+  // Event-kategorien hedder det samme som i ordbogens arrangement-tekst.
+  lig('P77N4 Treff-navnet = ordbogen', nb.events.holdetInfo.includes(fo.KATEGORI_NAVNE_NB['Træf, køreture & events']), true);
+  lig('P77N4 regel-/kategori-navn = ordbogens knap', fo.KATEGORI_BESKRIVELSER_NB[Object.keys(fo.KATEGORI_BESKRIVELSER_NB).find((k) => k.startsWith('Stedet'))].includes(nb.events.foejTilKalender.replace(/^\S+\s/, '')), true);
+  const alle4 = Object.values(tabeller).flatMap((t) => Object.values(t)).concat([fo.REGLER_NB, fo.MODEL_BESKRIVELSE_NB('X')]);
+  lig('P77N4 ingen lange tankestreger', [alle4.filter((x) => /[\u2013\u2014]/.test(x)), /[\u2013\u2014]/.test(SQL4)], [[], false]);
+  lig('P77N4 migration rører kun nb', /'(?:sv|en)', jsonb_build_object|array\['sv'\]|array\['en'\]/.test(SQL4.replace(/create or replace function[\s\S]*?\n\$\$;/, '')), false);
+  lig('P77N4 migration ingen skema-ændring', /alter table|create table|drop /i.test(SQL4), false);
+  // Kode-fallback for links giver nb.
+  lig('P77N4 link-fallback nb', [lo4.linkOversaettelser('Fælge & dæk', 'Facebook-gruppe').nb, lo4.gruppeOversaettelser('Specs & test').nb],
+    [{ navn: 'Felger & dekk', kilde: 'Facebook-gruppe' }, { titel: 'Spesifikasjoner & tester' }]);
+  lig('P77N4 link-fallback sv/en urørt', lo4.linkOversaettelser('Fælge & dæk', null).sv, { navn: 'Fälgar & däck' });
+  // DB-indholdets sprog = DB-rensningens (N1).
+  lig('P77N4 INDHOLD_SPROG', [...ind.INDHOLD_SPROG], ['sv', 'en', 'nb']);
+  lig('P77N4 rens beholder nb', ind.rensOversaettelser({ nb: { navn: ' Hei ' }, no: { navn: 'x' } }, ['navn']), { nb: { navn: 'Hei' } });
+  lig('P77N4 oversatFelt nb + fallback', [ind.oversatFelt('Hej', { nb: { navn: 'Hei' } }, 'nb', 'navn'), ind.oversatFelt('Hej', { sv: { navn: 'Hej!' } }, 'nb', 'navn')], ['Hei', 'Hej']);
+  fs.rmSync(TMP, { recursive: true, force: true });
 }
 
 console.log(`\n${ok}/${ok + fejl} assertioner grønne.`);

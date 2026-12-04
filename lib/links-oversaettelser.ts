@@ -44,17 +44,66 @@ export const LINK_KILDER: Readonly<Record<string, Par>> = {
   'Facebook-gruppe': { sv: 'Facebook-grupp', en: 'Facebook group' },
 };
 
+// P77 N4: norsk, keyet på dansk som ovenfor. Seedet i
+// 20261204170000_p77n4_norsk_indhold.sql (kun hvor nb mangler) - i18n-test
+// tjekker at tabel og migration er ens. Indeholder også links der er kommet til
+// efter U1b (live-listen 4-12), som har sv/en fra Værkstedet.
+export const GRUPPE_TITLER_NB: Readonly<Record<string, string>> = {
+  'Officielt fra Zeekr': 'Offisielt fra Zeekr',
+  'Specs & test': 'Spesifikasjoner & tester',
+  'Køb, pris & leasing': 'Kjøp, pris & leasing',
+  'Tilbehør & dele': 'Tilbehør & deler',
+  'Praktisk & fællesskab': 'Praktisk & fellesskap',
+};
+
+export const LINK_NAVNE_NB: Readonly<Record<string, string>> = {
+  'Officiel modelside': 'Offisiell modellside',
+  'Connected Services': 'Connected Services',
+  'Brugermanualer & kontakt': 'Instruksjonsbøker & kontakt',
+  'Tekniske detaljer': 'Tekniske detaljer',
+  'Anmeldelse & test': 'Anmeldelse & test',
+  'Test & anmeldelse': 'Test & anmeldelse',
+  'Pris & info': 'Pris & info',
+  'Erhverv & leasing': 'Bedrift & leasing',
+  Privatleasing: 'Privatleasing',
+  'Nye biler': 'Nye biler',
+  'Biler på markedet': 'Biler til salgs',
+  Eftermarkedsudstyr: 'Ettermarkedsutstyr',
+  'Eftermarkedsudstyr (globalt)': 'Ettermarkedsutstyr (globalt)',
+  'Fælge & dæk': 'Felger & dekk',
+  Vinduesviskere: 'Vindusviskere',
+  'Bilmåtter & bagagerumsmåtter': 'Bilmatter & bagasjeromsmatter',
+  'Fragt- & biltracking': 'Frakt- & bilsporing',
+  'Fællesskab & erfaringer': 'Fellesskap & erfaringer',
+};
+
+export const LINK_KILDER_NB: Readonly<Record<string, string>> = {
+  'zeekr.eu · alle modeller': 'zeekr.eu · alle modeller',
+  'Facebook-gruppe': 'Facebook-gruppe',
+  'Rul ned til "Lær bilen at kende" og vælg din bil': 'Rull ned til "Lær bilen at kende" og velg bilen din (norsk finnes)',
+};
+
 export function gruppeOversaettelser(titel: string): Oversaettelser<'titel'> {
   const t = GRUPPE_TITLER[titel];
-  return t ? { sv: { titel: t.sv }, en: { titel: t.en } } : {};
+  const nb = GRUPPE_TITLER_NB[titel];
+  return {
+    ...(t ? { sv: { titel: t.sv }, en: { titel: t.en } } : {}),
+    ...(nb ? { nb: { titel: nb } } : {}),
+  };
 }
 
 export function linkOversaettelser(navn: string, kilde: string | null): Oversaettelser<'navn' | 'kilde'> {
   const n = LINK_NAVNE[navn];
   const k = kilde ? LINK_KILDER[kilde] : undefined;
-  if (!n && !k) return {};
+  const nn = LINK_NAVNE_NB[navn];
+  const kn = kilde ? LINK_KILDER_NB[kilde] : undefined;
   return {
-    sv: { ...(n ? { navn: n.sv } : {}), ...(k ? { kilde: k.sv } : {}) },
-    en: { ...(n ? { navn: n.en } : {}), ...(k ? { kilde: k.en } : {}) },
+    ...(n || k
+      ? {
+          sv: { ...(n ? { navn: n.sv } : {}), ...(k ? { kilde: k.sv } : {}) },
+          en: { ...(n ? { navn: n.en } : {}), ...(k ? { kilde: k.en } : {}) },
+        }
+      : {}),
+    ...(nn || kn ? { nb: { ...(nn ? { navn: nn } : {}), ...(kn ? { kilde: kn } : {}) } } : {}),
   };
 }

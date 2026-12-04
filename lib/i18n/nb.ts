@@ -1,6 +1,6 @@
 // UI-ordbog: NORSK (bokmål, nb). P77 N2 (4-12-2026). Typet ud fra den danske
 // kilde (da.ts) som sv.ts - tsc fanger manglende/overskydende nøgler.
-// Skjult indtil N4 (NORSK_SLAAET_TIL i sprog.ts). Læses igennem af en nordmand
+// Slået til i N4 (NORSK_SLAAET_TIL i sprog.ts). Læses igennem af en nordmand
 // i N6, før den kaldes endelig.
 //
 // Ordvalg: dansk "melding" (fejl/ønske på Feedback) = "innmelding" på norsk,

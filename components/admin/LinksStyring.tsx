@@ -380,7 +380,7 @@ function GruppeBlok({
             <h3 className="flex-1 text-sm font-semibold uppercase tracking-wide text-grafit-400">
               {g.titel}
               {(!g.oversaettelser.sv?.titel || !g.oversaettelser.en?.titel) && (
-                <span className="ml-2 normal-case tracking-normal text-kobber-700">mangler sv/en</span>
+                <span className="ml-2 normal-case tracking-normal text-kobber-700">mangler sv/en/nb</span>
               )}
             </h3>
             <button

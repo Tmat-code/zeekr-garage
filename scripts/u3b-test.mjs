@@ -269,7 +269,7 @@ const kilder = [
   { id: 'b', title: 'Bromsarna låser', sprog: 'sv' },
 ];
 const c1 = tk.anvendTitelCache(kilder, [], noegle);
-lig('tom cache: 2 mål pr. melding mangler', c1.mangler.map((m) => `${m.id}:${m.maal}`), ['a:sv', 'a:en', 'b:da', 'b:en']);
+lig('tom cache: 3 mål pr. melding mangler (P77 N4: + nb)', c1.mangler.map((m) => `${m.id}:${m.maal}`), ['a:sv', 'a:en', 'a:nb', 'b:da', 'b:en', 'b:nb']);
 const c2 = tk.anvendTitelCache(
   kilder,
   [
@@ -280,10 +280,10 @@ const c2 = tk.anvendTitelCache(
 );
 lig('cache-hit bruges, forældet hash = miss', [c2.titler.get('a'), c2.mangler.map((m) => `${m.id}:${m.maal}`)], [
   { sv: 'Nödbromsning i backväxel' },
-  ['a:en', 'b:da', 'b:en'],
+  ['a:en', 'a:nb', 'b:da', 'b:en', 'b:nb'],
 ]);
 lig('klumper grupperes pr. kilde>mål', tk.klumpOpgaver(c1.mangler, 10).map((k) => k.map((o) => `${o.kilde}>${o.maal}`)), [
-  ['da>sv'], ['da>en'], ['sv>da'], ['sv>en'],
+  ['da>sv'], ['da>en'], ['da>nb'], ['sv>da'], ['sv>en'], ['sv>nb'],
 ]);
 const kl = await tk.oversaetKlump(c1.mangler.slice(0, 1), async (t, k, m) => t.map((x) => `${k}>${m}:${x}`));
 lig('oversaetKlump -> cache-række', kl, [{ issue_id: 'a', sprog: 'sv', kilde_hash: noegle('da\nNødbremsning i bakgear'), titel: 'da>sv:Nødbremsning i bakgear' }]);

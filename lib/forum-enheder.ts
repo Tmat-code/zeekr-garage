@@ -113,9 +113,9 @@ export function delForumIndlaeg(body: string): ForumStykke[] {
 // --- BEVAR-listen (P47d) -----------------------------------------------------
 // "Mig med"-knappens tekst pr. sprog = `migMed` i lib/i18n/{da,sv,en}.ts (testet
 // i scripts/p47d-forum-test.mjs, så de ikke glider fra hinanden).
-export const MIG_MED: Record<string, string> = { da: 'mig med', sv: 'jag med', en: 'me too' }; // i18n-ok (spejl af ordbogen, testet)
-// km/t er dansk; sv og en skriver km/h.
-const KM_T: Record<string, string> = { da: 'km/t', sv: 'km/h', en: 'km/h' };
+export const MIG_MED: Record<string, string> = { da: 'mig med', sv: 'jag med', en: 'me too', nb: 'meg også' }; // i18n-ok (spejl af ordbogen, testet)
+// km/t er dansk og norsk; sv og en skriver km/h.
+const KM_T: Record<string, string> = { da: 'km/t', sv: 'km/h', en: 'km/h', nb: 'km/t' };
 
 const CITAT_AAB = '["“„«»\'‘]';
 const CITAT_LUK = '["”“»«\'’]';

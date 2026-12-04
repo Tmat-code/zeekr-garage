@@ -9,9 +9,14 @@
 import { KILDESPROG, type Kildesprog } from './kildesprog';
 import { spejlSlut } from './ota-oversaet-kerne';
 
+// P77 N4: titler oversættes også TIL norsk (nb). nb er aldrig kildesprog
+// (issues.sprog er da/sv/en; norske meldinger behandles som dansk).
+export const TITEL_SPROG = [...KILDESPROG, 'nb'] as const;
+export type TitelSprog = (typeof TITEL_SPROG)[number];
+
 export type TitelKilde = { id: string; title: string; sprog: Kildesprog };
 export type TitelCacheRaekke = { issue_id: string; sprog: string; kilde_hash: string; titel: string };
-export type TitelOpgave = { id: string; title: string; kilde: Kildesprog; maal: Kildesprog; hash: string };
+export type TitelOpgave = { id: string; title: string; kilde: Kildesprog; maal: TitelSprog; hash: string };
 
 // Kanonisk cache-nøgle-tekst: kildesprog + titel (et rettet kildesprog eller en
 // rettet titel giver cache-miss). MOTOR_ID foldes ind af den injicerede hash.
@@ -19,8 +24,8 @@ export function titelKildeTekst(k: Pick<TitelKilde, 'title' | 'sprog'>): string 
   return `${k.sprog}\n${k.title}`;
 }
 
-export function maalSprogFor(kilde: Kildesprog): Kildesprog[] {
-  return KILDESPROG.filter((s) => s !== kilde);
+export function maalSprogFor(kilde: Kildesprog): TitelSprog[] {
+  return TITEL_SPROG.filter((s) => s !== kilde);
 }
 
 // Påfør cachen: gyldige oversættelser pr. melding + listen af manglende opgaver.
@@ -28,15 +33,15 @@ export function anvendTitelCache(
   kilder: TitelKilde[],
   cache: TitelCacheRaekke[],
   noegle: (tekst: string) => string,
-): { titler: Map<string, Partial<Record<Kildesprog, string>>>; mangler: TitelOpgave[] } {
+): { titler: Map<string, Partial<Record<TitelSprog, string>>>; mangler: TitelOpgave[] } {
   const c = new Map<string, TitelCacheRaekke>();
   for (const r of cache) c.set(`${r.issue_id}|${r.sprog}`, r);
-  const titler = new Map<string, Partial<Record<Kildesprog, string>>>();
+  const titler = new Map<string, Partial<Record<TitelSprog, string>>>();
   const mangler: TitelOpgave[] = [];
   for (const k of kilder) {
     if (!k.title.trim()) continue;
     const hash = noegle(titelKildeTekst(k));
-    const ud: Partial<Record<Kildesprog, string>> = {};
+    const ud: Partial<Record<TitelSprog, string>> = {};
     for (const maal of maalSprogFor(k.sprog)) {
       const r = c.get(`${k.id}|${maal}`);
       if (r && r.kilde_hash === hash && r.titel.trim()) ud[maal] = r.titel;
@@ -66,12 +71,12 @@ export function klumpOpgaver(opgaver: TitelOpgave[], klump: number): TitelOpgave
 // motor-fejl kastes videre (kalderen springer klumpen over, prøver igen senere).
 export async function oversaetKlump(
   klump: TitelOpgave[],
-  oversaet: (tekster: string[], kilde: Kildesprog, maal: Kildesprog) => Promise<string[]>,
-): Promise<{ issue_id: string; sprog: Kildesprog; kilde_hash: string; titel: string }[]> {
+  oversaet: (tekster: string[], kilde: Kildesprog, maal: TitelSprog) => Promise<string[]>,
+): Promise<{ issue_id: string; sprog: TitelSprog; kilde_hash: string; titel: string }[]> {
   if (klump.length === 0) return [];
   const { kilde, maal } = klump[0];
   const raa = await oversaet(klump.map((o) => o.title), kilde, maal);
-  const ud: { issue_id: string; sprog: Kildesprog; kilde_hash: string; titel: string }[] = [];
+  const ud: { issue_id: string; sprog: TitelSprog; kilde_hash: string; titel: string }[] = [];
   klump.forEach((o, i) => {
     // Rensningen sætter punktum efter en titel uden tegnsætning - fjernes igen,
     // så den oversatte titel ser ud som originalen (samme regel som OTA-noterne).
@@ -106,7 +111,7 @@ export function soegeOrd(q: string): string[] {
 // en af titlens oversættelser. Returnerer antal matchende ord (0 = intet match).
 // `ord` skal komme fra soegeOrd (allerede stamme-reduceret).
 export function soegeTraef(
-  issue: { title: string; description: string; titler: Partial<Record<Kildesprog, string>> },
+  issue: { title: string; description: string; titler: Partial<Record<TitelSprog, string>> },
   ekstra: string[],
   ord: string[],
 ): number {
@@ -120,11 +125,9 @@ export function soegeTraef(
 // Titlen på læserens sprog, hvis meldingen er på et andet sprog og der findes en
 // oversættelse - ellers null (vis originalen).
 export function titelPaaSprog(
-  issue: { title: string; sprog: Kildesprog; titler: Partial<Record<Kildesprog, string>> },
-  laeser: Kildesprog | 'nb',
+  issue: { title: string; sprog: Kildesprog; titler: Partial<Record<TitelSprog, string>> },
+  laeser: TitelSprog,
 ): string | null {
-  // P77 N1: titler på nb kommer i N4 - indtil da vises originalen.
-  if (laeser === 'nb') return null;
   if (issue.sprog === laeser) return null;
   const t = issue.titler[laeser];
   return t && t.trim() ? t : null;

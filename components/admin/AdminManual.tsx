@@ -171,8 +171,8 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
           </Punkt>
           <Punkt navn="Sprog">
             Admin-manualen og editorerne (kategorier, regler, links, OTA, forside-besked, rapport) er
-            på dansk. Kategorier, regler, links og forside-beskeden har felter til svensk og engelsk
-            - står de tomme, vises den danske tekst, og &quot;🌐 mangler sv/en&quot; viser hvor.
+            på dansk. Kategorier, regler, links og forside-beskeden har felter til svensk, engelsk og norsk
+            - står de tomme, vises den danske tekst, og &quot;🌐 mangler sv/en/nb&quot; viser hvor.
             OTA-noterne maskinoversættes. Resten af Værkstedet og moderator-manualen følger
             brugerens sprog.
           </Punkt>
@@ -281,7 +281,7 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
                 besked uden slut kører, til du trykker <em>Stop nu</em>, og kommer frem igen, når en
                 nyere besked slutter. Listen viser <em>Vises nu</em>, <em>Kommende</em> og{' '}
                 <em>Udløbne</em>, hver med <em>Ret</em> og <em>Slet</em>. Teksten har felter til
-                svensk og engelsk - står de tomme, ser alle den danske.
+                svensk, engelsk og norsk - står de tomme, ser alle den danske.
               </AdminPunkt>
             </Liste>
           </>
@@ -470,8 +470,8 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
       <Kort ikon="🗂️" titel="Forum - kategorier">
         <p>
           Opret, omdøb, flyt mellem grupper, sortér og lås kategorier - direkte her, uden at gå i
-          databasen. Navn, beskrivelse og gruppe-overskrift har felter til svensk og engelsk - står
-          de tomme, vises den danske tekst, og &quot;🌐 mangler sv/en&quot; viser hvor.
+          databasen. Navn, beskrivelse og gruppe-overskrift har felter til svensk, engelsk og norsk - står
+          de tomme, vises den danske tekst, og &quot;🌐 mangler sv/en/nb&quot; viser hvor.
         </p>
         <Liste>
           <Punkt navn="Ny kategori">
@@ -497,7 +497,7 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
         <p>
           De fælles spilleregler for forummet. Rediger teksten og gem - så slår den igennem på{' '}
           <span className="font-mono text-grafit-600">/forum/regler</span> med det samme. Under
-          teksten er der felter til svensk og engelsk - står de tomme, ser svenske og engelske
+          teksten er der felter til svensk, engelsk og norsk - står de tomme, ser svenske, engelske og norske
           læsere den danske tekst.
         </p>
       </Kort>
@@ -520,7 +520,7 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               links-siden dukker op af sig selv, når mindst to modeller har links.
             </Punkt>
             <Punkt navn="Sprog">
-              Navn og gruppe-overskrift har felter til svensk og engelsk (&quot;🌐 mangler sv/en&quot;
+              Navn og gruppe-overskrift har felter til svensk, engelsk og norsk (&quot;🌐 mangler sv/en/nb&quot;
               viser hvor).
             </Punkt>
           </Liste>
@@ -575,7 +575,7 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
           </Liste>
           <p className="text-grafit-500">
             Et nyt opslag sender en klokke-notifikation til ejere af de ramte modeller (ikke alle).
-            Noten maskinoversættes til svensk og engelsk på /software.
+            Noten maskinoversættes til svensk, engelsk og norsk på /software.
           </p>
         </Kort>
       )}

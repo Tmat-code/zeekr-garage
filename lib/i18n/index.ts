@@ -11,8 +11,8 @@ import type { UiSprog } from './sprog';
 export type { Ordbog } from './da';
 export * from './sprog';
 
-// P77 N2: nb = den norske ordbog (lib/i18n/nb.ts). Kan ikke nås, mens
-// NORSK_SLAAET_TIL = false (N4 slår den til).
+// P77 N2: nb = den norske ordbog (lib/i18n/nb.ts). Synlig fra N4
+// (NORSK_SLAAET_TIL = true).
 export const ORDBOGER: Record<UiSprog, Ordbog> = { da, sv, en, nb };
 
 export function ordbog(sprog: UiSprog): Ordbog {

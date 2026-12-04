@@ -6,7 +6,9 @@
 // render. Gaetter den forkert, er skaden lille: knappen vises/skjules en anelse
 // upraecist, og ved klik afgoer LT det rigtigt (og "Vis original" staar altid).
 
-export const FORUM_MAALSPROG = ['da', 'en', 'sv'] as const;
+// P77 N4: nb med som mål (læserens UI-sprog). gaetSprog gætter aldrig nb -
+// norsk tekst lander på 'da', og ved klik afgør LibreTranslate kilden.
+export const FORUM_MAALSPROG = ['da', 'en', 'sv', 'nb'] as const;
 export type ForumSprog = (typeof FORUM_MAALSPROG)[number];
 
 export function erForumSprog(s: string | null | undefined): s is ForumSprog {

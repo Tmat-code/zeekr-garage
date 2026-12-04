@@ -23,12 +23,13 @@ const tr = (rel, ud, erstat = (s) => s) => {
 };
 tr('lib/rapport-ordliste.ts', 'ro.mjs');
 tr('lib/forum-enheder.ts', 'fe.mjs', (s) => s.replace("'@/lib/rapport-ordliste'", "'./ro.mjs'"));
-for (const n of ['da', 'sv', 'en']) tr(`lib/i18n/${n}.ts`, `${n}.mjs`, (s) => s.replace(/from '\.\/(\w+)'/g, "from './$1.mjs'"));
+for (const n of ['da', 'sv', 'en', 'nb']) tr(`lib/i18n/${n}.ts`, `${n}.mjs`, (s) => s.replace(/from '\.\/(\w+)'/g, "from './$1.mjs'"));
 
 const fe = await import(path.join(TMP, 'fe.mjs'));
 const { da } = await import(path.join(TMP, 'da.mjs'));
 const { sv } = await import(path.join(TMP, 'sv.mjs'));
 const { en } = await import(path.join(TMP, 'en.mjs'));
+const { nb } = await import(path.join(TMP, 'nb.mjs'));
 
 let ok = 0;
 let fejl = 0;
@@ -79,7 +80,7 @@ const findMigMed = (o) => {
   for (const v of Object.values(o)) if (v && typeof v === 'object' && typeof v.migMed === 'string') return v.migMed;
   return null;
 };
-lig('MIG_MED da/sv/en fra ordbogen', [findMigMed(da), findMigMed(sv), findMigMed(en)], [fe.MIG_MED.da, fe.MIG_MED.sv, fe.MIG_MED.en]);
+lig('MIG_MED da/sv/en/nb fra ordbogen', [findMigMed(da), findMigMed(sv), findMigMed(en), findMigMed(nb)], [fe.MIG_MED.da, fe.MIG_MED.sv, fe.MIG_MED.en, fe.MIG_MED.nb]);
 
 // --- Invariant: join === body ---------------------------------------------
 const SEED_7GT = `Hej 7GT-ejere 👋

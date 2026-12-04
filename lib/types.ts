@@ -1,5 +1,6 @@
 import type { Oversaettelser } from '@/lib/i18n/indhold';
 import type { Kildesprog } from '@/lib/kildesprog';
+import type { TitelSprog } from '@/lib/titel-oversaet-kerne';
 import type { Severity, Status, IssueType } from '@/lib/config';
 
 export type Model = {
@@ -57,7 +58,7 @@ export type IssueRow = {
   // fra cachen; tomt indtil baggrunds-oversættelsen har kørt). Bruges til
   // visning på læserens sprog og til søgning på tværs af sprog.
   sprog: Kildesprog;
-  titler: Partial<Record<Kildesprog, string>>;
+  titler: Partial<Record<TitelSprog, string>>;
   // P43: sat på en dublet der er lagt sammen med en anden melding (id på
   // originalen). Skjult overalt; kun detalje-siden viser den (med henvisning).
   sammenlagtI?: string | null;
@@ -84,7 +85,7 @@ export type Kommentar = {
 // U7: felter i forum_categories.oversaettelser (sv/en). Dansk står i selve
 // kolonnerne; tomt felt = dansk fallback.
 export type KategoriFelt = 'name' | 'description' | 'group_label';
-export type KategoriOversaettelser = Partial<Record<'sv' | 'en', Partial<Record<KategoriFelt, string>>>>;
+export type KategoriOversaettelser = Partial<Record<'sv' | 'en' | 'nb', Partial<Record<KategoriFelt, string>>>>;
 
 export type ForumKategori = {
   id: string;

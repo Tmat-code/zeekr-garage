@@ -10,7 +10,8 @@
 
 import type { UiSprog } from './sprog';
 
-export const INDHOLD_SPROG = ['sv', 'en'] as const;
+// P77 N4: + norsk (nb). Samme sprog som DB-rensningen (N1).
+export const INDHOLD_SPROG = ['sv', 'en', 'nb'] as const;
 export type IndholdSprog = (typeof INDHOLD_SPROG)[number];
 
 export type Oversaettelser<F extends string> = Partial<Record<IndholdSprog, Partial<Record<F, string>>>>;
@@ -23,7 +24,7 @@ export const OVERSAETTELSE_MAKS_KATEGORI = 1000;
 export const OVERSAETTELSE_MAKS_REGLER = 20000;
 export const OVERSAETTELSE_MAKS_BESKED = 4000;
 
-// Behold kun sv/en og de navngivne felter; trim, drop tomme, cap til `maks` tegn
+// Behold kun sv/en/nb og de navngivne felter; trim, drop tomme, cap til `maks` tegn
 // (default 300). Tåler hvad som helst som input (null, streng, array ...) ->
 // altid et objekt.
 export function rensOversaettelser<F extends string>(

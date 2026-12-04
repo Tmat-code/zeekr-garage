@@ -32,7 +32,8 @@ const SPROG: Record<UiSprog, { site: string; kode: string; navn: string }> = {
   sv: { site: 'sv-se', kode: 'sv_SE', navn: 'Svenska' },
   en: { site: 'en-se', kode: 'en_US', navn: 'English' },
   // P77: Zeekrs norske site er nb-no med sprogkoden nb (IKKE nb_NO), fundet
-  // 4-12. Bruges først når norsk slås til (N4) - tjek da i Chrome (FÆLDE ovenfor).
+  // 4-12. N4: alle 4 links åbnet i Chrome 4-12 - "7X | 2026 | Norsk |" osv. og
+  // norske kapitler ("Farlige situasjoner", "Lading"/"Lader").
   nb: { site: 'nb-no', kode: 'nb', navn: 'Norsk' },
 };
 

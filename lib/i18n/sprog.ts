@@ -7,19 +7,19 @@
 // (sitets hjemsprog), så crawlere og link-preview-bots ser den danske udgave.
 //
 // P77 N1 (4-12-2026): nb er med i mekanikken (typen, tabellerne pr. sprog,
-// DB'en), men SKJULT indtil N4: NORSK_SLAAET_TIL = false betyder at nb hverken
-// står i vælgeren, godtages fra cookie/profil/metadata eller vælges fra
-// browseren (nb/nn/no -> en som før). N4 slår kontakten til - det er den
-// eneste linje der skal ændres for at vise norsk.
+// DB'en). P77 N4 (4-12-2026) slog kontakten TIL: "Norsk" står i vælgeren, nb
+// godtages fra cookie/profil/metadata, og nb/nn/no i browseren -> nb.
+// Tilbagerulning af kun synligheden: sæt NORSK_SLAAET_TIL = false (så er nb
+// skjult igen, og nb-brugere falder til cookie/browser som før N4).
 
 // Alle sprog sitet kender (rækkefølgen = vælgerens rækkefølge).
 export const ALLE_SPROG = ['da', 'sv', 'en', 'nb'] as const;
 export type UiSprog = (typeof ALLE_SPROG)[number];
 
-export const NORSK_SLAAET_TIL = false;
+export const NORSK_SLAAET_TIL = true;
 
 // De AKTIVE sprog: dem man kan vælge, og de eneste der godtages fra cookie,
-// profil og metadata. Uden norsk indtil N4.
+// profil og metadata.
 export const UI_SPROG: readonly UiSprog[] = NORSK_SLAAET_TIL
   ? ALLE_SPROG
   : ALLE_SPROG.filter((s) => s !== 'nb');
