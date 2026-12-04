@@ -28,5 +28,8 @@ tjek('værn: before update', /before update on public\.forum_threads/.test(m));
 const mb = laes('supabase/migrations/20261204191000_p81b_vaern_tsv.sql');
 tjek('P81b: tsv (genereret søge-kolonne) ignoreres', /array\['title', 'emne', 'updated_at', 'tsv'\]/.test(mb));
 
+const mc = laes('supabase/migrations/20261204192000_p81c_audit_tsv.sql');
+tjek('P81c: tsv ignoreres ved fortryd', /'view_count', 'tsv'/.test(mc));
+
 console.log(`\nP81: ${ok}/${ok + fejl} ok`);
 process.exit(fejl ? 1 : 0);
