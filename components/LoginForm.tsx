@@ -10,6 +10,7 @@ import { useOrdbog, useSprog } from '@/lib/i18n/klient';
 import { gotrueFejl } from '@/lib/gotrue-fejl';
 import { synkSprogVedLogin } from '@/app/sprog-actions';
 import { NAVN_MAKS, NAVN_MIN, tjekVisningsnavn } from '@/lib/visningsnavn';
+import { foreslaaMail } from '@/lib/mail-forslag';
 
 type Mode = 'ind' | 'opret' | 'glemt';
 
@@ -51,6 +52,7 @@ export default function LoginForm({
   const setFejl = (f: ((o: typeof k) => string) | null) => setFejlFn(() => f);
   const setInfo = (f: ((o: typeof k) => string) | null) => setInfoFn(() => f);
   const [busy, setBusy] = useState(false);
+  const mailForslag = foreslaaMail(email);
 
   function skift(m: Mode) {
     setMode(m);
@@ -240,6 +242,16 @@ export default function LoginForm({
           type="email"
           autoComplete={mode === 'opret' ? 'email' : 'username'}
           value={email} onChange={(e) => setEmail(e.target.value)} placeholder={k.emailPh} className="input" />
+        {/* P75: "Mente du gmail.com?" - kun ved Opret konto, blokerer ikke. */}
+        {mode === 'opret' && mailForslag && (
+          <button
+            type="button"
+            onClick={() => setEmail(mailForslag)}
+            className="mt-1 text-left text-xs font-medium text-kobber-700 underline hover:text-kobber-800"
+          >
+            {k.menteDu(mailForslag)}
+          </button>
+        )}
       </div>
 
       {mode !== 'glemt' && (

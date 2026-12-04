@@ -533,6 +533,9 @@ export type BrugerOverblik = {
   oprettet: string;
   spaerretTil: string | null;
   status: BrugerStatus;
+  // P75: mailen aldrig bekræftet / kan slettes helt (kun sand for admin).
+  ubekraeftet: boolean;
+  kanSlettes: boolean;
 };
 
 export type BrugerFiltre = {
@@ -567,6 +570,8 @@ export async function getBrugerOverblik(f: BrugerFiltre = {}): Promise<BrugerSid
       oprettet: r.oprettet,
       spaerretTil: r.spaerret_til ?? null,
       status: (r.status ?? 'aktiv') as BrugerStatus,
+      ubekraeftet: r.ubekraeftet === true,
+      kanSlettes: r.kan_slettes === true,
     })),
     // count(*) over () staar paa hver raekke; 0 naar filtreringen er tom.
     total: rows.length > 0 ? Number(rows[0].total) : 0,

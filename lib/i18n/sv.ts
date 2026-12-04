@@ -775,6 +775,8 @@ export const sv: Ordbog = {
       'Varför frågar vi? Din bil kopplar dina "jag med"-röster till en riktig modell och variant, så att felrapporterna till Zeekr blir exakta. Äger du ingen Zeekr än kan du ändå läsa och hänga med - du kan bara inte rösta förrän din bil är registrerad. Du kan alltid ändra den under Mitt garage.',
     email: 'E-post',
     emailPh: 'du@exempel.se',
+    // P75: stavehint ved Opret konto
+    menteDu: (mail: string) => `Menade du ${mail}?`,
     adgangskode: 'Lösenord',
     adgangskodePh: 'Minst 6 tecken',
     glemt: 'Glömt lösenordet?',

@@ -342,6 +342,13 @@ export const vsv: VOrdbog = {
     navn: 'Namn',
     ingenMatcher: 'Inga användare matchar.',
     kunneIkkeHente: 'Kunde inte hämta användare.',
+    // P75: ubekræftet konto
+    ikkeBekraeftet: 'Inte bekräftat',
+    sletKonto: '🗑 Radera konto',
+    sletForklaring:
+      'Kontot har aldrig bekräftat sin e-post och har inget innehåll. Det raderas helt (namn, e-post och bil från registreringen) och kan inte återställas. E-postadressen kan användas för ett nytt konto efteråt.',
+    sletSubmit: 'Ja, radera kontot',
+    sletAnnuller: 'Avbryt',
   },
 
   fejl: {
@@ -367,6 +374,7 @@ export const vsv: VOrdbog = {
     sammenlaegningFindesIkke: 'Sammanslagningen finns inte längre.',
     alleredeFortrudt: 'Sammanslagningen är redan ångrad.',
     fortrydManuelt: 'Dubbletten pekar inte längre på originalet - ångra manuellt.',
+    kanIkkeSlettes: 'Kontot kan inte raderas längre - det är bekräftat, har fått innehåll eller en roll. Använd Anonymisera i stället.',
     nogetGikGalt: 'Något gick fel. Försök igen.',
   },
 

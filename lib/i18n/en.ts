@@ -774,6 +774,8 @@ export const en: Ordbog = {
       'Why do we ask? Your car ties your "me too" votes to a real model and variant, so the bug reports to Zeekr are precise. If you don\'t own a Zeekr yet, you can still read and follow along - you just can\'t vote until your car is registered. You can always change it under My garage.',
     email: 'Email',
     emailPh: 'you@example.com',
+    // P75: stavehint ved Opret konto
+    menteDu: (mail: string) => `Did you mean ${mail}?`,
     adgangskode: 'Password',
     adgangskodePh: 'At least 6 characters',
     glemt: 'Forgot password?',

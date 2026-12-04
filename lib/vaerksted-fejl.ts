@@ -28,6 +28,8 @@ export const VAERKSTED_FEJL = [
   'sammenlaegningFindesIkke',
   'alleredeFortrudt',
   'fortrydManuelt',
+  // P75: slet ubekræftet konto
+  'kanIkkeSlettes',
   'nogetGikGalt',
 ] as const;
 
@@ -50,6 +52,10 @@ export function erVFejl(x: unknown): x is VFejl {
 export function vFejlFraDb(besked: string | null | undefined): VFejl | null {
   const m = (besked ?? '').toLowerCase();
   if (!m) return null;
+  // P75 (20261204130000_p75_slet_ubekraeftet.sql)
+  if (m.includes('p75: kun admin')) return 'ingenAdgang';
+  if (m.includes('p75: kontoen kan ikke slettes')) return 'kanIkkeSlettes';
+  if (m.includes('p75: kontoen findes ikke')) return 'brugerFindesIkke';
   if (/^kun (moderator|admin|stab|superadmin)/.test(m)) return 'ingenAdgang';
   if (/row-level security|permission denied/.test(m)) return 'ingenAdgang';
   if (m.includes('ugyldig grund')) return 'ugyldigGrund';

@@ -825,6 +825,8 @@ export const da = {
       'Hvorfor spørger vi? Din bil knytter dine "mig med"-stemmer til en rigtig model og variant, så fejl-rapporterne til Zeekr bliver præcise. Ejer du ikke en Zeekr endnu, kan du stadig læse og følge med - du kan bare ikke stemme, før din bil er registreret. Du kan altid rette den under Min garage.',
     email: 'E-mail',
     emailPh: 'dig@eksempel.dk',
+    // P75: stavehint ved Opret konto
+    menteDu: (mail: string) => `Mente du ${mail}?`,
     adgangskode: 'Adgangskode',
     adgangskodePh: 'Mindst 6 tegn',
     glemt: 'Glemt password?',

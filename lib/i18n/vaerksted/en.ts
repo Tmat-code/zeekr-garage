@@ -343,6 +343,13 @@ export const ven: VOrdbog = {
     navn: 'Name',
     ingenMatcher: 'No users match.',
     kunneIkkeHente: 'Could not load users.',
+    // P75: ubekræftet konto
+    ikkeBekraeftet: 'Not confirmed',
+    sletKonto: '🗑 Delete account',
+    sletForklaring:
+      'The account never confirmed its email and has no content. It will be deleted completely (name, email and the car from sign-up) and cannot be restored. The email can be used for a new account afterwards.',
+    sletSubmit: 'Yes, delete the account',
+    sletAnnuller: 'Cancel',
   },
 
   fejl: {
@@ -368,6 +375,7 @@ export const ven: VOrdbog = {
     sammenlaegningFindesIkke: 'The merge no longer exists.',
     alleredeFortrudt: 'The merge has already been undone.',
     fortrydManuelt: 'The duplicate no longer points to the original - undo it manually.',
+    kanIkkeSlettes: 'The account can no longer be deleted - it has been confirmed, has content or a role. Use Anonymise instead.',
     nogetGikGalt: 'Something went wrong. Please try again.',
   },
 

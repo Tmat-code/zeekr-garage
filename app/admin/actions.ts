@@ -296,6 +296,18 @@ export async function ophaevBruger(userId: string): Promise<VSvar> {
   return OK;
 }
 
+// P75: slet en ubekræftet konto HELT (aldrig bekræftet/logget ind, ingen
+// rolle, intet indhold). RPC'en tjekker det hele igen og afviser ellers.
+export async function sletUbekraeftetKonto(userId: string): Promise<VSvar> {
+  if (!(await erAdmin())) return fejlSvar('ingenAdgang');
+  const sb = supabaseServer();
+  const { error } = await sb.rpc('admin_slet_ubekraeftet', { p_user_id: userId });
+  if (error) return dbSvar(error);
+  revalidatePath('/admin/adgange');
+  revalidatePath('/admin');
+  return OK;
+}
+
 export async function anonymiserBruger(
   userId: string,
   grund: string,

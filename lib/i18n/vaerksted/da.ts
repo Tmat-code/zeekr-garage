@@ -362,6 +362,13 @@ export const vda = {
     navn: 'Navn',
     ingenMatcher: 'Ingen brugere matcher.',
     kunneIkkeHente: 'Kunne ikke hente brugere.',
+    // P75: ubekræftet konto
+    ikkeBekraeftet: 'Ikke bekræftet',
+    sletKonto: '🗑 Slet konto',
+    sletForklaring:
+      'Kontoen har aldrig bekræftet sin mail og har intet indhold. Den slettes helt (navn, mail og bil fra oprettelsen) og kan ikke gendannes. Mailen kan bruges til en ny konto bagefter.',
+    sletSubmit: 'Ja, slet kontoen',
+    sletAnnuller: 'Annullér',
   },
 
   fejl: {
@@ -387,6 +394,7 @@ export const vda = {
     sammenlaegningFindesIkke: 'Sammenlægningen findes ikke længere.',
     alleredeFortrudt: 'Sammenlægningen er allerede fortrudt.',
     fortrydManuelt: 'Dubletten peger ikke længere på originalen - fortryd manuelt.',
+    kanIkkeSlettes: 'Kontoen kan ikke slettes længere - den er bekræftet, har fået indhold eller en rolle. Brug Anonymisér i stedet.',
     nogetGikGalt: 'Noget gik galt. Prøv igen.',
   } satisfies Record<VFejl, string>,
 

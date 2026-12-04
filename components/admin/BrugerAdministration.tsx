@@ -15,12 +15,13 @@ import {
   banBruger,
   ophaevBruger,
   anonymiserBruger,
+  sletUbekraeftetKonto,
 } from '@/app/admin/actions';
 import { modAdvarBruger } from '@/app/forum/actions';
 
 const SIDE = 25;
 
-type Handling = 'advar' | 'suspender' | 'ban' | 'anonymiser' | null;
+type Handling = 'advar' | 'suspender' | 'ban' | 'anonymiser' | 'slet' | null;
 
 // Suspensions-længder (dage) som hurtige valg.
 const DAGE_VALG = [1, 3, 7, 14, 30, 90];
@@ -120,6 +121,9 @@ function BrugerRaekke({
             </span>
             <RolleBadge rolle={b.rolle} v={v} />
             <StatusBadge b={b} t={t} sprog={sprog} />
+            {b.ubekraeftet && (
+              <span className="chip border border-kobber-300 bg-white text-kobber-700">{t.ikkeBekraeftet}</span>
+            )}
             {erMig && <span className="text-xs text-grafit-400">{t.dig}</span>}
           </div>
           <p className="truncate text-xs text-grafit-400">
@@ -176,6 +180,15 @@ function BrugerRaekke({
               onClick={() => toggle('anonymiser')}
             >
               {t.anonymiser}
+            </button>
+          )}
+          {erAdmin && b.kanSlettes && (
+            <button
+              className="rounded-lg border border-kobber-300 px-2.5 py-1 font-medium text-kobber-700 hover:border-kobber-500 hover:bg-kobber-50"
+              disabled={pending}
+              onClick={() => toggle('slet')}
+            >
+              {t.sletKonto}
             </button>
           )}
         </div>
@@ -247,6 +260,25 @@ function BrugerRaekke({
             onCancel={() => setHandling(null)}
             onSubmit={(grund, fritekst) => koer(() => anonymiserBruger(b.id, grund, fritekst))}
           />
+        </div>
+      )}
+
+      {/* P75: slet en ubekræftet konto helt - inline to-trins. */}
+      {handling === 'slet' && (
+        <div className="mt-2 rounded-xl border border-kobber-300 bg-kobber-50 p-3">
+          <p className="mb-2 text-sm text-kobber-900">{t.sletForklaring}</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              className="btn-primary !py-1.5 text-sm"
+              disabled={pending}
+              onClick={() => koer(() => sletUbekraeftetKonto(b.id))}
+            >
+              {t.sletSubmit}
+            </button>
+            <button className="btn-ghost !py-1.5 text-sm" disabled={pending} onClick={() => setHandling(null)}>
+              {t.sletAnnuller}
+            </button>
+          </div>
         </div>
       )}
 
