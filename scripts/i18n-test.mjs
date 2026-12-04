@@ -2,7 +2,7 @@
 // UI-i18n: enhedstests af sprog-opløsningen + ordbogs-fuldstændighed.
 // Kør: node scripts/i18n-test.mjs
 //
-// Transpilerer lib/i18n/{sprog,da,sv,en}.ts i hukommelsen (typescript er en
+// Transpilerer lib/i18n/{sprog,da,sv,en,nb,privatliv}.ts i hukommelsen (typescript er en
 // dev-afhængighed) til en midlertidig mappe og importerer dem - ingen ekstra
 // test-afhængigheder. Exit-kode 1 ved første fejl-sum > 0.
 
@@ -14,7 +14,7 @@ import ts from 'typescript';
 const ROD = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'zg-i18n-'));
 
-for (const navn of ['sprog', 'da', 'sv', 'en']) {
+for (const navn of ['sprog', 'da', 'sv', 'en', 'nb', 'privatliv']) {
   const kilde = fs.readFileSync(path.join(ROD, 'lib/i18n', `${navn}.ts`), 'utf8');
   const ud = ts.transpileModule(kilde, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
@@ -26,6 +26,8 @@ const sprog = await import(path.join(TMP, 'sprog.mjs'));
 const { da } = await import(path.join(TMP, 'da.mjs'));
 const { sv } = await import(path.join(TMP, 'sv.mjs'));
 const { en } = await import(path.join(TMP, 'en.mjs'));
+const { nb } = await import(path.join(TMP, 'nb.mjs'));
+const { PRIVATLIV } = await import(path.join(TMP, 'privatliv.mjs'));
 
 let ok = 0;
 let fejl = 0;
@@ -117,7 +119,7 @@ function form(o, sti = '') {
   return ud;
 }
 const fDa = form(da);
-for (const [navn, o] of [['sv', sv], ['en', en]]) {
+for (const [navn, o] of [['sv', sv], ['en', en], ['nb', nb]]) {
   const f = form(o);
   const mangler = Object.keys(fDa).filter((k) => !(k in f));
   const overskud = Object.keys(f).filter((k) => !(k in fDa));
@@ -136,7 +138,7 @@ function alleTekster(o, ud = []) {
   }
   return ud;
 }
-for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
   const med = alleTekster(o).filter((t) => /[\u2013\u2014]/.test(t));
   lig(`${navn}: ingen lange tankestreger`, med, []);
   const tomme = alleTekster(o).filter((t) => !t.trim());
@@ -347,12 +349,12 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   // Grund-nøglerne skal være præcis DB-enum'en i lib/moderering.ts.
   const mod = fs.readFileSync(path.join(ROD, 'lib/moderering.ts'), 'utf8');
   const enumV = [...mod.match(/const VAERDIER = \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
-  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
     lig(`U2 ${navn}: modGrund == DB-enum`, Object.keys(o.modGrund).sort(), [...enumV].sort());
   }
   // Gruppe-undertekster er keyet på de seedede danske gruppenavne.
   for (const g of ['Velkommen', 'Modellerne', 'Ejer-lounge', 'Teknik']) {
-    lig(`U2 gruppeTekst '${g}' på alle sprog`, [da, sv, en].every((o) => !!o.forum.gruppeTekst[g]), true);
+    lig(`U2 gruppeTekst '${g}' på alle sprog`, [da, sv, en, nb].every((o) => !!o.forum.gruppeTekst[g]), true);
   }
 }
 
@@ -391,7 +393,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   // Hver nøgle gotrueFejl kan returnere findes på alle sprog.
   const noegler = [...kilde.matchAll(/^\s*\| '(\w+)'/gm)].map((m) => m[1]);
   lig('U4 gotrue-nøgler == ordbogens', Object.keys(da.konto.gotrue).sort(), [...noegler].sort());
-  for (const [navn, o] of [['sv', sv], ['en', en]]) {
+  for (const [navn, o] of [['sv', sv], ['en', en], ['nb', nb]]) {
     lig(`U4 ${navn}: gotrue-nøgler`, Object.keys(o.konto.gotrue).sort(), [...noegler].sort());
   }
   // /login?fejl=-koderne fra /auth/confirm + /auth/callback findes i ordbogen.
@@ -400,7 +402,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
     .join('\n');
   const koder = new Set([...ruter.matchAll(/'(bekraeft|reset|mail|link)'/g)].map((m) => m[1]));
   for (const k of koder) {
-    lig(`U4 linkFejl '${k}' på alle sprog`, [da, sv, en].every((o) => !!o.konto.linkFejl[k]), true);
+    lig(`U4 linkFejl '${k}' på alle sprog`, [da, sv, en, nb].every((o) => !!o.konto.linkFejl[k]), true);
   }
   lig('U4 confirm-ruten kender alle 4 koder', [...koder].sort(), ['bekraeft', 'link', 'mail', 'reset']);
   // Flertal + parametre.
@@ -408,12 +410,12 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   lig('U4 klokke-aria', [da.notif.klokkeAria(0), sv.notif.klokkeAria(2), en.notif.klokkeAria(1)], ['Notifikationer', 'Notiser (2 olästa)', 'Notifications (1 unread)']);
   lig('U4 navn for kort', [da.garage.navnForKort(2), en.garage.navnForLangt(40)], ['Navnet skal være mindst 2 tegn.', 'The name can be at most 40 characters.']);
   // Mail-emner: ingen $ (Compose), ingen { } (Go-skabelonen) og ingen < > & (skabelonen escaper ikke tekst).
-  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
     const alle = [o.mail.kopierLink, ...Object.values(o.mail.bekraeft), ...Object.values(o.mail.nulstil)];
     lig(`U4 ${navn}: mail-tekster uden $ { } < > &`, alle.filter((t) => /[${}<>&]/.test(t)), []);
   }
   // Ingen lange tankestreger i U4's namespaces.
-  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
     const tekst = JSON.stringify([o.konto, o.garage, o.notif, o.mail]);
     lig(`U4 ${navn}: ingen lange tankestreger`, /[\u2013\u2014]/.test(tekst), false);
   }
@@ -438,7 +440,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   const E = await hent('lib/events-fejl.ts', 'events-fejl');
 
   // Nøgle-listerne == ordbogens fejl-namespaces på alle sprog.
-  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
     lig(`U5 ${navn}: beskeder.fejl == BESKED_FEJL`, Object.keys(o.beskeder.fejl).sort(), [...B.BESKED_FEJL].sort());
     lig(`U5 ${navn}: events.fejl == EVENT_FEJL`, Object.keys(o.events.fejl).sort(), [...E.EVENT_FEJL].sort());
   }
@@ -476,11 +478,11 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   lig('U5 var tilmeldt', [en.events.tilmeld.varTilmeldt(1), en.events.tilmeld.varTilmeldt(3), sv.events.tilmeld.varTilmeldt(3)], ['1 was signed up.', '3 were signed up.', '3 var anmälda.']);
   lig('U5 mailet', [da.events.admin.mailet(1), en.events.admin.mailet(2)], ['Opdateringen er slået op og mailet til 1 tilmeldt.', 'The update is posted and emailed to 2 people signed up.']);
   lig('U5 opret gruppe / skriv til', [sv.beskeder.opretGruppe(3), en.beskeder.skrivTil('Ida')], ['Skapa grupp (3)', 'Write to Ida']);
-  lig('U5 tom indbakke bruger knap-teksten', [da, sv, en].every((o) => o.beskeder.tomIndbakke(o.beskeder.nyBesked).includes(`"${o.beskeder.nyBesked}"`)), true);
+  lig('U5 tom indbakke bruger knap-teksten', [da, sv, en, nb].every((o) => o.beskeder.tomIndbakke(o.beskeder.nyBesked).includes(`"${o.beskeder.nyBesked}"`)), true);
   lig('U5 ingen match', sv.beskeder.ingenMatch('Bo'), 'Inga ägare matchar "Bo". Prova ett annat namn.');
 
   // Ingen lange tankestreger i U5's namespaces.
-  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
     const tekst = JSON.stringify([o.beskeder, o.events]) + [o.beskeder.tomIndbakke('x'), o.events.admin.mailet(2)].join();
     lig(`U5 ${navn}: ingen lange tankestreger`, /[–—]/.test(tekst), false);
   }
@@ -799,7 +801,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   // Fritekst/titler er indhold: ordret, ingen escaping (React escaper ved render).
   lig('U8 indhold ordret', r('forum_svar', { navn: '<b>Ø</b>', titel: 'A & "B"', direkte: false }, 'en'), '<b>Ø</b> replied in "A & "B""');
   // Grund-labels: samme nøgler som modGrund på alle sprog.
-  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
     lig(`U8 ${navn}: grund-nøgler == modGrund`, Object.keys(o.notif.tekster.grund).sort(), Object.keys(o.modGrund).sort());
   }
 
@@ -816,7 +818,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   lig('U8 migration: ingen lange tankestreger', /[–—]/.test(SQL8), false);
 
   // Mail-skift-teksterne: ingen $ { } < > & (skabelonen escaper ikke selv).
-  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
     lig(`U8 ${navn}: mail-skift-tekster rene`, Object.values(o.mail.mailskift).filter((t) => /[${}<>&]/.test(t)), []);
   }
 
@@ -843,7 +845,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
     ['Uppdatering: Træf <Roskilde> & "kaffe" - Zeekr Garage', true, true, 'Update: Træf <Roskilde> & "kaffe" - Zeekr Garage', true, true]);
 
   // Ingen lange tankestreger i U8-teksterne (inkl. funktions-output).
-  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
     const ud = tilfaelde.map(([type, params]) => N.notifTekst({ type, tekst: '', params }, o.notif.tekster)).join('|')
       + JSON.stringify(o.mail.mailskift) + EM.bygEventMail(o.events.mail, a8).html + o.events.mail.emne('x', 'y');
     lig(`U8 ${navn}: ingen lange tankestreger`, /[–—]/.test(ud), false);
@@ -859,7 +861,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   const sql = fs.readFileSync(path.join(ROD, 'supabase/migrations/20261129120000_p50_forum_emner.sql'), 'utf8');
   const sqlSlugs = [...sql.match(/emne in \(([\s\S]*?)\)\n\)/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   lig('P50 SQL-check == FORUM_EMNE_SLUGS', sqlSlugs, slugs);
-  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en]]) {
+  for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
     lig(`P50 ${navn}: label til alle emner`, slugs.every((e) => typeof o.forum.emne[e] === 'string' && o.forum.emne[e].length > 1), true);
     lig(`P50 ${navn}: ingen overskydende emner`, Object.keys(o.forum.emne).sort(), [...slugs].sort());
     const ud = JSON.stringify(o.forum.emne) + o.forum.antalEmner(10) + o.forum.emneTraade(1) + o.forum.emneTraade(2)
@@ -890,11 +892,42 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
     { saetCookie: null, saetProfil: 'da', saetMetadata: 'da' });
   for (const h of ['nb', 'nb-NO', 'nn-NO', 'no', 'NB-no']) lig(`P77 header ${h} -> en`, H(h), 'en');
   const idx = fs.readFileSync(path.join(ROD, 'lib/i18n/index.ts'), 'utf8');
-  lig('P77 ORDBOGER har nb', /nb: en \}/.test(idx), true);
+  lig('P77 ORDBOGER har nb', /nb \}/.test(idx) && !/nb: en/.test(idx), true); // N2: rigtig nb-ordbog
   const sql = fs.readFileSync(path.join(ROD, 'supabase/migrations/20261204160000_p77n1_norsk_grundlag.sql'), 'utf8');
   lig('P77 migration: issues.sprog urørt', /issues_sprog|alter table public\.issues\b/.test(sql), false);
   lig('P77 migration: ingen gamle sv/en-lister tilbage', /array\['sv', 'en'\]|in \('da', 'sv', 'en'\)/.test(sql), false);
   lig('P77 migration: ingen lange tankestreger', /[–—]/.test(sql), false);
+}
+
+// --- P77 N2: norsk ordbog + /privatliv ---
+{
+  // Fuldstændighed (samme nøgler/form som da) er dækket i løkkerne øverst.
+  lig('P77N2 nb er ikke den engelske', nb.nav.logInd !== en.nav.logInd && nb.meta.ogLocale === 'nb_NO', true);
+  lig('P77N2 flertal', [nb.tid.dage(1), nb.tid.dage(3), nb.forum.emneTraade(1), nb.forum.emneTraade(2), nb.beskeder.deltagere(4)],
+    ['1 dag siden', '3 dager siden', '1 tråd', '2 tråder', '4 deltakere']);
+  lig('P77N2 slette-ordet', nb.garage.forlad.ord, 'SLETT');
+  lig('P77N2 notif-dato', nb.notif.tekster.dato({ d: '05', m: '12', y: '2026', t: '14', min: '30' }), '05.12.2026 kl. 14:30');
+  lig('P77N2 kildesprog-navne', Object.keys(nb.oversatTitel.sprogNavn).sort(), Object.keys(da.oversatTitel.sprogNavn).sort());
+  // Ingen tekst er stadig dansk/engelsk ordret, når nb skal være anderledes (stikprøve af typiske ord).
+  const nbTekst = alleTekster(nb).join('\n');
+  lig('P77N2 ingen danske kerneord', /\b(Gem|Annullér|Fortryd|Log ind|Tilføj|ikke endnu|Prøv igen)\b/.test(nbTekst), false);
+  // /privatliv: nb findes, er ikke en, og har samme opbygning som den godkendte danske tekst.
+  const p = PRIVATLIV;
+  lig('P77N2 privatliv sprog', Object.keys(p).sort(), ['da', 'en', 'nb', 'sv']);
+  lig('P77N2 privatliv nb er ikke en', p.nb.titel !== p.en.titel, true);
+  const skelet = (t) => t.sektioner.map((s) => [s.id, s.blokke.map((b) =>
+    b.type === 'liste' ? `liste:${b.punkter.length}` : b.type === 'tabel' ? `tabel:${b.hoved.length}x${b.raekker.length}` : b.type)]);
+  lig('P77N2 privatliv samme opbygning som da', skelet(p.nb), skelet(p.da));
+  const pTekst = JSON.stringify(p.nb);
+  lig('P77N2 privatliv ingen lange tankestreger', /[\u2013\u2014]/.test(pTekst), false);
+  lig('P77N2 privatliv slette-ordet = ordbogen', pTekst.includes(`Skriv ${nb.garage.forlad.ord} `), true);
+  lig('P77N2 privatliv kontaktmail', pTekst.includes('kontakt@zeekr-garage.dk'), true);
+  lig('P77N2 privatliv links', [...pTekst.matchAll(/\]\((\/[a-z]+)\)/g)].map((m) => m[1]).sort(),
+    [...JSON.stringify(p.da).matchAll(/\]\((\/[a-z]+)\)/g)].map((m) => m[1]).sort());
+  lig('P77N2 privatliv cookienavne urørte', p.nb.sektioner.find((s) => s.id === 'cookies').blokke.find((b) => b.type === 'tabel').raekker.map((r) => r[0]),
+    p.da.sektioner.find((s) => s.id === 'cookies').blokke.find((b) => b.type === 'tabel').raekker.map((r) => r[0]));
+  // Norsk er stadig slukket (N4).
+  lig('P77N2 norsk stadig skjult', [sprog.NORSK_SLAAET_TIL, [...sprog.UI_SPROG]], [false, ['da', 'sv', 'en']]);
 }
 
 console.log(`\n${ok}/${ok + fejl} assertioner grønne.`);

@@ -256,6 +256,13 @@ const SKIVER = {
     'lib/video.ts',
     'lib/video-server.ts',
   ],
+  // P77 N2: norsk ordbog + /privatliv koblet på (selve teksterne er data og
+  // springes over nedenfor).
+  P77N2: [
+    'lib/i18n/index.ts',
+    'lib/i18n/sprog.ts',
+    'app/privatliv/page.tsx',
+  ],
   U8: [
     'lib/notif-tekst.ts',
     'lib/notifikationer.ts',
@@ -406,8 +413,11 @@ if (skiveIdx >= 0) {
   filer = filer.concat(SKIVER[navn]);
 }
 if (!eksplicit) filer = alleFiler();
-// Ordbogsfilerne er selve oversættelserne - de skal være danske/svenske/engelske.
-filer = filer.filter((f) => !/^lib\/i18n\/(da|sv|en)\.ts$/.test(f) && !f.startsWith('lib/i18n/vaerksted/'));
+// Ordbogsfilerne er selve oversættelserne - de skal være danske/svenske/engelske/
+// norske. P77 N2: nb.ts og privatliv.ts (sidens tekst på alle sprog) er også data.
+filer = filer.filter(
+  (f) => !/^lib\/i18n\/(da|sv|en|nb|privatliv)\.ts$/.test(f) && !f.startsWith('lib/i18n/vaerksted/'),
+);
 
 let total = 0;
 let medFund = 0;

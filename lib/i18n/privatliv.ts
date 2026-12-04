@@ -1,4 +1,4 @@
-// P55: teksten til siden "Privatliv & cookies" (/privatliv) på da/sv/en.
+// P55: teksten til siden "Privatliv & cookies" (/privatliv) på da/sv/en (+ nb, P77 N2).
 // Godkendt ordret af Torben 30-11-2026 - ret IKKE i teksten uden at han har set
 // det (siden må ikke love noget, vi ikke holder). Ligger UDEN FOR ordbogen, så
 // den lange tekst kun hentes af selve siden og ikke kommer med i klient-bundlen.
@@ -598,4 +598,198 @@ const en: PrivatlivTekst = {
 };
 
 // P77 N1: nb = engelsk indtil N2. Kan ikke nås, mens norsk er slukket.
-export const PRIVATLIV: Record<UiSprog, PrivatlivTekst> = { da, sv, en, nb: en };
+// P77 N2: norsk (bokmål). Følger den godkendte danske tekst afsnit for afsnit
+// (klage-linjen som sv: Datatilsynet i DK eller eget lands myndighed).
+const nb: PrivatlivTekst = {
+  "metaTitel": "Personvern & cookies",
+  "titel": "Personvern & cookies",
+  "intro": "Zeekr Garage er et uoffisielt, ikke-kommersielt eierfellesskap, drevet av en privatperson. Her står det i vanlig språk hva vi lagrer om deg, hvorfor, og hvordan du sletter det.",
+  "opdateret": "Sist oppdatert: 4. desember 2026",
+  "sektioner": [
+    {
+      "id": "bag",
+      "overskrift": "Hvem står bak",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Zeekr Garage drives av **Torben Mathiasen**. Spørsmål om dataene dine: skriv til **kontakt@zeekr-garage.dk** eller via [Kontakt-siden](/kontakt) (krever innlogging)."
+        }
+      ]
+    },
+    {
+      "id": "gemmer",
+      "overskrift": "Hva vi lagrer",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "**Konto:** e-postadressen og passordet ditt. Passordet lagres kryptert - ingen kan lese det. E-postadressen vises aldri offentlig.",
+            "**Profil:** visningsnavn og ev. profilbilde (offentlig) og språket du har valgt.",
+            "**Biler:** modell og variant (teller med i \"meg også\" og rapporter). Understellsnummer (VIN) og notater, hvis du skriver dem - dem kan bare du se.",
+            "**Det du skriver:** tråder, svar, feilmeldinger, ønsker, kommentarer, bilder, videoer og \"meg også\"-stemmer. Det er offentlig.",
+            "**Private meldinger:** bare synlige for dem i samtalen. Rapporterer noen en melding, kan teamet lese den.",
+            "**Annet:** varsler, tråder du følger, brukere du har blokkert, påmeldinger til arrangementer og henvendelser via Kontakt.",
+            "**E-post ved svar:** svarer noen i en tråd du har startet, får du en e-post med starten av svaret - maks én per tråd, til du har lest den. Du slår det av i [Min garasje](/garage) eller med lenken i e-posten.",
+            "**Innloggingslogg:** når du logger inn, lagres tidspunkt og hvilken konto - av sikkerhetshensyn. Selve siden lagrer ikke IP-adressen din - den ser bare Cloudflare (se nedenfor).",
+            "**Moderering:** griper teamet inn (f.eks. skjuler et innlegg eller gir en advarsel), lagres en intern logg av det."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Vi lagrer ikke betalingsopplysninger, telefonnummer eller adresse, og vi lager ingen statistikk over hva du klikker på."
+        }
+      ]
+    },
+    {
+      "id": "hvorfor",
+      "overskrift": "Hvorfor",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "For at du skal kunne ha en konto og være med i forumet og på feedback-tavla.",
+            "For å samle eiernes erfaringer i rapporter som kan sendes til Zeekr. Rapportene inneholder innmeldingenes tekst, antall \"meg også\" og kommentarer med visningsnavn - aldri e-post, VIN eller notater.",
+            "For å holde siden trygg og ryddig (innloggingslogg og moderering)."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Vi selger aldri data og viser ingen reklame."
+        }
+      ]
+    },
+    {
+      "id": "hvor",
+      "overskrift": "Hvor",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Alt lagres på vår egen server i Danmark, unntatt videoer (se nedenfor). Det tas en sikkerhetskopi hver natt, som også ligger hos oss i Danmark. Også oversettelse av innlegg og behandling av videoer skjer på serveren - teksten sendes ikke til Google eller lignende."
+        },
+        {
+          "type": "p",
+          "tekst": "To amerikanske tjenester hjelper til, så data kan bli behandlet utenfor EU/EØS:"
+        },
+        {
+          "type": "liste",
+          "punkter": [
+            "**Cloudflare** - all trafikk til siden går gjennom Cloudflare, som beskytter mot angrep. Cloudflare ser IP-adressen din og hvilke sider du besøker. Videoer fra forumet lagres og spilles av fra Cloudflares lager (Cloudflare R2) i EU.",
+            "**Resend** - sender e-postene våre (bekreft konto, tilbakestill passord, oppdateringer om arrangementer, svar i trådene dine). Resend ser e-postadressen din og innholdet i e-posten."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Inneholder et innlegg en lenke med forhåndsvisning, hentes bildet direkte fra den andre nettsiden, som da kan se IP-adressen din."
+        }
+      ]
+    },
+    {
+      "id": "laengde",
+      "overskrift": "Hvor lenge",
+      "blokke": [
+        {
+          "type": "liste",
+          "punkter": [
+            "**Konto, profil, biler, VIN og notater:** til du forlater garasjen.",
+            "**Det du har skrevet og dine \"meg også\":** blir stående uten navn når du forlater garasjen. En feilmelding eller tråd skal gi mening for de andre eierne, og en stemme kan ikke forsvinne fra et tall som er sendt til Zeekr.",
+            "**Videoer:** så lenge innlegget finnes. Den opprinnelige filen fra telefonen din slettes så snart videoen er behandlet - senest etter et døgn.",
+            "**Private meldinger:** blir hos mottakeren, uten navnet ditt.",
+            "**Varsler, følginger, blokkeringer og kommende påmeldinger til arrangementer:** slettes når du forlater garasjen.",
+            "**Henvendelser via Kontakt:** teksten blir, navnet ditt og svar-e-posten din fjernes.",
+            "**Innloggingslogg:** slettes når du forlater garasjen.",
+            "**Modereringslogg:** lagres også etter at du har forlatt garasjen.",
+            "**Sikkerhetskopier:** de gamle kopiene byttes ut fortløpende, så det du har slettet, forsvinner også fra kopiene - typisk innen ca. 6 måneder."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slet",
+      "overskrift": "Slik sletter du kontoen din",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Gå til [Min garasje](/garage), nederst: **Forlat garasjen**. Skriv SLETT og bekreft. Det skjer med en gang:"
+        },
+        {
+          "type": "liste",
+          "punkter": [
+            "Navn, profilbilde, språk, VIN, notater, e-post, passord og innloggingslogg slettes.",
+            "Du blir logget ut på alle enheter.",
+            "E-postadressen din kan brukes til en ny konto senere.",
+            "Innlegg, kommentarer, innmeldinger og \"meg også\" blir stående med \"Eier\" i stedet for navnet ditt."
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Har du skrevet noe personlig i et innlegg som du vil ha helt fjernet, så skriv til oss før du forlater garasjen."
+        }
+      ]
+    },
+    {
+      "id": "rettigheder",
+      "overskrift": "Rettighetene dine",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Du endrer selv navn, profilbilde, biler, språk og e-post i [Min garasje](/garage), og du sletter selv kontoen din (se ovenfor). Vil du se hva vi har lagret om deg, eller protestere mot noe, så skriv til **kontakt@zeekr-garage.dk**. Er du misfornøyd, kan du klage til Datatilsynet i Danmark ([datatilsynet.dk](https://www.datatilsynet.dk)) eller til personvernmyndigheten i ditt eget land - i Norge Datatilsynet ([datatilsynet.no](https://www.datatilsynet.no))."
+        }
+      ]
+    },
+    {
+      "id": "cookies",
+      "overskrift": "Cookies",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Vi bruker bare cookies som er nødvendige for at siden skal virke. Derfor er det ikke noe cookie-banner."
+        },
+        {
+          "type": "tabel",
+          "hoved": [
+            "Cookie",
+            "Hva den gjør",
+            "Hvor lenge"
+          ],
+          "raekker": [
+            [
+              "sb-zeekr-garage-auth",
+              "Holder deg innlogget",
+              "Til du logger ut, maks 400 dager"
+            ],
+            [
+              "zg_sprog",
+              "Husker språket du har valgt",
+              "1 år"
+            ],
+            [
+              "__cf_bm (Cloudflare)",
+              "Kan bli satt for å skille mennesker fra roboter",
+              "30 minutter"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "tekst": "Ingen statistikk-, reklame- eller sporingscookies, og vi lagrer ikke noe annet i nettleseren din. Kommer det en dag statistikk på siden, spør vi først."
+        }
+      ]
+    },
+    {
+      "id": "billeder",
+      "overskrift": "Bilder, videoer og posisjon",
+      "blokke": [
+        {
+          "type": "p",
+          "tekst": "Når du laster opp et bilde, fjerner vi automatisk de skjulte opplysningene som kameraet lagrer i filen, f.eks. GPS-posisjon, tidspunkt og telefonmodell. Selve bildet blir ikke endret, men veldig store bilder blir gjort litt mindre. Tenk likevel over hva som kan ses PÅ bildet, f.eks. bilskilt eller husnummer."
+        },
+        {
+          "type": "p",
+          "tekst": "Når du laster opp en video, gjør vi den om til et vanlig format i mindre størrelse, så den kan spilles av på alle telefoner. Samtidig fjernes de skjulte opplysningene, f.eks. GPS-posisjon, tidspunkt og telefonmodell. Lyden er med i videoen - tenk over hva som kan ses og høres, f.eks. bilskilt, ansikter og samtaler."
+        }
+      ]
+    }
+  ]
+};
+
+export const PRIVATLIV: Record<UiSprog, PrivatlivTekst> = { da, sv, en, nb };
