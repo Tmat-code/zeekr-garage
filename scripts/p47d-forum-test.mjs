@@ -23,7 +23,8 @@ const tr = (rel, ud, erstat = (s) => s) => {
 };
 tr('lib/rapport-ordliste.ts', 'ro.mjs');
 tr('lib/forum-format.ts', 'ff.mjs');
-tr('lib/forum-enheder.ts', 'fe.mjs', (s) => s.replace("'@/lib/rapport-ordliste'", "'./ro.mjs'").replace("'@/lib/forum-format'", "'./ff.mjs'"));
+tr('lib/forum-links.ts', 'fl.mjs');
+tr('lib/forum-enheder.ts', 'fe.mjs', (s) => s.replace("'@/lib/rapport-ordliste'", "'./ro.mjs'").replace("'@/lib/forum-format'", "'./ff.mjs'").replace("'@/lib/forum-links'", "'./fl.mjs'"));
 for (const n of ['da', 'sv', 'en', 'nb']) tr(`lib/i18n/${n}.ts`, `${n}.mjs`, (s) => s.replace(/from '\.\/(\w+)'/g, "from './$1.mjs'"));
 
 const fe = await import(path.join(TMP, 'fe.mjs'));
@@ -75,7 +76,7 @@ const identitet = async (tekster) => {
 };
 
 // --- Version + knap-tekster ----------------------------------------------
-lig('version f5', fe.FORUM_OVERSAET_VERSION, 'f5');
+lig('version f6', fe.FORUM_OVERSAET_VERSION, 'f6');
 // find migMed uanset namespace-navn
 const findMigMed = (o) => {
   for (const v of Object.values(o)) if (v && typeof v === 'object' && typeof v.migMed === 'string') return v.migMed;

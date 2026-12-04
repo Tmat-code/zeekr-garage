@@ -17,8 +17,9 @@ const tr = (rel, ud, erstat = (s) => s) => {
 };
 tr('lib/rapport-ordliste.ts', 'ro.mjs');
 tr('lib/forum-format.ts', 'ff.mjs');
+tr('lib/forum-links.ts', 'fl.mjs');
 tr('lib/forum-enheder.ts', 'fe.mjs', (s) =>
-  s.replace("'@/lib/rapport-ordliste'", "'./ro.mjs'").replace("'@/lib/forum-format'", "'./ff.mjs'"),
+  s.replace("'@/lib/rapport-ordliste'", "'./ro.mjs'").replace("'@/lib/forum-format'", "'./ff.mjs'").replace("'@/lib/forum-links'", "'./fl.mjs'"),
 );
 const ff = await import(path.join(TMP, 'ff.mjs'));
 const fe = await import(path.join(TMP, 'fe.mjs'));
@@ -87,7 +88,7 @@ lig('byttet om -> fed droppes', ff.fedTilbage(`a ${L} x ${A} b`), 'a x b');
 lig('uden markører uændret', ff.fedTilbage('a b'), 'a b');
 
 // --- Oversættelse --------------------------------------------------------
-lig('version f5', fe.FORUM_OVERSAET_VERSION, 'f5');
+lig('version f6', fe.FORUM_OVERSAET_VERSION, 'f6');
 let log = [];
 const engelsk = async (tekster) => {
   log.push(tekster);
@@ -119,6 +120,19 @@ const bytter = async (tekster) => ({
 });
 r = await fe.oversaetForumTekst('Hej **med** dig', bytter, 'en');
 lig('byttet: ingen stjerner/markører', /[*\u0001\u0002]|ZQX/.test(r.oversat), false);
+
+// Links: motoren laver "https: //x.dk/ a" -> links sendes som tokens og står ordret.
+const linkSkader = async (tekster) => {
+  log.push(tekster);
+  return { oversat: tekster.map((t) => t.replace(/https:\/\//g, 'https: //').replace(/Se/g, 'See')), kilde: 'da' };
+};
+log = [];
+r = await fe.oversaetForumTekst('Se https://zeekr-garage.dk/forum nu\n- **fed https://x.dk/a**', linkSkader, 'en');
+lig('links ordret (også i fed + punkt)', r.oversat, 'See https://zeekr-garage.dk/forum nu\n- **fed https://x.dk/a**');
+lig('motoren ser ikke URL', log.flat().some((t) => t.includes('http')), false);
+log = [];
+r = await fe.oversaetForumTekst('https://zeekr-garage.dk/forum', linkSkader, 'en');
+lig('kun link: intet kald', [r.oversat, log.length], ['https://zeekr-garage.dk/forum', 0]);
 
 // Uden fed: samme LT-input som før P80.
 log = [];

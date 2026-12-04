@@ -35,14 +35,15 @@
 
 import { harSprogIndhold } from '@/lib/rapport-ordliste';
 import { fedTilTokens, fedTilbage, fjernFed } from '@/lib/forum-format';
+import { autolinkSegmenter } from '@/lib/forum-links';
 
 // Cache-version for `forum_post_translations.kilde_hash`. Foldes ind i hashen, så
 // et bump giver cache-miss på ALLE rækker uden migration. Bump ved enhver ændring
 // af forum-pipelinens output. f3 = P47d (emoji-tokens, BEVAR, listestreger),
 // f4 = P47d-rettelsen samme dag (ZQXn-tokens i stedet for [[n]]): f3 nåede at
 // cache den svenske 7GT-oversættelse med "miles"/"Me with" under live-testen.
-// f5 = P80 (**fed** sendes som tokens og kommer tilbage som **fed**).
-export const FORUM_OVERSAET_VERSION = 'f5';
+// f5 = P80 (**fed** som tokens), f6 = P80-rettelsen samme aften (links som tokens).
+export const FORUM_OVERSAET_VERSION = 'f6';
 
 export type ForumStykke = { tekst: string; sprog: boolean };
 
@@ -177,6 +178,10 @@ export function beskytForum(tekst: string, maal: string): { tekst: string; ersta
   };
   // P80: **fed** -> "ZQXa indhold ZQXb" (markørerne bliver ** igen i fedTilbage).
   let ud = fedTilTokens(tekst, tag);
+  // P80: links står ordret (motoren lavede "https: //x.dk/ forum" -> ikke klikbart).
+  ud = autolinkSegmenter(ud)
+    .map((seg) => (seg.t === 'url' ? tag(seg.s) : seg.s))
+    .join('');
   ud = ud.replace(EMOJI_RE, (m) => tag(m));
   ud = ud.replace(KNAP_CITAT_RE, (m) => tag(knapTekst(m, maal)));
   ud = ud.replace(KNAP_STOR_RE, (m) => tag(knapTekst(m, maal)));
