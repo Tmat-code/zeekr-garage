@@ -153,6 +153,7 @@ export default async function TraadSide({
         threadId={traad.id}
         kategoriSlug={traad.kategori.slug}
         traadSlug={traad.slug}
+        traadTitel={traad.title}
         indlaeg={indlaeg}
         megId={ctx.user?.id ?? null}
         erModerator={erModerator}

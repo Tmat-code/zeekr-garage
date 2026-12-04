@@ -63,6 +63,8 @@ export function forumFejlFraDb(besked: string | null | undefined): ForumFejl | n
   if (v && (VIDEO_FEJL as readonly string[]).includes(v[1])) return `video:${v[1] as VideoFejl}`;
   if (m.includes('p50_emne_paakraevet')) return 'emneMangler';
   if (m.includes('p50_emne_ikke_tilladt')) return 'emneUgyldigt';
+  if (m.includes('p81_titel_laengde')) return 'sigendeTitel';
+  if (m.includes('p81_kun_titel_og_emne')) return 'ikkeTilladt';
   if (m.includes('kun moderator')) return 'kunModerator';
   if (m.includes('ugyldig grund')) return 'ugyldigGrund';
   if (m.includes('tråden findes ikke')) return 'traadFindesIkke';

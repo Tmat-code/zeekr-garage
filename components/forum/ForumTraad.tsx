@@ -14,6 +14,7 @@ import { MAKS_ANTAL, forumBilledeUrl } from '@/lib/billeder';
 import {
   svar,
   retIndlaeg,
+  retTitel,
   fjernIndlaeg,
   modFjernIndlaeg,
   modFjernAvatar,
@@ -39,6 +40,8 @@ import { useOrdbog, useSprog } from '@/lib/i18n/klient';
 
 function IndlaegKort({
   p,
+  threadId,
+  traadTitel,
   kategoriSlug,
   traadSlug,
   megId,
@@ -55,6 +58,8 @@ function IndlaegKort({
   fejlTekst,
 }: {
   p: ForumIndlaeg;
+  threadId: string;
+  traadTitel: string; // P81: titlen kan rettes sammen med åbningsindlægget
   kategoriSlug: string;
   traadSlug: string;
   megId: string | null;
@@ -79,6 +84,7 @@ function IndlaegKort({
   const [bekraefterFjern, setBekraefterFjern] = useState(false);
   const [modFjernerAvatar, setModFjernerAvatar] = useState(false);
   const [tekst, setTekst] = useState(p.body);
+  const [titel, setTitel] = useState(traadTitel);
   // Trin 3 (nordisk i18n): on-demand oversaettelse til laeserens sprog.
   const [oversat, setOversat] = useState<string | null>(null);
   const [oversatKilde, setOversatKilde] = useState<string | null>(null);
@@ -194,6 +200,7 @@ function IndlaegKort({
 
   function nulstilRedigering() {
     setTekst(p.body);
+    setTitel(traadTitel);
     setFjernede([]);
     setNyeBilleder([]);
     setFjernVideo(false);
@@ -229,6 +236,21 @@ function IndlaegKort({
 
       {redigerer ? (
         <div className="mt-2 space-y-2">
+          {/* P81: åbningsindlægget - titlen rettes samme sted (adressen er uændret) */}
+          {p.isOpening && (
+            <div>
+              <label className="label" htmlFor={`titel-${p.id}`}>
+                {f.titelLabel}
+              </label>
+              <input
+                id={`titel-${p.id}`}
+                className="input"
+                value={titel}
+                maxLength={160}
+                onChange={(e) => setTitel(e.target.value)}
+              />
+            </div>
+          )}
           <textarea
             className="input min-h-[100px]"
             value={tekst}
@@ -312,11 +334,16 @@ function IndlaegKort({
           <div className="flex items-center gap-2">
             <button
               className="btn-primary !py-1.5 text-sm"
-              disabled={pending || videoTravl || !kanGemme}
+              disabled={pending || videoTravl || !kanGemme || (p.isOpening && titel.trim().length < 3)}
               onClick={() =>
                 koer(
-                  () =>
-                    retIndlaeg(
+                  async () => {
+                    // P81: titlen først (hvis den er ændret), så indlægget.
+                    if (p.isOpening && titel.trim() !== traadTitel) {
+                      const r = await retTitel(threadId, kategoriSlug, traadSlug, titel);
+                      if (!r.ok) return r;
+                    }
+                    return retIndlaeg(
                       p.id,
                       kategoriSlug,
                       traadSlug,
@@ -325,7 +352,8 @@ function IndlaegKort({
                       nyeBilleder,
                       fjernVideo,
                       nyVideo,
-                    ),
+                    );
+                  },
                   () => {
                     setFjernede([]);
                     setNyeBilleder([]);
@@ -406,7 +434,10 @@ function IndlaegKort({
           {kanRette && (
             <button
               className="text-grafit-500 hover:text-kobber-700"
-              onClick={() => setRedigerer(true)}
+              onClick={() => {
+                setTitel(traadTitel);
+                setRedigerer(true);
+              }}
             >
               {f.ret}
             </button>
@@ -517,6 +548,7 @@ export default function ForumTraad({
   threadId,
   kategoriSlug,
   traadSlug,
+  traadTitel,
   indlaeg,
   megId,
   erModerator,
@@ -529,6 +561,7 @@ export default function ForumTraad({
   threadId: string;
   kategoriSlug: string;
   traadSlug: string;
+  traadTitel: string;
   indlaeg: ForumIndlaeg[];
   megId: string | null;
   erModerator: boolean;
@@ -684,6 +717,8 @@ export default function ForumTraad({
     <IndlaegKort
       key={p.id}
       p={p}
+      threadId={threadId}
+      traadTitel={traadTitel}
       kategoriSlug={kategoriSlug}
       traadSlug={traadSlug}
       megId={megId}

@@ -444,6 +444,45 @@ export async function retIndlaeg(
   return OK;
 }
 
+// P81: ret trådens titel. Forfatteren eller en moderator. Adressen (slug)
+// ændres IKKE, så gamle links virker. Stab-rettelser logges af zz_audit;
+// DB-værnet (forum_traad_forfatter_vaern) lader forfatteren kun rette titel/emne.
+export async function retTitel(
+  threadId: string,
+  kategoriSlug: string,
+  traadSlug: string,
+  titel: string,
+): Promise<ForumSvar> {
+  const sb = supabaseServer();
+  const {
+    data: { user },
+  } = await sb.auth.getUser();
+  if (!user) return fejlSvar('logIndRet');
+
+  const t = titel.trim();
+  if (t.length < 3) return fejlSvar('sigendeTitel');
+  if (t.length > 160) return fejlSvar('titelForLang');
+
+  const { data: traad } = await sb
+    .from('forum_threads')
+    .select('id, author_id, title, is_removed')
+    .eq('id', threadId)
+    .maybeSingle();
+  if (!traad || (traad as any).is_removed) return fejlSvar('traadFindesIkke');
+  if ((traad as any).title === t) return OK;
+  if ((traad as any).author_id !== user.id && !(await erModerator())) return fejlSvar('ikkeTilladt');
+
+  const { data: rettet, error } = await sb
+    .from('forum_threads')
+    .update({ title: t })
+    .eq('id', threadId)
+    .select('id');
+  if (error) return dbFejl(error);
+  if (!rettet || rettet.length === 0) return fejlSvar('ikkeTilladt');
+  revalider(kategoriSlug, traadSlug);
+  return OK;
+}
+
 // Fjern et indlæg (soft-remove; RLS: egen eller moderator).
 // P9-beslutning: soft-remove er reversibelt (is_removed kan sættes false igen) og
 // BEHOLDER bevidst forum_post_images-rækkerne + storage-filerne, så et evt.

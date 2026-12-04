@@ -47,7 +47,7 @@ for (const d of dele) {
   const sig = d.slice(0, d.indexOf(' {\n'));
   lig(`${navn} giver ForumSvar`, /Promise<ForumSvar/.test(sig), true);
 }
-lig('antal handlinger tjekket', dele.length, 14);
+lig('antal handlinger tjekket', dele.length, 15); // P81: + retTitel
 
 // klienterne fanger ikke længere e.message
 for (const f of [
