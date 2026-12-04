@@ -81,7 +81,9 @@ export default async function TraadSide({
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <VisningPing threadId={traad.id} />
-      {ctx.user && ctx.user.id === traad.authorId && <TraadLaestPing threadId={traad.id} />}
+      {ctx.user && (
+        <TraadLaestPing threadId={traad.id} userId={ctx.user.id} erForfatter={ctx.user.id === traad.authorId} />
+      )}
 
       {/* Brødkrumme */}
       <nav className="flex flex-wrap items-center gap-1.5 text-sm text-grafit-500">
