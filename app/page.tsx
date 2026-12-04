@@ -10,6 +10,8 @@ import { titelPaaSprog } from '@/lib/titel-oversaet-kerne';
 import { getNyesteTraadeForsideCachet } from '@/lib/forum-cache';
 import { relativTid, datoTid, datoBrik } from '@/lib/i18n/format';
 import { getNaesteEvent, getMinTilmelding } from '@/lib/events';
+import { getVaekstCachet } from '@/lib/vaekst';
+import { VaekstBoks } from '@/components/VaekstBoks';
 
 // Altid frisk fra databasen (offentlig læsning, ingen statisk caching).
 export const dynamic = 'force-dynamic';
@@ -22,7 +24,7 @@ function kortModel(navn: string) {
 }
 
 export default async function Forside() {
-  const [models, issues, user, besked, t, otaGrupper, mineBiler, naesteEvent] = await Promise.all([
+  const [models, issues, user, besked, t, otaGrupper, mineBiler, naesteEvent, vaekst] = await Promise.all([
     getModels(),
     getMeldingerCachet(), // P53: cachet (inkl. titel-oversættelser)
     getCurrentUser(),
@@ -31,6 +33,7 @@ export default async function Forside() {
     getSoftwareHistorikPerModel(), // P66d
     getMyCars(), // P66d: [] når man er logget ud
     getNaesteEvent(), // P66f
+    getVaekstCachet(), // P76: null = boksen vises ikke
   ]);
   const f = t.forside;
 
@@ -251,7 +254,9 @@ export default async function Forside() {
             style={{ background: 'radial-gradient(closest-side, rgba(194,104,63,.22), rgba(194,104,63,0) 70%)' }}
             aria-hidden="true"
           />
-          <div className="relative">
+          {/* P76: "Garagen vokser" - til højre på desktop, under teksten på mobil */}
+          <div className="relative lg:flex lg:items-start lg:gap-8">
+          <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="font-display text-2xl font-bold tracking-tight">{f.forumTitel}</h2>
               <span className="chip bg-kobber-700/25 text-grafit-50 ring-1 ring-inset ring-kobber-500/50">
@@ -261,6 +266,11 @@ export default async function Forside() {
             <p className="mt-3 max-w-xl text-grafit-300">
               {f.forumTekst}
             </p>
+            {vaekst && vaekst.ialt > 0 && (
+              <div className="mt-5 max-w-sm lg:hidden">
+                <VaekstBoks v={vaekst} f={f} stor={false} />
+              </div>
+            )}
 
             {nyesteTraade.length > 0 && (
               <div className="mt-6 max-w-2xl">
@@ -318,6 +328,12 @@ export default async function Forside() {
                 </Link>
               )}
             </div>
+          </div>
+          {vaekst && vaekst.ialt > 0 && (
+            <div className="hidden shrink-0 lg:block">
+              <VaekstBoks v={vaekst} f={f} stor />
+            </div>
+          )}
           </div>
         </div>
       </section>
