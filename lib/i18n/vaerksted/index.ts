@@ -7,13 +7,13 @@
 import { vda, type VOrdbog } from './da';
 import { vsv } from './sv';
 import { ven } from './en';
+import { vnb } from './nb';
 import type { UiSprog } from '../sprog';
 
 export type { VOrdbog, ManualKort, ManualBlok } from './da';
 
-// P77 N1: nb = engelsk indtil N5 (lib/i18n/vaerksted/nb.ts). Kan ikke nås,
-// mens norsk er slukket.
-export const V_ORDBOGER: Record<UiSprog, VOrdbog> = { da: vda, sv: vsv, en: ven, nb: ven };
+// P77 N5: nb har sin egen ordbog (moderator-delen + moderator-manualen).
+export const V_ORDBOGER: Record<UiSprog, VOrdbog> = { da: vda, sv: vsv, en: ven, nb: vnb };
 
 export function vordbog(sprog: UiSprog): VOrdbog {
   return V_ORDBOGER[sprog] ?? vda;

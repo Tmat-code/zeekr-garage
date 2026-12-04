@@ -514,7 +514,8 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   const { vda } = await hentMod('lib/i18n/vaerksted/da.ts', 'vda');
   const { vsv } = await hentMod('lib/i18n/vaerksted/sv.ts', 'vsv');
   const { ven } = await hentMod('lib/i18n/vaerksted/en.ts', 'ven');
-  const V = [['da', vda], ['sv', vsv], ['en', ven]];
+  const { vnb } = await hentMod('lib/i18n/vaerksted/nb.ts', 'vnb');
+  const V = [['da', vda], ['sv', vsv], ['en', ven], ['nb', vnb]];
 
   // Samme nøgle-træ på alle sprog (tsc fanger det også - her også runtime).
   function noegler(o, sti = '') {
@@ -601,6 +602,26 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   for (const [navn, o] of V) {
     const tekst = JSON.stringify(o) + [o.brugere.intro(true), o.aktivitet.deploy('04', '20'), o.forumSide.modTaeller(1, 2)].join();
     lig(`U6 ${navn}: ingen lange tankestreger`, /[–—]/.test(tekst), false);
+  }
+
+  // P77 N5: norsk moderator-del + manual.
+  const vIdx = fs.readFileSync(path.join(ROD, 'lib/i18n/vaerksted/index.ts'), 'utf8');
+  lig('P77N5 V_ORDBOGER.nb = vnb (ikke engelsk)', /nb:\s*vnb\b/.test(vIdx) && !/nb:\s*ven\b/.test(vIdx), true);
+  lig('P77N5 nb flertal', [vnb.brugere.dage(1), vnb.brugere.dage(7), vnb.forumMod.visninger(1), vnb.forumMod.visninger(4), vnb.feedback.stemmer(1), vnb.feedback.stemmer(2)],
+    ['1 dag', '7 dager', '1 visning', '4 visninger', '1 stemme', '2 stemmer']);
+  lig('P77N5 nb flyttet', [vnb.feedback.flyttet(2, 1, 0, 1, 3, 0), vnb.feedback.flyttet(2, 0, 1, 0, 1, 1)],
+    ['2 stemmer flyttet (1 fra samme bil fjernet) · 0 kommentarer · 1 bilde · 3 OTA-svar', '2 stemmer flyttet · 1 kommentar · 0 bilder · 1 OTA-svar (1 fra samme eier fjernet)']);
+  lig('P77N5 nb metaTitel / viser / intro', [vnb.metaTitel(vnb.nav.feedback), vnb.faelles.viser(3, 9), vnb.brugere.intro(false).includes('utesteng'), vnb.brugere.intro(true).includes('utesteng')],
+    ['Feedback - Verkstedet', 'Viser 3 av 9', false, true]);
+  lig('P77N5 nb admin-manual er dansk', vnb.manual.serAdmin.includes('(på dansk)'), true);
+  {
+    // Typiske danske ord må ikke stå i den norske ordbog (fanger glemte strenger).
+    const vaerdier = (o) => (typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flatMap(vaerdier) : []);
+    const nbTekst = vaerdier(vnb).join('\n') + [vnb.brugere.intro(true), vnb.aktivitet.deploy('04', '20'), vnb.feedback.flyttet(2, 1, 2, 2, 1, 1)].join();
+    const tilladt = ['Siden sidste rapport', 'Test oversættelse', 'Inkludér kommentarer', 'Kun nye + eskalerende', 'Efter OS 3.0.5 (7GT): stadig til stede hos 5, rettet hos 2'];
+    let rest = nbTekst; for (const t of tilladt) rest = rest.split(t).join('');
+    const danske = ['ikke længere', 'Værkstedet', 'Annullér', 'Bekræft', ' endnu', 'Tilbage', ' mig ', 'Søg efter', ' fx ', 'fejl ', 'Ophæv', 'Fastgør', 'Gem', 'Slet ', 'Brugere', 'besked', 'Adgange', 'Anmeld'];
+    lig('P77N5 ingen danske kerneord i nb', danske.filter((d) => rest.includes(d)), []);
   }
 
   // Isolation: Værksted-ordbogen importeres kun under app/admin + components/admin.
