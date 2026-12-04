@@ -461,7 +461,7 @@ export const vda = {
               {
                 navn: 'Sprog',
                 tekst:
-                  'Værkstedet følger dit sprog (vælges i sidefoden eller i Min garage). Brugernes indhold - meldinger, indlæg, beskeder, henvendelser - står på det sprog, det er skrevet på. Rapport-fanen er kun på dansk. Kategori- og regel-editoren på Forum-fanen er på dansk, men har felter til svensk og engelsk.',
+                  'Værkstedet følger dit sprog (vælges i sidefoden eller i Min garage). Brugernes indhold - meldinger, indlæg, beskeder, henvendelser - står på det sprog, det er skrevet på. Rapport-fanen er kun på dansk. Kategori- og regel-editoren på Forum-fanen er på dansk, men har felter til svensk, engelsk og norsk.',
               },
             ],
           },
@@ -549,7 +549,7 @@ export const vda = {
               {
                 navn: 'Klassificér',
                 tekst:
-                  'De fire dropdowns sætter Status, Alvor, Kategori og Sprog (meldingens originalsprog - ret det, hvis den automatiske genkendelse ramte forkert). Det gemmer med det samme.',
+                  'De fire dropdowns sætter Status, Alvor, Kategori og Sprog (meldingens originalsprog - ret det, hvis den automatiske genkendelse ramte forkert). Det gemmer med det samme. Norske meldinger står som Dansk med vilje - rapporten til Zeekr findes kun på dansk, svensk og engelsk, og norsk ligger tættest på dansk.',
               },
               {
                 navn: 'Markér løst',
@@ -681,7 +681,7 @@ export const vda = {
         titel: 'Forum - kategorier',
         blokke: [
           {
-            p: 'Opret, omdøb, flyt mellem grupper, sortér og lås kategorier - direkte her, uden at gå i databasen. (Editoren er på dansk. Navn og beskrivelse har felter til svensk og engelsk - står de tomme, vises den danske tekst, og "🌐 mangler sv/en" viser hvor.)',
+            p: 'Opret, omdøb, flyt mellem grupper, sortér og lås kategorier - direkte her, uden at gå i databasen. (Editoren er på dansk. Navn og beskrivelse har felter til svensk, engelsk og norsk - står de tomme, vises den danske tekst, og "🌐 mangler sv/en/nb" viser hvor.)',
           },
           {
             liste: [
@@ -711,7 +711,7 @@ export const vda = {
         titel: 'Forum - regler',
         blokke: [
           {
-            p: 'De fælles spilleregler for forummet. Rediger teksten og gem - så slår den igennem på `/forum/regler` med det samme. (Editoren er på dansk. Under teksten er der felter til svensk og engelsk - står de tomme, ser svenske og engelske læsere den danske tekst.)',
+            p: 'De fælles spilleregler for forummet. Rediger teksten og gem - så slår den igennem på `/forum/regler` med det samme. (Editoren er på dansk. Under teksten er der felter til svensk, engelsk og norsk - står de tomme, ser svenske, engelske og norske læsere den danske tekst.)',
           },
         ],
       },
@@ -817,6 +817,7 @@ export const vda = {
             ],
           },
           { note: 'Står forfatteren som "Ejer" uden navn, har personen slettet sin konto (Forlad garagen) eller er blevet anonymiseret. Indholdet bliver stående og kan modereres som alt andet, men kontoen kan ikke advares eller suspenderes.' },
+          { note: 'Mærket "Ikke bekræftet" betyder, at kontoen aldrig har bekræftet sin mail (fx en tastefejl). Kun en admin kan slette sådan en konto, og den slettes af sig selv efter 7 dage.' },
         ],
       },
     ] as ManualKort[],

@@ -439,7 +439,7 @@ export const ven: VOrdbog = {
               {
                 navn: 'Language',
                 tekst:
-                  'The Workshop follows your language (chosen in the footer or in My garage). User content - issues, posts, messages, enquiries - is shown in the language it was written in. The Report tab is in Danish only. The category and rules editors on the Forum tab are in Danish, but have fields for Swedish and English.',
+                  'The Workshop follows your language (chosen in the footer or in My garage). User content - issues, posts, messages, enquiries - is shown in the language it was written in. The Report tab is in Danish only. The category and rules editors on the Forum tab are in Danish, but have fields for Swedish, English and Norwegian.',
               },
             ],
           },
@@ -527,7 +527,7 @@ export const ven: VOrdbog = {
               {
                 navn: 'Classify',
                 tekst:
-                  "The four drop-downs set Status, Severity, Category and Language (the issue's original language - change it if the automatic detection got it wrong). It saves straight away.",
+                  "The four drop-downs set Status, Severity, Category and Language (the issue's original language - change it if the automatic detection got it wrong). It saves straight away. Norwegian issues are set to Danish on purpose - the report to Zeekr only exists in Danish, Swedish and English, and Norwegian is closest to Danish.",
               },
               {
                 navn: 'Mark resolved',
@@ -659,7 +659,7 @@ export const ven: VOrdbog = {
         titel: 'Forum - categories',
         blokke: [
           {
-            p: 'Create, rename, move between groups, sort and lock categories - right here, without going into the database. (The editor is in Danish. Name and description have fields for Swedish and English - if they are empty, the Danish text is shown, and "🌐 mangler sv/en" shows where.)',
+            p: 'Create, rename, move between groups, sort and lock categories - right here, without going into the database. (The editor is in Danish. Name and description have fields for Swedish, English and Norwegian - if they are empty, the Danish text is shown, and "🌐 mangler sv/en/nb" shows where.)',
           },
           {
             liste: [
@@ -689,7 +689,7 @@ export const ven: VOrdbog = {
         titel: 'Forum - rules',
         blokke: [
           {
-            p: "The forum's shared ground rules. Edit the text and save - it takes effect on `/forum/regler` straight away. (The editor is in Danish. Below the text there are fields for Swedish and English - if they are empty, Swedish and English readers see the Danish text.)",
+            p: "The forum's shared ground rules. Edit the text and save - it takes effect on `/forum/regler` straight away. (The editor is in Danish. Below the text there are fields for Swedish, English and Norwegian - if they are empty, Swedish, English and Norwegian readers see the Danish text.)",
           },
         ],
       },
@@ -796,6 +796,7 @@ export const ven: VOrdbog = {
             ],
           },
           { note: 'If the author is shown as "Owner" with no name, the person has deleted their account (Leave the garage) or has been anonymised. The content stays and can be moderated like anything else, but the account cannot be warned or suspended.' },
+          { note: 'The "Not confirmed" label means the account has never confirmed its email (e.g. a typo). Only an admin can delete such an account, and it is deleted automatically after 7 days.' },
         ],
       },
     ],

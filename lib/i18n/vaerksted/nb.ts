@@ -532,7 +532,7 @@ export const vnb: VOrdbog = {
               {
                 navn: 'Klassifiser',
                 tekst:
-                  'De fire nedtrekksmenyene setter Status, Alvorlighet, Kategori og Språk (innmeldingens originalspråk - endre det hvis den automatiske gjenkjenningen bommet). Det lagres med en gang.',
+                  'De fire nedtrekksmenyene setter Status, Alvorlighet, Kategori og Språk (innmeldingens originalspråk - endre det hvis den automatiske gjenkjenningen bommet). Det lagres med en gang. Norske innmeldinger står som Dansk med vilje - rapporten til Zeekr finnes bare på dansk, svensk og engelsk, og norsk ligger nærmest dansk.',
               },
               {
                 navn: 'Merk som løst',
@@ -800,6 +800,7 @@ export const vnb: VOrdbog = {
             ],
           },
           { note: 'Står forfatteren som "Eier" uten navn, har personen slettet kontoen sin (Forlat garasjen) eller blitt anonymisert. Innholdet blir stående og kan modereres som alt annet, men kontoen kan ikke advares eller suspenderes.' },
+          { note: 'Merket "Ikke bekreftet" betyr at kontoen aldri har bekreftet e-posten sin (f.eks. en skrivefeil). Bare en admin kan slette en slik konto, og den slettes av seg selv etter 7 dager.' },
         ],
       },
     ],

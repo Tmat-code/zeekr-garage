@@ -300,6 +300,8 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
           <Punkt navn="Klassificér">
             De fire dropdowns sætter Status, Alvor, Kategori og Sprog (meldingens originalsprog -
             ret det, hvis den automatiske genkendelse ramte forkert). Det gemmer med det samme.
+            Norske meldinger står som Dansk med vilje - rapporten til Zeekr findes kun på dansk,
+            svensk og engelsk, og norsk ligger tættest på dansk.
           </Punkt>
           <Punkt navn="Markér løst">
             Tryk <em>✓ Markér løst</em> og vælg enten <em>Løst i OTA</em> (Zeekr har rettet det i
@@ -354,6 +356,9 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
                 GB), og hvor mange der står i kø eller er fejlet. Når loftet er nået, tager siden
                 ikke imod flere videoer. En video slettes i R2, når den fjernes under ✏️ Ret, eller
                 når indlægget slettes helt. Fjernes et indlæg med grund, skjules videoen bare med det.
+                Melder en ejer, at en video ikke kom med: Coolify -&gt; zeekr-garage -&gt; Logs, søg
+                efter <span className="font-mono text-grafit-600">[video]</span> - linjen viser, om uploaden nåede frem, og om den blev koblet
+                til indlægget.
               </AdminPunkt>
             </Liste>
           </>

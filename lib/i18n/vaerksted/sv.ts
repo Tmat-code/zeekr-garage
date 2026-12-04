@@ -438,7 +438,7 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Språk',
                 tekst:
-                  'Verkstaden följer ditt språk (väljs i sidfoten eller i Mitt garage). Användarnas innehåll - ärenden, inlägg, meddelanden, förfrågningar - visas på det språk det är skrivet på. Fliken Rapport finns bara på danska. Kategori- och regelredigeraren på fliken Forum är på danska, men har fält för svenska och engelska.',
+                  'Verkstaden följer ditt språk (väljs i sidfoten eller i Mitt garage). Användarnas innehåll - ärenden, inlägg, meddelanden, förfrågningar - visas på det språk det är skrivet på. Fliken Rapport finns bara på danska. Kategori- och regelredigeraren på fliken Forum är på danska, men har fält för svenska, engelska och norska.',
               },
             ],
           },
@@ -526,7 +526,7 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Klassificera',
                 tekst:
-                  'De fyra rullgardinsmenyerna sätter Status, Allvar, Kategori och Språk (ärendets originalspråk - ändra det om den automatiska igenkänningen blev fel). Det sparas direkt.',
+                  'De fyra rullgardinsmenyerna sätter Status, Allvar, Kategori och Språk (ärendets originalspråk - ändra det om den automatiska igenkänningen blev fel). Det sparas direkt. Norska ärenden står som Dansk med avsikt - rapporten till Zeekr finns bara på danska, svenska och engelska, och norska ligger närmast danska.',
               },
               {
                 navn: 'Markera som löst',
@@ -659,7 +659,7 @@ export const vsv: VOrdbog = {
         titel: 'Forum - kategorier',
         blokke: [
           {
-            p: 'Skapa, byt namn, flytta mellan grupper, sortera och lås kategorier - direkt här, utan att gå in i databasen. (Redigeraren är på danska. Namn och beskrivning har fält för svenska och engelska - är de tomma visas den danska texten, och "🌐 mangler sv/en" visar var.)',
+            p: 'Skapa, byt namn, flytta mellan grupper, sortera och lås kategorier - direkt här, utan att gå in i databasen. (Redigeraren är på danska. Namn och beskrivning har fält för svenska, engelska och norska - är de tomma visas den danska texten, och "🌐 mangler sv/en/nb" visar var.)',
           },
           {
             liste: [
@@ -689,7 +689,7 @@ export const vsv: VOrdbog = {
         titel: 'Forum - regler',
         blokke: [
           {
-            p: 'Forumets gemensamma spelregler. Redigera texten och spara - då slår den igenom på `/forum/regler` direkt. (Redigeraren är på danska. Under texten finns fält för svenska och engelska - är de tomma ser svenska och engelska läsare den danska texten.)',
+            p: 'Forumets gemensamma spelregler. Redigera texten och spara - då slår den igenom på `/forum/regler` direkt. (Redigeraren är på danska. Under texten finns fält för svenska, engelska och norska - är de tomma ser svenska, engelska och norska läsare den danska texten.)',
           },
         ],
       },
@@ -801,6 +801,7 @@ export const vsv: VOrdbog = {
             ],
           },
           { note: 'Står författaren som "Ägare" utan namn har personen raderat sitt konto (Lämna garaget) eller blivit anonymiserad. Innehållet står kvar och kan modereras som allt annat, men kontot kan inte varnas eller stängas av.' },
+          { note: 'Märket "Inte bekräftat" betyder att kontot aldrig har bekräftat sin e-post (t.ex. ett skrivfel). Bara en admin kan radera ett sådant konto, och det raderas automatiskt efter 7 dagar.' },
         ],
       },
     ],
