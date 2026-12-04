@@ -39,3 +39,18 @@ export function videoFejlNoegle(besked: string | null | undefined): VideoFejl | 
 export function videoFingeraftryk(v: { id: string; status: string; poster: string | null }): string {
   return `${v.id}:${v.status}:${v.poster ? 1 : 0}`;
 }
+
+// P72: upload i bidder. Alle bidder undtagen den sidste skal være lige store og
+// mindst 5 MiB (S3/R2). 8 MiB = højst 38 bidder for 300 MB.
+export const VIDEO_DEL_BYTES = 8 * 1024 * 1024;
+export const VIDEO_SAMTIDIGE_DELE = 3;
+
+export function antalDele(bytes: number): number {
+  return Math.max(1, Math.ceil(bytes / VIDEO_DEL_BYTES));
+}
+
+// Størrelsen på bid nr. (1-baseret).
+export function delStoerrelse(bytes: number, nr: number): number {
+  const start = (nr - 1) * VIDEO_DEL_BYTES;
+  return Math.max(0, Math.min(VIDEO_DEL_BYTES, bytes - start));
+}

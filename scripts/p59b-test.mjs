@@ -37,9 +37,9 @@ tjek(side.includes("searchParams?.video === 'mangler'") && side.includes('<Video
 tjek(traad.includes('r?.videoMangler') && traad.includes('t.video.manglerSvar'), 'svar-feltet viser ikke beskeden');
 
 const upload = laes('components/forum/VideoUpload.tsx');
-tjek(upload.includes('tjekVideoUpload(r.data.id, udfald)'), 'upload spørger ikke R2 før den opgiver');
-tjek(upload.includes("udfald !== 'afbrudt'"), '× må ikke udløse R2-tjek');
-tjek(upload.includes('xhr.ontimeout'), 'timeout behandles ikke');
+tjek(upload.includes('tjekVideoUpload(id,'), 'upload spørger ikke R2 før den opgiver');
+tjek(upload.includes("res.udfald !== 'afbrudt'"), '× må ikke udløse R2-tjek');
+tjek(laes('lib/video-bidder.ts').includes('xhr.ontimeout'), 'timeout behandles ikke');
 
 const va = laes('app/forum/video-actions.ts');
 tjek(/export async function tjekVideoUpload/.test(va) && va.includes('[video] upload-tjek'), 'tjekVideoUpload/log mangler');

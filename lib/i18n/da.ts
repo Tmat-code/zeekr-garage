@@ -771,6 +771,7 @@ export const da = {
     tilfoej: 'Tilføj video',
     hjaelp: 'Max 60 sek. og 300 MB. Én video pr. indlæg.',
     uploader: (pct: number) => `Uploader video ... ${pct} %`,
+    venterNet: (pct: number) => `Forbindelsen er væk - fortsætter selv, når nettet er tilbage (${pct} %)`,
     lagtOp: 'Videoen er lagt op og kommer med, når du sender.',
     fjern: 'Fjern video',
     beholdVideo: 'Behold video',

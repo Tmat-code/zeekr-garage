@@ -723,6 +723,7 @@ export const sv: Ordbog = {
     tilfoej: 'Lägg till video',
     hjaelp: 'Max 60 sek. och 300 MB. En video per inlägg.',
     uploader: (pct) => `Laddar upp video ... ${pct} %`,
+    venterNet: (pct) => `Anslutningen bröts - fortsätter automatiskt när nätet är tillbaka (${pct} %)`,
     lagtOp: 'Videon är uppladdad och kommer med när du skickar.',
     fjern: 'Ta bort video',
     beholdVideo: 'Behåll video',

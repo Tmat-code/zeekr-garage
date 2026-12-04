@@ -722,6 +722,7 @@ export const en: Ordbog = {
     tilfoej: 'Add video',
     hjaelp: 'Max 60 sec. and 300 MB. One video per post.',
     uploader: (pct) => `Uploading video ... ${pct} %`,
+    venterNet: (pct) => `Connection lost - will continue when you are back online (${pct} %)`,
     lagtOp: 'The video is uploaded and will be included when you send.',
     fjern: 'Remove video',
     beholdVideo: 'Keep video',
