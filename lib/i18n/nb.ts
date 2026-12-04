@@ -486,6 +486,8 @@ export const nb: Ordbog = {
   },
 
   forum: {
+    // P80: hjælpe-linje under tekstfelterne (punkter + fed).
+    formatHjaelp: 'Start en linje med "- " for punktliste. Skriv **tekst** for fet skrift.',
     metaTitel: 'Forum',
     metaBeskrivelse:
       'Fellesskapet for Zeekr-eiere i Norden - ett forum per modell pluss prat om lading, programvare, tilbehør og livet som eier.',

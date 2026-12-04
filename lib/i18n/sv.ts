@@ -486,6 +486,8 @@ export const sv: Ordbog = {
     ejerIkke: 'Äger ingen Zeekr än',
   },
   forum: {
+    // P80: hjælpe-linje under tekstfelterne (punkter + fed).
+    formatHjaelp: 'Börja en rad med "- " för punktlista. Skriv **text** för fetstil.',
     metaTitel: 'Forum',
     metaBeskrivelse:
       'Gemenskapen för Zeekr-ägare i Norden - ett forum per modell plus prat om laddning, mjukvara, tillbehör och livet som ägare.',

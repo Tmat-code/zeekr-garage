@@ -516,6 +516,8 @@ export const da = {
   // moderering af tråde). Kategorinavne/-beskrivelser + forum-regler er DB-
   // indhold og forbliver dansk til U7.
   forum: {
+    // P80: hjælpe-linje under tekstfelterne (punkter + fed).
+    formatHjaelp: 'Start en linje med "- " for punktliste. Skriv **tekst** for fed.',
     // Oversigt (/forum)
     metaTitel: 'Forum',
     metaBeskrivelse:

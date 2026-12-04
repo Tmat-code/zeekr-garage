@@ -485,6 +485,8 @@ export const en: Ordbog = {
     ejerIkke: 'Do not own a Zeekr yet',
   },
   forum: {
+    // P80: hjælpe-linje under tekstfelterne (punkter + fed).
+    formatHjaelp: 'Start a line with "- " for a bulleted list. Write **text** for bold.',
     metaTitel: 'Forum',
     metaBeskrivelse:
       'The community for Zeekr owners in the Nordics - one forum per model plus talk about charging, software, accessories and life as an owner.',

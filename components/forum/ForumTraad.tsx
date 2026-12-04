@@ -235,6 +235,7 @@ function IndlaegKort({
             onChange={(e) => setTekst(e.target.value)}
             placeholder={p.isOpening ? f.traadTekstPh : f.svarPh}
           />
+          <p className="-mt-1 text-xs text-grafit-400">{f.formatHjaelp}</p>
 
           {/* Eksisterende billeder - klik × for at markere til fjernelse */}
           {p.billederPaths.length > 0 && (
@@ -793,6 +794,7 @@ export default function ForumTraad({
               onChange={(e) => setNy(e.target.value)}
               placeholder={svarTil ? f.svarTilPh(svarTil.navn) : f.svarPh}
             />
+            <p className="-mt-1 text-xs text-grafit-400">{f.formatHjaelp}</p>
             <BilledeUpload key={billedNulstil} onChange={setSvarBilleder} disabled={pending} />
             {videoTilladt && (
               <VideoUpload

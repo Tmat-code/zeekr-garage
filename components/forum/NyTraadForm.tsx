@@ -103,6 +103,7 @@ export default function NyTraadForm({
           onChange={(e) => setBody(e.target.value)}
           placeholder={f.indlaegPh}
         />
+        <p className="mt-1 text-xs text-grafit-400">{f.formatHjaelp}</p>
       </div>
       <div>
         <label className="label">{f.billederValgfrit}</label>
