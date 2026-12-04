@@ -2,7 +2,7 @@
 //
 // RPC'en event_deltager_modtagere giver (email, sprog) for de tilmeldte; her
 // grupperes de pr. sprog, og hver gruppe får én BCC-mail med emne + krop fra
-// ordbogen (events.mail). Eventets titel og opdateringens tekst er indhold og
+// ordbogen (events.mail, da/sv/en/nb). Eventets titel og opdateringens tekst er indhold og
 // står som skrevet (escapet). Ren modul (kun type-imports) - testet i
 // scripts/i18n-test.mjs.
 
@@ -10,7 +10,9 @@ import type { Ordbog, UiSprog } from '@/lib/i18n';
 
 export type EventMailTekster = Ordbog['events']['mail'];
 
-const SPROG: readonly UiSprog[] = ['da', 'sv', 'en'];
+// P77 N3: alle sprog, også nb (kun en modtager med sprog nb lander i nb-gruppen).
+// = ALLE_SPROG (tjekket i i18n-test); skrevet her, så modulet kun har type-imports.
+export const MAIL_SPROG: readonly UiSprog[] = ['da', 'sv', 'en', 'nb'];
 
 export function escapeHtml(s: string): string {
   return s
@@ -23,15 +25,13 @@ export function escapeHtml(s: string): string {
 // Robust mod RPC-formen: [{email, sprog}] - ukendt/manglende sprog -> da,
 // rækker uden gyldig mail droppes, samme mail kun én gang (første sprog vinder).
 export function grupperModtagere(rows: unknown): Record<UiSprog, string[]> {
-  // P77 N1: nb står med i tabellen, men listen SPROG har den ikke endnu -> en
-  // norsk modtager får dansk (som i dag). N3 tilføjer nb til SPROG.
   const ud: Record<UiSprog, string[]> = { da: [], sv: [], en: [], nb: [] };
   const set = new Set<string>();
   for (const r of (Array.isArray(rows) ? rows : []) as any[]) {
     const email = typeof r?.email === 'string' ? r.email.trim() : '';
     if (!email.includes('@') || set.has(email.toLowerCase())) continue;
     set.add(email.toLowerCase());
-    const s = SPROG.includes(r?.sprog) ? (r.sprog as UiSprog) : 'da';
+    const s = MAIL_SPROG.includes(r?.sprog) ? (r.sprog as UiSprog) : 'da';
     ud[s].push(email);
   }
   return ud;

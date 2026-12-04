@@ -724,7 +724,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   }
   const N = await hent8('lib/notif-tekst.ts', 'notif-tekst');
   const EM = await hent8('lib/event-mail.ts', 'event-mail');
-  const T = { da: da.notif.tekster, sv: sv.notif.tekster, en: en.notif.tekster };
+  const T = { da: da.notif.tekster, sv: sv.notif.tekster, en: en.notif.tekster, nb: nb.notif.tekster };
   const r = (type, params, sp, tekst = 'DANSK-FALLBACK') => N.notifTekst({ type, tekst, params }, T[sp]);
 
   // Hver type x sprog (dansk = ordret som trigger-teksten).
@@ -796,7 +796,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
     ['kontakt', { emne: '   ' }], ['ota', {}], ['nyt_event', { navn: 'X' }], ['advarsel', { fritekst: 'x' }],
   ];
   for (const [type, params] of fb) {
-    for (const sp of ['da', 'sv', 'en']) lig(`U8 fallback ${type} ${JSON.stringify(params)} ${sp}`, r(type, params, sp, F), F);
+    for (const sp of ['da', 'sv', 'en', 'nb']) lig(`U8 fallback ${type} ${JSON.stringify(params)} ${sp}`, r(type, params, sp, F), F);
   }
   // Fritekst/titler er indhold: ordret, ingen escaping (React escaper ved render).
   lig('U8 indhold ordret', r('forum_svar', { navn: '<b>Ø</b>', titel: 'A & "B"', direkte: false }, 'en'), '<b>Ø</b> replied in "A & "B""');
@@ -827,8 +827,10 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
     { email: 'a@x.dk', sprog: 'da' }, { email: 'b@x.se', sprog: 'sv' }, { email: 'c@x.com', sprog: 'en' },
     { email: 'd@x.no', sprog: 'nb' }, { email: 'e@x.dk', sprog: null }, { email: 'A@x.dk', sprog: 'sv' },
     { email: 'ikke-mail', sprog: 'sv' }, { sprog: 'en' }, null,
-  ]), { da: ['a@x.dk', 'd@x.no', 'e@x.dk'], sv: ['b@x.se'], en: ['c@x.com'], nb: [] }); // P77: nb -> da indtil N3
-  lig('U8 grupper tom/ugyldig', [EM.grupperModtagere(null), EM.grupperModtagere({})], [{ da: [], sv: [], en: [], nb: [] }, { da: [], sv: [], en: [], nb: [] }]); // P77: nb-nøgle, altid tom indtil N3
+    { email: 'f@x.no', sprog: 'nn' },
+  ]), { da: ['a@x.dk', 'e@x.dk', 'f@x.no'], sv: ['b@x.se'], en: ['c@x.com'], nb: ['d@x.no'] }); // P77 N3: nb -> egen gruppe, nn -> da
+  lig('U8 grupper tom/ugyldig', [EM.grupperModtagere(null), EM.grupperModtagere({})], [{ da: [], sv: [], en: [], nb: [] }, { da: [], sv: [], en: [], nb: [] }]);
+  lig('P77N3 MAIL_SPROG == ALLE_SPROG', [...EM.MAIL_SPROG], [...sprog.ALLE_SPROG]);
   const a8 = { titel: 'Træf <Roskilde> & "kaffe"', tekst: 'Vi mødes kl. 10\nHusk <termokande>', link: 'https://zeekr-garage.dk/events/traef', domaene: 'zeekr-garage.dk', site: 'Zeekr Garage' };
   const esc = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const gammel = `<p>Der er en ny opdatering til <strong>${esc(a8.titel)}</strong>:</p>` +
@@ -843,6 +845,27 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   lig('U8 event-mail sv/en', [svMail.emne, svMail.html.includes('Det finns en ny uppdatering för <strong>'), svMail.html.includes('Se evenemanget på'),
     enMail.emne, enMail.html.includes('View the event on zeekr-garage.dk'), enMail.html.includes('&lt;termokande&gt;')],
     ['Uppdatering: Træf <Roskilde> & "kaffe" - Zeekr Garage', true, true, 'Update: Træf <Roskilde> & "kaffe" - Zeekr Garage', true, true]);
+
+  // P77 N3: event-mailen + notifikationerne på norsk.
+  const nbMail = EM.bygEventMail(nb.events.mail, a8);
+  lig('P77N3 event-mail nb', [nbMail.emne, nbMail.html.includes('Det er en ny oppdatering til <strong>Træf &lt;Roskilde&gt; &amp; &quot;kaffe&quot;</strong>:'),
+    nbMail.html.includes('Se arrangementet på zeekr-garage.dk'), nbMail.html.includes('Du får denne e-posten fordi du er påmeldt arrangementet på Zeekr Garage.'),
+    nbMail.html.includes('&lt;termokande&gt;')],
+    ['Oppdatering: Træf <Roskilde> & "kaffe" - Zeekr Garage', true, true, true, true]);
+  const nbForv = [
+    'Venø svarte i "Bremser"', 'Venø svarte på innlegget ditt i "Bremser"', 'En eier svarte i "Bremser"', 'Venø nevnte deg i "Bremser"',
+    'Venø sendte deg en melding', 'Venø skrev i 7GT Sjælland', 'En eier skrev i en gruppe', 'Teamet opprettet et nytt arrangement: "Træf i Roskilde"',
+    'Du har fått en advarsel fra moderatorene - grunn: tone (Hold en god tone)', 'Venø rapporterte et innlegg i "Bremser" - grunn: spam',
+    'En eier rapporterte en tråd - grunn: annet', 'Ny henvendelse via Kontakt: "Fejl på siden"', 'Ny programvare til din Zeekr: 3.0.4',
+    'Tråden din "Bremser" ble fjernet - grunn: duplikat', 'Innlegget ditt i "Bremser" ble fjernet - grunn: utenfor emnet (Se reglerne)',
+    'Profilbildet ditt ble fjernet - grunn: annet',
+    'Kontoen din er suspendert til 05.12.2026 kl. 14:30 - grunn: spam. Du kan fortsatt lese, men ikke bidra, inntil da.',
+    'Kontoen din er suspendert til 01.07.2026 kl. 14:05 - grunn: tone. Du kan fortsatt lese, men ikke bidra, inntil da.',
+    'Kontoen din er permanent sperret - grunn: spam (Reklame). Du kan fortsatt lese, men ikke lenger bidra.',
+    'Sperringen din er opphevet. Du kan bidra igjen.',
+  ];
+  lig('P77N3 nb: et svar pr. tilfælde', nbForv.length, tilfaelde.length);
+  tilfaelde.forEach(([type, params], i) => lig(`P77N3 ${type}/${params.v ?? ''}${params.direkte ? '/direkte' : ''} nb`, r(type, params, 'nb'), nbForv[i]));
 
   // Ingen lange tankestreger i U8-teksterne (inkl. funktions-output).
   for (const [navn, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {

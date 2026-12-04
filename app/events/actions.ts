@@ -7,7 +7,7 @@ import { sendMailBcc } from '@/lib/email';
 import { SITE } from '@/lib/config';
 import { validerEvent, type EventFejl, type OpdateringGrund } from '@/lib/events-fejl';
 import { bygEventMail, grupperModtagere } from '@/lib/event-mail';
-import { ORDBOGER, UI_SPROG } from '@/lib/i18n';
+import { ORDBOGER, ALLE_SPROG } from '@/lib/i18n';
 
 // U5: fejl gives tilbage som NØGLER (lib/events-fejl.ts) - aldrig som tekst eller
 // rå DB-fejl. Klienten slår teksten op på læserens sprog ved render.
@@ -198,13 +198,14 @@ export async function sendOpdatering(
     }
     if (!info) {
       const grupper = grupperModtagere(rows);
-      const ialt = UI_SPROG.reduce((n, sp) => n + grupper[sp].length, 0);
+      // P77 N3: ALLE_SPROG, så en nb-gruppe også får sin mail.
+      const ialt = ALLE_SPROG.reduce((n, sp) => n + grupper[sp].length, 0);
       if (ialt === 0) {
         info = 'ingen tilmeldte med email'; // i18n-ok (log)
       } else {
         const link = `https://${SITE.domain}/events/${slug}`;
         const fejlInfo: string[] = [];
-        for (const sp of UI_SPROG) {
+        for (const sp of ALLE_SPROG) {
           if (grupper[sp].length === 0) continue;
           const { emne, html } = bygEventMail(ORDBOGER[sp].events.mail, {
             titel: title,

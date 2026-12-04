@@ -1,4 +1,4 @@
-// P73: mailen "Nyt svar i din tråd" på modtagerens sprog (da/sv/en).
+// P73: mailen "Nyt svar i din tråd" på modtagerens sprog (da/sv/en, P77 N3: + nb).
 //
 // Ren modul (kun type-imports), så scripts/p73-test.mjs kan teste den. Hvem der
 // får mail, og hvornår, afgør databasen (p73_svar_mail_klar) - her bygges kun
@@ -7,7 +7,7 @@
 // godkendte 4-12 (samme ramme som bekræft-konto-mailen, kobber-knap).
 
 import type { Ordbog } from '@/lib/i18n';
-import { escapeHtml } from '@/lib/event-mail';
+import { escapeHtml, MAIL_SPROG } from '@/lib/event-mail';
 
 export type SvarMailTekster = Ordbog['svarMail'];
 
@@ -53,7 +53,7 @@ export function bygSvarMail(
   const link = escapeHtml(a.link);
   const afmeld = escapeHtml(a.afmeldLink);
   const garage = escapeHtml(a.garageLink);
-  const lang = ['da', 'sv', 'en'].includes(a.sprog) ? a.sprog : 'da';
+  const lang = (MAIL_SPROG as readonly string[]).includes(a.sprog) ? a.sprog : 'da';
   const citat = start
     ? `\n      <div style="margin:0 0 20px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:10px;padding:14px 16px;color:#44403c;font-size:15px;">${start}</div>` // i18n-ok
     : '';

@@ -34,7 +34,7 @@ for (const t of typer) {
   fs.writeFileSync(path.join(TMP, `${t}.emne`), goEmne(t));
 }
 
-// Data-varianter: sv, en, da, intet sprog, nil-map, ukendt sprog, ikke-streng.
+// Data-varianter: sv, en, da, nb (P77 N3), nn (-> da), intet sprog, nil-map, ukendt sprog, ikke-streng.
 const GO = `package main
 
 import (
@@ -51,6 +51,8 @@ func main() {
 		"sv":      {"sprog": "sv", "display_name": "Sven"},
 		"en":      {"sprog": "en"},
 		"da":      {"sprog": "da"},
+		"nb":      {"sprog": "nb"},
+		"nn":      {"sprog": "nn"},
 		"intet":   {"display_name": "Gammel bruger"},
 		"nilmap":  nil,
 		"ukendt":  {"sprog": "<script>"},
@@ -105,7 +107,7 @@ function tjek(navn, betingelse, info = '') {
 
 for (const k of Object.keys(res)) tjek(`ingen parse/exec-fejl ${k}`, !/PARSEFEJL|EXECFEJL/.test(k + res[k]), res[k]);
 
-const forventet = { sv: 'sv', en: 'en', da: 'da', intet: 'da', nilmap: 'da', ukendt: 'da', tal: 'da' };
+const forventet = { sv: 'sv', en: 'en', da: 'da', nb: 'nb', nn: 'da', intet: 'da', nilmap: 'da', ukendt: 'da', tal: 'da' };
 for (const t of typer) {
   for (const [c, sp] of Object.entries(forventet)) {
     const body = res[`${t}/body/${c}`] ?? '';
@@ -141,10 +143,23 @@ for (const del of [
   '<p style="margin:0;color:#9ca3af;font-size:12px;">Har du ikke selv bedt om dette, så ignorér mailen - din adresse bliver ikke ændret.</p>',
 ]) tjek('da mail-skift uændret: ' + del.slice(-40), res['mailskift/body/da'].includes(del));
 // P47i: ingen sprog lover dobbelt bekræftelse (secure email change er slået fra).
-for (const sp of ['da', 'sv', 'en']) {
+for (const sp of ['da', 'sv', 'en', 'nb']) {
   const b = res[`mailskift/body/${sp}`];
-  tjek(`P47i mail-skift ${sp}: ingen begge-adresser-note`, !/nuværende|nuvarande|current|begge|båda|both/i.test(b));
+  tjek(`P47i mail-skift ${sp}: ingen begge-adresser-note`, !/nuværende|nuvarande|current|nåværende|begge|båda|both/i.test(b));
   tjek(`P47i mail-skift ${sp}: note om kun ny adresse`, /nye adresse|nya adress|new address/.test(b));
+}
+// P77 N3: norsk ordret (lib/i18n/nb.ts) i alle tre mails + emner.
+for (const [t, h2, knap, emne] of [
+  ['bekraeft', 'Bekreft kontoen din', 'Bekreft kontoen min', 'Bekreft kontoen din - Zeekr Garage'],
+  ['nulstil', 'Tilbakestill passordet ditt', 'Velg nytt passord', 'Tilbakestill passordet ditt - Zeekr Garage'],
+  ['mailskift', 'Bekreft den nye e-posten din', 'Bekreft e-post', 'Bekreft den nye e-posten din - Zeekr Garage'],
+]) {
+  const b = res[`${t}/body/nb`];
+  tjek(`nb ${t}: titel`, b.includes(`<h2 style="margin:0 0 12px;font-size:20px;">${h2}</h2>`));
+  tjek(`nb ${t}: knap`, b.includes(knap));
+  tjek(`nb ${t}: kopiér-linje`, b.includes('Virker ikke knappen, så kopier denne lenken inn i nettleseren din:'));
+  tjek(`nb ${t}: emne`, res[`${t}/emne/nb`] === emne, res[`${t}/emne/nb`]);
+  tjek(`nb ${t}: ingen dansk/svensk/engelsk tekst`, !/Bekræft|Nulstil|Bekräfta|Confirm|Reset|kopiér/.test(b.replace(/https?:\/\/\S+/g, '')));
 }
 tjek('bekræft/nulstil har ingen note', !res['bekraeft/body/da'].includes('margin:0 0 14px') && !res['nulstil/body/sv'].includes('margin:0 0 14px'));
 

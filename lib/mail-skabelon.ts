@@ -1,5 +1,8 @@
 // U4: GoTrue-mailskabeloner (bekræft konto + nulstil password) på da/sv/en.
 // U8: + mail-skift (email_change), samme mekanik.
+// P77 N3: + norsk (nb). Skabelonen har ALLE sprog (ALLE_SPROG), også mens norsk
+// er skjult: kun en bruger med sprog nb i metadata får den norske gren, og nb
+// kan ikke vælges før N4. da/sv/en renderes ordret som før.
 //
 // GoTrue henter skabelonen fra vores URL (MAILER_TEMPLATES_*) og kører den som
 // Go html/template med { SiteURL, TokenHash, Data = user_metadata, ... }. Vi
@@ -15,7 +18,7 @@
 // Rene funktioner (ingen Next-import), så scripts/mail-test.go kan rendere
 // skabelonerne med den rigtige Go-motor.
 
-import { ORDBOGER, UI_SPROG, type UiSprog } from '@/lib/i18n';
+import { ORDBOGER, ALLE_SPROG, type UiSprog } from '@/lib/i18n';
 
 export type MailType = 'bekraeft' | 'nulstil' | 'mailskift';
 
@@ -67,7 +70,7 @@ function html(type: MailType, sprog: UiSprog): string {
 // Compose-interpolation uændret.
 const ER = (s: string, q = '"') => `eq (printf ${q}%v${q} .) ${q}${s}${q}`; // i18n-ok
 
-// Hele skabelonen: sv/en hvis valgt, ellers dansk (også for gamle brugere uden
+// Hele skabelonen: sv/en/nb hvis valgt, ellers dansk (også for gamle brugere uden
 // sprog i metadata).
 export function goSkabelon(type: MailType): string {
   return vaelgSprog((s) => html(type, s));
@@ -78,10 +81,10 @@ export function goEmne(type: MailType): string {
   return vaelgSprog((s) => ORDBOGER[s].mail[type].emne, '`');
 }
 
-// `{{ with .Data.sprog }}{{ if sv }}..{{ else if en }}..{{ else }}DA{{ end }}{{ else }}DA{{ end }}`
+// `{{ with .Data.sprog }}{{ if sv }}..{{ else if en }}..{{ else if nb }}..{{ else }}DA{{ end }}{{ else }}DA{{ end }}`
 // - ydre else = intet sprog i metadata (eller ingen metadata).
 function vaelgSprog(indhold: (s: UiSprog) => string, q = '"'): string {
-  const andre = UI_SPROG.filter((s) => s !== 'da');
+  const andre = ALLE_SPROG.filter((s) => s !== 'da');
   const da = indhold('da');
   let ud = '{{ with .Data.sprog }}'; // i18n-ok
   andre.forEach((s, i) => {

@@ -1,4 +1,4 @@
-// P73: test af svar-mailen (tekster på da/sv/en, uddrag, escaping, links).
+// P73: test af svar-mailen (tekster på da/sv/en/nb, uddrag, escaping, links).
 // Kør (fra repo-roden):
 //   printf "export * from './lib/svar-mail';\nexport { ORDBOGER } from './lib/i18n';\n" > p73-indgang.ts
 //   npx esbuild p73-indgang.ts --bundle --format=esm --outfile=/tmp/p73/p73.js && rm p73-indgang.ts
@@ -30,8 +30,12 @@ const forvent = {
   en: ['New reply in your thread "Bagklappen lukker ikke helt"', 'Henrik replied in', 'See the reply',
        'If more replies are posted, you will not receive any further emails about this thread until you have visited and read it.',
        'getting this email because you started the thread on Zeekr Garage.', 'Turn off these emails', 'Settings in My garage'],
+  // P77 N3: norsk (lib/i18n/nb.ts, oversat fra mockuppens danske tekst).
+  nb: ['Nytt svar i tråden din "Bagklappen lukker ikke helt"', 'Henrik har svart i', 'Se svaret',
+       'Kommer det flere svar, får du ikke flere e-poster om denne tråden før du har vært inne og lest den.',
+       'Du får denne e-posten fordi du har startet tråden på Zeekr Garage.', 'Slå av disse e-postene', 'Innstillinger i Min garasje'],
 };
-for (const sp of ['da', 'sv', 'en']) {
+for (const sp of ['da', 'sv', 'en', 'nb']) {
   const { emne, html } = bygSvarMail(ORDBOGER[sp].svarMail, { ...basis, sprog: sp });
   t(`${sp} emne`, emne === forvent[sp][0], emne);
   for (const s of forvent[sp].slice(1)) t(`${sp} har "${s}"`, html.includes(s.replace(/'/g, '&#39;')) || html.includes(s));
@@ -60,7 +64,8 @@ t('escape navn', ond.includes('&lt;b&gt;X&lt;/b&gt;') && !ond.includes('<b>X</b>
 t('escape titel', ond.includes('A &quot;B&quot; &amp; &lt;C&gt;'));
 t('escape tekst', !ond.includes('<script>') && ond.includes('&lt;script&gt;'));
 // Ukendt sprog -> lang da
-t('ukendt sprog', bygSvarMail(ORDBOGER.da.svarMail, { ...basis, sprog: 'nb' }).html.includes('<html lang="da">'));
+t('ukendt sprog', bygSvarMail(ORDBOGER.da.svarMail, { ...basis, sprog: 'nn' }).html.includes('<html lang="da">'));
+t('nb kendt (P77 N3)', bygSvarMail(ORDBOGER.nb.svarMail, { ...basis, sprog: 'nb' }).html.includes('<html lang="nb">'));
 
 // Uddrag
 const tk = ORDBOGER.da.svarMail;

@@ -8,7 +8,7 @@
 
 import { supabaseService } from '@/lib/supabase/service';
 import { sendMailTil } from '@/lib/email';
-import { ORDBOGER, erUiSprog, type UiSprog } from '@/lib/i18n';
+import { ORDBOGER, ALLE_SPROG, type UiSprog } from '@/lib/i18n';
 import { bygSvarMail } from '@/lib/svar-mail';
 import { SITE } from '@/lib/config';
 
@@ -41,7 +41,9 @@ export async function sendSvarMail(postId: string): Promise<void> {
       return;
     }
 
-    const sprog: UiSprog = erUiSprog(r.sprog) ? r.sprog : 'da';
+    // P77 N3: alle sprog (også nb) - ikke erUiSprog, der afviser nb mens norsk
+    // er skjult. Databasen giver kun nb, hvis brugeren selv har valgt norsk.
+    const sprog: UiSprog = (ALLE_SPROG as readonly string[]).includes(r.sprog) ? r.sprog : 'da';
     const o = origin();
     const afmeldLink = `${o}/afmeld/svar-mail?t=${encodeURIComponent(r.token)}`;
     const { emne, html } = bygSvarMail(ORDBOGER[sprog].svarMail, {
