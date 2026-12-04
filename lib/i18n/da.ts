@@ -692,6 +692,11 @@ export const da = {
     logIndRapporter: 'Log ind for at rapportere.',
     ingenReference: 'Ingen reference at rapportere.',
     ugyldigGrund: 'Ugyldig grund.',
+    // P71: DB-afvisninger (lib/forum-fejl.ts)
+    ikkeTilladt: 'Det kan du ikke lige nu. Tråden kan være låst, eller din konto kan være spærret.',
+    traadFindesIkke: 'Tråden findes ikke længere.',
+    brugerFindesIkke: 'Brugeren findes ikke længere.',
+    intetProfilbillede: 'Brugeren har intet profilbillede.',
     // P50: emner i modelfora (samme 10 for alle modeller; FORUM_EMNE_SLUGS)
     emne: {
       'opladning-raekkevidde': 'Opladning & rækkevidde',

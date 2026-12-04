@@ -90,14 +90,14 @@ function TraadRaekke({ t, onHandlet }: { t: AdminForumTraad; onHandlet: () => vo
         <button
           className="btn-ghost !py-1 text-sm"
           disabled={pending}
-          onClick={() => koer(() => saetFastgjort(t.id, t.kategoriSlug, t.slug, !t.isPinned), onHandlet)}
+          onClick={() => koer(() => saetFastgjort(t.id, t.kategoriSlug, t.slug, !t.isPinned), onHandlet, 'forum')}
         >
           {t.isPinned ? m.fjernFastgoer : m.fastgoer}
         </button>
         <button
           className="btn-ghost !py-1 text-sm"
           disabled={pending}
-          onClick={() => koer(() => saetLaast(t.id, t.kategoriSlug, t.slug, !t.isLocked), onHandlet)}
+          onClick={() => koer(() => saetLaast(t.id, t.kategoriSlug, t.slug, !t.isLocked), onHandlet, 'forum')}
         >
           {t.isLocked ? m.laasOp : m.laas}
         </button>
@@ -122,6 +122,7 @@ function TraadRaekke({ t, onHandlet }: { t: AdminForumTraad; onHandlet: () => vo
                 setFjerner(false);
                 onHandlet();
               },
+              'forum',
             )
           }
         />
@@ -184,6 +185,7 @@ function IndlaegRaekke({ p, onHandlet }: { p: AdminForumIndlaeg; onHandlet: () =
                 setFjerner(false);
                 onHandlet();
               },
+              'forum',
             )
           }
         />

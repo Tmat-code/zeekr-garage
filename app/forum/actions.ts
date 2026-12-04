@@ -9,9 +9,8 @@ import { MAKS_ANTAL, FORUM_BUCKET } from '@/lib/billeder';
 import { MOD_GRUND_VALUES } from '@/lib/moderering';
 import { foersteUrl, normaliserUrl } from '@/lib/forum-links';
 import { hentLinkPreview } from '@/lib/link-preview';
-import { hentOrdbog } from '@/lib/i18n/server';
 import { erForumEmne } from '@/lib/config';
-import { videoFejlNoegle } from '@/lib/video';
+import { forumFejlFraDb, type ForumFejl, type ForumSvar } from '@/lib/forum-fejl';
 import { sendSvarMail } from '@/lib/svar-mail-send';
 import {
   oversaetIndlaeg as _oversaetIndlaeg,
@@ -19,14 +18,20 @@ import {
   type ForumOversaettelse,
 } from '@/lib/forum-oversaet';
 
-// U2: fejltekster på læserens sprog. Ukendte DB-/RPC-fejl (RLS, raise exception
-// på dansk i SQL) vises som den oversatte generiske tekst; originalen logges.
-async function ft() {
-  return (await hentOrdbog()).forum;
+// P71: ingen handling KASTER en fejl ud til brugeren (en kastet fejl vises i
+// produktion kun som Nexts generiske engelske tekst). De giver
+// { ok: false, fejl: <nøgle> } tilbage, og klienten viser teksten på læserens
+// sprog (lib/forum-fejl.ts). Kendte DB-fejl (raise exception, RLS) får deres egen
+// nøgle; ukendte logges og vises som "Noget gik galt. Prøv igen.".
+function fejlSvar(fejl: ForumFejl): { ok: false; fejl: ForumFejl } {
+  return { ok: false, fejl };
 }
-async function dbFejl(error: { message?: string } | null | undefined): Promise<never> {
-  console.error('[forum] DB-fejl:', error?.message);
-  throw new Error((await hentOrdbog()).faellesFejl.nogetGikGalt);
+const OK: { ok: true; data: undefined } = { ok: true, data: undefined };
+
+function dbFejl(error: { message?: string } | null | undefined): { ok: false; fejl: ForumFejl } {
+  const kendt = forumFejlFraDb(error?.message);
+  console.error(`[forum] DB-fejl${kendt ? ` (${kendt})` : ''}:`, error?.message);
+  return fejlSvar(kendt ?? 'nogetGikGalt');
 }
 
 // Trin 3 (nordisk i18n): on-demand GIST-oversaettelse af ÉT forum-indlaeg til
@@ -77,14 +82,14 @@ async function tilfoejBilleder(
   userId: string,
   billeder: string[],
   offset = 0,
-): Promise<void> {
+): Promise<{ ok: false; fejl: ForumFejl } | null> {
   const rene = (billeder ?? [])
     .filter((p) => typeof p === 'string' && p.startsWith(`${userId}/`))
     .slice(0, MAKS_ANTAL);
-  if (rene.length === 0) return;
+  if (rene.length === 0) return null;
   const rows = rene.map((path, i) => ({ post_id: postId, path, display_order: offset + i }));
   const { error } = await sb.from('forum_post_images').insert(rows);
-  if (error) return dbFejl(error);
+  return error ? dbFejl(error) : null;
 }
 
 // P59: er videoen en upload fra denne bruger, der venter på at blive koblet på
@@ -107,37 +112,20 @@ async function videoKlarTilKobling(
   return klar;
 }
 
-// Ret (og et svar der KUN er en video): her er en kastet fejl stadig rigtigt,
-// for der er intet indlæg at oprette uden videoen.
-async function tjekVideoKlarTilKobling(
-  sb: ReturnType<typeof supabaseServer>,
-  videoId: string | null,
-): Promise<void> {
-  if (!(await videoKlarTilKobling(sb, videoId))) {
-    throw new Error((await hentOrdbog()).video.fejl['findes-ikke']);
-  }
-}
-
 // P59: kobl videoen på det nye/rettede indlæg (status -> 'venter', arbejderen
-// tager den). Giver true hvis koblingen lykkedes (eller der ingen video var).
-// kast=true (Ret): en fejl vises som fejl. Ellers (ny tråd/svar) står indlægget,
-// og P59b viser "videoen kom ikke med" (se videoUdfald).
+// tager den). Giver null hvis koblingen lykkedes (eller der ingen video var),
+// ellers fejl-nøglen. Ny tråd/svar: indlægget står, og P59b viser "videoen kom
+// ikke med" (se videoUdfald). Ret: fejlen vises (P71: returneret, ikke kastet).
 async function koblVideo(
   sb: ReturnType<typeof supabaseServer>,
   videoId: string | null,
   postId: string,
-  kast = false,
-): Promise<boolean> {
-  if (!videoId) return true;
+): Promise<ForumFejl | null> {
+  if (!videoId) return null;
   const { error } = await sb.rpc('video_koble', { p_video: videoId, p_post: postId });
-  if (!error) return true;
+  if (!error) return null;
   console.error('[forum] video_koble:', error.message);
-  if (kast) {
-    const t = await hentOrdbog();
-    const n = videoFejlNoegle(error.message);
-    throw new Error(n ? t.video.fejl[n] : t.faellesFejl.nogetGikGalt);
-  }
-  return false;
+  return forumFejlFraDb(error.message) ?? 'nogetGikGalt';
 }
 
 // P59b (Android-test 3-12): en video var lagt helt op i R2, men tråden kom ind
@@ -222,34 +210,33 @@ export async function opretTraad(
   billeder: string[] = [],
   emne: string | null = null,
   videoId: string | null = null,
-): Promise<string> {
+): Promise<ForumSvar<string>> {
   const sb = supabaseServer();
   const {
     data: { user },
   } = await sb.auth.getUser();
-  const f = await ft();
-  if (!user) throw new Error(f.logIndOpret);
+  if (!user) return fejlSvar('logIndOpret');
 
   const t = title.trim();
   const b = body.trim();
-  if (t.length < 3) throw new Error(f.sigendeTitel);
-  if (t.length > 160) throw new Error(f.titelForLang);
-  if (!b) throw new Error(f.skrivAabning);
-  if (b.length > 10000) throw new Error(f.indlaegForLangt);
+  if (t.length < 3) return fejlSvar('sigendeTitel');
+  if (t.length > 160) return fejlSvar('titelForLang');
+  if (!b) return fejlSvar('skrivAabning');
+  if (b.length > 10000) return fejlSvar('indlaegForLangt');
 
   const { data: kat } = await sb
     .from('forum_categories')
     .select('id, is_locked, model_id')
     .eq('slug', kategoriSlug)
     .single();
-  if (!kat) throw new Error(f.kategoriFindesIkke);
+  if (!kat) return fejlSvar('kategoriFindesIkke');
 
   // P50: i et modelforum er emnet påkrævet og skal være et af de 10; i et
   // generelt rum gemmes intet emne. (DB-triggeren håndhæver det samme.)
   let emneVaerdi: string | null = null;
   if (kat.model_id) {
-    if (!emne) throw new Error(f.emneMangler);
-    if (!erForumEmne(emne)) throw new Error(f.emneUgyldigt);
+    if (!emne) return fejlSvar('emneMangler');
+    if (!erForumEmne(emne)) return fejlSvar('emneUgyldigt');
     emneVaerdi = emne;
   }
 
@@ -276,14 +263,15 @@ export async function opretTraad(
     return dbFejl(pe);
   }
 
+  // En billed-fejl her vises ikke: tråden står allerede (som før P71).
   await tilfoejBilleder(sb, aabning.id, user.id, billeder);
-  const koblet = videoKlar && (await koblVideo(sb, videoId, aabning.id));
+  const koblet = videoKlar && (await koblVideo(sb, videoId, aabning.id)) === null;
   const videoMangler = await videoUdfald(sb, 'opretTraad', user.id, aabning.id, videoId, koblet);
   await opdaterLinkPreview(sb, b);
 
   revalider(kategoriSlug, traad.slug);
   // P59b: tråd-siden viser "videoen kom ikke med", når ?video=mangler står på.
-  return `/forum/${kategoriSlug}/${traad.slug}${videoMangler ? '?video=mangler' : ''}`;
+  return { ok: true, data: `/forum/${kategoriSlug}/${traad.slug}${videoMangler ? '?video=mangler' : ''}` };
 }
 
 // Svar på en tråd.
@@ -295,21 +283,20 @@ export async function svar(
   billeder: string[] = [],
   svarTilPostId: string | null = null,
   videoId: string | null = null,
-): Promise<{ videoMangler: boolean; fejl?: 'findes-ikke' }> {
+): Promise<ForumSvar<{ videoMangler: boolean }>> {
   const sb = supabaseServer();
   const {
     data: { user },
   } = await sb.auth.getUser();
-  const f = await ft();
-  if (!user) throw new Error(f.logIndSvar);
+  if (!user) return fejlSvar('logIndSvar');
   const b = body.trim();
   const harBilleder = (billeder ?? []).length > 0;
-  if (!b && !harBilleder && !videoId) throw new Error(f.skrivSvarEllerBillede);
-  if (b.length > 10000) throw new Error(f.svarForLangt);
+  if (!b && !harBilleder && !videoId) return fejlSvar('skrivSvarEllerBillede');
+  if (b.length > 10000) return fejlSvar('svarForLangt');
   const videoKlar = await videoKlarTilKobling(sb, videoId);
   // Et svar der kun består af videoen: uden video er der intet at sende. Fejlen
   // RETURNERES (en kastet fejl vises i produktion som Nexts generiske tekst).
-  if (!videoKlar && !b && !harBilleder) return { videoMangler: false, fejl: 'findes-ikke' };
+  if (!videoKlar && !b && !harBilleder) return fejlSvar('video:findes-ikke');
 
   // Ét niveau (FB-stil): fladebalancér målet til et top-niveau-anker, så svaret
   // lander indrykket lige under det, man svarer på.
@@ -324,7 +311,7 @@ export async function svar(
       .eq('id', svarTilPostId)
       .single();
     if (!maal || maal.thread_id !== threadId) {
-      throw new Error(f.svarMaalFindesIkke);
+      return fejlSvar('svarMaalFindesIkke');
     }
     if (!maal.parent_id) {
       parentId = maal.id; // åbning eller top-svar: anker = målet
@@ -348,14 +335,14 @@ export async function svar(
   if (error || !post) return dbFejl(error);
 
   await tilfoejBilleder(sb, post.id, user.id, billeder);
-  const koblet = videoKlar && (await koblVideo(sb, videoId, post.id));
+  const koblet = videoKlar && (await koblVideo(sb, videoId, post.id)) === null;
   const videoMangler = await videoUdfald(sb, 'svar', user.id, post.id, videoId, koblet);
   await opdaterLinkPreview(sb, b);
   revalider(kategoriSlug, traadSlug);
   // P73: mail til trådens forfatter (databasen afgør om). Ventes ikke på -
   // svaret er gemt, og mailen må aldrig forsinke eller vælte det.
   void sendSvarMail(post.id);
-  return { videoMangler };
+  return { ok: true, data: { videoMangler } };
 }
 
 // Ret et indlæg (RLS: egen eller moderator) - tekst OG billeder.
@@ -371,16 +358,15 @@ export async function retIndlaeg(
   nyeBilleder: string[] = [],
   fjernVideo = false,
   nyVideoId: string | null = null,
-): Promise<void> {
+): Promise<ForumSvar> {
   const sb = supabaseServer();
   const {
     data: { user },
   } = await sb.auth.getUser();
-  const f = await ft();
-  if (!user) throw new Error(f.logIndRet);
+  if (!user) return fejlSvar('logIndRet');
 
   const b = body.trim();
-  if (b.length > 10000) throw new Error(f.indlaegForLangt);
+  if (b.length > 10000) return fejlSvar('indlaegForLangt');
 
   // Hent indlægget + dets nuværende billeder (til at validere resulterende antal
   // og til at beregne display_order-offset for de tilføjede).
@@ -389,7 +375,7 @@ export async function retIndlaeg(
     .select('is_opening, author_id, forum_post_images ( path ), forum_videoer ( id )')
     .eq('id', postId)
     .maybeSingle();
-  if (!post) throw new Error(f.indlaegFindesIkke);
+  if (!post) return fejlSvar('indlaegFindesIkke');
 
   const nuvaerende: string[] = ((post as any).forum_post_images ?? []).map((i: any) => i.path);
   const tilFjernelse = (fjernPaths ?? []).filter((p) => nuvaerende.includes(p));
@@ -405,11 +391,11 @@ export async function retIndlaeg(
   const eksisterendeVideo: string | null = (Array.isArray(vRaa) ? vRaa[0]?.id : vRaa?.id) ?? null;
   const fjernV = !!fjernVideo && !!eksisterendeVideo;
   const nyV = nyVideoId && (!eksisterendeVideo || fjernV) && (post as any).author_id === user.id ? nyVideoId : null;
-  if (nyV) await tjekVideoKlarTilKobling(sb, nyV);
+  if (nyV && !(await videoKlarTilKobling(sb, nyV))) return fejlSvar('video:findes-ikke');
   const harVideoEfter = (!!eksisterendeVideo && !fjernV) || !!nyV;
 
-  if ((post as any).is_opening && !b) throw new Error(f.aabningSkalHaveTekst);
-  if (!b && resterende === 0 && !harVideoEfter) throw new Error(f.skrivNogetEllerBehold);
+  if ((post as any).is_opening && !b) return fejlSvar('aabningSkalHaveTekst');
+  if (!b && resterende === 0 && !harVideoEfter) return fejlSvar('skrivNogetEllerBehold');
 
   // 1) Tekst (edited-markering).
   const { error: ue } = await sb
@@ -436,7 +422,8 @@ export async function retIndlaeg(
 
   // 3) Tilføj nye billeder EFTER de beholdte (display_order-offset).
   if (tilfoejes.length > 0) {
-    await tilfoejBilleder(sb, postId, user.id, tilfoejes, beholdte.length);
+    const bf = await tilfoejBilleder(sb, postId, user.id, tilfoejes, beholdte.length);
+    if (bf) return bf;
   }
 
   // 4) P59: fjern videoen (RLS: egen/moderator; filerne i R2 ryddes af arbejderen
@@ -445,12 +432,16 @@ export async function retIndlaeg(
     const { error: ve } = await sb.from('forum_videoer').delete().eq('post_id', postId);
     if (ve) return dbFejl(ve);
   }
-  if (nyV) await koblVideo(sb, nyV, postId, true);
+  if (nyV) {
+    const vf = await koblVideo(sb, nyV, postId);
+    if (vf) return fejlSvar(vf);
+  }
 
   // Redigering kan have ændret body'ens første URL -> genhent snapshottet.
   await opdaterLinkPreview(sb, b);
 
   revalider(kategoriSlug, traadSlug);
+  return OK;
 }
 
 // Fjern et indlæg (soft-remove; RLS: egen eller moderator).
@@ -463,13 +454,14 @@ export async function fjernIndlaeg(
   postId: string,
   kategoriSlug: string,
   traadSlug: string,
-): Promise<void> {
+): Promise<ForumSvar> {
   const sb = supabaseServer();
   const { error } = await sb.from('forum_posts').update({ is_removed: true }).eq('id', postId);
   if (error) return dbFejl(error);
   // Slet-ved-fjern: ryd evt. cachede oversaettelser af indlaegget (best-effort).
   await sletIndlaegOversaettelser(postId);
   revalider(kategoriSlug, traadSlug);
+  return OK;
 }
 
 // --- Moderering af tråd (kun moderator/admin) ---
@@ -478,12 +470,13 @@ export async function saetFastgjort(
   kategoriSlug: string,
   traadSlug: string,
   vaerd: boolean,
-): Promise<void> {
-  if (!(await erModerator())) throw new Error((await ft()).kunModerator);
+): Promise<ForumSvar> {
+  if (!(await erModerator())) return fejlSvar('kunModerator');
   const sb = supabaseServer();
   const { error } = await sb.from('forum_threads').update({ is_pinned: vaerd }).eq('id', threadId);
   if (error) return dbFejl(error);
   revalider(kategoriSlug, traadSlug);
+  return OK;
 }
 
 export async function saetLaast(
@@ -491,12 +484,13 @@ export async function saetLaast(
   kategoriSlug: string,
   traadSlug: string,
   vaerd: boolean,
-): Promise<void> {
-  if (!(await erModerator())) throw new Error((await ft()).kunModerator);
+): Promise<ForumSvar> {
+  if (!(await erModerator())) return fejlSvar('kunModerator');
   const sb = supabaseServer();
   const { error } = await sb.from('forum_threads').update({ is_locked: vaerd }).eq('id', threadId);
   if (error) return dbFejl(error);
   revalider(kategoriSlug, traadSlug);
+  return OK;
 }
 
 // P50: skift emne på en tråd i et modelforum. Moderator eller trådens forfatter.
@@ -507,24 +501,23 @@ export async function saetEmne(
   kategoriSlug: string,
   traadSlug: string,
   emne: string,
-): Promise<void> {
+): Promise<ForumSvar> {
   const sb = supabaseServer();
   const {
     data: { user },
   } = await sb.auth.getUser();
-  const f = await ft();
-  if (!user) throw new Error(f.emneKunForfatterEllerMod);
-  if (!erForumEmne(emne)) throw new Error(f.emneUgyldigt);
+  if (!user) return fejlSvar('emneKunForfatterEllerMod');
+  if (!erForumEmne(emne)) return fejlSvar('emneUgyldigt');
 
   const { data: traad } = await sb
     .from('forum_threads')
     .select('id, author_id, is_removed, kategori:forum_categories ( model_id )')
     .eq('id', threadId)
     .maybeSingle();
-  if (!traad || (traad as any).is_removed) throw new Error(f.emneKunForfatterEllerMod);
-  if (!(traad as any).kategori?.model_id) throw new Error(f.emneKunModelfora);
+  if (!traad || (traad as any).is_removed) return fejlSvar('emneKunForfatterEllerMod');
+  if (!(traad as any).kategori?.model_id) return fejlSvar('emneKunModelfora');
   const erForfatter = (traad as any).author_id === user.id;
-  if (!erForfatter && !(await erModerator())) throw new Error(f.emneKunForfatterEllerMod);
+  if (!erForfatter && !(await erModerator())) return fejlSvar('emneKunForfatterEllerMod');
 
   const { data: rettet, error } = await sb
     .from('forum_threads')
@@ -532,8 +525,9 @@ export async function saetEmne(
     .eq('id', threadId)
     .select('id');
   if (error) return dbFejl(error);
-  if (!rettet || rettet.length === 0) throw new Error(f.emneKunForfatterEllerMod);
+  if (!rettet || rettet.length === 0) return fejlSvar('emneKunForfatterEllerMod');
   revalider(kategoriSlug, traadSlug);
+  return OK;
 }
 
 // --- P21: moderering med begrundelse + officiel besked + rapport-kø ---
@@ -549,15 +543,14 @@ export async function rapporterForum(
   threadId: string | null,
   postId: string | null,
   reason: string,
-): Promise<void> {
+): Promise<ForumSvar> {
   const sb = supabaseServer();
   const {
     data: { user },
   } = await sb.auth.getUser();
-  const f = await ft();
-  if (!user) throw new Error(f.logIndRapporter);
-  if (!threadId && !postId) throw new Error(f.ingenReference);
-  if (!MOD_GRUND_VALUES.includes(reason)) throw new Error(f.ugyldigGrund);
+  if (!user) return fejlSvar('logIndRapporter');
+  if (!threadId && !postId) return fejlSvar('ingenReference');
+  if (!MOD_GRUND_VALUES.includes(reason)) return fejlSvar('ugyldigGrund');
 
   const { error } = await sb.from('forum_reports').insert({
     reporter_id: user.id,
@@ -567,6 +560,7 @@ export async function rapporterForum(
   });
   if (error) return dbFejl(error);
   revalidatePath('/admin/forum');
+  return OK;
 }
 
 // Moderator: fjern tråd MED grund (RPC = soft-remove + log + notif atomisk).
@@ -577,7 +571,7 @@ export async function modFjernTraad(
   grund: string,
   fritekst?: string,
   reportId?: string,
-): Promise<void> {
+): Promise<ForumSvar> {
   const sb = supabaseServer();
   const { error } = await sb.rpc('mod_fjern_traad', {
     p_thread_id: threadId,
@@ -587,6 +581,7 @@ export async function modFjernTraad(
   });
   if (error) return dbFejl(error);
   revalider(kategoriSlug);
+  return OK;
 }
 
 // Moderator: fjern indlæg MED grund (RPC = soft-remove + log + notif atomisk).
@@ -597,7 +592,7 @@ export async function modFjernIndlaeg(
   grund: string,
   fritekst?: string,
   reportId?: string,
-): Promise<void> {
+): Promise<ForumSvar> {
   const sb = supabaseServer();
   const { error } = await sb.rpc('mod_fjern_indlaeg', {
     p_post_id: postId,
@@ -609,6 +604,7 @@ export async function modFjernIndlaeg(
   // Slet-ved-fjern: ryd evt. cachede oversaettelser af indlaegget (best-effort).
   await sletIndlaegOversaettelser(postId);
   revalider(kategoriSlug, traadSlug);
+  return OK;
 }
 
 // Moderator: fjern en brugers upassende avatar MED grund (RPC = nulstil
@@ -620,7 +616,7 @@ export async function modFjernAvatar(
   grund: string,
   fritekst?: string,
   reportId?: string,
-): Promise<void> {
+): Promise<ForumSvar> {
   const sb = supabaseServer();
   const { error } = await sb.rpc('mod_fjern_avatar', {
     p_user_id: userId,
@@ -631,6 +627,7 @@ export async function modFjernAvatar(
   if (error) return dbFejl(error);
   revaliderMeldingCache(); // P53: avataren vises også i meldingernes kommentarer
   revalider(kategoriSlug, traadSlug);
+  return OK;
 }
 
 // Moderator: advar/kontakt en bruger (uafhængigt af en konkret tråd).
@@ -639,7 +636,7 @@ export async function modAdvarBruger(
   grund: string,
   fritekst?: string,
   reportId?: string,
-): Promise<void> {
+): Promise<ForumSvar> {
   const sb = supabaseServer();
   const { error } = await sb.rpc('mod_advar_bruger', {
     p_user_id: userId,
@@ -649,13 +646,15 @@ export async function modAdvarBruger(
   });
   if (error) return dbFejl(error);
   revalidatePath('/admin/forum');
+  return OK;
 }
 
 // Moderator: afvis en rapport (markér håndteret uden en indholds-handling).
-export async function afvisRapport(reportId: string): Promise<void> {
-  if (!(await erModerator())) throw new Error((await ft()).kunModerator);
+export async function afvisRapport(reportId: string): Promise<ForumSvar> {
+  if (!(await erModerator())) return fejlSvar('kunModerator');
   const sb = supabaseServer();
   const { error } = await sb.from('forum_reports').update({ handled: true }).eq('id', reportId);
   if (error) return dbFejl(error);
   revalidatePath('/admin/forum');
+  return OK;
 }

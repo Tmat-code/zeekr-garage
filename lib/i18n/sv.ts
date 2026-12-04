@@ -650,6 +650,11 @@ export const sv: Ordbog = {
     logIndRapporter: 'Logga in för att anmäla.',
     ingenReference: 'Inget att anmäla.',
     ugyldigGrund: 'Ogiltigt skäl.',
+    // P71: DB-afvisninger (lib/forum-fejl.ts)
+    ikkeTilladt: 'Det kan du inte göra just nu. Tråden kan vara låst, eller ditt konto kan vara spärrat.',
+    traadFindesIkke: 'Tråden finns inte längre.',
+    brugerFindesIkke: 'Användaren finns inte längre.',
+    intetProfilbillede: 'Användaren har ingen profilbild.',
     emne: {
       'opladning-raekkevidde': 'Laddning & räckvidd',
       'skaerm-infotainment': 'Skärm, röst & infotainment',

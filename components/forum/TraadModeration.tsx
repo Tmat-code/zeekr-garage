@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { saetFastgjort, saetLaast, modFjernTraad } from '@/app/forum/actions';
+import { forumFejlTekst, type ForumFejl, type ForumSvar } from '@/lib/forum-fejl';
 import GrundVaelger from './GrundVaelger';
 import EmneSkift from './EmneSkift';
 import { useOrdbog } from '@/lib/i18n/klient';
@@ -30,17 +31,24 @@ export default function TraadModeration({
   const t = useOrdbog();
   const f = t.forum;
   const router = useRouter();
-  const [fejl, setFejl] = useState<string | null>(null);
+  const [fejl, setFejl] = useState<ForumFejl | null>(null);
   const [fjerner, setFjerner] = useState(false);
   const [pending, start] = useTransition();
 
-  function koer(fn: () => Promise<void>) {
+  // P71: handlingen giver en fejl-nøgle tilbage (kaster ikke).
+  function koer(fn: () => Promise<ForumSvar>, efter?: () => void) {
     setFejl(null);
     start(async () => {
       try {
-        await fn();
-      } catch (e: any) {
-        setFejl(e?.message ?? t.faellesFejl.nogetGikGalt);
+        const r = await fn();
+        if (!r.ok) {
+          setFejl(r.fejl);
+          return;
+        }
+        efter?.();
+      } catch (e) {
+        console.error('[forum] moderering fejlede:', e);
+        setFejl('nogetGikGalt');
       }
     });
   }
@@ -79,7 +87,11 @@ export default function TraadModeration({
         >
           {f.fjernTraad}
         </button>
-        {fejl && <span className="text-kobber-700">{fejl}</span>}
+        {fejl && (
+          <span role="alert" className="text-kobber-700">
+            {forumFejlTekst(t, fejl)}
+          </span>
+        )}
       </div>
 
       {/* P50: flyt tråden til et andet emne i modelforummet. */}
@@ -94,10 +106,10 @@ export default function TraadModeration({
           submitLabel={f.fjernTraadBesked}
           onCancel={() => setFjerner(false)}
           onSubmit={(grund, fritekst) =>
-            koer(async () => {
-              await modFjernTraad(threadId, kategoriSlug, grund, fritekst);
-              router.push(`/forum/${kategoriSlug}`);
-            })
+            koer(
+              () => modFjernTraad(threadId, kategoriSlug, grund, fritekst),
+              () => router.push(`/forum/${kategoriSlug}`),
+            )
           }
         />
       )}

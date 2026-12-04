@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { saetEmne } from '@/app/forum/actions';
+import { forumFejlTekst, type ForumFejl } from '@/lib/forum-fejl';
 import { FORUM_EMNE_SLUGS } from '@/lib/config';
 import { useOrdbog } from '@/lib/i18n/klient';
 
@@ -26,7 +27,7 @@ export default function EmneSkift({
   const f = t.forum;
   const router = useRouter();
   const [valgt, setValgt] = useState(emne ?? 'andet');
-  const [fejl, setFejl] = useState<string | null>(null);
+  const [fejl, setFejl] = useState<ForumFejl | null>(null);
   const [pending, start] = useTransition();
   const aendret = valgt !== (emne ?? 'andet');
 
@@ -34,10 +35,15 @@ export default function EmneSkift({
     setFejl(null);
     start(async () => {
       try {
-        await saetEmne(threadId, kategoriSlug, traadSlug, valgt);
+        const r = await saetEmne(threadId, kategoriSlug, traadSlug, valgt);
+        if (!r.ok) {
+          setFejl(r.fejl);
+          return;
+        }
         router.refresh();
-      } catch (e: any) {
-        setFejl(e?.message ?? t.faellesFejl.nogetGikGalt);
+      } catch (e) {
+        console.error('[forum] skift emne fejlede:', e);
+        setFejl('nogetGikGalt');
       }
     });
   }
@@ -65,7 +71,11 @@ export default function EmneSkift({
           {pending ? f.flytterEmne : f.flytEmne}
         </button>
       )}
-      {fejl && <span className="text-kobber-700">{fejl}</span>}
+      {fejl && (
+        <span role="alert" className="text-kobber-700">
+          {forumFejlTekst(t, fejl)}
+        </span>
+      )}
     </div>
   );
 }

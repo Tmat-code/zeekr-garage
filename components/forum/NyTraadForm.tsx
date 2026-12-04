@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { opretTraad } from '@/app/forum/actions';
+import { forumFejlTekst, type ForumFejl } from '@/lib/forum-fejl';
 import BilledeUpload from '@/components/forum/BilledeUpload';
 import VideoUpload from '@/components/forum/VideoUpload';
 import { useOrdbog } from '@/lib/i18n/klient';
@@ -22,7 +23,8 @@ export default function NyTraadForm({
   videoTilladt?: boolean; // P59: R2 er sat op
 }) {
   const tv = useOrdbog().video;
-  const f = useOrdbog().forum;
+  const t = useOrdbog();
+  const f = t.forum;
   const router = useRouter();
   const [emne, setEmne] = useState<string>(forudvalgtEmne ?? '');
   const [titel, setTitel] = useState('');
@@ -30,17 +32,23 @@ export default function NyTraadForm({
   const [billeder, setBilleder] = useState<string[]>([]);
   const [videoId, setVideoId] = useState<string | null>(null);
   const [videoTravl, setVideoTravl] = useState(false);
-  const [fejl, setFejl] = useState<string | null>(null);
+  // P71: fejlen gemmes som nøgle og slås op ved render (skifter med sproget).
+  const [fejl, setFejl] = useState<ForumFejl | 'kunneIkkeOprette' | null>(null);
   const [pending, start] = useTransition();
 
   function send() {
     setFejl(null);
     start(async () => {
       try {
-        const url = await opretTraad(kategoriSlug, titel, body, billeder, emner ? emne || null : null, videoId);
-        router.push(url);
-      } catch (e: any) {
-        setFejl(e?.message ?? f.kunneIkkeOprette);
+        const r = await opretTraad(kategoriSlug, titel, body, billeder, emner ? emne || null : null, videoId);
+        if (!r.ok) {
+          setFejl(r.fejl);
+          return;
+        }
+        router.push(r.data);
+      } catch (e) {
+        console.error('[forum] opret tråd fejlede:', e);
+        setFejl('kunneIkkeOprette');
       }
     });
   }
@@ -114,7 +122,11 @@ export default function NyTraadForm({
         >
           {pending ? f.opretter : f.opretTraad}
         </button>
-        {fejl && <span className="text-sm text-kobber-700">{fejl}</span>}
+        {fejl && (
+          <span role="alert" className="text-sm text-kobber-700">
+            {fejl === 'kunneIkkeOprette' ? f.kunneIkkeOprette : forumFejlTekst(t, fejl)}
+          </span>
+        )}
       </div>
     </div>
   );

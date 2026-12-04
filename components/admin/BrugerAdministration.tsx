@@ -93,11 +93,16 @@ function BrugerRaekke({
 
   // Lykkes handlingen: luk panelet + genhent listen. Fejler den: panelet
   // bliver stående (med grund/fritekst) og fejlen vises på moderatorens sprog.
-  function koer(fn: () => Promise<unknown>) {
-    koerHandling(fn as () => Promise<void>, () => {
-      setHandling(null);
-      onHandlet();
-    });
+  // P71: kilde 'forum' for forum-actions (advar), så nøglen slås op i forum-teksterne.
+  function koer(fn: () => Promise<unknown>, kilde: 'v' | 'forum' = 'v') {
+    koerHandling(
+      fn as () => Promise<void>,
+      () => {
+        setHandling(null);
+        onHandlet();
+      },
+      kilde,
+    );
   }
 
   function toggle(h: Exclude<Handling, null>) {
@@ -186,7 +191,7 @@ function BrugerRaekke({
           pending={pending}
           submitLabel={t.sendAdvarsel}
           onCancel={() => setHandling(null)}
-          onSubmit={(grund, fritekst) => koer(() => modAdvarBruger(b.id, grund, fritekst))}
+          onSubmit={(grund, fritekst) => koer(() => modAdvarBruger(b.id, grund, fritekst), 'forum')}
         />
       )}
 

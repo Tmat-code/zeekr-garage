@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import GrundVaelger from './GrundVaelger';
 import { rapporterForum } from '@/app/forum/actions';
+import { forumFejlTekst, type ForumFejl } from '@/lib/forum-fejl';
 import { useOrdbog } from '@/lib/i18n/klient';
 
 // Rapportér-knap for almindelige indloggede brugere. Vises IKKE på eget indhold
@@ -16,10 +17,11 @@ export default function RapporterKnap({
   threadId?: string | null;
   postId?: string | null;
 }) {
-  const f = useOrdbog().forum;
+  const t = useOrdbog();
+  const f = t.forum;
   const [aaben, setAaben] = useState(false);
   const [sendt, setSendt] = useState(false);
-  const [fejl, setFejl] = useState<string | null>(null);
+  const [fejl, setFejl] = useState<ForumFejl | 'kunneIkkeSendeRapport' | null>(null);
   const [pending, start] = useTransition();
 
   if (sendt) {
@@ -49,16 +51,25 @@ export default function RapporterKnap({
           setFejl(null);
           start(async () => {
             try {
-              await rapporterForum(threadId, postId, grund);
+              const r = await rapporterForum(threadId, postId, grund);
+              if (!r.ok) {
+                setFejl(r.fejl);
+                return;
+              }
               setSendt(true);
               setAaben(false);
-            } catch (e: any) {
-              setFejl(e?.message ?? f.kunneIkkeSendeRapport);
+            } catch (e) {
+              console.error('[forum] rapportér fejlede:', e);
+              setFejl('kunneIkkeSendeRapport');
             }
           });
         }}
       />
-      {fejl && <p className="mt-1 text-sm text-kobber-700">{fejl}</p>}
+      {fejl && (
+        <p role="alert" className="mt-1 text-sm text-kobber-700">
+          {fejl === 'kunneIkkeSendeRapport' ? f.kunneIkkeSendeRapport : forumFejlTekst(t, fejl)}
+        </p>
+      )}
     </div>
   );
 }

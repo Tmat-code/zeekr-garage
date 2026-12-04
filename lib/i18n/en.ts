@@ -649,6 +649,11 @@ export const en: Ordbog = {
     logIndRapporter: 'Log in to report.',
     ingenReference: 'Nothing to report.',
     ugyldigGrund: 'Invalid reason.',
+    // P71: DB-afvisninger (lib/forum-fejl.ts)
+    ikkeTilladt: "You can't do that right now. The thread may be locked, or your account may be suspended.",
+    traadFindesIkke: 'The thread no longer exists.',
+    brugerFindesIkke: 'The user no longer exists.',
+    intetProfilbillede: 'The user has no profile picture.',
     emne: {
       'opladning-raekkevidde': 'Charging & range',
       'skaerm-infotainment': 'Screen, voice & infotainment',

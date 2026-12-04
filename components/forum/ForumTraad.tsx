@@ -19,7 +19,17 @@ import {
   modFjernAvatar,
   oversaetForumIndlaeg,
 } from '@/app/forum/actions';
-import { startSamtaleMedBruger } from '@/app/beskeder/actions';
+import { startSamtale } from '@/app/beskeder/actions';
+import { forumFejlTekst, type ForumFejl, type ForumSvar } from '@/lib/forum-fejl';
+import type { BeskedFejl } from '@/lib/beskeder-fejl';
+
+// P71: forum-handlingerne giver en fejl-NØGLE tilbage (kaster ikke). Koer-typen
+// tager handlingen + hvad der skal ske, når den lykkes.
+type Koer = (fn: () => Promise<ForumSvar<unknown>>, efter?: () => void) => void;
+// Fejlen gemmes som nøgle (skifter med sproget) + hvilket indlæg den hører til.
+type TraadFejl =
+  | { slags: 'forum'; noegle: ForumFejl; postId: string | null }
+  | { slags: 'besked'; noegle: BeskedFejl; postId: string | null };
 import GrundVaelger from '@/components/forum/GrundVaelger';
 import RapporterKnap from '@/components/forum/RapporterKnap';
 import AutolinkTekst from '@/components/forum/AutolinkTekst';
@@ -42,6 +52,7 @@ function IndlaegKort({
   fremhaevet,
   minSprog,
   videoTilladt,
+  fejlTekst,
 }: {
   p: ForumIndlaeg;
   kategoriSlug: string;
@@ -50,13 +61,14 @@ function IndlaegKort({
   erModerator: boolean;
   isLoggedIn: boolean;
   kanSvare: boolean;
-  koer: (fn: () => Promise<void>) => void;
+  koer: Koer;
   skrivTil: (authorId: string) => void;
   onSvar: () => void;
   pending: boolean;
   fremhaevet: boolean;
   minSprog: ForumSprog;
   videoTilladt: boolean;
+  fejlTekst: string | null; // P71: fejl fra en handling på netop dette indlæg
 }) {
   const t = useOrdbog();
   const f = t.forum;
@@ -301,24 +313,27 @@ function IndlaegKort({
               className="btn-primary !py-1.5 text-sm"
               disabled={pending || videoTravl || !kanGemme}
               onClick={() =>
-                koer(async () => {
-                  await retIndlaeg(
-                    p.id,
-                    kategoriSlug,
-                    traadSlug,
-                    tekst,
-                    fjernede,
-                    nyeBilleder,
-                    fjernVideo,
-                    nyVideo,
-                  );
-                  setFjernede([]);
-                  setNyeBilleder([]);
-                  setFjernVideo(false);
-                  setNyVideo(null);
-                  setUploadNulstil((n) => n + 1);
-                  setRedigerer(false);
-                })
+                koer(
+                  () =>
+                    retIndlaeg(
+                      p.id,
+                      kategoriSlug,
+                      traadSlug,
+                      tekst,
+                      fjernede,
+                      nyeBilleder,
+                      fjernVideo,
+                      nyVideo,
+                    ),
+                  () => {
+                    setFjernede([]);
+                    setNyeBilleder([]);
+                    setFjernVideo(false);
+                    setNyVideo(null);
+                    setUploadNulstil((n) => n + 1);
+                    setRedigerer(false);
+                  },
+                )
               }
             >
               {f.gem}
@@ -327,6 +342,11 @@ function IndlaegKort({
               {t.faellesFejl.annuller}
             </button>
           </div>
+          {fejlTekst && (
+            <p role="alert" className="text-sm text-kobber-700">
+              {fejlTekst}
+            </p>
+          )}
         </div>
       ) : (
         <>
@@ -465,10 +485,10 @@ function IndlaegKort({
           submitLabel={f.fjernIndlaegBesked}
           onCancel={() => setModFjerner(false)}
           onSubmit={(grund, fritekst) =>
-            koer(async () => {
-              await modFjernIndlaeg(p.id, kategoriSlug, traadSlug, grund, fritekst);
-              setModFjerner(false);
-            })
+            koer(
+              () => modFjernIndlaeg(p.id, kategoriSlug, traadSlug, grund, fritekst),
+              () => setModFjerner(false),
+            )
           }
         />
       )}
@@ -480,12 +500,17 @@ function IndlaegKort({
           submitLabel={f.fjernAvatarBesked}
           onCancel={() => setModFjernerAvatar(false)}
           onSubmit={(grund, fritekst) =>
-            koer(async () => {
-              await modFjernAvatar(p.authorId!, kategoriSlug, traadSlug, grund, fritekst);
-              setModFjernerAvatar(false);
-            })
+            koer(
+              () => modFjernAvatar(p.authorId!, kategoriSlug, traadSlug, grund, fritekst),
+              () => setModFjernerAvatar(false),
+            )
           }
         />
+      )}
+      {!redigerer && fejlTekst && (
+        <p role="alert" className="mt-2 text-sm text-kobber-700">
+          {fejlTekst}
+        </p>
       )}
     </div>
   );
@@ -523,7 +548,13 @@ export default function ForumTraad({
   const [svarVideoTravl, setSvarVideoTravl] = useState(false);
   const [svarBilleder, setSvarBilleder] = useState<string[]>([]);
   const [billedNulstil, setBilledNulstil] = useState(0);
-  const [fejl, setFejl] = useState<string | null>(null);
+  const [fejl, setFejl] = useState<TraadFejl | null>(null);
+  const fejlTekstFor = (postId: string | null): string | null =>
+    !fejl || fejl.postId !== postId
+      ? null
+      : fejl.slags === 'forum'
+        ? forumFejlTekst(t, fejl.noegle)
+        : t.beskeder.fejl[fejl.noegle];
   // P59b: svaret kom ind, men videoen kom ikke med.
   const [videoMangler, setVideoMangler] = useState(false);
   // Hvilket indlæg svarer vi på? null = top-svar til tråden.
@@ -567,46 +598,64 @@ export default function ForumTraad({
     return () => window.removeEventListener('hashchange', gaaTilHash);
   }, [indlaeg]);
 
-  function koer(fn: () => Promise<void>) {
-    setFejl(null);
-    start(async () => {
-      try {
-        await fn();
-      } catch (e: any) {
-        setFejl(e?.message ?? t.faellesFejl.nogetGikGalt);
-      }
-    });
+  // P71: kør en forum-handling. Fejler den, gemmes nøglen ved det indlæg den
+  // hører til (postId), ellers vises den ved "Send svar" (postId null).
+  // En kastet fejl (fx netværk) bliver til "Noget gik galt" - aldrig Nexts tekst.
+  function koerVed(postId: string | null): Koer {
+    return (fn, efter) => {
+      setFejl(null);
+      start(async () => {
+        try {
+          const r = await fn();
+          if (!r.ok) {
+            setFejl({ slags: 'forum', noegle: r.fejl, postId });
+            return;
+          }
+          efter?.();
+        } catch (e) {
+          console.error('[forum] handling fejlede:', e);
+          setFejl({ slags: 'forum', noegle: 'nogetGikGalt', postId });
+        }
+      });
+    };
   }
 
   // Start (eller genåbn) en privat samtale med en forfatter og hop derhen.
-  function skrivTil(authorId: string) {
+  function skrivTil(authorId: string, postId: string | null = null) {
     setFejl(null);
     start(async () => {
       try {
-        const id = await startSamtaleMedBruger(authorId);
-        router.push(`/beskeder/${id}`);
-      } catch (e: any) {
-        setFejl(e?.message ?? f.kunneIkkeStarteSamtale);
+        const r = await startSamtale(authorId);
+        if (!r.ok) {
+          setFejl({ slags: 'besked', noegle: r.fejl, postId });
+          return;
+        }
+        router.push(`/beskeder/${r.data}`);
+      } catch (e) {
+        console.error('[forum] start samtale fejlede:', e);
+        setFejl({ slags: 'besked', noegle: 'kunneIkkeStarte', postId });
       }
     });
   }
 
   function send() {
     setVideoMangler(false);
-    koer(async () => {
-      const r = await svar(threadId, kategoriSlug, traadSlug, ny, svarBilleder, svarTil?.id ?? null, svarVideo);
-      if (r?.fejl) {
-        // P59b: kun en video, og den findes ikke længere - intet sendt.
-        setFejl(t.video.fejl[r.fejl]);
-        return;
-      }
-      setVideoMangler(!!r?.videoMangler);
-      setNy('');
-      setSvarBilleder([]);
-      setSvarVideo(null);
-      setSvarTil(null);
-      setBilledNulstil((n) => n + 1); // nulstil upload-komponenten
-    });
+    const svarData: { v: { videoMangler: boolean } | null } = { v: null };
+    koerVed(null)(
+      async () => {
+        const r = await svar(threadId, kategoriSlug, traadSlug, ny, svarBilleder, svarTil?.id ?? null, svarVideo);
+        if (r.ok) svarData.v = r.data;
+        return r;
+      },
+      () => {
+        setVideoMangler(!!svarData.v?.videoMangler);
+        setNy('');
+        setSvarBilleder([]);
+        setSvarVideo(null);
+        setSvarTil(null);
+        setBilledNulstil((n) => n + 1); // nulstil upload-komponenten
+      },
+    );
   }
 
   // Sæt svar-mål og flyt fokus til skrivefeltet nederst. Fold samtidig den gruppe
@@ -644,8 +693,9 @@ export default function ForumTraad({
       erModerator={erModerator}
       isLoggedIn={isLoggedIn}
       kanSvare={grundKanSvare}
-      koer={koer}
-      skrivTil={skrivTil}
+      koer={koerVed(p.id)}
+      skrivTil={(id) => skrivTil(id, p.id)}
+      fejlTekst={fejlTekstFor(p.id)}
       onSvar={() => startSvar(p.id, p.forfatter || f.ejer, p.parentId ?? p.id)}
       pending={pending}
       fremhaevet={fremhaev === p.id}
@@ -766,7 +816,11 @@ export default function ForumTraad({
               >
                 {f.sendSvar}
               </button>
-{fejl && <span className="text-sm text-kobber-700">{fejl}</span>}
+{fejlTekstFor(null) && (
+                <span role="alert" className="text-sm text-kobber-700">
+                  {fejlTekstFor(null)}
+                </span>
+              )}
               {videoMangler && !fejl && (
                 <span role="status" className="text-sm text-kobber-700">
                   {t.video.manglerSvar}

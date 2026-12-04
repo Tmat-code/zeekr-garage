@@ -85,7 +85,7 @@ function RapportKort({ r, onHandlet }: { r: ForumRapport; onHandlet: () => void 
         <button
           className="btn-ghost !py-1 text-sm"
           disabled={pending}
-          onClick={() => koer(() => afvisRapport(r.reportId), onHandlet)}
+          onClick={() => koer(() => afvisRapport(r.reportId), onHandlet, 'forum')}
         >
           {t.afvis}
         </button>
@@ -115,6 +115,7 @@ function RapportKort({ r, onHandlet }: { r: ForumRapport; onHandlet: () => void 
                 setHandling(null);
                 onHandlet();
               },
+              'forum',
             )
           }
         />
@@ -134,6 +135,7 @@ function RapportKort({ r, onHandlet }: { r: ForumRapport; onHandlet: () => void 
                 setHandling(null);
                 onHandlet();
               },
+              'forum',
             )
           }
         />
