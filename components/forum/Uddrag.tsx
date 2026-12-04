@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { fjernFed } from '@/lib/forum-format';
 
 // Highlightet soege-uddrag. ts_headline markerer match med kontroltegn
 // \u0001 (start) og \u0002 (stop) - de staar aldrig i rigtig tekst. Her
@@ -7,8 +8,9 @@ import type { ReactNode } from 'react';
 const START = '\u0001';
 const STOP = '\u0002';
 
-export default function Uddrag({ tekst }: { tekst: string | null }) {
-  if (!tekst) return null;
+export default function Uddrag({ tekst: raa }: { tekst: string | null }) {
+  if (!raa) return null;
+  const tekst = fjernFed(raa); // P80: ** vises ikke i uddraget
 
   const noder: ReactNode[] = [];
   const regex = /\u0001([\s\S]*?)\u0002/g;

@@ -22,7 +22,8 @@ const tr = (rel, ud, erstat = (s) => s) => {
   fs.writeFileSync(path.join(TMP, ud), erstat(js));
 };
 tr('lib/rapport-ordliste.ts', 'ro.mjs');
-tr('lib/forum-enheder.ts', 'fe.mjs', (s) => s.replace("'@/lib/rapport-ordliste'", "'./ro.mjs'"));
+tr('lib/forum-format.ts', 'ff.mjs');
+tr('lib/forum-enheder.ts', 'fe.mjs', (s) => s.replace("'@/lib/rapport-ordliste'", "'./ro.mjs'").replace("'@/lib/forum-format'", "'./ff.mjs'"));
 for (const n of ['da', 'sv', 'en', 'nb']) tr(`lib/i18n/${n}.ts`, `${n}.mjs`, (s) => s.replace(/from '\.\/(\w+)'/g, "from './$1.mjs'"));
 
 const fe = await import(path.join(TMP, 'fe.mjs'));
@@ -74,7 +75,7 @@ const identitet = async (tekster) => {
 };
 
 // --- Version + knap-tekster ----------------------------------------------
-lig('version f4', fe.FORUM_OVERSAET_VERSION, 'f4');
+lig('version f5', fe.FORUM_OVERSAET_VERSION, 'f5');
 // find migMed uanset namespace-navn
 const findMigMed = (o) => {
   for (const v of Object.values(o)) if (v && typeof v === 'object' && typeof v.migMed === 'string') return v.migMed;

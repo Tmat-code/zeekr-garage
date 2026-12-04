@@ -32,7 +32,7 @@ type TraadFejl =
   | { slags: 'besked'; noegle: BeskedFejl; postId: string | null };
 import GrundVaelger from '@/components/forum/GrundVaelger';
 import RapporterKnap from '@/components/forum/RapporterKnap';
-import AutolinkTekst from '@/components/forum/AutolinkTekst';
+import ForumTekst from '@/components/forum/ForumTekst';
 import LinkPreviewKort from '@/components/forum/LinkPreviewKort';
 import { gaetSprog, type ForumSprog } from '@/lib/forum-sprog';
 import { useOrdbog, useSprog } from '@/lib/i18n/klient';
@@ -350,11 +350,7 @@ function IndlaegKort({
         </div>
       ) : (
         <>
-          {p.body && !kunLink && (
-            <p className="mt-2 whitespace-pre-line break-words text-grafit-800">
-              <AutolinkTekst text={visBody} />
-            </p>
-          )}
+          {p.body && !kunLink && <ForumTekst text={visBody} />}
           {/* Trin 3 (FB-stil): on-demand "Oversæt" til læserens sprog. Vises også
               for anonyme læsere (oversæt-arbejdet sker server-side). */}
           {kanOversaette && (

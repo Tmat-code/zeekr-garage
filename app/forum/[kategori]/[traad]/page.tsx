@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { fjernFed } from '@/lib/forum-format';
 import { getTraadCachet, getIndlaegCachet, getTraadAabningsTekstCachet } from '@/lib/forum-cache';
 import { metaBeskrivelse, sideMeta } from '@/lib/seo';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
@@ -41,7 +42,7 @@ export async function generateMetadata({
   }
   return sideMeta({
     titel: traad.title,
-    beskrivelse: metaBeskrivelse(await getTraadAabningsTekstCachet(traad.id)),
+    beskrivelse: metaBeskrivelse(fjernFed((await getTraadAabningsTekstCachet(traad.id)) ?? '')),
     sti: `/forum/${traad.kategori.slug}/${traad.slug}`,
     ogLocale: o.meta.ogLocale,
     type: 'article',

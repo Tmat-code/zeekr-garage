@@ -34,13 +34,15 @@
 // LT-input som før (kun listestreg-genskabelsen kører på svaret).
 
 import { harSprogIndhold } from '@/lib/rapport-ordliste';
+import { fedTilTokens, fedTilbage, fjernFed } from '@/lib/forum-format';
 
 // Cache-version for `forum_post_translations.kilde_hash`. Foldes ind i hashen, så
 // et bump giver cache-miss på ALLE rækker uden migration. Bump ved enhver ændring
 // af forum-pipelinens output. f3 = P47d (emoji-tokens, BEVAR, listestreger),
 // f4 = P47d-rettelsen samme dag (ZQXn-tokens i stedet for [[n]]): f3 nåede at
 // cache den svenske 7GT-oversættelse med "miles"/"Me with" under live-testen.
-export const FORUM_OVERSAET_VERSION = 'f4';
+// f5 = P80 (**fed** sendes som tokens og kommer tilbage som **fed**).
+export const FORUM_OVERSAET_VERSION = 'f5';
 
 export type ForumStykke = { tekst: string; sprog: boolean };
 
@@ -173,7 +175,9 @@ export function beskytForum(tekst: string, maal: string): { tekst: string; ersta
     erstatninger.push(v);
     return token(erstatninger.length - 1);
   };
-  let ud = tekst.replace(EMOJI_RE, (m) => tag(m));
+  // P80: **fed** -> "ZQXa indhold ZQXb" (markørerne bliver ** igen i fedTilbage).
+  let ud = fedTilTokens(tekst, tag);
+  ud = ud.replace(EMOJI_RE, (m) => tag(m));
   ud = ud.replace(KNAP_CITAT_RE, (m) => tag(knapTekst(m, maal)));
   ud = ud.replace(KNAP_STOR_RE, (m) => tag(knapTekst(m, maal)));
   ud = ud.replace(KM_T_RE, () => tag(KM_T[maal] ?? 'km/t'));
@@ -237,7 +241,7 @@ export async function oversaetForumTekst(
   beskyttet.forEach((b, i) => {
     if (!b) return;
     if (harSprog(b.tekst)) sendIdx.push(i);
-    else ud[i] = genindsaet(b.tekst, b.erstatninger);
+    else ud[i] = fedTilbage(genindsaet(b.tekst, b.erstatninger));
   });
   if (sendIdx.length === 0) {
     const r = ud.join('');
@@ -252,12 +256,13 @@ export async function oversaetForumTekst(
     const b = beskyttet[i]!;
     const res = genindsaet(o.trim(), b.erstatninger);
     if (b.erstatninger.length && erSkadet(res, b.erstatninger)) igen.push(i);
-    else ud[i] = genskabListestreger(stykker[i].tekst, medKanter(stykker[i].tekst, res));
+    else ud[i] = genskabListestreger(stykker[i].tekst, medKanter(stykker[i].tekst, fedTilbage(res)));
   });
 
   if (igen.length) {
     try {
-      const r2 = await kald(igen.map((i) => stykker[i].tekst));
+      // Uden tokens: ** fjernes (fed tabes hellere end at motoren roder med stjernerne).
+      const r2 = await kald(igen.map((i) => fjernFed(stykker[i].tekst)));
       igen.forEach((i, k) => {
         const o = r2.oversat[k];
         if (typeof o === 'string' && o.trim()) {

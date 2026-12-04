@@ -8,6 +8,7 @@
 
 import type { Ordbog } from '@/lib/i18n';
 import { escapeHtml, MAIL_SPROG } from '@/lib/event-mail';
+import { fjernFed } from '@/lib/forum-format';
 
 export type SvarMailTekster = Ordbog['svarMail'];
 
@@ -21,7 +22,7 @@ export function uddrag(
   harVideo: boolean,
   t: Pick<SvarMailTekster, 'billede' | 'video'>,
 ): string {
-  const ren = String(tekst ?? '').replace(/\s+/g, ' ').trim();
+  const ren = fjernFed(String(tekst ?? '')).replace(/\s+/g, ' ').trim();
   if (!ren) {
     if (harVideo) return t.video;
     if (harBillede) return t.billede;
