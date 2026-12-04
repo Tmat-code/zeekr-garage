@@ -25,6 +25,8 @@ const m = laes('supabase/migrations/20261204190000_p81_traad_forfatter_vaern.sql
 tjek('værn: kun authenticated + ikke stab', /current_user <> 'authenticated' or public\.er_moderator\(\)/.test(m));
 tjek('værn: kun title/emne/updated_at', /array\['title', 'emne', 'updated_at'\]/.test(m));
 tjek('værn: before update', /before update on public\.forum_threads/.test(m));
+const mb = laes('supabase/migrations/20261204191000_p81b_vaern_tsv.sql');
+tjek('P81b: tsv (genereret søge-kolonne) ignoreres', /array\['title', 'emne', 'updated_at', 'tsv'\]/.test(mb));
 
 console.log(`\nP81: ${ok}/${ok + fejl} ok`);
 process.exit(fejl ? 1 : 0);
