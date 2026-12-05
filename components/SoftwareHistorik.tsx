@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { OtaModelHistorik, SoftwareUpdate } from '@/lib/types';
 import { useOrdbog, useSprog } from '@/lib/i18n/klient';
-import { datoKort } from '@/lib/i18n/format';
+import { otaDato } from '@/lib/i18n/format';
 
 // Record<->snak: OTA-historikken her er record'en; selve diskussionen bor i det
 // relevante MODEL-forum (beslutning 27-11: den tvaergaaende Software & OTA-kategori
@@ -54,7 +54,7 @@ function VersionBlok({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-grafit-900">{u.version}</span>
-            <span className="text-xs text-grafit-400">{datoKort(u.releasedAt, sprog)}</span>
+            <span className="text-xs text-grafit-400">{otaDato(u.releasedAt, u.datoPraecision, sprog)}</span>
             {u.modeller.length > 1 && (
               <span className="flex flex-wrap gap-1">
                 {u.modeller.map((m) => (
@@ -70,7 +70,7 @@ function VersionBlok({
           </div>
           {!aaben && (
             <div className="mt-0.5 text-xs text-grafit-400">
-              {t.software.aendringer(u.punkter.length)}
+              {u.punkter.length > 0 ? t.software.aendringer(u.punkter.length) : t.software.udenListe}
             </div>
           )}
         </div>
@@ -90,7 +90,7 @@ function VersionBlok({
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-grafit-400">{t.software.ingenPunkter}</p>
+            <p className="text-sm text-grafit-400">{t.software.udenListe}</p>
           )}
           {note && (
             <p className="mt-3 text-sm italic text-grafit-500" lang={brugOversat ? sprog : 'da'}>

@@ -51,6 +51,28 @@ export function datoKort(isoDato: string, sprog: UiSprog = 'da'): string {
   }
 }
 
+// P86: en OTA's dato efter dens præcision. 'dag' = som datoKort ("18. nov.
+// 2026"), 'maaned' = "sep. 2026", 'kvartal' = "Q1 2026" (samme på alle sprog).
+export function otaDato(
+  isoDato: string,
+  praecision: 'dag' | 'maaned' | 'kvartal' = 'dag',
+  sprog: UiSprog = 'da',
+): string {
+  if (praecision === 'dag') return datoKort(isoDato, sprog);
+  const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(isoDato);
+  if (!m) return isoDato;
+  if (praecision === 'kvartal') return `Q${Math.floor((Number(m[2]) - 1) / 3) + 1} ${m[1]}`;
+  try {
+    return new Date(isoDato + 'T12:00:00').toLocaleDateString(DATO_LOCALE[sprog], {
+      month: 'short',
+      year: 'numeric',
+      timeZone: TZ,
+    });
+  } catch {
+    return isoDato;
+  }
+}
+
 // Relativ tidsangivelse ("3t siden" / "3 tim sedan" / "3h ago").
 export function relativTid(iso: string, sprog: UiSprog = 'da'): string {
   const t = ordbog(sprog).tid;

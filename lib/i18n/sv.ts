@@ -217,6 +217,7 @@ export const sv: Ordbog = {
     noteEfter: '- varje version nedan länkar direkt dit.',
     aendringer: (n) => `${n} ${n === 1 ? 'ändring' : 'ändringar'}`,
     ingenPunkter: 'Inga punkter angivna.',
+    udenListe: 'Endast namn och datum - ingen ändringslista',
     diskuter: (model) => `Diskutera i ${model}-forumet`,
     tomTitel: 'Inga OTA-uppdateringar har loggats ännu.',
     tomTekst: 'Historiken fylls på i takt med att modellerna får uppdateringar.',
@@ -327,7 +328,7 @@ export const sv: Ordbog = {
       `Välj minst en modell som ${oenske ? 'önskemålet gäller' : 'felet påverkar'}.`,
     fejlKategori: 'Välj en kategori - ta "Övrigt" om ingen passar.',
     fejlSoftware:
-      'Skriv vilken mjukvaruversion (OTA) du har - det är viktigt för att kunna jämföra mellan bilar.',
+      'Välj mjukvaruversion för varje modell - det är viktigt för att kunna jämföra mellan bilar.',
     fraForum: (oenske) =>
       `📌 Skapat utifrån en forumtråd - rubrik och text är förifyllda. Kontrollera och lägg till modell(er)${oenske ? '' : ' + mjukvaruversion'}, så att felet blir strukturerad feedback.`,
     aabnTraaden: 'Öppna tråden',
@@ -344,7 +345,12 @@ export const sv: Ordbog = {
       'Fotobevis väger tungt gentemot Zeekr - skärmbild av felmeddelande/OTA-skärm, en fysisk defekt eller en logg.',
     billedHjaelpOenske: 'Bifoga t.ex. en skiss eller ett exempel på funktionen.',
     software: 'Mjukvaruversion (OTA)',
-    softwarePh: 't.ex. OS 1.3.0',
+    softwareVaelgModelFoerst: 'Välj en modell först',
+    softwareVaelg: '- välj version -',
+    softwareIngenListe: (model) => `Inga versioner inlagda för ${model} ännu - skriv din version.`,
+    softwareListeNote: 'Listan visar versioner från det senaste året, nyaste först.',
+    fejlSoftwareUgyldig: (model) =>
+      `Versionen för ${model} går inte att läsa - skriv den som siffror med punkt, t.ex. OS 3.0.6.`,
     softwarePaakraevet: '(obligatorisk)',
     softwareHjaelp:
       'Du hittar den i bilen under Inställningar > Programuppdatering (menynamnen varierar lite mellan modellerna) eller i Zeekr-appen under Service > Programuppdatering.',

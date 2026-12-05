@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseServer } from '@/lib/supabase/server';
-import type { OtaModel, OtaModelHistorik, SoftwareUpdate } from '@/lib/types';
+import type { DatoPraecision, MeldVersion, OtaModel, OtaModelHistorik, SoftwareUpdate } from '@/lib/types';
+import { sorterMeldVersioner, versionsGraense } from '@/lib/meld-version';
 
 // OTA-historik (P27). Data'en bor i DB (software_updates + software_update_models,
 // admin-styret via Vaerkstedet). Ingen fallback-indhold som /links: en OTA-historik
@@ -15,6 +16,10 @@ export function splitChangelog(changelog: string): string[] {
     .split('\n')
     .map((l) => l.trim())
     .filter((l) => l.length > 0);
+}
+
+function tilPraecision(v: unknown): DatoPraecision {
+  return v === 'maaned' || v === 'kvartal' ? v : 'dag';
 }
 
 // Raa raekke -> SoftwareUpdate. modelFilter: hvis sat, beholdes kun modeller der
@@ -33,6 +38,7 @@ export function tilUpdate(
     id: r.id,
     version: r.version,
     releasedAt: r.released_at,
+    datoPraecision: tilPraecision(r.dato_praecision),
     changelog: r.changelog ?? '',
     punkter: splitChangelog(r.changelog ?? ''),
     note: r.note ?? null,
@@ -49,7 +55,7 @@ function nyesteFoerst(a: SoftwareUpdate, b: SoftwareUpdate): number {
 }
 
 export const OTA_SELECT =
-  'id, version, released_at, changelog, note, created_at, ' +
+  'id, version, released_at, dato_praecision, changelog, note, created_at, ' +
   'software_update_models ( model:models ( id, slug, name, display_order, archived ) )';
 
 // Offentlig historik grupperet pr. model, nyeste version oeverst pr. model.
@@ -110,4 +116,36 @@ export async function getAlleSoftwareUpdates(): Promise<SoftwareUpdate[]> {
   const { data, error } = await sb.from('software_updates').select(OTA_SELECT);
   if (error || !data) return [];
   return (data as any[]).map((r) => tilUpdate(r)).sort(nyesteFoerst);
+}
+
+// P86: versionerne til feedback-formularens dropdown, pr. model-id. Kun opslag
+// fra de sidste ca. 12 måneder (fra den 1. i måneden for 12 måneder siden, så
+// en version med kun måned/kvartal ikke falder ud for tidligt), kun dem der
+// følger P63-reglen (version_noegle sat), nyeste først. Arkiverede modeller
+// er ikke valgbare i formularen og springes over. Degraderer til tomt objekt
+// (så kan man stadig skrive sin version selv).
+export async function getVersionerTilMelding(
+  sb: SupabaseClient = supabaseServer(),
+): Promise<Record<string, MeldVersion[]>> {
+  const { data, error } = await sb
+    .from('software_updates')
+    .select('version, version_noegle, released_at, dato_praecision, software_update_models ( model_id )')
+    .gte('released_at', versionsGraense());
+  if (error || !data) return {};
+  const pr: Record<string, MeldVersion[]> = {};
+  for (const r of data as any[]) {
+    if (!r.version_noegle) continue;
+    for (const sm of (r.software_update_models ?? []) as any[]) {
+      const liste = (pr[sm.model_id] ??= []);
+      if (liste.some((v) => v.noegle === r.version_noegle)) continue;
+      liste.push({
+        visning: r.version,
+        noegle: r.version_noegle,
+        dato: r.released_at,
+        praecision: tilPraecision(r.dato_praecision),
+      });
+    }
+  }
+  for (const k of Object.keys(pr)) pr[k] = sorterMeldVersioner(pr[k]);
+  return pr;
 }

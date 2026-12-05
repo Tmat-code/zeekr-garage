@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import type { IssueRow, Model, GarageBil } from '@/lib/types';
+import type { IssueRow, Model, GarageBil, MeldVersion } from '@/lib/types';
 import type { IssueType } from '@/lib/config';
 import { PlatformSignal } from '@/components/Tags';
 import ConfirmButton from '@/components/ConfirmButton';
@@ -17,6 +17,7 @@ type Trin = 'vaelg' | 'soeg' | 'tjek' | 'formular';
 export default function MeldFlow({
   issues,
   models,
+  versioner = {},
   userCars,
   myCounts,
   initialType = null,
@@ -26,6 +27,7 @@ export default function MeldFlow({
 }: {
   issues: IssueRow[];
   models: Model[];
+  versioner?: Record<string, MeldVersion[]>; // P86
   userCars: GarageBil[];
   myCounts: Record<string, number>;
   initialType?: IssueType | null;
@@ -263,6 +265,7 @@ export default function MeldFlow({
       {trin === 'formular' && (
         <MeldForm
           models={models}
+          versioner={versioner}
           type={type ?? 'fejl'}
           initialTitle={query}
           initialBody={initialBody}

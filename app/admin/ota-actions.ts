@@ -51,11 +51,13 @@ export type OtaSvar = { fejl: string } | void;
 
 const VERSION_FEJL = 'Skriv versionen som fx OS 3.0.5, OS 2.2a eller OTA 5 (tal med punktum).';
 
-function valider(input: OtaInput): { cl: string; version: string } | { fejl: string } {
+// P86: ved RET må ændringslisten være tom (ældre versioner står kun med navn +
+// dato); en NY OTA skal stadig have en ændringsliste.
+function valider(input: OtaInput, tomOk = false): { cl: string; version: string } | { fejl: string } {
   const v = tolkVersion(input.version);
   if (!v) return { fejl: VERSION_FEJL };
   const cl = normChangelog(input.changelog);
-  if (!cl) return { fejl: 'Changeloggen må ikke være tom.' };
+  if (!cl && !tomOk) return { fejl: 'Changeloggen må ikke være tom.' };
   if (!input.modelIds || input.modelIds.length === 0) return { fejl: 'Vælg mindst én model.' };
   if (!input.releasedAt) return { fejl: 'Vælg en dato.' };
   return { cl, version: v.visning };
@@ -88,7 +90,7 @@ export async function opretOta(input: OtaInput): Promise<OtaSvar> {
 
 export async function retOta(id: string, input: OtaInput): Promise<OtaSvar> {
   await kraevAdmin();
-  const val = valider(input);
+  const val = valider(input, true);
   if ('fejl' in val) return val;
   const { cl, version } = val;
   const sb = supabaseServer();

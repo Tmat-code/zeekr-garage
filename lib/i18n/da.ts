@@ -231,6 +231,7 @@ export const da = {
     noteEfter: '- hver version nedenfor linker direkte derhen.',
     aendringer: (n: number) => `${n} ${n === 1 ? 'ændring' : 'ændringer'}`,
     ingenPunkter: 'Ingen punkter angivet.',
+    udenListe: 'Kun navn og dato - ingen ændringsliste',
     diskuter: (model: string) => `Diskutér i ${model}-forummet`,
     tomTitel: 'Der er endnu ikke logget nogen OTA-opdateringer.',
     tomTekst: 'Historikken fyldes efterhånden som der kommer opdateringer til modellerne.',
@@ -349,7 +350,7 @@ export const da = {
       `Vælg mindst én model ${oenske ? 'ønsket gælder' : 'fejlen rammer'}.`,
     fejlKategori: 'Vælg en kategori - tag "Andet", hvis ingen passer.',
     fejlSoftware:
-      'Skriv hvilken softwareversion (OTA) du er på - det er vigtigt for bevis på tværs.',
+      'Vælg softwareversion for hver model - det er vigtigt for bevis på tværs.',
     fraForum: (oenske: boolean) =>
       `📌 Oprettet ud fra en forum-tråd - titel og tekst er forudfyldt. Tjek og tilføj model(ler)${oenske ? '' : ' + softwareversion'}, så fejlen bliver struktureret feedback.`,
     aabnTraaden: 'Åbn tråden',
@@ -366,7 +367,12 @@ export const da = {
       'Foto-bevis vejer tungt over for Zeekr - skærmbillede af fejlbesked/OTA-skærm, en fysisk defekt eller en log.',
     billedHjaelpOenske: 'Vedhæft fx en skitse eller et eksempel på funktionen.',
     software: 'Softwareversion (OTA)',
-    softwarePh: 'fx OS 1.3.0',
+    softwareVaelgModelFoerst: 'Vælg en model først',
+    softwareVaelg: '- vælg version -',
+    softwareIngenListe: (model: string) => `Ingen versioner lagt ind for ${model} endnu - skriv din version.`,
+    softwareListeNote: 'Listen viser versioner fra det seneste år, nyeste først.',
+    fejlSoftwareUgyldig: (model: string) =>
+      `Versionen for ${model} kan ikke læses - skriv den som tal med punktum, fx OS 3.0.6.`,
     softwarePaakraevet: '(påkrævet)',
     softwareHjaelp:
       'Find den i bilen under Indstillinger > Softwareopdatering (menunavnene varierer lidt pr. model) eller i Zeekr-appen under Service > Softwareopdatering.',

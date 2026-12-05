@@ -216,6 +216,7 @@ export const en: Ordbog = {
     noteEfter: '- each version below links straight there.',
     aendringer: (n) => `${n} ${n === 1 ? 'change' : 'changes'}`,
     ingenPunkter: 'No items listed.',
+    udenListe: 'Name and date only - no change list',
     diskuter: (model) => `Discuss in the ${model} forum`,
     tomTitel: 'No OTA updates have been logged yet.',
     tomTekst: 'The history fills up as the models receive updates.',
@@ -326,7 +327,7 @@ export const en: Ordbog = {
       `Choose at least one model the ${oenske ? 'wish applies to' : 'bug affects'}.`,
     fejlKategori: 'Choose a category - pick "Other" if none fits.',
     fejlSoftware:
-      'Enter the software version (OTA) you are on - it matters as evidence across cars.',
+      'Choose the software version for each model - it matters as evidence across cars.',
     fraForum: (oenske) =>
       `📌 Created from a forum thread - title and text are prefilled. Check and add model(s)${oenske ? '' : ' + software version'}, so the bug becomes structured feedback.`,
     aabnTraaden: 'Open the thread',
@@ -343,7 +344,12 @@ export const en: Ordbog = {
       'Photo evidence carries a lot of weight with Zeekr - a screenshot of the error message/OTA screen, a physical defect or a log.',
     billedHjaelpOenske: 'Attach e.g. a sketch or an example of the feature.',
     software: 'Software version (OTA)',
-    softwarePh: 'e.g. OS 1.3.0',
+    softwareVaelgModelFoerst: 'Choose a model first',
+    softwareVaelg: '- choose version -',
+    softwareIngenListe: (model) => `No versions added for ${model} yet - type your version.`,
+    softwareListeNote: 'The list shows versions from the past year, newest first.',
+    fejlSoftwareUgyldig: (model) =>
+      `The version for ${model} can't be read - type it as numbers with dots, e.g. OS 3.0.6.`,
     softwarePaakraevet: '(required)',
     softwareHjaelp:
       'Find it in the car under Settings > Software Update (menu names vary slightly by model) or in the Zeekr app under Service > Software Update.',

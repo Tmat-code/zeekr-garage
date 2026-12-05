@@ -4,14 +4,21 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import { SEVERITIES, ISSUE_CATEGORY_SLUGS, type Severity, type IssueType } from '@/lib/config';
-import { useOrdbog } from '@/lib/i18n/klient';
+import { useOrdbog, useSprog } from '@/lib/i18n/klient';
 import { efterMeldingOprettet } from '@/app/meld/actions';
 import { MELD_BUCKET, MELD_MAKS_BILLEDER, meldBilledeUrl } from '@/lib/billeder';
 import BilledeUpload from '@/components/forum/BilledeUpload';
-import type { Model } from '@/lib/types';
+import type { MeldVersion, Model } from '@/lib/types';
+import { tolkVersion } from '@/lib/ota-version';
+import { otaDato } from '@/lib/i18n/format';
+import { kortModelNavn as kortNavn, samletVersion } from '@/lib/meld-version';
+
+// P86: "Min version står ikke her" i dropdownen.
+const SELV = '__selv';
 
 export default function MeldForm({
   models,
+  versioner = {},
   type = 'fejl',
   initialTitle = '',
   initialBody = '',
@@ -19,6 +26,7 @@ export default function MeldForm({
   onBack,
 }: {
   models: Model[];
+  versioner?: Record<string, MeldVersion[]>; // P86: pr. model-id, nyeste først
   type?: IssueType;
   initialTitle?: string;
   initialBody?: string;
@@ -27,12 +35,17 @@ export default function MeldForm({
 }) {
   const router = useRouter();
   const t = useOrdbog();
+  const sprog = useSprog();
   const m = t.meld;
+  const o = t.otaSvar;
   const erOenske = type === 'oenske';
   const [titel, setTitel] = useState(initialTitle);
   const [beskrivelse, setBeskrivelse] = useState(initialBody);
   const [kategori, setKategori] = useState('');
-  const [softwareVersion, setSoftwareVersion] = useState('');
+  // P86: version pr. valgt model. valg = værdien i dropdownen ('' = intet
+  // valgt, SELV = "står ikke her"); selv = det ejeren har skrevet.
+  const [valg, setValg] = useState<Record<string, string>>({});
+  const [selv, setSelv] = useState<Record<string, string>>({});
   const [phoneModel, setPhoneModel] = useState('');
   const [phoneOs, setPhoneOs] = useState('');
   const [severity, setSeverity] = useState<Severity>('middel');
@@ -45,6 +58,19 @@ export default function MeldForm({
     setValgte((v) => (v.includes(id) ? v.filter((x) => x !== id) : [...v, id]));
   }
 
+  // Det der gemmes for en model: listens version, den skrevne (efter P63-
+  // reglen) eller null. ugyldig = der er skrevet noget, som ikke er en version.
+  function versionFor(id: string): { visning: string | null; ugyldig: boolean } {
+    const liste = versioner[id] ?? [];
+    const v = liste.length ? valg[id] ?? '' : SELV;
+    if (v && v !== SELV) return { visning: v, ugyldig: false };
+    if (v !== SELV) return { visning: null, ugyldig: false };
+    const raa = (selv[id] ?? '').trim();
+    if (!raa) return { visning: null, ugyldig: false };
+    const tolket = tolkVersion(raa);
+    return tolket ? { visning: tolket.visning, ugyldig: false } : { visning: null, ugyldig: true };
+  }
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setFejl('');
@@ -52,7 +78,13 @@ export default function MeldForm({
     if (beskrivelse.trim().length < 10) return setFejl(m.fejlBeskriv(erOenske));
     if (valgte.length === 0) return setFejl(m.fejlModel(erOenske));
     if (!kategori) return setFejl(m.fejlKategori);
-    if (!erOenske && softwareVersion.trim().length < 2) return setFejl(m.fejlSoftware);
+    const valgteModeller = models.filter((mo) => valgte.includes(mo.id));
+    const pr = valgteModeller.map((mo) => ({ mo, ...versionFor(mo.id) }));
+    const ugyldig = pr.find((x) => x.ugyldig);
+    if (ugyldig) return setFejl(m.fejlSoftwareUgyldig(kortNavn(ugyldig.mo.name)));
+    if (!erOenske && pr.some((x) => !x.visning)) return setFejl(m.fejlSoftware);
+    // Én model: "OS 3.0.4" som hidtil. Flere: "7GT OS 3.0.4 · 7X OS 2.3".
+    const samlet = samletVersion(pr.map((x) => ({ navn: x.mo.name, visning: x.visning })));
 
     setBusy(true);
     try {
@@ -71,7 +103,7 @@ export default function MeldForm({
           title: titel.trim(),
           description: beskrivelse.trim(),
           category: kategori.trim() || null,
-          software_version: softwareVersion.trim() || null,
+          software_version: samlet,
           phone_model: phoneModel.trim() || null,
           phone_os: phoneOs.trim() || null,
           severity,
@@ -83,7 +115,9 @@ export default function MeldForm({
 
       const { error: e2 } = await sb
         .from('issue_models')
-        .insert(valgte.map((model_id) => ({ issue_id: issue.id, model_id })));
+        .insert(
+          pr.map((x) => ({ issue_id: issue.id, model_id: x.mo.id, software_version: x.visning })),
+        );
       if (e2) throw e2;
 
       // Kobl vedhæftede billeder (foto-bevis) til meldingen. Kun paths i egen
@@ -161,27 +195,123 @@ export default function MeldForm({
         <BilledeUpload bucket={MELD_BUCKET} urlFor={meldBilledeUrl} maksAntal={MELD_MAKS_BILLEDER} onChange={setBilleder} disabled={busy} />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="sw" className="label">
-            {m.software}{' '}
-            {erOenske ? (
-              <span className="font-normal text-grafit-400">{t.faellesFejl.valgfri}</span>
-            ) : (
-              <span className="font-normal text-kobber-700">{m.softwarePaakraevet}</span>
-            )}
-          </label>
-          <input
-            id="sw"
-            value={softwareVersion}
-            onChange={(e) => setSoftwareVersion(e.target.value)}
-            placeholder={m.softwarePh}
-            aria-required={!erOenske}
-            aria-describedby="sw-hjaelp"
-            className="input font-mono"
-          />
-          <p id="sw-hjaelp" className="mt-1.5 text-xs text-grafit-400">{m.softwareHjaelp}</p>
+      <div>
+        <span className="label">{m.modeller(erOenske)}</span>
+        <div className="flex flex-wrap gap-2">
+          {models.map((mo) => {
+            const valgt = valgte.includes(mo.id);
+            return (
+              <button
+                type="button"
+                key={mo.id}
+                onClick={() => toggleModel(mo.id)}
+                className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
+                  valgt
+                    ? 'border-kobber-500 bg-kobber-50 text-kobber-700'
+                    : 'border-grafit-300 bg-white text-grafit-700 hover:border-kobber-400'
+                }`}
+              >
+                {mo.name}
+              </button>
+            );
+          })}
         </div>
+        <p className="mt-1.5 text-xs text-grafit-400">
+          {m.modellerHjaelp}
+        </p>
+      </div>
+
+      {/* P86: softwareversion pr. valgt model (dropdown fra OTA-siden) */}
+      <div>
+        <span className="label">
+          {m.software}{' '}
+          {erOenske ? (
+            <span className="font-normal text-grafit-400">{t.faellesFejl.valgfri}</span>
+          ) : (
+            <span className="font-normal text-kobber-700">{m.softwarePaakraevet}</span>
+          )}
+        </span>
+        {valgte.length === 0 ? (
+          <p className="rounded-lg border border-grafit-200 bg-grafit-50 px-4 py-2.5 text-sm text-grafit-500">
+            {m.softwareVaelgModelFoerst}
+          </p>
+        ) : (
+          <div className="flex flex-col gap-3">
+            {models
+              .filter((mo) => valgte.includes(mo.id))
+              .map((mo) => {
+                const liste = versioner[mo.id] ?? [];
+                const navn = kortNavn(mo.name);
+                const v = liste.length ? valg[mo.id] ?? '' : SELV;
+                const raa = selv[mo.id] ?? '';
+                const tolket = raa.trim() ? tolkVersion(raa) : null;
+                const id = `sw-${mo.id}`;
+                return (
+                  <div key={mo.id} className="rounded-xl border border-grafit-200 p-3 sm:flex sm:items-start sm:gap-3">
+                    <label htmlFor={id} className="mb-1.5 block w-full shrink-0 text-sm font-semibold text-grafit-800 sm:mb-0 sm:w-28 sm:pt-2.5">
+                      {navn}
+                    </label>
+                    <div className="flex min-w-0 flex-1 flex-col gap-2">
+                      {liste.length > 0 ? (
+                        <select
+                          id={id}
+                          value={v}
+                          onChange={(e) => setValg((x) => ({ ...x, [mo.id]: e.target.value }))}
+                          aria-required={!erOenske}
+                          aria-describedby="sw-hjaelp"
+                          className="input font-mono"
+                        >
+                          <option value="">{m.softwareVaelg}</option>
+                          {liste.map((ver) => (
+                            <option key={ver.noegle} value={ver.visning}>
+                              {ver.visning} · {otaDato(ver.dato, ver.praecision, sprog)}
+                            </option>
+                          ))}
+                          <option value={SELV}>{o.ikkeHer}</option>
+                        </select>
+                      ) : (
+                        <p className="text-sm text-grafit-500">{m.softwareIngenListe(navn)}</p>
+                      )}
+                      {v === SELV && (
+                        <>
+                          <input
+                            id={liste.length ? `${id}-selv` : id}
+                            aria-label={liste.length ? `${navn}: ${o.skrivVersion}` : undefined}
+                            value={raa}
+                            onChange={(e) => setSelv((x) => ({ ...x, [mo.id]: e.target.value }))}
+                            placeholder={o.versionPh}
+                            maxLength={40}
+                            className="input font-mono"
+                          />
+                          <p
+                            className={`text-xs ${tolket ? 'font-semibold text-grafit-800' : raa.trim() ? 'text-kobber-700' : 'text-grafit-500'}`}
+                            aria-live="polite"
+                          >
+                            {tolket ? o.gemmesSom(tolket.visning) : o.formatHjaelp}
+                          </p>
+                          {liste.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => setValg((x) => ({ ...x, [mo.id]: '' }))}
+                              className="self-start text-xs font-medium text-kobber-700 hover:underline"
+                            >
+                              {o.tilListen}
+                            </button>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+        )}
+        <p id="sw-hjaelp" className="mt-1.5 text-xs text-grafit-400">
+          {m.softwareHjaelp} {m.softwareListeNote}
+        </p>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="kat" className="label">{m.kategori}</label>
           <select
@@ -198,10 +328,7 @@ export default function MeldForm({
             ))}
           </select>
         </div>
-      </div>
-
-      {!erOenske && (
-        <div className="grid gap-5 sm:grid-cols-2">
+        {!erOenske && (
           <div>
             <label htmlFor="sev" className="label">{m.alvor}</label>
             <select
@@ -210,13 +337,13 @@ export default function MeldForm({
               onChange={(e) => setSeverity(e.target.value as Severity)}
               className="input"
             >
-              {SEVERITIES.map((s) => (
-                <option key={s} value={s}>{t.config.alvor[s]}</option>
+              {SEVERITIES.map((sv) => (
+                <option key={sv} value={sv}>{t.config.alvor[sv]}</option>
               ))}
             </select>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Telefon - kun relevant for fejl (CarPlay / Android Auto / app) */}
       {!erOenske && (
@@ -249,32 +376,6 @@ export default function MeldForm({
           </div>
         </div>
       )}
-
-      <div>
-        <span className="label">{m.modeller(erOenske)}</span>
-        <div className="flex flex-wrap gap-2">
-          {models.map((mo) => {
-            const valgt = valgte.includes(mo.id);
-            return (
-              <button
-                type="button"
-                key={mo.id}
-                onClick={() => toggleModel(mo.id)}
-                className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
-                  valgt
-                    ? 'border-kobber-500 bg-kobber-50 text-kobber-700'
-                    : 'border-grafit-300 bg-white text-grafit-700 hover:border-kobber-400'
-                }`}
-              >
-                {mo.name}
-              </button>
-            );
-          })}
-        </div>
-        <p className="mt-1.5 text-xs text-grafit-400">
-          {m.modellerHjaelp}
-        </p>
-      </div>
 
       {fejl && <p className="text-sm font-medium text-kobber-700">{fejl}</p>}
 

@@ -256,10 +256,18 @@ export type LinkGruppe = {
 // =========================================================================
 export type OtaModel = { slug: string; name: string };
 
+export type DatoPraecision = 'dag' | 'maaned' | 'kvartal';
+
+// P86: en version i feedback-formularens dropdown (pr. model).
+export type MeldVersion = { visning: string; noegle: string; dato: string; praecision: DatoPraecision };
+
 export type SoftwareUpdate = {
   id: string;
   version: string;
   releasedAt: string; // 'YYYY-MM-DD'
+  // P86: hvor præcis datoen er. 'maaned'/'kvartal' = releasedAt er første dag
+  // i måneden/kvartalet (ældre versioner, hvor Zeekr ikke har givet en dato).
+  datoPraecision: DatoPraecision;
   changelog: string; // raa tekst, een linje pr. punkt
   punkter: string[]; // changelog splittet (trimmet, tomme linjer fjernet)
   note: string | null;
