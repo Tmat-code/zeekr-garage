@@ -52,3 +52,17 @@ export async function forladGaragen(): Promise<{ ok: true } | { ok: false; fejl:
   }
   return { ok: true };
 }
+
+// P87: "Log ud overalt" i Min garage - fx hvis man har mistet sin telefon.
+// scope 'global' tilbagekalder ALLE brugerens sessioner hos GoTrue (også
+// denne enheds); "Log ud" i menuen er kun denne enhed (scope 'local').
+// Klienten sender bagefter til forsiden med en fuld genindlæsning.
+export async function logUdOveralt(): Promise<{ ok: boolean }> {
+  const sb = supabaseServer();
+  const {
+    data: { user },
+  } = await sb.auth.getUser();
+  if (!user) return { ok: true }; // allerede logget ud her
+  const { error } = await sb.auth.signOut({ scope: 'global' });
+  return { ok: !error };
+}

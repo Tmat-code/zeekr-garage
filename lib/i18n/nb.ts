@@ -899,6 +899,15 @@ export const nb: Ordbog = {
     ugyldigMail: 'Skriv en gyldig e-postadresse.',
     mailIBrug: 'Den e-postadressen er allerede i bruk.',
     kunneIkkeSendeBekraeftelse: 'Kunne ikke sende bekreftelse. Prøv igjen.',
+    // P87: Log ud overalt (alle enheder)
+    logUdOveralt: {
+      titel: 'Logg ut overalt',
+      intro:
+        'Har du mistet telefonen din, eller er du logget inn på en datamaskin som ikke er din? Da kan du logge ut på alle enhetene dine på én gang - også denne.',
+      knap: 'Logg ut overalt',
+      arbejder: 'Logger ut…',
+      fejl: 'Noe gikk galt - prøv igjen.',
+    },
     forlad: {
       titel: 'Forlat garasjen',
       intro: 'Vil du ikke være med lenger, kan du slette kontoen din her.',

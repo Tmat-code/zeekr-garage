@@ -967,6 +967,15 @@ export const da = {
     mailIBrug: 'Den e-mailadresse er allerede i brug.',
     kunneIkkeSendeBekraeftelse: 'Kunne ikke sende bekræftelse. Prøv igen.',
     // P54: Forlad garagen (slet egen konto)
+    // P87: Log ud overalt (alle enheder)
+    logUdOveralt: {
+      titel: 'Log ud overalt',
+      intro:
+        'Har du mistet din telefon, eller er du logget ind på en computer, der ikke er din? Så kan du logge ud på alle dine enheder på én gang - også den her.',
+      knap: 'Log ud overalt',
+      arbejder: 'Logger ud…',
+      fejl: 'Noget gik galt - prøv igen.',
+    },
     forlad: {
       titel: 'Forlad garagen',
       intro: 'Vil du ikke være med længere, kan du slette din konto her.',

@@ -13,6 +13,7 @@ import AvatarUpload from '@/components/AvatarUpload';
 import SkiftMailForm from '@/components/SkiftMailForm';
 import SprogFelt from '@/components/SprogFelt';
 import ForladGaragen from '@/components/ForladGaragen';
+import LogUdOveralt from '@/components/LogUdOveralt';
 import SvarMailFelt from '@/components/SvarMailFelt';
 import { supabaseServer } from '@/lib/supabase/server';
 import { hentOrdbog, hentProfilSprog } from '@/lib/i18n/server';
@@ -67,7 +68,9 @@ export default async function GarageSide() {
         </div>
       </div>
 
-      {/* P54: nederst, i fuld bredde - adskilt fra de daglige indstillinger. */}
+      {/* P87: Log ud overalt + P54: Forlad garagen - nederst, i fuld bredde,
+          adskilt fra de daglige indstillinger. */}
+      <LogUdOveralt />
       <ForladGaragen />
     </div>
   );

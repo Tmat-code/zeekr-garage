@@ -903,6 +903,15 @@ export const en: Ordbog = {
     mailIBrug: 'That email address is already in use.',
     kunneIkkeSendeBekraeftelse: 'Could not send the confirmation. Please try again.',
     // P54: Leave the garage (delete own account)
+    // P87: Log ud overalt (alle enheder)
+    logUdOveralt: {
+      titel: 'Log out everywhere',
+      intro:
+        'Lost your phone, or still logged in on a computer that isn\'t yours? You can log out on all your devices at once - including this one.',
+      knap: 'Log out everywhere',
+      arbejder: 'Logging out…',
+      fejl: 'Something went wrong - please try again.',
+    },
     forlad: {
       titel: 'Leave the garage',
       intro: "If you no longer want to take part, you can delete your account here.",

@@ -904,6 +904,15 @@ export const sv: Ordbog = {
     mailIBrug: 'Den e-postadressen används redan.',
     kunneIkkeSendeBekraeftelse: 'Det gick inte att skicka bekräftelsen. Försök igen.',
     // P54: Lämna garaget (radera eget konto)
+    // P87: Log ud overalt (alle enheder)
+    logUdOveralt: {
+      titel: 'Logga ut överallt',
+      intro:
+        'Har du tappat bort din telefon, eller är du inloggad på en dator som inte är din? Då kan du logga ut på alla dina enheter på en gång - även den här.',
+      knap: 'Logga ut överallt',
+      arbejder: 'Loggar ut…',
+      fejl: 'Något gick fel - försök igen.',
+    },
     forlad: {
       titel: 'Lämna garaget',
       intro: 'Vill du inte vara med längre kan du radera ditt konto här.',
