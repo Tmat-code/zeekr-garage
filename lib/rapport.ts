@@ -1,4 +1,6 @@
 import { supabaseServer } from '@/lib/supabase/server';
+import { supabaseService } from '@/lib/supabase/service';
+import { erModerator } from '@/lib/admin';
 import type { RapportType, RapportSprog } from '@/lib/rapport-i18n';
 import { oversaetKommentarer } from '@/lib/oversaet';
 import type { KommentarInput } from '@/lib/rapport-kommentar-cache';
@@ -34,7 +36,10 @@ export async function getRapportFejl(
   kunAendrede: boolean,
   antal: number,
 ): Promise<RapportFejl[]> {
-  const sb = supabaseServer();
+  // P92: rapport_fejl er lukket for anon/authenticated - kaldes med service-
+  // nøglen, men KUN efter appens eget moderator-tjek.
+  if (!(await erModerator())) return [];
+  const sb = supabaseService();
   const { data, error } = await sb.rpc('rapport_fejl', {
     p_type: type,
     p_kun_aendrede: kunAendrede,
@@ -143,8 +148,10 @@ export type RapportOverblik = {
 };
 
 export async function getRapportOverblik(): Promise<RapportOverblik> {
-  const sb = supabaseServer();
-  const { data } = await sb.rpc('rapport_overblik');
+  // P92: som getRapportFejl - service-nøgle efter moderator-tjek.
+  const { data } = (await erModerator())
+    ? await supabaseService().rpc('rapport_overblik')
+    : { data: null };
   const o = (data ?? {}) as any;
   return {
     sidst: o.sidst ?? null,
