@@ -294,6 +294,27 @@ export const vnb: VOrdbog = {
       `🔧 Deploy-tidspunkt: roligst rundt kl. ${roligst}${
         travlest ? ` (travlest kl. ${travlest})` : ''
       } - de stille timene er tryggest å deploye i (kort nedetid rammer færrest).`,
+    // P89: slettede konti (forladt garagen / anonymiseret / aldrig bekræftet).
+    slettede: {
+      titel: 'Slettede kontoer',
+      intro: 'Bare tall, ingen navn. Det de har skrevet, står fortsatt - uten navn.',
+      selv: 'Forlot garasjen selv',
+      stab: 'Anonymisert av teamet',
+      ubekraeftet: 'Aldri bekreftet - fjernet',
+      ubekraeftetNote: 'Automatisk etter 7 dager eller med Slett konto.',
+      iAlt: 'totalt',
+      sidste30: (n) => `${n} siste 30 dager`,
+      prUge: 'Per uke',
+      prMaaned: 'Per måned',
+      uge: 'Uke',
+      ugeNr: (nr) => `Uke ${nr}`,
+      maaned: 'Måned',
+      kolSelv: 'Forlot selv',
+      kolStab: 'Anonymisert',
+      kolUbekraeftet: 'Ubekreftet',
+      fejl: 'Tallene kunne ikke hentes akkurat nå. Prøv å laste inn siden på nytt.',
+      locale: 'nb-NO',
+    },
     serverNote:
       '💡 Dette er fellesskapets aktivitet (brukere som bruker siden) - ikke serverens CPU/minne. Den faktiske serverbelastningen ser du i Coolifys egen overvåking av applikasjonen.',
   },

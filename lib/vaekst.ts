@@ -10,7 +10,8 @@ import { beregnVaekst, type Vaekst, type VaekstKonto } from '@/lib/vaekst-kerne'
 const SIDE = 1000;
 const MAKS_SIDER = 20; // værn: højst 20.000 konti
 
-async function hentKonti(): Promise<VaekstKonto[]> {
+// P89 bruger den også (tæller slettede konti til "Brugere i alt" i Værkstedet).
+export async function hentKonti(): Promise<VaekstKonto[]> {
   const sb = supabaseService();
   const alle: VaekstKonto[] = [];
   for (let side = 1; side <= MAKS_SIDER; side++) {

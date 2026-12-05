@@ -289,6 +289,27 @@ export const ven: VOrdbog = {
       `🔧 Deploy timing: quietest around ${roligst}:00${
         travlest ? ` (busiest at ${travlest}:00)` : ''
       } - the quiet hours are the safest to deploy in (a short outage hits the fewest people).`,
+    // P89: slettede konti (forladt garagen / anonymiseret / aldrig bekræftet).
+    slettede: {
+      titel: 'Deleted accounts',
+      intro: 'Numbers only, no names. What they wrote is still there - without a name.',
+      selv: 'Left the garage themselves',
+      stab: 'Anonymised by the staff',
+      ubekraeftet: 'Never confirmed - removed',
+      ubekraeftetNote: 'Automatically after 7 days or with Delete account.',
+      iAlt: 'in total',
+      sidste30: (n) => `${n} in the last 30 days`,
+      prUge: 'Per week',
+      prMaaned: 'Per month',
+      uge: 'Week',
+      ugeNr: (nr) => `Week ${nr}`,
+      maaned: 'Month',
+      kolSelv: 'Left themselves',
+      kolStab: 'Anonymised',
+      kolUbekraeftet: 'Unconfirmed',
+      fejl: 'The numbers could not be loaded right now. Try reloading the page.',
+      locale: 'en-GB',
+    },
     serverNote:
       "💡 This is community activity (people using the site) - not the server's CPU/memory. The actual server load is shown in Coolify's own monitoring of the application.",
   },

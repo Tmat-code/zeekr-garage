@@ -288,6 +288,27 @@ export const vsv: VOrdbog = {
       `🔧 Deploy-tidpunkt: lugnast runt kl. ${roligst}${
         travlest ? ` (mest trafik kl. ${travlest})` : ''
       } - de lugna timmarna är säkrast att deploya (kort driftstopp drabbar färst).`,
+    // P89: slettede konti (forladt garagen / anonymiseret / aldrig bekræftet).
+    slettede: {
+      titel: 'Raderade konton',
+      intro: 'Bara siffror, inga namn. Det de har skrivit finns kvar - utan namn.',
+      selv: 'Lämnade garaget själva',
+      stab: 'Anonymiserade av teamet',
+      ubekraeftet: 'Aldrig bekräftade - borttagna',
+      ubekraeftetNote: 'Automatiskt efter 7 dagar eller med Radera konto.',
+      iAlt: 'totalt',
+      sidste30: (n) => `${n} senaste 30 dagarna`,
+      prUge: 'Per vecka',
+      prMaaned: 'Per månad',
+      uge: 'Vecka',
+      ugeNr: (nr) => `Vecka ${nr}`,
+      maaned: 'Månad',
+      kolSelv: 'Lämnade själva',
+      kolStab: 'Anonymiserade',
+      kolUbekraeftet: 'Obekräftade',
+      fejl: 'Siffrorna kunde inte hämtas just nu. Försök att ladda om sidan.',
+      locale: 'sv-SE',
+    },
     serverNote:
       '💡 Det här är gemenskapens aktivitet (användare som använder sajten) - inte serverns CPU/minne. Den faktiska serverbelastningen ser du i Coolifys egen övervakning av applikationen.',
   },

@@ -308,6 +308,27 @@ export const vda = {
       `🔧 Deploy-timing: roligst omkring kl. ${roligst}${
         travlest ? ` (travlest kl. ${travlest})` : ''
       } - de stille timer er tryggest at deploye (kort nedetid rammer færrest).`,
+    // P89: slettede konti (forladt garagen / anonymiseret / aldrig bekræftet).
+    slettede: {
+      titel: 'Slettede konti',
+      intro: 'Kun tal, ingen navne. Det, de har skrevet, står stadig - uden navn.',
+      selv: 'Forlod selv garagen',
+      stab: 'Anonymiseret af staben',
+      ubekraeftet: 'Aldrig bekræftet - fjernet',
+      ubekraeftetNote: 'Automatisk efter 7 dage eller med Slet konto.',
+      iAlt: 'i alt',
+      sidste30: (n: number) => `${n} sidste 30 dage`,
+      prUge: 'Pr. uge',
+      prMaaned: 'Pr. måned',
+      uge: 'Uge',
+      ugeNr: (nr: number) => `Uge ${nr}`,
+      maaned: 'Måned',
+      kolSelv: 'Forlod selv',
+      kolStab: 'Anonymiseret',
+      kolUbekraeftet: 'Ubekræftet',
+      fejl: 'Tallene kunne ikke hentes lige nu. Prøv at genindlæse siden.',
+      locale: 'da-DK',
+    },
     serverNote:
       '💡 Dette er fællesskabs-aktivitet (brugere der bruger sitet) - ikke serverens CPU/hukommelse. Den egentlige server-belastning kan du se i Coolifys egen overvågning på applikationen.',
   },
