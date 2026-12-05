@@ -349,6 +349,7 @@ export const nb: Ordbog = {
     softwareVaelg: '- velg versjon -',
     softwareIngenListe: (model) => `Ingen versjoner lagt inn for ${model} ennå - skriv versjonen din.`,
     softwareListeNote: 'Listen viser versjoner fra det siste året, nyeste først.',
+    softwareUdgivet: (dato) => `Utgitt ${dato}`,
     fejlSoftwareUgyldig: (model) =>
       `Versjonen for ${model} kan ikke leses - skriv den som tall med punktum, f.eks. OS 3.0.6.`,
     softwarePaakraevet: '(påkrevd)',

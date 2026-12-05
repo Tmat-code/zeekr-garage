@@ -349,6 +349,7 @@ export const sv: Ordbog = {
     softwareVaelg: '- välj version -',
     softwareIngenListe: (model) => `Inga versioner inlagda för ${model} ännu - skriv din version.`,
     softwareListeNote: 'Listan visar versioner från det senaste året, nyaste först.',
+    softwareUdgivet: (dato) => `Släppt ${dato}`,
     fejlSoftwareUgyldig: (model) =>
       `Versionen för ${model} går inte att läsa - skriv den som siffror med punkt, t.ex. OS 3.0.6.`,
     softwarePaakraevet: '(obligatorisk)',

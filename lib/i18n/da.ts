@@ -371,6 +371,7 @@ export const da = {
     softwareVaelg: '- vælg version -',
     softwareIngenListe: (model: string) => `Ingen versioner lagt ind for ${model} endnu - skriv din version.`,
     softwareListeNote: 'Listen viser versioner fra det seneste år, nyeste først.',
+    softwareUdgivet: (dato: string) => `Udgivet ${dato}`,
     fejlSoftwareUgyldig: (model: string) =>
       `Versionen for ${model} kan ikke læses - skriv den som tal med punktum, fx OS 3.0.6.`,
     softwarePaakraevet: '(påkrævet)',

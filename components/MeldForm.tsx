@@ -264,7 +264,7 @@ export default function MeldForm({
                           <option value="">{m.softwareVaelg}</option>
                           {liste.map((ver) => (
                             <option key={ver.noegle} value={ver.visning}>
-                              {ver.visning} · {otaDato(ver.dato, ver.praecision, sprog)}
+                              {ver.visning}
                             </option>
                           ))}
                           <option value={SELV}>{o.ikkeHer}</option>
@@ -272,6 +272,16 @@ export default function MeldForm({
                       ) : (
                         <p className="text-sm text-grafit-500">{m.softwareIngenListe(navn)}</p>
                       )}
+                      {(() => {
+                        // P88: datoen står under feltet (ikke i listen, hvor
+                        // iPhone brød "OS 2.2a · 22. aug. 2026" over to linjer).
+                        const valgt = v && v !== SELV ? liste.find((ver) => ver.visning === v) : undefined;
+                        return valgt ? (
+                          <p className="text-xs text-grafit-500">
+                            {m.softwareUdgivet(otaDato(valgt.dato, valgt.praecision, sprog))}
+                          </p>
+                        ) : null;
+                      })()}
                       {v === SELV && (
                         <>
                           <input
