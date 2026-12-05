@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { relativTid, DATO_LOCALE } from '@/lib/i18n/format';
+import { dageTilSletning, kortDato as dagMaaned } from '@/lib/ubekraeftet-kerne';
 import { useSprog } from '@/lib/i18n/klient';
 import type { UiSprog } from '@/lib/i18n/sprog';
 import { useVOrdbog } from '@/lib/i18n/vaerksted/klient';
@@ -143,6 +144,14 @@ function BrugerRaekke({
             {' · '}
             {b.sidstLogget ? t.sidstLogget(relativTid(b.sidstLogget, sprog)) : t.aldrigLogget}
           </p>
+          {/* P90: kun admin/superadmin - hvornår kontoen ryger, og om påmindelsen er sendt */}
+          {erAdmin && b.ubekraeftet && (
+            <p className="text-xs text-kobber-700">
+              {b.kanSlettes ? t.slettesOm(dageTilSletning(b.oprettet)) : t.slettesIkke}
+              {' · '}
+              {b.paamindet ? t.paamindelseSendt(dagMaaned(b.paamindet, DATO_LOCALE[sprog])) : t.ingenPaamindelse}
+            </p>
+          )}
         </div>
       </div>
 
@@ -408,6 +417,7 @@ export default function BrugerAdministration({
             <option value="aktiv">{t.aktiv}</option>
             <option value="suspenderet">{t.suspenderet}</option>
             <option value="bannet">{t.bannet}</option>
+            <option value="ubekraeftet">{t.ikkeBekraeftet}</option>
           </select>
         </div>
         <div>

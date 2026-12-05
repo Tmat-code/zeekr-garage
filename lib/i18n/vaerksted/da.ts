@@ -385,6 +385,12 @@ export const vda = {
     kunneIkkeHente: 'Kunne ikke hente brugere.',
     // P75: ubekræftet konto
     ikkeBekraeftet: 'Ikke bekræftet',
+    // P90: linjen under en ubekræftet konto (kun admin)
+    slettesOm: (n: number) =>
+      n <= 0 ? 'Slettes automatisk i dag' : n === 1 ? 'Slettes automatisk om 1 dag' : `Slettes automatisk om ${n} dage`,
+    slettesIkke: 'Slettes ikke automatisk (har indhold eller en rolle)',
+    paamindelseSendt: (dato: string) => `Påmindelse sendt ${dato}`,
+    ingenPaamindelse: 'Ingen påmindelse endnu',
     sletKonto: '🗑 Slet konto',
     sletForklaring:
       'Kontoen har aldrig bekræftet sin mail og har intet indhold. Den slettes helt (navn, mail og bil fra oprettelsen) og kan ikke gendannes. Mailen kan bruges til en ny konto bagefter.',

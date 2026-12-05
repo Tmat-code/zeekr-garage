@@ -366,6 +366,11 @@ export const ven: VOrdbog = {
     kunneIkkeHente: 'Could not load users.',
     // P75: ubekræftet konto
     ikkeBekraeftet: 'Not confirmed',
+    slettesOm: (n) =>
+      n <= 0 ? 'Deleted automatically today' : n === 1 ? 'Deleted automatically in 1 day' : `Deleted automatically in ${n} days`,
+    slettesIkke: 'Not deleted automatically (has content or a role)',
+    paamindelseSendt: (dato) => `Reminder sent ${dato}`,
+    ingenPaamindelse: 'No reminder yet',
     sletKonto: '🗑 Delete account',
     sletForklaring:
       'The account never confirmed its email and has no content. It will be deleted completely (name, email and the car from sign-up) and cannot be restored. The email can be used for a new account afterwards.',

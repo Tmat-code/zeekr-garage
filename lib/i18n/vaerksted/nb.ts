@@ -371,6 +371,11 @@ export const vnb: VOrdbog = {
     kunneIkkeHente: 'Kunne ikke hente brukere.',
     // P75: ubekreftet konto
     ikkeBekraeftet: 'Ikke bekreftet',
+    slettesOm: (n) =>
+      n <= 0 ? 'Slettes automatisk i dag' : n === 1 ? 'Slettes automatisk om 1 dag' : `Slettes automatisk om ${n} dager`,
+    slettesIkke: 'Slettes ikke automatisk (har innhold eller en rolle)',
+    paamindelseSendt: (dato) => `Påminnelse sendt ${dato}`,
+    ingenPaamindelse: 'Ingen påminnelse ennå',
     sletKonto: '🗑 Slett konto',
     sletForklaring:
       'Kontoen har aldri bekreftet e-posten sin og har ikke noe innhold. Den slettes helt (navn, e-post og bil fra registreringen) og kan ikke gjenopprettes. E-posten kan brukes til en ny konto etterpå.',

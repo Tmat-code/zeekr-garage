@@ -365,6 +365,11 @@ export const vsv: VOrdbog = {
     kunneIkkeHente: 'Kunde inte hämta användare.',
     // P75: ubekræftet konto
     ikkeBekraeftet: 'Inte bekräftat',
+    slettesOm: (n) =>
+      n <= 0 ? 'Raderas automatiskt i dag' : n === 1 ? 'Raderas automatiskt om 1 dag' : `Raderas automatiskt om ${n} dagar`,
+    slettesIkke: 'Raderas inte automatiskt (har innehåll eller en roll)',
+    paamindelseSendt: (dato) => `Påminnelse skickad ${dato}`,
+    ingenPaamindelse: 'Ingen påminnelse ännu',
     sletKonto: '🗑 Radera konto',
     sletForklaring:
       'Kontot har aldrig bekräftat sin e-post och har inget innehåll. Det raderas helt (namn, e-post och bil från registreringen) och kan inte återställas. E-postadressen kan användas för ett nytt konto efteråt.',

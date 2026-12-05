@@ -536,12 +536,14 @@ export type BrugerOverblik = {
   // P75: mailen aldrig bekræftet / kan slettes helt (kun sand for admin).
   ubekraeftet: boolean;
   kanSlettes: boolean;
+  // P90: hvornår P79-påmindelsen blev sendt (kun udfyldt for admin).
+  paamindet: string | null;
 };
 
 export type BrugerFiltre = {
   soeg?: string;
   rolle?: string | null; // 'admin' | 'moderator' | 'ingen' | null (= alle)
-  status?: string | null; // 'aktiv' | 'suspenderet' | 'bannet' | null (= alle)
+  status?: string | null; // 'aktiv' | 'suspenderet' | 'bannet' | 'ubekraeftet' (P90) | null (= alle)
   sort?: string; // 'nyeste' | 'aktiv' (sidst logget) | 'navn'
   limit?: number;
   offset?: number;
@@ -572,6 +574,7 @@ export async function getBrugerOverblik(f: BrugerFiltre = {}): Promise<BrugerSid
       status: (r.status ?? 'aktiv') as BrugerStatus,
       ubekraeftet: r.ubekraeftet === true,
       kanSlettes: r.kan_slettes === true,
+      paamindet: r.paamindet ?? null,
     })),
     // count(*) over () staar paa hver raekke; 0 naar filtreringen er tom.
     total: rows.length > 0 ? Number(rows[0].total) : 0,
