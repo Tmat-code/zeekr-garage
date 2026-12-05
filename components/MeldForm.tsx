@@ -259,7 +259,7 @@ export default function MeldForm({
                           onChange={(e) => setValg((x) => ({ ...x, [mo.id]: e.target.value }))}
                           aria-required={!erOenske}
                           aria-describedby="sw-hjaelp"
-                          className="input font-mono"
+                          className="input pl-3 pr-8"
                         >
                           <option value="">{m.softwareVaelg}</option>
                           {liste.map((ver) => (
