@@ -24,6 +24,7 @@
 - **Data (`lib/forladt.ts`):** ingen migration. `moderation_log` kan kun læses af superadmin (RLS), så serveren tæller med service-nøglen (kun handling, konto-id, tidspunkt; sider á 1000). "Brugere i alt" = profiler minus konti med `@slettet.invalid` (GoTrue-listen via `hentKonti()`, nu eksporteret fra `lib/vaekst.ts`). Fejl -> boksen viser "Tallene kunne ikke hentes lige nu" og "Brugere i alt" falder tilbage til det rå tal; siden vælter aldrig.
 - **UI:** `app/admin/aktivitet/page.tsx` (`SlettedeBoks` + `PeriodeTabel`); tekster `aktivitet.slettede.*` i `lib/i18n/vaerksted/{da,sv,en,nb}.ts`.
 - **Test:** `npx esbuild lib/forladt-kerne.ts --format=esm --outdir=/tmp/p89 && node scripts/p89-test.mjs /tmp/p89` 33/33 (ISO-uger inkl. årsskifte/uge 53, dansk midnat, én gang pr. konto, loft 8/12, andre handlinger ignoreret); p76 29/29, i18n 565/565, tsc + build grønne. Kontrol-SQL `supabase/sql-snippets/p89_kontrol.sql` (kun læsning) prøvet på lokal Postgres 16 med samme test-data: samme tal som testen.
+- **Mobil-rettelse:** i 390 px stak tabellerne 3 px ud over boksen på sv/en ("Obekräftade"/"Anonymiserade" kan ikke deles) -> cellerne har `px-1` under `sm` (`px-2` fra sm). Prøvet i siden før push: tabel 312 px i en 341 px boks.
 - **Tilbagerulning:** Coolify -> `86a25e6`.
 
 ## P87: Log ud kun på denne enhed + "Log ud overalt" (LUKKET 5-12-2026, ren kode, ingen migration, live-verificeret)

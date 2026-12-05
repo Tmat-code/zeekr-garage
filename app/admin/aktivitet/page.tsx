@@ -45,7 +45,7 @@ const dm = (dato: string) => `${Number(dato.slice(8, 10))}/${Number(dato.slice(5
 function Celle({ n }: { n: number }) {
   return (
     <td
-      className={`px-2 py-1.5 text-right tabular-nums ${
+      className={`px-1 py-1.5 sm:px-2 text-right tabular-nums ${
         n > 0 ? 'font-semibold text-grafit-900' : 'text-grafit-300'
       }`}
     >
@@ -73,16 +73,16 @@ function PeriodeTabel({
       <table className="w-full text-sm">
         <thead>
           <tr className="border-b border-grafit-200 text-xs text-grafit-500">
-            <th className="px-2 py-1.5 text-left font-medium">{kolonne}</th>
-            <th className="px-2 py-1.5 text-right font-medium">{t.kolSelv}</th>
-            <th className="px-2 py-1.5 text-right font-medium">{t.kolStab}</th>
-            <th className="px-2 py-1.5 text-right font-medium">{t.kolUbekraeftet}</th>
+            <th className="px-1 py-1.5 sm:px-2 text-left font-medium">{kolonne}</th>
+            <th className="px-1 py-1.5 sm:px-2 text-right font-medium">{t.kolSelv}</th>
+            <th className="px-1 py-1.5 sm:px-2 text-right font-medium">{t.kolStab}</th>
+            <th className="px-1 py-1.5 sm:px-2 text-right font-medium">{t.kolUbekraeftet}</th>
           </tr>
         </thead>
         <tbody>
           {raekker.map((p) => (
             <tr key={p.noegle} className="border-b border-grafit-100 last:border-0">
-              <td className="px-2 py-1.5 text-grafit-700">{label(p)}</td>
+              <td className="px-1 py-1.5 sm:px-2 text-grafit-700">{label(p)}</td>
               <Celle n={p.selv} />
               <Celle n={p.stab} />
               <Celle n={p.ubekraeftet} />
