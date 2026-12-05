@@ -527,7 +527,7 @@ export const ven: VOrdbog = {
               {
                 navn: 'Classify',
                 tekst:
-                  "The four drop-downs set Status, Severity, Category and Language (the issue's original language - change it if the automatic detection got it wrong). It saves straight away. Norwegian issues are set to Danish on purpose - the report to Zeekr only exists in Danish, Swedish and English, and Norwegian is closest to Danish.",
+                  "The four drop-downs set Status, Severity, Category and Language (the issue's original language - change it if the automatic detection got it wrong). It saves straight away. Norwegian issues are set to Danish on purpose - the report to Zeekr only exists in Danish, Swedish and English, and Norwegian is closest to Danish. When the status moves forward (e.g. from Confirmed to Sent to Zeekr) or is set to Clarified, the reporter, those who commented and those with \"me too\" get a notification - a step back sends none.",
               },
               {
                 navn: 'Mark resolved',

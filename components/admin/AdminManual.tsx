@@ -301,7 +301,10 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
             De fire dropdowns sætter Status, Alvor, Kategori og Sprog (meldingens originalsprog -
             ret det, hvis den automatiske genkendelse ramte forkert). Det gemmer med det samme.
             Norske meldinger står som Dansk med vilje - rapporten til Zeekr findes kun på dansk,
-            svensk og engelsk, og norsk ligger tættest på dansk.
+            svensk og engelsk, og norsk ligger tættest på dansk. Rykker status frem (fx fra
+            Bekræftet til Sendt til Zeekr) eller sættes til Afklaret, får melderen, dem der har
+            kommenteret og dem med &quot;mig med&quot; en klokke-besked - et skift tilbage giver
+            ingen besked.
           </Punkt>
           <Punkt navn="Markér løst">
             Tryk <em>✓ Markér løst</em> og vælg enten <em>Løst i OTA</em> (Zeekr har rettet det i

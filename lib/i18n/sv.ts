@@ -969,6 +969,15 @@ export const sv: Ordbog = {
     kunneIkkeHente: 'Det gick inte att hämta notiserna.',
     kunneIkkeSlette: 'Det gick inte att ta bort - försök igen.',
     kunneIkkeRydde: 'Det gick inte att rensa de lästa - försök igen.',
+    slaaFra: {
+      meldingTil: 'Du får notiser om den här rapporten',
+      meldingFra: 'Du får inga notiser om den här rapporten',
+      traadTil: 'Du får notiser om den här tråden',
+      traadFra: 'Du får inga notiser om den här tråden',
+      knapFra: 'Stäng av',
+      knapTil: 'Slå på',
+      fejl: 'Det gick inte - försök igen.',
+    },
     tekster: {
       enEjer: 'En ägare',
       holdet: 'Teamet',
@@ -1001,6 +1010,17 @@ export const sv: Ordbog = {
         `${navn} rapporterade ${hvad === 'indlaeg' ? 'ett inlägg' : 'en tråd'}${titel !== null ? ` i "${titel}"` : ''} - anledning: ${grund}`,
       kontakt: (emne) => `Nytt ärende via Kontakt: "${emne}"`,
       ota: (version) => `Ny mjukvara till din Zeekr: ${version}`,
+      meldingKommentar: (navn, titel) => `${navn} kommenterade "${titel}"`,
+      meldingKommentarDin: (navn, titel) => `${navn} kommenterade din rapport "${titel}"`,
+      meldingStatus: (titel, status) => `"${titel}" har fått ny status: ${status}`,
+      meldingLoesning: (titel) => `En lösning har markerats på "${titel}"`,
+      status: {
+        ny: 'Ny',
+        bekraeftet: 'Bekräftad',
+        sendt_til_zeekr: 'Skickad till Zeekr',
+        afklaret: 'Utrett',
+        loest_i_ota: 'Löst i OTA',
+      },
     },
   },
 

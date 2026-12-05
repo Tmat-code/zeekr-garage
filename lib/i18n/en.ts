@@ -968,6 +968,15 @@ export const en: Ordbog = {
     kunneIkkeHente: 'Could not load notifications.',
     kunneIkkeSlette: 'Could not delete - please try again.',
     kunneIkkeRydde: 'Could not clear the read ones - please try again.',
+    slaaFra: {
+      meldingTil: 'You get notifications about this report',
+      meldingFra: "You don't get notifications about this report",
+      traadTil: 'You get notifications about this thread',
+      traadFra: "You don't get notifications about this thread",
+      knapFra: 'Turn off',
+      knapTil: 'Turn on',
+      fejl: "That didn't work - please try again.",
+    },
     tekster: {
       enEjer: 'An owner',
       holdet: 'The team',
@@ -1000,6 +1009,17 @@ export const en: Ordbog = {
         `${navn} reported ${hvad === 'indlaeg' ? 'a post' : 'a thread'}${titel !== null ? ` in "${titel}"` : ''} - reason: ${grund}`,
       kontakt: (emne) => `New message via Contact: "${emne}"`,
       ota: (version) => `New software for your Zeekr: ${version}`,
+      meldingKommentar: (navn, titel) => `${navn} commented on "${titel}"`,
+      meldingKommentarDin: (navn, titel) => `${navn} commented on your report "${titel}"`,
+      meldingStatus: (titel, status) => `"${titel}" has a new status: ${status}`,
+      meldingLoesning: (titel) => `A solution was marked on "${titel}"`,
+      status: {
+        ny: 'New',
+        bekraeftet: 'Confirmed',
+        sendt_til_zeekr: 'Sent to Zeekr',
+        afklaret: 'Clarified',
+        loest_i_ota: 'Fixed in OTA',
+      },
     },
   },
 

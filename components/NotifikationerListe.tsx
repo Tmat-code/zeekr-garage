@@ -29,6 +29,12 @@ function ikonFor(type: string): string {
       return '📅';
     case 'forum_svar':
       return '💬';
+    case 'melding_kommentar':
+      return '💬';
+    case 'melding_status':
+      return '📋';
+    case 'melding_loesning':
+      return '💡';
     case 'pb_besked':
       return '✉️';
     case 'mention':

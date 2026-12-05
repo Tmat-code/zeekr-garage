@@ -45,7 +45,8 @@ function KommentarKort({
 
   return (
     <div
-      className={`rounded-xl border p-4 ${
+      id={`kommentar-${k.id}`}
+      className={`scroll-mt-24 rounded-xl border p-4 ${
         k.is_solution ? 'border-l-4 border-l-kobber-500 border-grafit-200 bg-grafit-50' : 'border-grafit-200 bg-white'
       }`}
     >

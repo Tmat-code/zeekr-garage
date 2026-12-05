@@ -14,6 +14,8 @@ import ConfirmButton from '@/components/ConfirmButton';
 import Kommentarer from '@/components/Kommentarer';
 import MedieMosaik from '@/components/MedieMosaik';
 import OtaSvarBoks from '@/components/OtaSvarBoks';
+import NotifSlaaFra from '@/components/NotifSlaaFra';
+import MeldingLaestPing from '@/components/MeldingLaestPing';
 import { hentOtaSvarKontekst } from '@/lib/ota-svar';
 import type { Metadata } from 'next';
 import { metaBeskrivelse, sideMeta } from '@/lib/seo';
@@ -145,6 +147,18 @@ export default async function MeldingSide({ params }: { params: { id: string } }
         />
       </div>
       <p className="mt-1 text-sm text-grafit-500">{md.meldt(dato(issue.created_at, sprog), issue.confirmations)}</p>
+
+      {/* P85: klokke-besked om meldingen - "Slå fra" for følgere + læst ved åbning. */}
+      {ctx.user && (
+        <>
+          <MeldingLaestPing issueId={issue.id} userId={ctx.user.id} />
+          <NotifSlaaFra
+            hvad="melding"
+            id={issue.id}
+            opfrisk={`${kommentarer.length}-${myCounts[issue.id] ?? 0}`}
+          />
+        </>
+      )}
 
       {/* Beskrivelse */}
       <div className="mt-5 rounded-2xl border border-grafit-200 bg-white p-5">

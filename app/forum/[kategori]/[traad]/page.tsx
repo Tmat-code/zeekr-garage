@@ -10,6 +10,7 @@ import type { UiSprog } from '@/lib/i18n';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
 import { modelBadge } from '@/lib/model-badge';
 import ForumTraad from '@/components/forum/ForumTraad';
+import NotifSlaaFra from '@/components/NotifSlaaFra';
 import TraadModeration from '@/components/forum/TraadModeration';
 import VisningPing from '@/components/forum/VisningPing';
 import TraadLaestPing from '@/components/forum/TraadLaestPing';
@@ -125,6 +126,9 @@ export default async function TraadSide({
       <p className="mt-1 text-sm text-grafit-500">
         {f.traadMeta(dato(traad.createdAt, minSprog), traad.replyCount, traad.viewCount)}
       </p>
+
+      {/* P85: "Slå fra" for den, der følger tråden (har skrevet i den). */}
+      {ctx.user && <NotifSlaaFra hvad="traad" id={traad.id} opfrisk={String(indlaeg.length)} />}
 
       {erModerator && (
         <TraadModeration

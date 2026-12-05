@@ -963,6 +963,15 @@ export const nb: Ordbog = {
     kunneIkkeHente: 'Kunne ikke hente varsler.',
     kunneIkkeSlette: 'Kunne ikke slette - prøv igjen.',
     kunneIkkeRydde: 'Kunne ikke fjerne de leste - prøv igjen.',
+    slaaFra: {
+      meldingTil: 'Du får varsler om denne meldingen',
+      meldingFra: 'Du får ikke varsler om denne meldingen',
+      traadTil: 'Du får varsler om denne tråden',
+      traadFra: 'Du får ikke varsler om denne tråden',
+      knapFra: 'Slå av',
+      knapTil: 'Slå på',
+      fejl: 'Det gikk ikke - prøv igjen.',
+    },
     tekster: {
       enEjer: 'En eier',
       holdet: 'Teamet',
@@ -994,6 +1003,17 @@ export const nb: Ordbog = {
         `${navn} rapporterte ${hvad === 'indlaeg' ? 'et innlegg' : 'en tråd'}${titel !== null ? ` i "${titel}"` : ''} - grunn: ${grund}`,
       kontakt: (emne) => `Ny henvendelse via Kontakt: "${emne}"`,
       ota: (version) => `Ny programvare til din Zeekr: ${version}`,
+      meldingKommentar: (navn, titel) => `${navn} kommenterte "${titel}"`,
+      meldingKommentarDin: (navn, titel) => `${navn} kommenterte meldingen din "${titel}"`,
+      meldingStatus: (titel, status) => `"${titel}" har fått ny status: ${status}`,
+      meldingLoesning: (titel) => `Det er markert en løsning på "${titel}"`,
+      status: {
+        ny: 'Ny',
+        bekraeftet: 'Bekreftet',
+        sendt_til_zeekr: 'Sendt til Zeekr',
+        afklaret: 'Avklart',
+        loest_i_ota: 'Løst i OTA',
+      },
     },
   },
 

@@ -1034,6 +1034,16 @@ export const da = {
     kunneIkkeHente: 'Kunne ikke hente notifikationer.',
     kunneIkkeSlette: 'Kunne ikke slette - prøv igen.',
     kunneIkkeRydde: 'Kunne ikke rydde de læste - prøv igen.',
+    // P85: "Slå fra"-linjen på en melding og i en forumtråd (kun for følgere).
+    slaaFra: {
+      meldingTil: 'Du får besked om denne melding',
+      meldingFra: 'Du får ikke besked om denne melding',
+      traadTil: 'Du får besked om denne tråd',
+      traadFra: 'Du får ikke besked om denne tråd',
+      knapFra: 'Slå fra',
+      knapTil: 'Slå til',
+      fejl: 'Det lykkedes ikke - prøv igen.',
+    },
     // U8: selve notifikations-teksterne, renderet pr. læser ud fra type + params
     // (lib/notif-tekst.ts). DANSK = ordret som triggerne skriver `tekst` (testet
     // mod den lokale Postgres). Navne/titler/emner/fritekst er indhold og står
@@ -1071,6 +1081,18 @@ export const da = {
         `${navn} rapporterede ${hvad === 'indlaeg' ? 'et indlæg' : 'en tråd'}${titel !== null ? ` i "${titel}"` : ''} - grund: ${grund}`,
       kontakt: (emne: string) => `Ny henvendelse via Kontakt: "${emne}"`,
       ota: (version: string) => `Ny software til din Zeekr: ${version}`,
+      // P85: meldinger (feedback). Titlen er indhold (som meldingen blev skrevet).
+      meldingKommentar: (navn: string, titel: string) => `${navn} kommenterede "${titel}"`,
+      meldingKommentarDin: (navn: string, titel: string) => `${navn} kommenterede din melding "${titel}"`,
+      meldingStatus: (titel: string, status: string) => `"${titel}" har fået ny status: ${status}`,
+      meldingLoesning: (titel: string) => `Der er markeret en løsning på "${titel}"`,
+      status: {
+        ny: 'Ny',
+        bekraeftet: 'Bekræftet',
+        sendt_til_zeekr: 'Sendt til Zeekr',
+        afklaret: 'Afklaret',
+        loest_i_ota: 'Løst i OTA',
+      } satisfies Record<Status, string>,
     },
   },
 

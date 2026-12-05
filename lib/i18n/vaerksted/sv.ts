@@ -526,7 +526,7 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Klassificera',
                 tekst:
-                  'De fyra rullgardinsmenyerna sätter Status, Allvar, Kategori och Språk (ärendets originalspråk - ändra det om den automatiska igenkänningen blev fel). Det sparas direkt. Norska ärenden står som Dansk med avsikt - rapporten till Zeekr finns bara på danska, svenska och engelska, och norska ligger närmast danska.',
+                  'De fyra rullgardinsmenyerna sätter Status, Allvar, Kategori och Språk (ärendets originalspråk - ändra det om den automatiska igenkänningen blev fel). Det sparas direkt. Norska ärenden står som Dansk med avsikt - rapporten till Zeekr finns bara på danska, svenska och engelska, och norska ligger närmast danska. Flyttas statusen framåt (t.ex. från Bekräftad till Skickad till Zeekr) eller sätts till Utrett, får rapportören, de som kommenterat och de med "jag med" en notis - ett steg bakåt ger ingen notis.',
               },
               {
                 navn: 'Markera som löst',

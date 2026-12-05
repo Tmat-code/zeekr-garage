@@ -532,7 +532,7 @@ export const vnb: VOrdbog = {
               {
                 navn: 'Klassifiser',
                 tekst:
-                  'De fire nedtrekksmenyene setter Status, Alvorlighet, Kategori og Språk (innmeldingens originalspråk - endre det hvis den automatiske gjenkjenningen bommet). Det lagres med en gang. Norske innmeldinger står som Dansk med vilje - rapporten til Zeekr finnes bare på dansk, svensk og engelsk, og norsk ligger nærmest dansk.',
+                  'De fire nedtrekksmenyene setter Status, Alvorlighet, Kategori og Språk (innmeldingens originalspråk - endre det hvis den automatiske gjenkjenningen bommet). Det lagres med en gang. Norske innmeldinger står som Dansk med vilje - rapporten til Zeekr finnes bare på dansk, svensk og engelsk, og norsk ligger nærmest dansk. Flyttes statusen fremover (f.eks. fra Bekreftet til Sendt til Zeekr) eller settes til Avklart, får den som meldte, de som har kommentert og de med "meg også" et varsel - et steg tilbake gir ikke varsel.',
               },
               {
                 navn: 'Merk som løst',

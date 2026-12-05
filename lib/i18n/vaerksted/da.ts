@@ -549,7 +549,7 @@ export const vda = {
               {
                 navn: 'Klassificér',
                 tekst:
-                  'De fire dropdowns sætter Status, Alvor, Kategori og Sprog (meldingens originalsprog - ret det, hvis den automatiske genkendelse ramte forkert). Det gemmer med det samme. Norske meldinger står som Dansk med vilje - rapporten til Zeekr findes kun på dansk, svensk og engelsk, og norsk ligger tættest på dansk.',
+                  'De fire dropdowns sætter Status, Alvor, Kategori og Sprog (meldingens originalsprog - ret det, hvis den automatiske genkendelse ramte forkert). Det gemmer med det samme. Norske meldinger står som Dansk med vilje - rapporten til Zeekr findes kun på dansk, svensk og engelsk, og norsk ligger tættest på dansk. Rykker status frem (fx fra Bekræftet til Sendt til Zeekr) eller sættes til Afklaret, får melderen, dem der har kommenteret og dem med "mig med" en klokke-besked - et skift tilbage giver ingen besked.',
               },
               {
                 navn: 'Markér løst',

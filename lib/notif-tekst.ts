@@ -91,6 +91,18 @@ function byg(t: NotifTekster, type: string, p: P): string {
       return t.kontakt(krav(p, 'emne'));
     case 'ota':
       return t.ota(krav(p, 'version'));
+    // P85: meldinger.
+    case 'melding_kommentar':
+      return p.din === true
+        ? t.meldingKommentarDin(navn(t.enEjer), krav(p, 'titel'))
+        : t.meldingKommentar(navn(t.enEjer), krav(p, 'titel'));
+    case 'melding_status': {
+      const label = (t.status as Record<string, string>)[krav(p, 'status')];
+      if (!label) throw MANGLER; // ukendt status -> hellere den danske tekst
+      return t.meldingStatus(krav(p, 'titel'), label);
+    }
+    case 'melding_loesning':
+      return t.meldingLoesning(krav(p, 'titel'));
     case 'moderation':
       switch (p.v) {
         case 'fjern_traad':
