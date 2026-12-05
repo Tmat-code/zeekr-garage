@@ -17,7 +17,8 @@ export type GotrueFejl =
   | 'opretLukket'
   | 'sammeKode'
   | 'sammeMail'
-  | 'linkUdloebet';
+  | 'linkUdloebet'
+  | 'robotTjek';
 
 const KODER: Record<string, GotrueFejl> = {
   invalid_credentials: 'forkertLogin',
@@ -37,6 +38,7 @@ const KODER: Record<string, GotrueFejl> = {
   flow_state_expired: 'linkUdloebet',
   flow_state_not_found: 'linkUdloebet',
   bad_code_verifier: 'linkUdloebet',
+  captcha_failed: 'robotTjek', // P92 punkt 4: Turnstile afvist/mangler/udløbet
 };
 
 export function gotrueFejl(
@@ -48,6 +50,7 @@ export function gotrueFejl(
 
   const b = (err.message ?? '').toString().toLowerCase();
   if (!b) return null;
+  if (b.includes('captcha')) return 'robotTjek';
   if (b.includes('invalid login') || b.includes('invalid credentials')) return 'forkertLogin';
   if (b.includes('not confirmed')) return 'ikkeBekraeftet';
   if ((b.includes('same') || b.includes('different from the current')) && b.includes('email'))

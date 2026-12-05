@@ -870,6 +870,7 @@ export const da = {
     vaelgVariant: 'Vælg din variant.',
     // Fallbacks når GoTrue-fejlen er ukendt
     kunneIkkeLogge: 'Kunne ikke logge ind. Prøv igen.',
+    robotVent: 'Vent et øjeblik - robot-tjekket over knappen er ikke færdigt endnu.',
     kunneIkkeOprette: 'Kunne ikke oprette kontoen. Prøv igen.',
     kunneIkkeSendeNulstil: 'Kunne ikke sende nulstillingslink. Prøv igen.',
     // /login?fejl=... efter et udløbet/brugt mail-link (/auth/confirm, /auth/callback)
@@ -893,6 +894,7 @@ export const da = {
       sammeKode: 'Det nye password skal være forskelligt fra det gamle.',
       sammeMail: 'Det er din nuværende mail.',
       linkUdloebet: 'Linket er udløbet eller allerede brugt.',
+      robotTjek: 'Robot-tjekket gik ikke igennem. Prøv igen - kan du se en boks over knappen, så sæt flueben i den.',
     } satisfies Record<GotrueFejl, string>,
     // /nulstil
     nulstilMetaTitel: 'Vælg nyt password',

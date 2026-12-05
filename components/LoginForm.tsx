@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import type { Model, VariantMap } from '@/lib/types';
@@ -11,6 +11,7 @@ import { gotrueFejl } from '@/lib/gotrue-fejl';
 import { synkSprogVedLogin } from '@/app/sprog-actions';
 import { NAVN_MAKS, NAVN_MIN, tjekVisningsnavn } from '@/lib/visningsnavn';
 import { foreslaaMail } from '@/lib/mail-forslag';
+import Turnstile, { TURNSTILE_SITE_KEY, type TurnstileHandle } from '@/components/Turnstile';
 
 type Mode = 'ind' | 'opret' | 'glemt';
 
@@ -52,6 +53,9 @@ export default function LoginForm({
   const setFejl = (f: ((o: typeof k) => string) | null) => setFejlFn(() => f);
   const setInfo = (f: ((o: typeof k) => string) | null) => setInfoFn(() => f);
   const [busy, setBusy] = useState(false);
+  // P92 punkt 4: robot-tjek (Turnstile). Ét token pr. forsøg - nulstilles bagefter.
+  const [robotToken, setRobotToken] = useState<string | null>(null);
+  const robot = useRef<TurnstileHandle>(null);
   const mailForslag = foreslaaMail(email);
 
   function skift(m: Mode) {
@@ -72,6 +76,8 @@ export default function LoginForm({
       if (nf) return setFejl((o) => o[nf]);
     }
     if (!email.includes('@')) return setFejl((o) => o.ugyldigMail);
+    if (TURNSTILE_SITE_KEY && !robotToken) return setFejl((o) => o.robotVent);
+    const captchaToken = robotToken ?? undefined;
 
     setBusy(true);
     try {
@@ -80,7 +86,9 @@ export default function LoginForm({
       if (mode === 'glemt') {
         const { error } = await sb.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/auth/callback?naeste=/nulstil`,
+          captchaToken,
         });
+        robot.current?.nulstil();
         if (error) throw error;
         // Neutral besked - afsloerer ikke om mailen findes.
         setInfo((o) => o.nulstilSendt);
@@ -126,8 +134,10 @@ export default function LoginForm({
               car_variant_id: bilVariantId,
             },
             emailRedirectTo: `${window.location.origin}/auth/callback?naeste=${encodeURIComponent(naeste)}`,
+            captchaToken,
           },
         });
+        robot.current?.nulstil();
         if (error) throw error;
         if (!data.session) {
           // Double opt-in: ingen session. Bilen gemmes af triggeren ud fra
@@ -156,7 +166,12 @@ export default function LoginForm({
           }
         }
       } else {
-        const { error } = await sb.auth.signInWithPassword({ email, password: kode });
+        const { error } = await sb.auth.signInWithPassword({
+          email,
+          password: kode,
+          options: { captchaToken },
+        });
+        robot.current?.nulstil();
         if (error) throw error;
       }
       // Sprog-synk: profilens sprog -> cookien, eller (tom profil) signup-sproget (ellers cookien) -> profilen.
@@ -164,6 +179,7 @@ export default function LoginForm({
       router.push(naeste);
       router.refresh();
     } catch (err: any) {
+      robot.current?.nulstil(); // et brugt/afvist token kan ikke bruges igen
       // GoTrue svarer paa engelsk -> stabil noegle -> ordbogen. Ukendt fejl:
       // kontekst-fallback (aldrig den raa engelske tekst).
       const noegle = gotrueFejl(err);
@@ -276,6 +292,8 @@ export default function LoginForm({
           )}
         </div>
       )}
+
+      <Turnstile ref={robot} sprog={sprog} onToken={setRobotToken} />
 
       {fejl && <p className="text-sm font-medium text-kobber-700">{fejl}</p>}
       {info && <p className="text-sm font-medium text-grafit-700">✓ {info}</p>}

@@ -374,6 +374,8 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   // Rigtige GoTrue-svar (beskeder + koder), som supabase-js afleverer dem.
   lig('U4 gotrue: forkert login (besked)', G({ message: 'Invalid login credentials' }), 'forkertLogin');
   lig('U4 gotrue: forkert login (kode)', G({ code: 'invalid_credentials', message: 'x' }), 'forkertLogin');
+  lig('P92 gotrue: robot-tjek (kode)', G({ code: 'captcha_failed', message: 'x' }), 'robotTjek');
+  lig('P92 gotrue: robot-tjek (besked)', G({ message: 'captcha protection: request disallowed (invalid-input-response)' }), 'robotTjek');
   lig('U4 gotrue: ikke bekræftet', G({ message: 'Email not confirmed' }), 'ikkeBekraeftet');
   lig('U4 gotrue: findes (signup)', G({ message: 'User already registered' }), 'findesAllerede');
   lig('U4 gotrue: findes (kode)', G({ code: 'user_already_exists' }), 'findesAllerede');

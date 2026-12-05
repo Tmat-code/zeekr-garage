@@ -814,6 +814,7 @@ export const en: Ordbog = {
     vaelgModelEllerEjerIkke: 'Choose your model - or tick "Do not own a Zeekr yet".',
     vaelgVariant: 'Choose your variant.',
     kunneIkkeLogge: 'Could not log in. Please try again.',
+    robotVent: "Just a moment - the robot check above the button isn't finished yet.",
     kunneIkkeOprette: 'Could not create the account. Please try again.',
     kunneIkkeSendeNulstil: 'Could not send the reset link. Please try again.',
     linkFejl: {
@@ -835,6 +836,7 @@ export const en: Ordbog = {
       sammeKode: 'The new password must be different from the old one.',
       sammeMail: 'That is your current email.',
       linkUdloebet: 'The link has expired or has already been used.',
+      robotTjek: "The robot check didn't go through. Please try again - if you see a box above the button, tick it.",
     },
     nulstilMetaTitel: 'Choose a new password',
     nulstilTitel: 'Choose a new password',

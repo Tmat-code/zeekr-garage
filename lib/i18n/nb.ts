@@ -811,6 +811,7 @@ export const nb: Ordbog = {
     vaelgModelEllerEjerIkke: 'Velg modellen din - eller kryss av for "Eier ikke en Zeekr ennå".',
     vaelgVariant: 'Velg varianten din.',
     kunneIkkeLogge: 'Kunne ikke logge inn. Prøv igjen.',
+    robotVent: 'Vent et øyeblikk - robotsjekken over knappen er ikke ferdig ennå.',
     kunneIkkeOprette: 'Kunne ikke opprette kontoen. Prøv igjen.',
     kunneIkkeSendeNulstil: 'Kunne ikke sende lenken for å tilbakestille. Prøv igjen.',
     linkFejl: {
@@ -832,6 +833,7 @@ export const nb: Ordbog = {
       sammeKode: 'Det nye passordet må være forskjellig fra det gamle.',
       sammeMail: 'Det er din nåværende e-post.',
       linkUdloebet: 'Lenken er utløpt eller allerede brukt.',
+      robotTjek: 'Robotsjekken gikk ikke gjennom. Prøv igjen - ser du en boks over knappen, så huk av i den.',
     },
     nulstilMetaTitel: 'Velg nytt passord',
     nulstilTitel: 'Velg nytt passord',

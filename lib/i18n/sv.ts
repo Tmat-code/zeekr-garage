@@ -815,6 +815,7 @@ export const sv: Ordbog = {
     vaelgModelEllerEjerIkke: 'Välj din modell - eller markera "Äger ingen Zeekr än".',
     vaelgVariant: 'Välj din variant.',
     kunneIkkeLogge: 'Det gick inte att logga in. Försök igen.',
+    robotVent: 'Vänta ett ögonblick - robotkontrollen ovanför knappen är inte klar än.',
     kunneIkkeOprette: 'Det gick inte att skapa kontot. Försök igen.',
     kunneIkkeSendeNulstil: 'Det gick inte att skicka återställningslänken. Försök igen.',
     linkFejl: {
@@ -836,6 +837,7 @@ export const sv: Ordbog = {
       sammeKode: 'Det nya lösenordet måste skilja sig från det gamla.',
       sammeMail: 'Det är din nuvarande e-postadress.',
       linkUdloebet: 'Länken har gått ut eller redan använts.',
+      robotTjek: 'Robotkontrollen gick inte igenom. Försök igen - ser du en ruta ovanför knappen, kryssa i den.',
     },
     nulstilMetaTitel: 'Välj nytt lösenord',
     nulstilTitel: 'Välj nytt lösenord',
