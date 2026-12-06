@@ -49,7 +49,7 @@
 > **Android (Chrome):** Åbn zeekr-garage.dk i Chrome (eller fra ikonet) og log ind -> **Min garage** -> kortet **Notifikationer på telefonen** -> slå kontakten til -> tryk **Tillad** -> **Send test-besked**.
 > Du får de samme beskeder som under klokken. Slår du en tråd eller en melding fra, gælder det også telefonen. Logger du ud på telefonen, stopper beskederne - slå dem til igen, når du er logget ind. Vil du ikke have dem mere, slår du kontakten fra igen.
 
-- **SAMLET GUIDE (6-12, klar til at blive postet af Torben i "Nyt fra admin" og fastgjort; afløser del 1 i "## P93" og del 2 ovenfor, P93e-afsnittet er med). Android-linjerne er skrevet ud fra kortet og Chromes menu - ikke prøvet på en rigtig Android endnu:**
+- **SAMLET GUIDE (6-12, opdateret 11.10 med Android-afsnittet nederst efter Torbens ønske, klar til at blive postet af Torben i "Nyt fra admin" og fastgjort; afløser del 1 i "## P93" og del 2 ovenfor, P93e-afsnittet er med). Android-linjerne er skrevet ud fra kortet og Chromes menu - ikke prøvet på en rigtig Android endnu:**
 
 > **Få Zeekr Garage på telefonen - med beskeder**
 > Du kan lægge garagen på din telefon som et ikon, så den åbner i fuld skærm ligesom en app. Og du kan få en besked på telefonen, når nogen svarer dig, skriver til dig eller kommenterer din fejlmelding - også når garagen ikke er åben.
@@ -64,6 +64,7 @@
 > - Slår du en tråd eller en melding fra, gælder det også telefonen.
 > - Logger du ud, holder beskederne pause og starter selv igen, når du logger ind på samme telefon.
 > - Vil du ikke have dem mere, slår du kontakten fra i Min garage.
+> **Har du en Android?** Vi har kun kunnet prøve det hele på iPhone. Android burde virke på samme måde, men har du en Android-telefon, hører vi meget gerne fra dig - både når det virker, og hvis noget driller eller hedder noget andet hos dig. Skriv et svar her i tråden eller brug Kontakt nederst på siden.
 
 - **Android-testen udskudt (6-12 kl. 11.06, Torben: "han og jeg har ikke tid" i dag).** Claude havde oprettet test-tråden `p93d-android-test-af-push-ignorer-n0l2c7` ("P93d Android-test af push - ignorer", App & infotainment, af Testbruger) - fjernes med `supabase/sql-snippets/p93d_android_ryd_test.sql` (kontrol 0 | 0). Til selve testen: opret en ny test-tråd som Testbruger, ret slug i `p93d_android_ryd_test.sql` + `p93d_android_tjek.sql` (kun læsning: `sendt` ved første svar, `ingen_enhed` efter slå fra), og følg trinene i backloggens "Rest P93d". Ingen app-ændring -> intet at rulle tilbage.
 
