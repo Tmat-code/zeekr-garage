@@ -1351,6 +1351,43 @@ export const da = {
     tilGarage: 'Gå til Min garage',
     ugyldigt: 'Linket virker ikke. Log ind og slå mails ved svar fra i Min garage.',
   },
+  // P93b: push-notifikationer i Min garage (design A, Torben 6-12) + test-beskeden.
+  push: {
+    titel: 'Notifikationer på telefonen',
+    intro: 'Få besked på telefonen, når nogen svarer dig - også når garagen ikke er åben.',
+    enhed: 'Denne enhed',
+    kontaktAria: 'Notifikationer på denne enhed',
+    typer: { computer: 'Computer', android: 'Android-telefon', iphone: 'iPhone', ipad: 'iPad' },
+    fraHjem: 'åbnet fra hjemmeskærmen',
+    ikkeFraHjem: 'ikke fra hjemmeskærmen',
+    browser: 'browser',
+    slaaetTil: 'Slået til',
+    slaaetFra: 'Slået fra',
+    knapTest: 'Send test-besked',
+    sender: 'Sender...',
+    testSendt: 'Test-besked sendt. Den dukker op om lidt.',
+    spoerger: 'Første gang spørger telefonen, om garagen må sende notifikationer. Tryk Tillad.',
+    iphoneTitel: 'På iPhone virker det kun fra hjemmeskærmen',
+    iphoneTrin: [
+      'Tryk på ikonet til venstre for adressen (de små streger) og vælg Del',
+      'Vælg Føj til hjemmeskærm og tryk Tilføj',
+      'Åbn garagen fra det nye ikon og kom tilbage hertil',
+    ],
+    iphoneNote: 'Det skal være Safari. Kræver iOS 16.4 eller nyere.',
+    blokTitel: 'Notifikationer er blokeret',
+    blokTekst:
+      'Du har sagt nej til notifikationer fra garagen på denne enhed. Tillad dem i browserens indstillinger for zeekr-garage.dk, og prøv igen.',
+    ikkeUnderstoettetTitel: 'Ikke muligt i denne browser',
+    ikkeUnderstoettetTekst: 'Denne browser kan ikke vise notifikationer fra garagen. Prøv en anden browser.',
+    fod: 'Du får de samme beskeder som under klokken. Slår du en tråd eller melding fra, gælder det også her.',
+    ikkeTilladt: 'Du trykkede ikke Tillad. Prøv igen, når du er klar.',
+    fejlTil: 'Kunne ikke slå notifikationer til. Prøv igen.',
+    fejlFra: 'Kunne ikke slå notifikationer fra. Prøv igen.',
+    fejlTest: 'Kunne ikke sende test-beskeden. Prøv igen om lidt.',
+    udloebet: 'Enheden er ikke længere tilmeldt. Slå notifikationer til igen.',
+    testTitel: 'Zeekr Garage',
+    testTekst: 'Test-besked: notifikationer virker på denne enhed. Tryk for at åbne Min garage.',
+  },
 };
 
 export type Ordbog = typeof da;

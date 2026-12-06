@@ -15,6 +15,8 @@ import SprogFelt from '@/components/SprogFelt';
 import ForladGaragen from '@/components/ForladGaragen';
 import LogUdOveralt from '@/components/LogUdOveralt';
 import SvarMailFelt from '@/components/SvarMailFelt';
+import PushFelt from '@/components/PushFelt';
+import { vapidOffentlig } from '@/lib/push-send';
 import { supabaseServer } from '@/lib/supabase/server';
 import { hentOrdbog, hentProfilSprog } from '@/lib/i18n/server';
 
@@ -43,6 +45,8 @@ export default async function GarageSide() {
     .select('til')
     .eq('user_id', user.id)
     .maybeSingle();
+  // P93b: push-kortet vises kun, når VAPID-nøglerne er sat i Coolify.
+  const vapidNoegle = vapidOffentlig();
 
   // Layout: på mobil én kolonne (kortene stakker i rækkefølgen avatar -> navn
   // -> biler -> mail, som før). På md+ et 2-kolonne-gitter inden for en
@@ -65,6 +69,7 @@ export default async function GarageSide() {
           <MinGarageForm models={models} varianter={varianter} initialCars={biler} />
           <SkiftMailForm nuvaerende={user.email ?? ''} />
           <SvarMailFelt initialTil={svarMail?.til !== false} />
+          {vapidNoegle && <PushFelt vapidNoegle={vapidNoegle} />}
         </div>
       </div>
 
