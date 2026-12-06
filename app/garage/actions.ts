@@ -63,6 +63,12 @@ export async function logUdOveralt(): Promise<{ ok: boolean }> {
     data: { user },
   } = await sb.auth.getUser();
   if (!user) return { ok: true }; // allerede logget ud her
+  // P93c: logget ud overalt = ingen push på nogen af brugerens enheder.
+  try {
+    await supabaseService().from('push_abonnementer').delete().eq('user_id', user.id);
+  } catch {
+    /* log ud må aldrig fejle pga. push */
+  }
   const { error } = await sb.auth.signOut({ scope: 'global' });
   return { ok: !error };
 }

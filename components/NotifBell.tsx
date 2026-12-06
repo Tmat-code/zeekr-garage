@@ -82,19 +82,56 @@ export default function NotifBell({ userId, initialUnread }: Props) {
   // VIGTIGT: realtime SKAL autentificere med brugerens JWT (setAuth), ellers
   // evalueres RLS (modtager_id = auth.uid()) med auth.uid() = null for anon ->
   // alle rækker filtreres væk, og klienten får ingen postgres_changes-events.
+  //
+  // P93c: kobler selv på igen efter nedetid. Set 6-12: en app, der havde stået
+  // åben under en opdatering af databasen, fik aldrig klokken tilbage, før man
+  // loggede ud og ind. Nu: går kanalen i fejl/lukker, prøves igen med et frisk
+  // login-token (2 s, 4 s ... højst 30 s), og når fanen/appen bliver synlig igen
+  // eller nettet kommer tilbage, tjekkes forbindelsen med det samme. Efter en
+  // genforbindelse hentes tallet fra serveren, så intet mistes.
+  const hentRef = useRef<() => Promise<void>>(async () => undefined);
   useEffect(() => {
     const sb = supabaseBrowser();
     let kanal: ReturnType<typeof sb.channel> | null = null;
     let aktiv = true;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let forsoeg = 0;
+    let harVaeretForbundet = false;
 
-    (async () => {
-      const {
-        data: { session },
-      } = await sb.auth.getSession();
+    function planlaeg() {
+      if (!aktiv || timer) return;
+      const vent = Math.min(30_000, 2_000 * 2 ** Math.min(forsoeg, 4));
+      forsoeg++;
+      timer = setTimeout(() => {
+        timer = null;
+        void forbind();
+      }, vent);
+    }
+
+    async function forbind() {
       if (!aktiv) return;
-      if (session?.access_token) sb.realtime.setAuth(session.access_token);
+      if (kanal) {
+        const gammel = kanal;
+        kanal = null; // så dens "CLOSED" ikke starter en ny runde
+        await sb.removeChannel(gammel).catch(() => undefined);
+      }
+      let token: string | undefined;
+      try {
+        const {
+          data: { session },
+        } = await sb.auth.getSession();
+        token = session?.access_token;
+      } catch {
+        /* nettet er nede - prøv igen om lidt */
+      }
+      if (!aktiv) return;
+      if (!token) {
+        planlaeg();
+        return;
+      }
+      sb.realtime.setAuth(token);
 
-      kanal = sb
+      const k = sb
         .channel(`notif:${userId}`)
         .on(
           'postgres_changes',
@@ -109,9 +146,37 @@ export default function NotifBell({ userId, initialUnread }: Props) {
             setItems((prev) => [n, ...prev.filter((p) => p.id !== n.id)].slice(0, 15));
             if (!n.erLaest) setUnread((u) => u + 1);
           },
-        )
-        .subscribe();
-    })();
+        );
+      kanal = k;
+      k.subscribe((status) => {
+        if (!aktiv || kanal !== k) return;
+        if (status === 'SUBSCRIBED') {
+          if (harVaeretForbundet || forsoeg > 0) void hentRef.current(); // indhent det, der kom imens
+          harVaeretForbundet = true;
+          forsoeg = 0;
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+          planlaeg();
+        }
+      });
+    }
+
+    // Tjek forbindelsen, når appen bliver synlig, nettet kommer tilbage, og
+    // ellers hvert minut, mens siden er synlig.
+    function tjek() {
+      if (!aktiv || document.visibilityState !== 'visible') return;
+      if (kanal && String(kanal.state) === 'joined') return;
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      forsoeg = 0;
+      void forbind();
+    }
+
+    void forbind();
+    document.addEventListener('visibilitychange', tjek);
+    window.addEventListener('online', tjek);
+    const iv = setInterval(tjek, 60_000);
 
     // Hold realtime-token frisk når sessionen fornyes.
     const { data: authSub } = sb.auth.onAuthStateChange((_event, session) => {
@@ -120,8 +185,16 @@ export default function NotifBell({ userId, initialUnread }: Props) {
 
     return () => {
       aktiv = false;
+      if (timer) clearTimeout(timer);
+      clearInterval(iv);
+      document.removeEventListener('visibilitychange', tjek);
+      window.removeEventListener('online', tjek);
       authSub.subscription.unsubscribe();
-      if (kanal) sb.removeChannel(kanal);
+      if (kanal) {
+        const k = kanal;
+        kanal = null;
+        void sb.removeChannel(k);
+      }
     };
   }, [userId]);
 
@@ -145,6 +218,34 @@ export default function NotifBell({ userId, initialUnread }: Props) {
     setUnread(count ?? 0);
     setLoaded(true);
   }, [userId]);
+  hentRef.current = hent;
+
+  // --- P93c: prikken/tallet på hjemmeskærms-ikonet følger klokken ---
+  // Service workeren sætter tallet, når en push kommer; her rettes det, når
+  // man læser (eller åbner appen). Er alt læst, fjernes også garagens beskeder,
+  // der stadig ligger på låseskærmen. Best-effort: virker kun dér, hvor
+  // browseren kan (iPhone fra hjemmeskærmen med notifikationer slået til,
+  // installeret app på Android/computer) - ellers sker der ingenting.
+  useEffect(() => {
+    const nav = navigator as Navigator & {
+      setAppBadge?: (n?: number) => Promise<void>;
+      clearAppBadge?: () => Promise<void>;
+    };
+    try {
+      if (unread > 0) {
+        nav.setAppBadge?.(unread)?.catch(() => undefined);
+      } else {
+        nav.clearAppBadge?.()?.catch(() => undefined);
+        navigator.serviceWorker
+          ?.getRegistration('/')
+          .then((reg) => reg?.getNotifications())
+          .then((liste) => liste?.forEach((n) => n.close()))
+          .catch(() => undefined);
+      }
+    } catch {
+      /* ikke understøttet */
+    }
+  }, [unread]);
 
   // --- Sikkerhedsnet: opfrisk når fanen bliver aktiv igen (hvis realtime missede noget) ---
   useEffect(() => {

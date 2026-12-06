@@ -1387,6 +1387,22 @@ export const da = {
     udloebet: 'Enheden er ikke længere tilmeldt. Slå notifikationer til igen.',
     testTitel: 'Test-besked',
     testTekst: 'Notifikationer virker på denne enhed. Tryk for at åbne Min garage.',
+    // P93c: titlen på en rigtig push-besked (teksten er klokkens tekst).
+    titler: {
+      forum_svar: 'Nyt svar',
+      mention: 'Du er nævnt',
+      pb_besked: 'Ny besked',
+      nyt_event: 'Nyt event',
+      melding_kommentar: 'Ny kommentar',
+      melding_status: 'Ny status',
+      melding_loesning: 'Løsning markeret',
+      ota: 'Ny software',
+      moderation: 'Fra moderatorerne',
+      advarsel: 'Fra moderatorerne',
+      forum_rapport: 'Ny rapport',
+      kontakt: 'Ny henvendelse',
+      anden: 'Ny notifikation',
+    },
   },
 };
 

@@ -1,4 +1,4 @@
-// Zeekr Garage - service worker (P93b).
+// Zeekr Garage - service worker (P93b + P93c: prik/tal på ikonet).
 //
 // KUN push-beskeder og klik på dem. Med vilje INGEN fetch-handler og ingen
 // cache: siden hentes altid frisk fra serveren, så der aldrig hænger en gammel
@@ -29,7 +29,15 @@ self.addEventListener('push', function (event) {
   };
   if (typeof d.tag === 'string' && d.tag) valg.tag = d.tag;
   if (typeof d.sprog === 'string' && d.sprog) valg.lang = d.sprog;
-  event.waitUntil(self.registration.showNotification(titel, valg));
+  var opgaver = [self.registration.showNotification(titel, valg)];
+  // P93c: prikken/tallet på hjemmeskærms-ikonet = ulæste under klokken.
+  // Siden selv retter tallet, når man læser (NotifBell).
+  if (typeof d.antal === 'number' && self.navigator && 'setAppBadge' in self.navigator) {
+    opgaver.push(
+      (d.antal > 0 ? self.navigator.setAppBadge(d.antal) : self.navigator.clearAppBadge()).catch(function () {}),
+    );
+  }
+  event.waitUntil(Promise.all(opgaver));
 });
 
 self.addEventListener('notificationclick', function (event) {

@@ -6,7 +6,8 @@
 // Apples og Googles push-tjenester er gratis - ingen ekstern tjeneste her.
 import webpush from 'web-push';
 
-export type PushBesked = { titel: string; tekst: string; url: string; sprog?: string; tag?: string };
+// P93c: `antal` = ulæste under klokken -> prikken/tallet på hjemmeskærms-ikonet.
+export type PushBesked = { titel: string; tekst: string; url: string; sprog?: string; tag?: string; antal?: number };
 export type PushAbonnement = { endpoint: string; p256dh: string; auth: string };
 export type PushResultat = 'sendt' | 'udloebet' | 'fejl';
 

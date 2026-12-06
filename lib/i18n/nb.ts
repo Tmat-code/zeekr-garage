@@ -1288,5 +1288,21 @@ export const nb: Ordbog = {
     udloebet: 'Enheten er ikke lenger registrert. Slå på varsler igjen.',
     testTitel: 'Testvarsel',
     testTekst: 'Varsler virker på denne enheten. Trykk for å åpne Min garasje.',
+    // P93c: titlen på en rigtig push-besked (teksten er klokkens tekst).
+    titler: {
+      forum_svar: 'Nytt svar',
+      mention: 'Du er nevnt',
+      pb_besked: 'Ny melding',
+      nyt_event: 'Nytt arrangement',
+      melding_kommentar: 'Ny kommentar',
+      melding_status: 'Ny status',
+      melding_loesning: 'Løsning markert',
+      ota: 'Ny programvare',
+      moderation: 'Fra moderatorene',
+      advarsel: 'Fra moderatorene',
+      forum_rapport: 'Ny rapport',
+      kontakt: 'Ny henvendelse',
+      anden: 'Nytt varsel',
+    },
   },
 };

@@ -6,6 +6,7 @@ import { hentOtaSvarLister } from '@/lib/ota-svar';
 import { antalIOtaLister } from '@/lib/ota-svar-lister';
 import AdminNav from '@/components/admin/AdminNav';
 import { hentVOrdbog } from '@/lib/i18n/vaerksted/server';
+import LogUdForm from '@/components/LogUdForm';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,11 +50,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/" className="btn-ghost !py-1.5 text-sm">
             {v.ramme.tilForsiden}
           </Link>
-          <form action="/logout" method="post">
+          <LogUdForm>
             <button className="btn-ghost !py-1.5 text-sm" type="submit">
               {v.ramme.logUd}
             </button>
-          </form>
+          </LogUdForm>
         </div>
       </div>
 

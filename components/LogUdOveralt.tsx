@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useOrdbog } from '@/lib/i18n/klient';
 import { logUdOveralt } from '@/app/garage/actions';
+import { afmeldDenneEnhed } from '@/lib/push-log-ud';
 
 // P87: "Log ud overalt" i Min garage, over "Forlad garagen". Ét klik (intet
 // går tabt - man logger bare ind igen). Lykkes det, sendes man til forsiden
@@ -20,6 +21,7 @@ export default function LogUdOveralt() {
     try {
       const svar = await logUdOveralt();
       if (svar.ok) {
+        await afmeldDenneEnhed(); // P93c: også browserens egen tilmelding + prikken
         window.location.assign('/');
         return;
       }

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useOrdbog } from '@/lib/i18n/klient';
+import LogUdForm from '@/components/LogUdForm';
 
 type Props = {
   erModerator: boolean;
@@ -72,11 +73,11 @@ export default function Nav({ erModerator, indlogget, aabneRapporter = 0 }: Prop
             <Link href="/garage" className="rounded-lg px-2.5 py-1.5 text-grafit-600 hover:bg-grafit-100">
               🚗 {t.nav.minGarage}
             </Link>
-            <form action="/logout" method="post">
+            <LogUdForm>
               <button className="btn-ghost !py-1.5 text-sm" type="submit">
                 {t.nav.logUd}
               </button>
-            </form>
+            </LogUdForm>
           </div>
         ) : (
           <Link href="/login" className="btn-primary !py-1.5 text-sm">
@@ -150,14 +151,14 @@ export default function Nav({ erModerator, indlogget, aabneRapporter = 0 }: Prop
                   >
                     🚗 {t.nav.minGarage}
                   </Link>
-                  <form action="/logout" method="post">
+                  <LogUdForm>
                     <button
                       type="submit"
                       className="w-full rounded-lg px-3 py-2.5 text-left text-grafit-700 hover:bg-grafit-100"
                     >
                       {t.nav.logUd}
                     </button>
-                  </form>
+                  </LogUdForm>
                 </div>
               ) : (
                 <Link

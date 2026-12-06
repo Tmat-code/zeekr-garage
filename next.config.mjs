@@ -3,6 +3,8 @@ const nextConfig = {
   // Standalone output giver et lille Docker-image (kun det noedvendige + server.js).
   output: 'standalone',
   experimental: {
+    // P93c: instrumentation.ts starter push-afsenderen, når serveren starter.
+    instrumentationHook: true,
     // pdfkit er et server-only modul der ikke maa bundles af webpack.
     serverComponentsExternalPackages: ['pdfkit', 'fontkit', 'web-push'],
     // pdfkit har AFM-font-filer der skal med i standalone-outputtet, ellers

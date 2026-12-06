@@ -1296,5 +1296,21 @@ export const sv: Ordbog = {
     udloebet: 'Enheten är inte längre registrerad. Slå på notiser igen.',
     testTitel: 'Testnotis',
     testTekst: 'Notiser fungerar på den här enheten. Tryck för att öppna Mitt garage.',
+    // P93c: titlen på en rigtig push-besked (teksten er klokkens tekst).
+    titler: {
+      forum_svar: 'Nytt svar',
+      mention: 'Du nämndes',
+      pb_besked: 'Nytt meddelande',
+      nyt_event: 'Nytt evenemang',
+      melding_kommentar: 'Ny kommentar',
+      melding_status: 'Ny status',
+      melding_loesning: 'Lösning markerad',
+      ota: 'Ny mjukvara',
+      moderation: 'Från moderatorerna',
+      advarsel: 'Från moderatorerna',
+      forum_rapport: 'Ny anmälan',
+      kontakt: 'Nytt ärende',
+      anden: 'Ny notis',
+    },
   },
 };

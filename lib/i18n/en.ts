@@ -1295,5 +1295,21 @@ export const en: Ordbog = {
     udloebet: 'This device is no longer signed up. Turn notifications on again.',
     testTitel: 'Test notification',
     testTekst: 'Notifications work on this device. Tap to open My garage.',
+    // P93c: titlen på en rigtig push-besked (teksten er klokkens tekst).
+    titler: {
+      forum_svar: 'New reply',
+      mention: 'You were mentioned',
+      pb_besked: 'New message',
+      nyt_event: 'New event',
+      melding_kommentar: 'New comment',
+      melding_status: 'New status',
+      melding_loesning: 'Solution marked',
+      ota: 'New software',
+      moderation: 'From the moderators',
+      advarsel: 'From the moderators',
+      forum_rapport: 'New report',
+      kontakt: 'New contact message',
+      anden: 'New notification',
+    },
   },
 };
