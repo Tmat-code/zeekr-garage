@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { revaliderForumCache } from '@/lib/forum-cache-tag';
 import { supabaseServer } from '@/lib/supabase/server';
-import { erAdmin, erModerator } from '@/lib/admin';
+import { erAdmin } from '@/lib/admin';
 import { planlaegOtaOversaettelse } from '@/lib/ota-oversaet';
 import { tolkVersion } from '@/lib/ota-version';
 
@@ -119,7 +119,8 @@ export async function sletOta(id: string): Promise<void> {
 
 // ===========================================================================
 // P94b: kobl en note-linje til de meldte fejl, den handler om.
-// RPC'erne er selv er_moderator()-gatede; vi dobbelt-gater her. P94 ændrer
+// Kun admin/superadmin (Torben 6-12). RPC'erne er selv er_admin()-gatede; vi
+// dobbelt-gater her. P94 ændrer
 // ALDRIG status på en melding, sender ingen klokke og ingen mail.
 // ===========================================================================
 
@@ -134,7 +135,7 @@ export type KoblingFund = {
 
 function koblingFejl(besked: string): { fejl: string } {
   const m = besked.toLowerCase();
-  if (m.includes('p94: kun moderator')) return { fejl: 'Kun moderator/admin kan koble.' };
+  if (m.includes('p94: kun admin')) return { fejl: 'Kun admin kan koble.' };
   if (m.includes('p94: ota findes ikke')) return { fejl: 'OTA-opslaget findes ikke længere.' };
   if (m.includes('p94: linjen findes ikke'))
     return { fejl: 'Linjen findes ikke længere i noten. Genindlæs siden og prøv igen.' };
@@ -155,7 +156,7 @@ export async function soegFejlTilOta(
   updateId: string,
   soeg: string,
 ): Promise<{ fejl: string } | { fund: KoblingFund[] }> {
-  if (!(await erModerator())) return { fejl: 'Kun moderator/admin kan koble.' };
+  if (!(await erAdmin())) return { fejl: 'Kun admin kan koble.' };
   const sb = supabaseServer();
   const { data, error } = await sb.rpc('ota_kobling_soeg', { p_update_id: updateId, p_soeg: soeg.slice(0, 80) });
   if (error) return koblingFejl(error.message);
@@ -172,7 +173,7 @@ export async function soegFejlTilOta(
 }
 
 export async function koblFejl(updateId: string, issueId: string, linjeNr: number): Promise<OtaSvar> {
-  if (!(await erModerator())) return { fejl: 'Kun moderator/admin kan koble.' };
+  if (!(await erAdmin())) return { fejl: 'Kun admin kan koble.' };
   const sb = supabaseServer();
   const { error } = await sb.rpc('ota_kobling_saet', {
     p_update_id: updateId,
@@ -184,7 +185,7 @@ export async function koblFejl(updateId: string, issueId: string, linjeNr: numbe
 }
 
 export async function fjernKobling(id: string, issueId: string): Promise<OtaSvar> {
-  if (!(await erModerator())) return { fejl: 'Kun moderator/admin kan koble.' };
+  if (!(await erAdmin())) return { fejl: 'Kun admin kan koble.' };
   const sb = supabaseServer();
   const { error } = await sb.rpc('ota_kobling_fjern', { p_id: id });
   if (error) return koblingFejl(error.message);

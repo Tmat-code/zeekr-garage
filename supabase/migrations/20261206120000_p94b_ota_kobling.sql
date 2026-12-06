@@ -12,7 +12,8 @@
 -- Tabellen: én række pr. melding + OTA (unik), med note-linjens nummer og en
 -- kopi af linjens tekst (så mærket kan vises, selv om noten senere rettes).
 -- Alle kan læse (mærket er offentligt). Skrivning KUN via RPC'erne nedenfor,
--- og kun for moderator/admin/superadmin. Audit (P32 zz_audit). Kan fjernes igen.
+-- og kun for admin/superadmin (Torben 6-12: ikke moderatorer). Audit (P32
+-- zz_audit). Kan fjernes igen.
 -- Slettes OTA'en eller meldingen, forsvinder koblingen med (cascade).
 --
 -- Idempotent: kan køres flere gange. Tilbagerulning: p94b_rul_tilbage.sql.
@@ -82,7 +83,7 @@ declare
   v_linjer text[];
   v_id     uuid;
 begin
-  if not public.er_moderator() then raise exception 'P94: kun moderator'; end if;
+  if not public.er_admin() then raise exception 'P94: kun admin'; end if;
 
   select public.ota_note_linjer(changelog) into v_linjer
     from public.software_updates where id = p_update_id;
@@ -134,7 +135,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if not public.er_moderator() then raise exception 'P94: kun moderator'; end if;
+  if not public.er_admin() then raise exception 'P94: kun admin'; end if;
   delete from public.issue_ota_naevnt where id = p_id;
 end;
 $$;
@@ -164,7 +165,7 @@ as $$
 declare
   v_q text := nullif(btrim(coalesce(p_soeg, '')), '');
 begin
-  if not public.er_moderator() then raise exception 'P94: kun moderator'; end if;
+  if not public.er_admin() then raise exception 'P94: kun admin'; end if;
   if v_q is not null then
     v_q := '%' || replace(replace(replace(left(v_q, 80), '\', '\\'), '%', '\%'), '_', '\_') || '%';
   end if;
