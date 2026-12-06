@@ -92,6 +92,16 @@ export const ven: VOrdbog = {
     loestIOta: 'Fixed in OTA',
     markeret: 'Marked as fixed in OTA.',
     badge: (n: number) => `${n} on the lists after OTA`,
+    // P94c
+    zeekrNej: 'Zeekr says fixed, owners say no',
+    zeekrNejIntro:
+      'Issues linked to a line in an OTA note (Workshop -> OTA). Included in the Zeekr report once at least 3 owners have answered for that version and more say "still there" than "fixed". Never changes the status of the issue.',
+    ejerneNej: (stadig: number, svar: number) => `owners say no (${stadig} of ${svar})`,
+    forFaa: (svar: number) => `too few answers yet (${svar} of at least 3)`,
+    ikkeNej: 'owners do not say no',
+    linje: (nr: number) => `line ${nr}`,
+    ingenKoblet: 'No open issues are linked to an OTA note yet.',
+    ikkeNejTitel: (n: number) => `${n} linked where owners do not say no`,
   },
   feedback: {
     alleMeldinger: 'All issues',
@@ -578,7 +588,7 @@ export const ven: VOrdbog = {
           },
           { note: 'The tab also shows "Latest feedback activity" (new issues and confirmations).' },
           {
-            note: 'At the top: "After OTA" with three lists based on owners\' answers to "Still there / Fixed for me" (the question appears by itself on open bugs when a newer OTA is added for the model). "Many report fixed" has a button for Fixed in OTA. The number on the Feedback tab is the count on the lists. The answers do not count as "me too".',
+            note: 'At the top: "After OTA" with three lists based on owners\' answers to "Still there / Fixed for me" (the question appears by itself on open bugs when a newer OTA is added for the model). "Many report fixed" has a button for Fixed in OTA. The number on the Feedback tab is the count on the lists. The answers do not count as "me too". Above the lists: "Zeekr says fixed, owners say no" - issues an admin has linked to a line in an OTA note (OTA tab), with the note line and the owners\' numbers for exactly that version. Under 3 answers it says "too few answers yet". The list never changes the status of the issue.',
           },
         ],
       },
@@ -791,7 +801,7 @@ export const ven: VOrdbog = {
               },
             ],
           },
-          { note: 'If owners have answered after an OTA, the bug gets an extra line in the report (PDF, CSV and on the tab), e.g. "After OS 3.0.5 (7GT): still present for 5, fixed for 2". Only the newest version from the OTA page counts.' },
+          { note: 'If owners have answered after an OTA, the bug gets an extra line in the report (PDF, CSV and on the tab), e.g. "After OS 3.0.5 (7GT): still present for 5, fixed for 2". Only the newest version from the OTA page counts. If the bug is linked to a line in an OTA note and at least 3 owners have answered for that version with more "still there" than "fixed", the line "Zeekr says fixed in OS 3.0.3 - owners say not fixed (7 of 9)" is added too.' },
         ],
       },
       {

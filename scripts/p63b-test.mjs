@@ -1,7 +1,7 @@
 // P63b: test af rapport-linjen "efter OTA".
-// Kør: npx esbuild lib/ota-version.ts lib/ota-rapport-linje.ts --bundle=false --format=esm --outdir=/tmp/p63b-t
-//      sed -i "s#@/lib/ota-version#./ota-version.js#" /tmp/p63b-t/ota-rapport-linje.js
+// Kør: npx esbuild lib/ota-rapport-linje.ts --bundle --format=esm --outfile=/tmp/p63b-t/ota-rapport-linje.js --alias:@=.
 //      node scripts/p63b-test.mjs /tmp/p63b-t
+// (P94c: ota-rapport-linje importerer nu også zeekr-nej-kerne, derfor --bundle.)
 import { readFileSync } from 'node:fs';
 const dir = process.argv[2];
 const { vaelgNyesteOtaLinjer, otaLinjeTekst, otaLinjerTekst, kortModelNavn } = await import(`${dir}/ota-rapport-linje.js`);

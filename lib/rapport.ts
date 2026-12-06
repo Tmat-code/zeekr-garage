@@ -7,7 +7,9 @@ import type { KommentarInput } from '@/lib/rapport-kommentar-cache';
 import { ISSUE_CATEGORIES } from '@/lib/config';
 import { erKildesprog, type Kildesprog } from '@/lib/kildesprog';
 import { meldBilledeUrl, MELD_MAKS_BILLEDER } from '@/lib/billeder';
-import { vaelgNyesteOtaLinjer, type OtaRapportLinje } from '@/lib/ota-rapport-linje';
+import { vaelgNyesteOtaLinjer, medZeekrNejLinjer, type OtaRapportLinje } from '@/lib/ota-rapport-linje';
+import { bygZeekrNej, zeekrNejTilRapport } from '@/lib/zeekr-nej-kerne';
+import { hentKoblingerTilRapport } from '@/lib/zeekr-nej';
 
 export type RapportFejl = {
   id: string;
@@ -241,15 +243,22 @@ export async function getRapportBilleder(
 // P63b: ejernes svar efter en OTA pr. melding (kun versioner fra OTA-siden,
 // kun den nyeste pr. model). Mangler migrationen, eller fejler kaldet, gives
 // ingen linjer - rapporten virker som før.
+// P94c: + "Zeekr siger rettet i OS 3.0.3 - ejerne siger nej (7 af 9)" for
+// koblede fejl (P94b), når mindst 3 ejer-svar på DEN version og flere
+// "stadig der" end "rettet". Samme svar-kald som P63b.
 export async function getRapportOtaLinjer(
   issueIds: string[],
 ): Promise<Record<string, OtaRapportLinje[]>> {
   if (issueIds.length === 0) return {};
   const sb = supabaseServer();
-  const { data, error } = await sb.rpc('rapport_ota_svar', { p_issue_ids: issueIds });
+  const [{ data, error }, koblinger] = await Promise.all([
+    sb.rpc('rapport_ota_svar', { p_issue_ids: issueIds }),
+    hentKoblingerTilRapport(issueIds),
+  ]);
   if (error || !data) return {};
-  return vaelgNyesteOtaLinjer(
-    (data as any[]).map((r) => ({
+  const raekker = data as any[];
+  const efter = vaelgNyesteOtaLinjer(
+    raekker.map((r) => ({
       issueId: r.issue_id,
       modelId: r.model_id,
       modelNavn: r.model_navn ?? '',
@@ -259,6 +268,19 @@ export async function getRapportOtaLinjer(
       rettet: Number(r.rettet ?? 0),
     })),
   );
+  const nej = zeekrNejTilRapport(
+    bygZeekrNej(
+      koblinger,
+      raekker.map((r) => ({
+        issueId: r.issue_id,
+        modelId: r.model_id,
+        noegle: r.version_noegle,
+        stadig: Number(r.stadig ?? 0),
+        rettet: Number(r.rettet ?? 0),
+      })),
+    ),
+  );
+  return medZeekrNejLinjer(efter, nej);
 }
 
 export type RapportLogPost = {

@@ -112,6 +112,16 @@ export const vda = {
     loestIOta: 'Løst i OTA',
     markeret: 'Markeret som løst i OTA.',
     badge: (n: number) => `${n} på listerne efter OTA`,
+    // P94c: "Zeekr siger rettet, ejerne siger nej" (koblinger fra P94b).
+    zeekrNej: 'Zeekr siger rettet, ejerne siger nej',
+    zeekrNejIntro:
+      'Fejl, der er koblet til en linje i en OTA-note (Værkstedet -> OTA). Kommer med i Zeekr-rapporten, når mindst 3 ejere har svaret på den version, og flere siger "stadig der" end "rettet". Ændrer aldrig status på meldingen.',
+    ejerneNej: (stadig: number, svar: number) => `ejerne siger nej (${stadig} af ${svar})`,
+    forFaa: (svar: number) => `for få svar endnu (${svar} af mindst 3)`,
+    ikkeNej: 'ejerne siger ikke nej',
+    linje: (nr: number) => `linje ${nr}`,
+    ingenKoblet: 'Ingen åbne fejl er koblet til en OTA-note endnu.',
+    ikkeNejTitel: (n: number) => `${n} koblet, hvor ejerne ikke siger nej`,
   },
   feedback: {
     alleMeldinger: 'Alle meldinger',
@@ -601,7 +611,7 @@ export const vda = {
           },
           { note: 'Fanen viser også "Seneste feedback-aktivitet" (nye meldinger og bekræftelser).' },
           {
-            note: 'Øverst: "Efter OTA" med tre lister ud fra ejernes svar på "Stadig der / Rettet for mig" (spørgsmålet kommer af sig selv på åbne fejl, når der lægges en nyere OTA ind for modellen). "Mange melder rettet" har en knap til Løst i OTA. Tallet på Feedback-fanen er antallet på listerne. Svarene tæller ikke som "mig med".',
+            note: 'Øverst: "Efter OTA" med tre lister ud fra ejernes svar på "Stadig der / Rettet for mig" (spørgsmålet kommer af sig selv på åbne fejl, når der lægges en nyere OTA ind for modellen). "Mange melder rettet" har en knap til Løst i OTA. Tallet på Feedback-fanen er antallet på listerne. Svarene tæller ikke som "mig med". Over listerne: "Zeekr siger rettet, ejerne siger nej" - fejl, som en admin har koblet til en linje i en OTA-note (OTA-fanen), med note-linjen og ejernes tal på netop den version. Under 3 svar står der "for få svar endnu". Listen ændrer aldrig status på meldingen.',
           },
         ],
       },
@@ -813,7 +823,7 @@ export const vda = {
               },
             ],
           },
-          { note: 'Har ejerne svaret efter en OTA, får fejlen en ekstra linje i rapporten (PDF, CSV og på fanen), fx "Efter OS 3.0.5 (7GT): stadig til stede hos 5, rettet hos 2". Kun den nyeste version fra OTA-siden tæller med.' },
+          { note: 'Har ejerne svaret efter en OTA, får fejlen en ekstra linje i rapporten (PDF, CSV og på fanen), fx "Efter OS 3.0.5 (7GT): stadig til stede hos 5, rettet hos 2". Kun den nyeste version fra OTA-siden tæller med. Er fejlen koblet til en linje i en OTA-note, og har mindst 3 ejere svaret på den version med flere "stadig der" end "rettet", kommer også linjen "Zeekr siger rettet i OS 3.0.3 - ejerne siger nej (7 af 9)".' },
         ],
       },
       {

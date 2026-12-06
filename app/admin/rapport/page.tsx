@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { adminKontekst, rolleErAdmin } from '@/lib/admin';
 import { getRapportOverblik, getRapportLog, getRapportFejl, getRapportOtaLinjer } from '@/lib/rapport';
-import { otaLinjerTekst } from '@/lib/ota-rapport-linje';
+import { otaLinjeTekst, erZeekrNej } from '@/lib/ota-rapport-linje';
 import RapportPanel from '@/components/admin/RapportPanel';
 
 export const dynamic = 'force-dynamic';
@@ -27,6 +27,7 @@ export default async function RapportSide() {
   ]);
   const erAdmin = rolleErAdmin(rolle);
   // P63b: ejernes svar efter nyeste OTA (samme linje som i PDF/CSV).
+  // P94c: + "Zeekr siger rettet ... ejerne siger nej" (samme kald).
   const otaMap = await getRapportOtaLinjer(aendrede.map((f) => f.id));
 
   return (
@@ -74,11 +75,18 @@ export default async function RapportSide() {
                     <Link href={`/melding/${f.id}`} className="block truncate font-medium text-grafit-800 hover:text-kobber-700">
                       {f.title}
                     </Link>
-                    {otaLinjerTekst(otaMap[f.id], 'da').map((linje) => (
-                      <p key={linje} className="mt-0.5 border-l-2 border-kobber-400 pl-2 text-xs text-grafit-600">
-                        {linje}
-                      </p>
-                    ))}
+                    {(otaMap[f.id] ?? []).map((l) => {
+                      const linje = otaLinjeTekst(l, 'da');
+                      // P94c: "Zeekr siger rettet ... ejerne siger nej" i kobber.
+                      return (
+                        <p
+                          key={linje}
+                          className={`mt-0.5 border-l-2 border-kobber-400 pl-2 text-xs ${erZeekrNej(l) ? 'font-medium text-kobber-800' : 'text-grafit-600'}`}
+                        >
+                          {linje}
+                        </p>
+                      );
+                    })}
                   </div>
                   <span className="shrink-0 tabular-nums text-grafit-400">▲ {f.stemmer}</span>
                 </li>

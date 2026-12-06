@@ -13,6 +13,8 @@ import { hentSprog } from '@/lib/i18n/server';
 import { vordbog } from '@/lib/i18n/vaerksted';
 import OtaSvarPanel from '@/components/admin/OtaSvarPanel';
 import { hentOtaSvarLister } from '@/lib/ota-svar';
+import ZeekrNejPanel from '@/components/admin/ZeekrNejPanel';
+import { hentZeekrNejListe } from '@/lib/zeekr-nej';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,13 +24,14 @@ export async function generateMetadata() {
 }
 
 export default async function AdminFeedbackSide() {
-  const [raaIssues, aktivitet, kanAdmin, sprog, sammenlagte, otaLister] = await Promise.all([
+  const [raaIssues, aktivitet, kanAdmin, sprog, sammenlagte, otaLister, zeekrNej] = await Promise.all([
     getIssues(),
     getFeedbackAktivitet(12),
     erAdmin(),
     hentSprog(),
     getSammenlaegninger(50),
     hentOtaSvarLister(),
+    hentZeekrNejListe(), // P94c
   ]);
   // P43: titlernes oversættelser med, så "Læg sammen"-søgningen finder en
   // original på tværs af sprog (svensk dublet -> dansk original).
@@ -43,6 +46,8 @@ export default async function AdminFeedbackSide() {
       <section className="rounded-2xl border border-grafit-200 bg-grafit-50 p-5 sm:p-6" id="efter-ota">
         <h2 className="mb-1 text-lg font-semibold text-grafit-900">🔄 {v.otaSvar.titel}</h2>
         <p className="mb-4 text-sm text-grafit-500">{v.otaSvar.intro}</p>
+        {/* P94c: "Zeekr siger rettet, ejerne siger nej" ved P63's tre lister */}
+        <ZeekrNejPanel poster={zeekrNej} />
         <OtaSvarPanel lister={otaLister} />
       </section>
 

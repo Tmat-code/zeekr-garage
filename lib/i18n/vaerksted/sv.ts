@@ -92,6 +92,16 @@ export const vsv: VOrdbog = {
     loestIOta: 'Löst i OTA',
     markeret: 'Markerat som löst i OTA.',
     badge: (n: number) => `${n} på listorna efter OTA`,
+    // P94c
+    zeekrNej: 'Zeekr säger åtgärdat, ägarna säger nej',
+    zeekrNejIntro:
+      'Fel som kopplats till en rad i en OTA-not (Verkstaden -> OTA). Kommer med i Zeekr-rapporten när minst 3 ägare har svarat på den versionen och fler säger "finns kvar" än "åtgärdat". Ändrar aldrig status på ärendet.',
+    ejerneNej: (stadig: number, svar: number) => `ägarna säger nej (${stadig} av ${svar})`,
+    forFaa: (svar: number) => `för få svar än (${svar} av minst 3)`,
+    ikkeNej: 'ägarna säger inte nej',
+    linje: (nr: number) => `rad ${nr}`,
+    ingenKoblet: 'Inga öppna fel är kopplade till en OTA-not än.',
+    ikkeNejTitel: (n: number) => `${n} kopplade där ägarna inte säger nej`,
   },
   feedback: {
     alleMeldinger: 'Alla ärenden',
@@ -577,7 +587,7 @@ export const vsv: VOrdbog = {
           },
           { note: 'Fliken visar också "Senaste feedback-aktivitet" (nya ärenden och bekräftelser).' },
           {
-            note: 'Överst: "Efter OTA" med tre listor utifrån ägarnas svar på "Finns kvar / Åtgärdat för mig" (frågan dyker upp av sig själv på öppna fel när en nyare OTA läggs in för modellen). "Många rapporterar åtgärdat" har en knapp till Löst i OTA. Siffran på Feedback-fliken är antalet på listorna. Svaren räknas inte som "jag med".',
+            note: 'Överst: "Efter OTA" med tre listor utifrån ägarnas svar på "Finns kvar / Åtgärdat för mig" (frågan dyker upp av sig själv på öppna fel när en nyare OTA läggs in för modellen). "Många rapporterar åtgärdat" har en knapp till Löst i OTA. Siffran på Feedback-fliken är antalet på listorna. Svaren räknas inte som "jag med". Ovanför listorna: "Zeekr säger åtgärdat, ägarna säger nej" - fel som en admin har kopplat till en rad i en OTA-not (OTA-fliken), med raden och ägarnas siffror för just den versionen. Under 3 svar står det "för få svar än". Listan ändrar aldrig status på ärendet.',
           },
         ],
       },
@@ -796,7 +806,7 @@ export const vsv: VOrdbog = {
               },
             ],
           },
-          { note: 'Har ägarna svarat efter en OTA får felet en extra rad i rapporten (PDF, CSV och på fliken), t.ex. "Efter OS 3.0.5 (7GT): kvarstår hos 5, åtgärdat hos 2". Bara den nyaste versionen från OTA-sidan räknas.' },
+          { note: 'Har ägarna svarat efter en OTA får felet en extra rad i rapporten (PDF, CSV och på fliken), t.ex. "Efter OS 3.0.5 (7GT): kvarstår hos 5, åtgärdat hos 2". Bara den nyaste versionen från OTA-sidan räknas. Är felet kopplat till en rad i en OTA-not och har minst 3 ägare svarat på den versionen med fler "finns kvar" än "åtgärdat", kommer även raden "Zeekr säger åtgärdat i OS 3.0.3 - ägarna säger nej (7 av 9)".' },
         ],
       },
       {

@@ -14,7 +14,7 @@ import {
   rapportKategoriLabel,
 } from '@/lib/rapport-i18n';
 import { getRapportFejl, getRapportKommentarer, getRapportBilleder, getRapportOtaLinjer, grupperEfterKategori } from '@/lib/rapport';
-import { otaLinjerTekst } from '@/lib/ota-rapport-linje';
+import { otaLinjeTekst, erZeekrNej } from '@/lib/ota-rapport-linje';
 import { oversaetFejl } from '@/lib/oversaet';
 import { forberedPdfFont, saniterPdfTekst, PDF_FONT, PDF_FONT_FED, PDF_FONT_KURSIV } from '@/lib/pdf-font';
 
@@ -165,10 +165,16 @@ export async function GET(req: Request) {
 
       // P63b: "Efter OS 3.0.5 (7GT): stadig til stede hos 5, rettet hos 2" -
       // én linje pr. model, grafit med en kobber-streg foran.
-      for (const linje of otaLinjerTekst(otaMap[f.id], sprog)) {
+      // P94c: "Zeekr siger rettet i OS 3.0.3 - ejerne siger nej (7 af 9)" -
+      // samme streg, teksten i mørk kobber, så den skiller sig ud.
+      for (const l of otaMap[f.id] ?? []) {
         const y = doc.y + 2;
         doc.rect(58, y + 1, 3, 9).fill(KOBBER);
-        doc.fontSize(10).font(PDF_FONT_FED).fillColor(GRAFIT).text(linje, 66, y, { width: sideBredde - 8 });
+        doc
+          .fontSize(10)
+          .font(PDF_FONT_FED)
+          .fillColor(erZeekrNej(l) ? KOBBER_MOERK : GRAFIT)
+          .text(otaLinjeTekst(l, sprog), 66, y, { width: sideBredde - 8 });
         doc.moveDown(0.2);
       }
 

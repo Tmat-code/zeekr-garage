@@ -98,6 +98,16 @@ export const vnb: VOrdbog = {
     loestIOta: 'Løst i OTA',
     markeret: 'Markert som løst i OTA.',
     badge: (n: number) => `${n} på listene etter OTA`,
+    // P94c
+    zeekrNej: 'Zeekr sier rettet, eierne sier nei',
+    zeekrNejIntro:
+      'Feil som er koblet til en linje i et OTA-notat (Verkstedet -> OTA). Kommer med i Zeekr-rapporten når minst 3 eiere har svart på den versjonen, og flere sier "fortsatt der" enn "rettet". Endrer aldri status på meldingen.',
+    ejerneNej: (stadig: number, svar: number) => `eierne sier nei (${stadig} av ${svar})`,
+    forFaa: (svar: number) => `for få svar ennå (${svar} av minst 3)`,
+    ikkeNej: 'eierne sier ikke nei',
+    linje: (nr: number) => `linje ${nr}`,
+    ingenKoblet: 'Ingen åpne feil er koblet til et OTA-notat ennå.',
+    ikkeNejTitel: (n: number) => `${n} koblet der eierne ikke sier nei`,
   },
   feedback: {
     alleMeldinger: 'Alle innmeldinger',
@@ -583,7 +593,7 @@ export const vnb: VOrdbog = {
           },
           { note: 'Fanen viser også "Siste feedback-aktivitet" (nye innmeldinger og bekreftelser).' },
           {
-            note: 'Øverst: "Etter OTA" med tre lister ut fra eiernes svar på "Fortsatt der / Rettet for meg" (spørsmålet kommer av seg selv på åpne feil når det legges inn en nyere OTA for modellen). "Mange melder rettet" har en knapp til Løst i OTA. Tallet på Feedback-fanen er antallet på listene. Svarene teller ikke som "meg også".',
+            note: 'Øverst: "Etter OTA" med tre lister ut fra eiernes svar på "Fortsatt der / Rettet for meg" (spørsmålet kommer av seg selv på åpne feil når det legges inn en nyere OTA for modellen). "Mange melder rettet" har en knapp til Løst i OTA. Tallet på Feedback-fanen er antallet på listene. Svarene teller ikke som "meg også". Over listene: "Zeekr sier rettet, eierne sier nei" - feil som en admin har koblet til en linje i et OTA-notat (OTA-fanen), med linjen og eiernes tall for akkurat den versjonen. Under 3 svar står det "for få svar ennå". Listen endrer aldri status på meldingen.',
           },
         ],
       },
@@ -795,7 +805,7 @@ export const vnb: VOrdbog = {
               },
             ],
           },
-          { note: 'Har eierne svart etter en OTA, får feilen en ekstra linje i rapporten (PDF, CSV og på fanen), f.eks. "Efter OS 3.0.5 (7GT): stadig til stede hos 5, rettet hos 2". Bare den nyeste versjonen fra OTA-siden teller med.' },
+          { note: 'Har eierne svart etter en OTA, får feilen en ekstra linje i rapporten (PDF, CSV og på fanen), f.eks. "Efter OS 3.0.5 (7GT): stadig til stede hos 5, rettet hos 2". Bare den nyeste versjonen fra OTA-siden teller med. Er feilen koblet til en linje i et OTA-notat, og har minst 3 eiere svart på den versjonen med flere "fortsatt der" enn "rettet", kommer også linjen "Zeekr siger rettet i OS 3.0.3 - ejerne siger nej (7 af 9)" (rapporten finnes på dansk, svensk og engelsk).' },
         ],
       },
       {

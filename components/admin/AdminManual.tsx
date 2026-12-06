@@ -233,6 +233,13 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
                 hvordan den gemmes. Åbne fejl på modellen får så selv spørgsmålet "Stadig der /
                 Rettet for mig", og svarene ses på Feedback-fanen under "Efter OTA".
               </Situation>
+              <Situation naar="OTA-noten siger, at en meldt fejl er rettet">
+                OTA-fanen → 🔗 Koble til fejl på opslaget → vælg note-linjen → søg fejlen frem →
+                Vælg. Meldingen får mærket &quot;Zeekr siger, at OS 3.0.3 retter denne fejl&quot;, og
+                ejerne svarer &quot;Stadig der / Rettet for mig&quot;. Siger de fleste nej, står den
+                under &quot;Zeekr siger rettet, ejerne siger nej&quot; på Feedback-fanen og i
+                rapporten. Status på meldingen ændres aldrig af koblingen.
+              </Situation>
               <Situation naar="Et nyt link skal på links-siden">
                 Links-fanen → opret linket i den rigtige gruppe (evt. med model-tag).
               </Situation>
@@ -333,6 +340,14 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
           (med en knap til Løst i OTA), <em>Stadig der</em> (kandidater til næste rapport) og
           versioner ejerne har meldt, som ikke står på OTA-siden endnu. Tallet på Feedback-fanen er
           antallet på listerne. Svarene tæller ikke som &quot;mig med&quot;.
+        </p>
+        <p>
+          Over de tre lister står <em>Zeekr siger rettet, ejerne siger nej</em>: fejl, der er koblet
+          til en linje i en OTA-note (OTA-fanen, kun admin), med note-linjen og ejernes tal på netop
+          den version. <em>Ejerne siger nej</em> = mindst 3 svar og flere &quot;stadig der&quot; end
+          &quot;rettet&quot; - så kommer fejlen også med i rapporten. Under 3 svar står der{' '}
+          <em>for få svar endnu</em>. Koblinger, hvor ejerne ikke siger nej, ligger foldet sammen
+          nederst. Listen har ingen knapper og ændrer aldrig status.
         </p>
         <p className="text-grafit-500">
           Fanen viser også &quot;Seneste feedback-aktivitet&quot; (nye meldinger og bekræftelser).
@@ -569,6 +584,22 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               skriver. En valgfri note kan komme oveni.
             </AdminPunkt>
             <AdminPunkt navn="Ret / slet">Hvert opslag kan rettes eller slettes fra listen.</AdminPunkt>
+            <AdminPunkt navn="🔗 Koble til fejl">
+              Siger en linje i noten, at en meldt fejl er rettet, så kobl den: 🔗 Koble til fejl på
+              opslaget → Koble til fejl ved linjen → søg (titel, beskrivelse eller den oversatte
+              titel; tom søgning viser de mest bekræftede) → Vælg. Kun åbne fejl på OTA&apos;ens
+              modeller kan vælges, og en fejl kobles højst én gang pr. OTA (Flyt hertil flytter den
+              til en anden linje). Fjern sletter koblingen igen. Panelet findes også under
+              Ret-formularen og åbner selv efter et nyt opslag. Kun admin kan koble.
+            </AdminPunkt>
+            <AdminPunkt navn="Hvad koblingen gør">
+              Meldingen får et offentligt mærke i svar-boksen: &quot;Zeekr siger, at OS 3.0.3 retter
+              denne fejl - er den rettet hos dig?&quot; med note-linjen, og versionen står forvalgt.
+              Ejernes svar tælles på netop den version (Feedback-fanen og rapporten). Koblingen
+              ændrer aldrig status på meldingen og sender ingen klokke eller mail. Rettes noten
+              senere, findes linjen igen på teksten; er den væk, står koblingen under &quot;Koblet
+              til en linje, der ikke står i noten længere&quot;.
+            </AdminPunkt>
           </Liste>
           <Afsnit titel="Efter en ny OTA" />
           <Liste>
@@ -653,7 +684,11 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
         <p className="text-grafit-500">
           Har ejerne svaret efter en OTA, får fejlen en ekstra linje i rapporten (PDF, CSV og på
           fanen), fx &quot;Efter OS 3.0.5 (7GT): stadig til stede hos 5, rettet hos 2&quot;. Kun den
-          nyeste version fra OTA-siden tæller med.
+          nyeste version fra OTA-siden tæller med. Er fejlen koblet til en linje i en OTA-note, og
+          har mindst 3 ejere svaret på den version med flere &quot;stadig der&quot; end
+          &quot;rettet&quot;, kommer også linjen &quot;Zeekr siger rettet i OS 3.0.3 - ejerne siger
+          nej (7 af 9)&quot; (på svensk og engelsk i de oversatte rapporter). Under 3 svar kommer
+          den ikke med.
         </p>
         {admin ? (
           <>
