@@ -488,7 +488,12 @@ export const vda = {
               {
                 navn: 'Grundregel',
                 tekst:
-                  'Hver handling, der rammer en bruger - fjern med grund, advarsel, suspension - sender personen en officiel besked med grunden og lander i moderations-loggen. Ingen stumme fjernelser.',
+                  'Hver handling, der rammer en bruger - fjern med grund, advarsel, suspension - sender personen en officiel besked med grunden (under klokken - og på telefonen, hvis personen har slået det til) og lander i moderations-loggen. Ingen stumme fjernelser.',
+              },
+              {
+                navn: 'Beskeder til dig',
+                tekst:
+                  'Nye forum-rapporter og nye henvendelser via Kontakt giver dig en klokke-besked. Vil du også have dem på telefonen, så slå det til under Min garage → Beskeder → Notifikationer på telefonen.',
               },
               {
                 navn: 'Grunde',
@@ -498,7 +503,7 @@ export const vda = {
               {
                 navn: 'Sprog',
                 tekst:
-                  'Værkstedet følger dit sprog (vælges i sidefoden eller i Min garage). Brugernes indhold - meldinger, indlæg, beskeder, henvendelser - står på det sprog, det er skrevet på. Rapport-fanen er kun på dansk. Kategori- og regel-editoren på Forum-fanen er på dansk, men har felter til svensk, engelsk og norsk.',
+                  'Værkstedet følger dit sprog (vælges i sidefoden eller i Min garage → Konto → Sprog). Brugernes indhold - meldinger, indlæg, beskeder, henvendelser - står på det sprog, det er skrevet på. Rapport-fanen er kun på dansk. Kategori- og regel-editoren på Forum-fanen er på dansk, men har felter til svensk, engelsk og norsk.',
               },
             ],
           },
@@ -559,6 +564,26 @@ export const vda = {
               {
                 naar: 'Et billede eller en video i et indlæg skal væk, men resten må gerne blive',
                 tekst: 'Åbn tråden → ✏️ Ret på indlægget → fjern billedet eller tryk Fjern video → gem. Skal hele indlægget væk, så brug 🗑 Fjern med grund.',
+              },
+              {
+                naar: 'Du vil fortælle brugerne om noget nyt',
+                tekst:
+                  'Forummet → Nyt fra admin → opret tråden → 📌 Fastgør. En fastgjort tråd i Nyt fra admin står også på forsiden under "Nyeste i forummet" de første 7 dage efter oprettelsen og falder derefter ud af sig selv.',
+              },
+              {
+                naar: 'En bruger får ikke beskeder på telefonen',
+                tekst:
+                  'Bed dem gå til Min garage → Beskeder → Notifikationer på telefonen → slå kontakten til → Tillad → Send test-besked. På iPhone virker det kun fra ikonet på hjemmeskærmen - ikonet har sit eget login, og det kræver iOS 16.4 eller nyere. Den fastgjorte guide i Nyt fra admin viser trinene.',
+              },
+              {
+                naar: 'En bruger vil ikke have beskeder om en bestemt tråd eller melding',
+                tekst:
+                  'Linjen på selve tråden eller meldingen slår det fra (og til igen). Det gælder både klokken og telefonen. I en tråd kommer svar direkte til personen stadig igennem.',
+              },
+              {
+                naar: 'En bruger er stadig logget ind et sted, de ikke kan komme til (fx en solgt telefon)',
+                tekst:
+                  'Min garage → Konto → Log ud overalt logger dem ud på alle enheder og stopper beskederne på telefonen. Log ud i menuen gælder kun den enhed, man står på.',
               },
             ],
           },
@@ -654,7 +679,7 @@ export const vda = {
             liste: [
               {
                 navn: '📌 Fastgør / Fjern fastgør',
-                tekst: 'Sætter tråden øverst i sin kategori. 📌 ved titlen = allerede fastgjort.',
+                tekst: 'Sætter tråden øverst i sin kategori. 📌 ved titlen = allerede fastgjort. En fastgjort tråd i Nyt fra admin står desuden på forsiden de første 7 dage.',
               },
               { navn: '🔒 Lås / Lås op', tekst: 'Låser for nye svar. 🔒 ved titlen = allerede låst.' },
               { navn: '🗑 Fjern tråd', tekst: 'Med grund + besked til forfatteren.' },

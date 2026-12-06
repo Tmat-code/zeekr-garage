@@ -464,7 +464,12 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Grundregel',
                 tekst:
-                  'Varje åtgärd som drabbar en användare - ta bort med anledning, varning, avstängning - skickar ett officiellt meddelande med anledningen till personen och hamnar i modereringsloggen. Inga tysta borttagningar.',
+                  'Varje åtgärd som drabbar en användare - ta bort med anledning, varning, avstängning - skickar ett officiellt meddelande med anledningen till personen (under klockan - och i telefonen, om personen har slagit på det) och hamnar i modereringsloggen. Inga tysta borttagningar.',
+              },
+              {
+                navn: 'Notiser till dig',
+                tekst:
+                  'Nya forumrapporter och nya förfrågningar via Kontakt ger dig en notis under klockan. Vill du också få dem i telefonen, slå på det under Mitt garage → Notiser → Notiser i telefonen.',
               },
               {
                 navn: 'Anledningar',
@@ -474,7 +479,7 @@ export const vsv: VOrdbog = {
               {
                 navn: 'Språk',
                 tekst:
-                  'Verkstaden följer ditt språk (väljs i sidfoten eller i Mitt garage). Användarnas innehåll - ärenden, inlägg, meddelanden, förfrågningar - visas på det språk det är skrivet på. Fliken Rapport finns bara på danska. Kategori- och regelredigeraren på fliken Forum är på danska, men har fält för svenska, engelska och norska.',
+                  'Verkstaden följer ditt språk (väljs i sidfoten eller i Mitt garage → Konto → Språk). Användarnas innehåll - ärenden, inlägg, meddelanden, förfrågningar - visas på det språk det är skrivet på. Fliken Rapport finns bara på danska. Kategori- och regelredigeraren på fliken Forum är på danska, men har fält för svenska, engelska och norska.',
               },
             ],
           },
@@ -535,6 +540,26 @@ export const vsv: VOrdbog = {
               {
                 naar: 'En bild eller en video i ett inlägg ska bort, men resten får stå kvar',
                 tekst: 'Öppna tråden → ✏️ Redigera på inlägget → ta bort bilden eller tryck Ta bort video → spara. Ska hela inlägget bort, använd 🗑 Ta bort med anledning.',
+              },
+              {
+                naar: 'Du vill berätta något nytt för användarna',
+                tekst:
+                  'Forumet → Nytt från admin → skapa tråden → 📌 Fäst. En fäst tråd i Nytt från admin visas också på startsidan under "Senaste i forumet" de första 7 dagarna efter att den skapades och försvinner sedan av sig själv.',
+              },
+              {
+                naar: 'En användare får inga notiser i telefonen',
+                tekst:
+                  'Be personen gå till Mitt garage → Notiser → Notiser i telefonen → slå på reglaget → Tillåt → Skicka testnotis. På iPhone fungerar det bara från ikonen på hemskärmen - ikonen har en egen inloggning, och det kräver iOS 16.4 eller senare. Den fästa guiden i Nytt från admin visar stegen.',
+              },
+              {
+                naar: 'En användare vill inte ha notiser om en viss tråd eller ett visst ärende',
+                tekst:
+                  'Raden i själva tråden eller ärendet stänger av det (och slår på det igen). Det gäller både klockan och telefonen. I en tråd kommer svar direkt till personen ändå.',
+              },
+              {
+                naar: 'En användare är fortfarande inloggad någonstans som hen inte kommer åt (t.ex. en såld telefon)',
+                tekst:
+                  'Mitt garage → Konto → Logga ut överallt loggar ut personen på alla enheter och stoppar notiserna i telefonen. Logga ut i menyn gäller bara den enhet man använder.',
               },
             ],
           },
@@ -631,7 +656,7 @@ export const vsv: VOrdbog = {
             liste: [
               {
                 navn: '📌 Fäst / Ta bort fästning',
-                tekst: 'Lägger tråden överst i sin kategori. 📌 vid rubriken = redan fäst.',
+                tekst: 'Lägger tråden överst i sin kategori. 📌 vid rubriken = redan fäst. En fäst tråd i Nytt från admin visas dessutom på startsidan de första 7 dagarna.',
               },
               { navn: '🔒 Lås / Lås upp', tekst: 'Låser för nya svar. 🔒 vid rubriken = redan låst.' },
               { navn: '🗑 Ta bort tråd', tekst: 'Med anledning + meddelande till författaren.' },

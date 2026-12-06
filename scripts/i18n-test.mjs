@@ -606,6 +606,32 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
     lig(`U6 ${navn}: ingen lange tankestreger`, /[–—]/.test(tekst), false);
   }
 
+  // P97: moderator-manualen ajourført efter P93-P96 - stierne skal bruge de
+  // rigtige ord fra sidens ordbog på hvert sprog (Min garage -> Beskeder ->
+  // Notifikationer på telefonen, Konto -> Log ud overalt, test-knappen).
+  for (const [navn, o, ui] of [['da', vda, da], ['sv', vsv, sv], ['en', ven, en], ['nb', vnb, nb]]) {
+    const sit = o.manual.kort.find((k) => k.ikon === '🧰').blokke.find((b) => b.situationer).situationer;
+    const alle = sit.map((s) => s.tekst).join('\n');
+    const nav = o.manual.kort[1].blokke.find((b) => b.liste).liste;
+    lig(`P97 ${navn}: 4 nye situationer (14 i alt)`, sit.length, 14);
+    lig(`P97 ${navn}: push-stien bruger sidens ord`,
+      alle.includes(`${ui.nav.minGarage} → ${ui.garage.grpBeskeder} → ${ui.push.titel}`) && alle.includes(ui.push.knapTest), true);
+    lig(`P97 ${navn}: Log ud overalt-stien bruger sidens ord`,
+      alle.includes(`${ui.nav.minGarage} → ${ui.garage.grpKonto} → ${ui.garage.logUdOveralt.titel}`), true);
+    lig(`P97 ${navn}: sprog-stien bruger sidens ord`,
+      JSON.stringify(nav).includes(`${ui.nav.minGarage} → ${ui.garage.grpKonto} → ${ui.sprog.label}`), true);
+    lig(`P97 ${navn}: "Beskeder til dig" som 3. punkt`, nav.length === 5 && nav[2].tekst.includes(ui.push.titel), true);
+    lig(`P97 ${navn}: fastgør nævner forsiden i 7 dage`, JSON.stringify(o.manual.kort).includes('7'), true);
+  }
+  {
+    const am = fs.readFileSync(path.join(ROD, 'components/admin/AdminManual.tsx'), 'utf8');
+    lig('P97 admin-manual: telefon-kort + fejlsøgning + nødstop',
+      [am.includes('titel="Beskeder på telefonen"'), am.includes('[P93c push]'), am.includes('PUSH_KOE=fra')], [true, true, true]);
+    lig('P97 admin-manual: Log ud overalt + forsiden 7 dage + Anonymisér',
+      [am.includes('Konto → Log ud overalt'), am.includes('de første 7 dage'), am.includes('også beskederne på telefonen stopper')], [true, true, true]);
+    lig('P97 admin-manual: ingen lange tankestreger', /[–—]/.test(am), false);
+  }
+
   // P77 N5: norsk moderator-del + manual.
   const vIdx = fs.readFileSync(path.join(ROD, 'lib/i18n/vaerksted/index.ts'), 'utf8');
   lig('P77N5 V_ORDBOGER.nb = vnb (ikke engelsk)', /nb:\s*vnb\b/.test(vIdx) && !/nb:\s*ven\b/.test(vIdx), true);

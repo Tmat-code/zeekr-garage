@@ -465,7 +465,12 @@ export const ven: VOrdbog = {
               {
                 navn: 'Ground rule',
                 tekst:
-                  'Every action that affects a user - remove with a reason, warning, suspension - sends the person an official message with the reason and is recorded in the moderation log. No silent removals.',
+                  'Every action that affects a user - remove with a reason, warning, suspension - sends the person an official message with the reason (under the bell - and on their phone, if they have turned that on) and is recorded in the moderation log. No silent removals.',
+              },
+              {
+                navn: 'Notifications for you',
+                tekst:
+                  'New forum reports and new enquiries via Contact give you a notification under the bell. If you also want them on your phone, turn it on under My garage → Notifications → Notifications on your phone.',
               },
               {
                 navn: 'Reasons',
@@ -475,7 +480,7 @@ export const ven: VOrdbog = {
               {
                 navn: 'Language',
                 tekst:
-                  'The Workshop follows your language (chosen in the footer or in My garage). User content - issues, posts, messages, enquiries - is shown in the language it was written in. The Report tab is in Danish only. The category and rules editors on the Forum tab are in Danish, but have fields for Swedish, English and Norwegian.',
+                  'The Workshop follows your language (chosen in the footer or in My garage → Account → Language). User content - issues, posts, messages, enquiries - is shown in the language it was written in. The Report tab is in Danish only. The category and rules editors on the Forum tab are in Danish, but have fields for Swedish, English and Norwegian.',
               },
             ],
           },
@@ -536,6 +541,26 @@ export const ven: VOrdbog = {
               {
                 naar: 'An image or a video in a post must go, but the rest can stay',
                 tekst: 'Open the thread → ✏️ Edit on the post → remove the image or press Remove video → save. If the whole post must go, use 🗑 Remove with a reason.',
+              },
+              {
+                naar: 'You want to tell users about something new',
+                tekst:
+                  'The forum → News from admin → create the thread → 📌 Pin. A pinned thread in News from admin also appears on the front page under "Latest in the forum" for the first 7 days after it was created, and then drops off by itself.',
+              },
+              {
+                naar: 'A user doesn\'t get notifications on their phone',
+                tekst:
+                  'Ask them to go to My garage → Notifications → Notifications on your phone → turn the switch on → Allow → Send test notification. On iPhone it only works from the icon on the home screen - the icon has its own login, and it requires iOS 16.4 or later. The pinned guide in News from admin shows the steps.',
+              },
+              {
+                naar: 'A user doesn\'t want notifications about a particular thread or issue',
+                tekst:
+                  'The line on the thread or issue itself turns it off (and on again). It applies to both the bell and the phone. In a thread, direct replies to the person still come through.',
+              },
+              {
+                naar: 'A user is still logged in somewhere they can\'t get to (e.g. a sold phone)',
+                tekst:
+                  'My garage → Account → Log out everywhere logs them out on all devices and stops the notifications on their phone. Log out in the menu only applies to the device you are on.',
               },
             ],
           },
@@ -631,7 +656,7 @@ export const ven: VOrdbog = {
             liste: [
               {
                 navn: '📌 Pin / Unpin',
-                tekst: 'Puts the thread at the top of its category. 📌 by the title = already pinned.',
+                tekst: 'Puts the thread at the top of its category. 📌 by the title = already pinned. A pinned thread in News from admin also appears on the front page for the first 7 days.',
               },
               { navn: '🔒 Lock / Unlock', tekst: 'Locks it for new replies. 🔒 by the title = already locked.' },
               { navn: '🗑 Remove thread', tekst: 'With a reason + a message to the author.' },

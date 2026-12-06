@@ -470,7 +470,12 @@ export const vnb: VOrdbog = {
               {
                 navn: 'Grunnregel',
                 tekst:
-                  'Hver handling som rammer en bruker - fjerning med grunn, advarsel, suspensjon - sender personen en offisiell melding med grunnen og havner i modereringsloggen. Ingen stille fjerninger.',
+                  'Hver handling som rammer en bruker - fjerning med grunn, advarsel, suspensjon - sender personen en offisiell melding med grunnen (under bjella - og på telefonen, hvis personen har slått det på) og havner i modereringsloggen. Ingen stille fjerninger.',
+              },
+              {
+                navn: 'Varsler til deg',
+                tekst:
+                  'Nye forumrapporter og nye henvendelser via Kontakt gir deg et varsel under bjella. Vil du også ha dem på telefonen, slår du det på under Min garasje → Varsler → Varsler på telefonen.',
               },
               {
                 navn: 'Grunner',
@@ -480,7 +485,7 @@ export const vnb: VOrdbog = {
               {
                 navn: 'Språk',
                 tekst:
-                  'Verkstedet følger språket ditt (velges i bunnteksten eller i Min garasje). Brukernes innhold - innmeldinger, innlegg, meldinger, henvendelser - står på språket det er skrevet på. Rapport-fanen er bare på dansk. Kategori- og regelredigeringen på Forum-fanen er på dansk, men har felter for svensk, engelsk og norsk.',
+                  'Verkstedet følger språket ditt (velges i bunnteksten eller i Min garasje → Konto → Språk). Brukernes innhold - innmeldinger, innlegg, meldinger, henvendelser - står på språket det er skrevet på. Rapport-fanen er bare på dansk. Kategori- og regelredigeringen på Forum-fanen er på dansk, men har felter for svensk, engelsk og norsk.',
               },
             ],
           },
@@ -541,6 +546,26 @@ export const vnb: VOrdbog = {
               {
                 naar: 'Et bilde eller en video i et innlegg må bort, men resten kan bli',
                 tekst: 'Åpne tråden → ✏️ Rediger på innlegget → fjern bildet eller trykk Fjern video → lagre. Skal hele innlegget bort, bruk 🗑 Fjern med grunn.',
+              },
+              {
+                naar: 'Du vil fortelle brukerne om noe nytt',
+                tekst:
+                  'Forumet → Nytt fra admin → opprett tråden → 📌 Fest. En festet tråd i Nytt fra admin står også på forsiden under "Nyeste i forumet" de første 7 dagene etter at den ble opprettet, og faller deretter ut av seg selv.',
+              },
+              {
+                naar: 'En bruker får ikke varsler på telefonen',
+                tekst:
+                  'Be dem gå til Min garasje → Varsler → Varsler på telefonen → slå på bryteren → Tillat → Send testvarsel. På iPhone virker det bare fra ikonet på hjemskjermen - ikonet har sin egen innlogging, og det krever iOS 16.4 eller nyere. Den festede guiden i Nytt fra admin viser trinnene.',
+              },
+              {
+                naar: 'En bruker vil ikke ha varsler om en bestemt tråd eller innmelding',
+                tekst:
+                  'Linjen på selve tråden eller innmeldingen slår det av (og på igjen). Det gjelder både bjella og telefonen. I en tråd kommer svar direkte til personen fortsatt gjennom.',
+              },
+              {
+                naar: 'En bruker er fortsatt logget inn et sted de ikke kommer til (f.eks. en solgt telefon)',
+                tekst:
+                  'Min garasje → Konto → Logg ut overalt logger dem ut på alle enheter og stopper varslene på telefonen. Logg ut i menyen gjelder bare enheten man står på.',
               },
             ],
           },
@@ -636,7 +661,7 @@ export const vnb: VOrdbog = {
             liste: [
               {
                 navn: '📌 Fest / Løsne',
-                tekst: 'Setter tråden øverst i kategorien sin. 📌 ved tittelen = allerede festet.',
+                tekst: 'Setter tråden øverst i kategorien sin. 📌 ved tittelen = allerede festet. En festet tråd i Nytt fra admin står dessuten på forsiden de første 7 dagene.',
               },
               { navn: '🔒 Lås / Lås opp', tekst: 'Låser for nye svar. 🔒 ved tittelen = allerede låst.' },
               { navn: '🗑 Fjern tråd', tekst: 'Med grunn + melding til forfatteren.' },

@@ -162,8 +162,13 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
           </Punkt>
           <Punkt navn="Grundregel">
             Hver handling, der rammer en bruger - fjern med grund, advarsel, suspension - sender
-            personen en officiel besked med grunden og lander i moderations-loggen. Ingen stumme
-            fjernelser.
+            personen en officiel besked med grunden (under klokken - og på telefonen, hvis personen
+            har slået det til) og lander i moderations-loggen. Ingen stumme fjernelser.
+          </Punkt>
+          <Punkt navn="Beskeder til dig">
+            Nye forum-rapporter og nye henvendelser via Kontakt giver dig en klokke-besked. Vil du
+            også have dem på telefonen, så slå det til under Min garage → Beskeder → Notifikationer
+            på telefonen.
           </Punkt>
           <Punkt navn="Grunde">
             De faste grunde er Dublet, Tone / personangreb, Off-topic, Spam og Andet. Du kan altid
@@ -220,6 +225,27 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
           </Situation>
           <Situation naar="En tråd i et modelforum ligger i det forkerte emne">
             Åbn tråden → 🔧 Moderering → vælg det rigtige emne → Flyt.
+          </Situation>
+          <Situation naar="Du vil fortælle brugerne om noget nyt">
+            Forummet → Nyt fra admin → opret tråden → 📌 Fastgør. En fastgjort tråd i Nyt fra admin
+            står også på forsiden under &quot;Nyeste i forummet&quot; de første 7 dage efter
+            oprettelsen og falder derefter ud af sig selv. Til en kort besked øverst på forsiden i en
+            bestemt periode: brug i stedet Forside-besked (Overblik-fanen).
+          </Situation>
+          <Situation naar="En bruger får ikke beskeder på telefonen">
+            Bed dem gå til Min garage → Beskeder → Notifikationer på telefonen → slå kontakten til →
+            Tillad → Send test-besked. På iPhone virker det kun fra ikonet på hjemmeskærmen - ikonet
+            har sit eget login, og det kræver iOS 16.4 eller nyere. Den fastgjorte guide i Nyt fra
+            admin viser trinene. Kommer test-beskeden ikke, se kortet &quot;Beskeder på
+            telefonen&quot;.
+          </Situation>
+          <Situation naar="En bruger vil ikke have beskeder om en bestemt tråd eller melding">
+            Linjen på selve tråden eller meldingen slår det fra (og til igen). Det gælder både klokken
+            og telefonen. I en tråd kommer svar direkte til personen stadig igennem.
+          </Situation>
+          <Situation naar="En bruger er stadig logget ind et sted, de ikke kan komme til (fx en solgt telefon)">
+            Min garage → Konto → Log ud overalt logger dem ud på alle enheder og stopper beskederne på
+            telefonen. Log ud i menuen gælder kun den enhed, man står på.
           </Situation>
           {admin && (
             <>
@@ -421,7 +447,8 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
         <Afsnit titel="Tråde" />
         <Liste>
           <Punkt navn="📌 Fastgør / Fjern fastgør">
-            Sætter tråden øverst i sin kategori. 📌 ved titlen = allerede fastgjort.
+            Sætter tråden øverst i sin kategori. 📌 ved titlen = allerede fastgjort. En fastgjort tråd
+            i Nyt fra admin står desuden på forsiden de første 7 dage.
           </Punkt>
           <Punkt navn="🔒 Lås / Lås op">
             Låser for nye svar. 🔒 ved titlen = allerede låst.
@@ -596,7 +623,8 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               Meldingen får et offentligt mærke i svar-boksen: &quot;Zeekr siger, at OS 3.0.3 retter
               denne fejl - er den rettet hos dig?&quot; med note-linjen, og versionen står forvalgt.
               Ejernes svar tælles på netop den version (Feedback-fanen og rapporten). Koblingen
-              ændrer aldrig status på meldingen og sender ingen klokke eller mail. Rettes noten
+              ændrer aldrig status på meldingen og sender ingen klokke, mail eller besked på
+              telefonen. Rettes noten
               senere, findes linjen igen på teksten; er den væk, står koblingen under &quot;Koblet
               til en linje, der ikke står i noten længere&quot;.
             </AdminPunkt>
@@ -613,9 +641,44 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
             </AdminPunkt>
           </Liste>
           <p className="text-grafit-500">
-            Et nyt opslag sender en klokke-notifikation til ejere af de ramte modeller (ikke alle).
+            Et nyt opslag sender en klokke-notifikation til ejere af de ramte modeller (ikke alle) -
+            og en besked på telefonen til dem, der har slået det til.
             Noten maskinoversættes til svensk, engelsk og norsk på /software.
           </p>
+        </Kort>
+      )}
+
+      {/* Beskeder på telefonen (P93) - admin */}
+      {admin && (
+        <Kort ikon="📱" titel="Beskeder på telefonen" kunAdmin>
+          <p>
+            Brugerne slår beskeder på telefonen til under Min garage → Beskeder → Notifikationer på
+            telefonen. Så kommer hver klokke-besked også på telefonen: svar, private beskeder,
+            kommentarer og status på meldinger, ny OTA, events og beskeder fra moderatorerne. Slår en
+            bruger en tråd eller melding fra, kommer der hverken klokke eller besked på telefonen.
+          </p>
+          <Liste>
+            <Punkt navn="Hvornår">
+              Beskeden sendes få sekunder efter klokke-beskeden. Har den ventet over 60 minutter (fx
+              mens siden var nede), kommer den kun under klokken.
+            </Punkt>
+            <Punkt navn="Log ud">
+              Logger en bruger ud, holder beskederne pause og starter selv igen ved næste login på
+              samme enhed. Log ud overalt, Forlad garagen og 👤 Anonymisér fjerner alle personens
+              enheder.
+            </Punkt>
+            <AdminPunkt navn="Fejlsøgning">
+              Coolify -&gt; zeekr-garage -&gt; Logs, søg efter{' '}
+              <span className="font-mono text-grafit-600">[P93c push]</span> - linjerne viser, om
+              afsenderen er startet, om den har mistet forbindelsen til databasen, og om døde enheder
+              er fjernet.
+            </AdminPunkt>
+            <AdminPunkt navn="Nødstop">
+              Sender den forkerte beskeder: sæt{' '}
+              <span className="font-mono text-grafit-600">PUSH_KOE=fra</span> i Coolify (zeekr-garage)
+              og redeploy. Klokken virker som før. Fjern linjen og redeploy for at starte igen.
+            </AdminPunkt>
+          </Liste>
         </Kort>
       )}
 
@@ -736,7 +799,8 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
               <AdminPunkt navn="✓ Ophæv spærring">Løfter en suspension eller et ban.</AdminPunkt>
               <AdminPunkt navn="👤 Anonymisér">
                 Rydder persondata (navn, e-mail, profilbillede, VIN/noter), spærrer permanent og
-                logger personen ud på alle enheder - samme oprydning som når en bruger selv forlader
+                logger personen ud på alle enheder (også beskederne på telefonen stopper) - samme
+                oprydning som når en bruger selv forlader
                 garagen. Biler, stemmer, meldinger og forum-indlæg bevares (de er QA-signalet), men
                 står som &quot;Ejer&quot; uden navn. Kan ikke fortrydes.
               </AdminPunkt>
