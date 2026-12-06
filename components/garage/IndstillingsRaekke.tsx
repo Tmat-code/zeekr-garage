@@ -32,7 +32,7 @@ export default function IndstillingsRaekke({
         aria-expanded={aaben}
         aria-controls={panelId}
         onClick={onSkift}
-        className={`group flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] text-grafit-900 transition-colors hover:bg-kobber-50 focus-visible:bg-kobber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-kobber-500 ${aaben ? 'bg-kobber-50/60' : ''}`}
+        className={`group flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] text-grafit-900 transition-colors hover:bg-kobber-100/70 focus-visible:bg-kobber-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-kobber-500 ${aaben ? 'bg-kobber-50/60' : ''}`}
       >
         <span className="shrink-0 font-semibold">{titel}</span>
         <span className="ml-auto min-w-0 truncate text-sm text-grafit-600">{vaerdi}</span>
