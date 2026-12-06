@@ -35,7 +35,7 @@ export async function sendTestPush(endpoint: string): Promise<{ ok: true } | { o
     tekst: t.push.testTekst,
     url: '/garage',
     sprog,
-    tag: 'p93-test',
+    // Intet tag: en ny test-besked må aldrig stille erstatte en, der stadig ligger.
   });
   if (res === 'udloebet') {
     await sb.rpc('push_slet_abonnement', { p_endpoint: endpoint });
