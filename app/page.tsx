@@ -12,6 +12,10 @@ import { relativTid, datoTid, datoBrik } from '@/lib/i18n/format';
 import { getNaesteEvent, getMinTilmelding } from '@/lib/events';
 import { getVaekstCachet } from '@/lib/vaekst';
 import { VaekstBoks } from '@/components/VaekstBoks';
+import { SITE } from '@/lib/config';
+import { SITE_ORIGIN } from '@/lib/seo';
+import { da } from '@/lib/i18n/da';
+import { jsonLdTekst, websiteJsonLd } from '@/lib/strukturdata';
 
 // Altid frisk fra databasen (offentlig læsning, ingen statisk caching).
 export const dynamic = 'force-dynamic';
@@ -75,6 +79,13 @@ export default async function Forside() {
 
   return (
     <div>
+      {/* Struktureret data: sitets navn til Google (altid dansk - det er den udgave Google ser). */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdTekst(websiteJsonLd(SITE_ORIGIN, SITE.name, SITE.domain, da.meta.beskrivelse)),
+        }}
+      />
       {/* HERO */}
       <section className="relative overflow-hidden bg-grafit-950 text-white">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">

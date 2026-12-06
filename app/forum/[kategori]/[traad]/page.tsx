@@ -3,7 +3,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { fjernFed } from '@/lib/forum-format';
 import { getTraadCachet, getIndlaegCachet, getTraadAabningsTekstCachet } from '@/lib/forum-cache';
-import { metaBeskrivelse, sideMeta } from '@/lib/seo';
+import { metaBeskrivelse, sideMeta, SITE_ORIGIN } from '@/lib/seo';
+import { jsonLdTekst, traadJsonLd } from '@/lib/strukturdata';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { DATO_LOCALE } from '@/lib/i18n/format';
 import type { UiSprog } from '@/lib/i18n';
@@ -80,8 +81,27 @@ export default async function TraadSide({
     `&beskrivelse=${encodeURIComponent(aabning.slice(0, 1200))}` +
     `&fra=${encodeURIComponent(naeste)}`;
 
+  // Struktureret data (DiscussionForumPosting) til Google. null hvis åbningen er fjernet.
+  const strukturdata = traadJsonLd(
+    { titel: traad.title, createdAt: traad.createdAt, visninger: traad.viewCount },
+    indlaeg.map((p) => ({
+      id: p.id,
+      tekst: fjernFed(p.body ?? ''),
+      forfatter: p.forfatter,
+      createdAt: p.createdAt,
+      isOpening: p.isOpening,
+      isRemoved: p.isRemoved,
+      billeder: p.billeder,
+    })),
+    `${SITE_ORIGIN}/forum/${traad.kategori.slug}/${traad.slug}`,
+    f.ejer,
+  );
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
+      {strukturdata && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdTekst(strukturdata) }} />
+      )}
       <VisningPing threadId={traad.id} />
       {ctx.user && (
         <TraadLaestPing threadId={traad.id} userId={ctx.user.id} erForfatter={ctx.user.id === traad.authorId} />
