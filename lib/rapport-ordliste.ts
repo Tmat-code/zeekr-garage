@@ -176,6 +176,8 @@ export const ORDLISTE: readonly TermRegel[] = [
   { da: ['fartkamera', 'fartkameraet'], en: 'speed camera' },
   { da: ['fartkameraer', 'fartkameraerne'], en: 'speed cameras' },
   { da: ['selestatus', 'selestatussen'], en: 'seat belt status' },
+  // P94b (6-12): OS 3.0.3-noten - LibreTranslate gav "Select alarm" / "Välj larm".
+  { da: ['selealarm', 'selealarmen', 'selevarsel', 'selevarslet'], en: 'seat belt reminder' },
   { da: ['bagsæde', 'bagsædet'], en: 'rear seat' },
   { da: ['bagsæder'], en: 'rear seats' },
   { da: ['bagsæderne'], en: 'the rear seats' },
@@ -334,6 +336,7 @@ export const EN_SV: Readonly<Record<string, string>> = {
   'climate control': 'klimatanläggning',
   'seat heating': 'stolsvärme',
   'seat adjustment': 'stolsinställning',
+  'seat belt reminder': 'bältespåminnelse',
   'seat belt': 'säkerhetsbälte',
   'heat pump': 'värmepump',
   'tyre pressure': 'däcktryck',
