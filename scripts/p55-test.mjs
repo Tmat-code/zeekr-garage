@@ -64,9 +64,24 @@ function filer(dir) {
     e.isDirectory() ? filer(path.join(dir, e.name)) : /\.(tsx?|mjs|js)$/.test(e.name) ? [path.join(dir, e.name)] : [],
   );
 }
+// P93e: ÉN undtagelse - lib/push-oensket.ts (push ønsket + "Ikke nu"), som
+// /privatliv beskriver under Cookies på alle sprog. Kun localStorage dér.
+const LAGRING_OK = 'lib/push-oensket.ts';
 for (const f of [...filer('app'), ...filer('components'), ...filer('lib'), 'middleware.ts']) {
   const s = laes(f).replace(/\/\/.*$/gm, '');
+  if (f === LAGRING_OK) {
+    tjek(!/\b(sessionStorage|indexedDB)\b/.test(s), `${f}: må kun bruge localStorage`);
+    continue;
+  }
   tjek(!/\b(sessionStorage|localStorage|indexedDB)\b/.test(s), `${f}: bruger browser-lagring (siden lover det modsatte)`);
+}
+for (const sprog of ['da', 'sv', 'en']) {
+  const c = JSON.stringify(tekster[sprog] ?? {});
+  tjek(/kontonummer|account number/.test(c) && /30 (dage|dagar|days|dager)/.test(c), `${sprog}: /privatliv nævner ikke push ønsket + 30 dage`);
+}
+{
+  const nb = kilde.slice(kilde.indexOf('const nb'));
+  tjek(/kontonummer/.test(nb) && /30 dager/.test(nb), 'nb: /privatliv nævner ikke push ønsket + 30 dager');
 }
 
 // Links + sitemap.

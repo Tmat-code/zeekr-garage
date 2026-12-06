@@ -74,3 +74,40 @@ export function base64UrlTilBytes(b64: string): Uint8Array<ArrayBuffer> {
   for (let i = 0; i < bin.length; i++) ud[i] = bin.charCodeAt(i);
   return ud;
 }
+
+// P93e: har browserens abonnement samme VAPID-nøgle som serveren?
+// (Ukendt nøgle -> lad den være.)
+export function harNoegle(sub: { options?: { applicationServerKey?: ArrayBuffer | null } }, noegle: Uint8Array): boolean {
+  const k = sub.options?.applicationServerKey;
+  if (!k) return true;
+  const a = new Uint8Array(k);
+  if (a.length !== noegle.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== noegle[i]) return false;
+  return true;
+}
+
+// P93e: er enhedskoden (kolonnen enhed) en telefon/tablet?
+export function erTelefonKode(kode: string | null | undefined): boolean {
+  return /^(iphone|ipad|android) /.test(kode ?? '');
+}
+
+// P93e: bjælken "Du får beskeder fra garagen et andet sted". Vises kun på en
+// telefon/tablet, ikke i iPhone-ikonet (det ER det rigtige sted), ikke når
+// DENNE browser selv er tilmeldt, kun når brugeren har push på en anden
+// telefon/tablet, og ikke når "Ikke nu" er trykket inden for 30 dage.
+export const BJAELKE_PAUSE_MS = 30 * 24 * 60 * 60 * 1000;
+
+export function skalViseBjaelke(a: {
+  enhed: EnhedInfo;
+  egenTilmeldt: boolean;
+  andreKoder: string[];
+  skjultFra: number | null;
+  nu: number;
+}): boolean {
+  if (a.enhed.type === 'computer') return false;
+  if (a.enhed.ios && a.enhed.fraHjem) return false;
+  if (a.egenTilmeldt) return false;
+  if (!a.andreKoder.some(erTelefonKode)) return false;
+  if (a.skjultFra !== null && a.nu - a.skjultFra < BJAELKE_PAUSE_MS && a.nu >= a.skjultFra) return false;
+  return true;
+}

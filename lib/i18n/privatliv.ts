@@ -3,6 +3,7 @@
 // det (siden må ikke love noget, vi ikke holder). Ligger UDEN FOR ordbogen, så
 // den lange tekst kun hentes af selve siden og ikke kommer med i klient-bundlen.
 // P93d: push-afsnittene (gemmer/hvor/hvor længe/slet/cookies) godkendt af Torben 6-12-2026.
+// P93e: Hvor længe (log ind igen) + Cookies (push ønsket + "Ikke nu") godkendt af Torben 6-12-2026.
 //
 // Inline-markup (renderes af app/privatliv/page.tsx): **fed**, [tekst](/sti),
 // og mail-adresser bliver til mailto-links.
@@ -121,7 +122,7 @@ const da: PrivatlivTekst = {
             "**Notifikationer, følgninger, blokeringer og kommende event-tilmeldinger:** slettes, når du forlader garagen.",
             "**Henvendelser via Kontakt:** teksten bliver, dit navn og din svar-mail fjernes.",
             "**Login-log:** slettes, når du forlader garagen.",
-            "**Notifikationer på telefonen:** enhedens oplysninger slettes, når du slår det fra i Min garage, når du logger ud på enheden (\"Log ud overalt\" sletter alle dine enheder), og når du forlader garagen. Svarer Apple eller Google, at adressen ikke virker længere, sletter vi den automatisk.",
+            "**Notifikationer på telefonen:** enhedens oplysninger slettes, når du slår det fra i Min garage, når du logger ud på enheden (\"Log ud overalt\" sletter alle dine enheder; logger du ind igen på samme enhed, tilmeldes den igen af sig selv), og når du forlader garagen. Svarer Apple eller Google, at adressen ikke virker længere, sletter vi den automatisk.",
             "**Moderations-log:** gemmes også, efter du har forladt garagen.",
             "**Sikkerhedskopier:** de gamle kopier udskiftes løbende, så det, du har slettet, forsvinder også fra kopierne - typisk inden for ca. 6 måneder."
           ]
@@ -196,7 +197,7 @@ const da: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Ingen statistik-, reklame- eller sporings-cookies. Slår du notifikationer til, lægger browseren en lille hjælper ind (en \"service worker\"). Den viser kun beskederne og åbner det rigtige sted på siden, når du trykker. Den gemmer ingen sider eller data. Ellers gemmer vi ikke noget i din browser. Kommer der en dag statistik på siden, spørger vi først."
+          "tekst": "Ingen statistik-, reklame- eller sporings-cookies. Slår du notifikationer til, lægger browseren en lille hjælper ind (en \"service worker\"). Den viser kun beskederne og åbner det rigtige sted på siden, når du trykker. Den gemmer ingen sider eller data. Desuden husker browseren, at du har slået notifikationer til på enheden (sammen med et internt kontonummer - ikke dit navn eller din mail), så de kan starte igen af sig selv, når du logger ind. Det slettes, når du slår notifikationer fra i Min garage. Vælger du \"Ikke nu\" ved beskeden om at bruge det samme sted hver gang, husker browseren det i 30 dage. Ellers gemmer vi ikke noget i din browser. Kommer der en dag statistik på siden, spørger vi først."
         }
       ]
     },
@@ -316,7 +317,7 @@ const sv: PrivatlivTekst = {
             "**Notiser, följda trådar, blockeringar och kommande event-anmälningar:** raderas när du lämnar garaget.",
             "**Meddelanden via Kontakt:** texten ligger kvar, ditt namn och din svarsadress tas bort.",
             "**Inloggningslogg:** raderas när du lämnar garaget.",
-            "**Notiser i telefonen:** enhetens uppgifter raderas när du stänger av dem i Mitt garage, när du loggar ut på enheten (\"Logga ut överallt\" raderar alla dina enheter) och när du lämnar garaget. Svarar Apple eller Google att adressen inte fungerar längre, raderar vi den automatiskt.",
+            "**Notiser i telefonen:** enhetens uppgifter raderas när du stänger av dem i Mitt garage, när du loggar ut på enheten (\"Logga ut överallt\" raderar alla dina enheter; loggar du in igen på samma enhet, anmäls den igen av sig själv) och när du lämnar garaget. Svarar Apple eller Google att adressen inte fungerar längre, raderar vi den automatiskt.",
             "**Moderingslogg:** sparas även efter att du har lämnat garaget.",
             "**Säkerhetskopior:** de gamla kopiorna byts ut löpande, så det du har raderat försvinner också ur kopiorna - normalt inom ca 6 månader."
           ]
@@ -391,7 +392,7 @@ const sv: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Inga statistik-, reklam- eller spårningscookies. Om du slår på notiser lägger webbläsaren in en liten hjälpare (en \"service worker\"). Den visar bara notiserna och öppnar rätt ställe på sidan när du trycker. Den sparar inga sidor eller uppgifter. I övrigt sparar vi inget i din webbläsare. Om sidan en dag får statistik frågar vi först."
+          "tekst": "Inga statistik-, reklam- eller spårningscookies. Om du slår på notiser lägger webbläsaren in en liten hjälpare (en \"service worker\"). Den visar bara notiserna och öppnar rätt ställe på sidan när du trycker. Den sparar inga sidor eller uppgifter. Dessutom kommer webbläsaren ihåg att du har slagit på notiser på enheten (tillsammans med ett internt kontonummer - inte ditt namn eller din mejladress), så att de kan starta igen av sig själva när du loggar in. Det raderas när du stänger av notiser i Mitt garage. Väljer du \"Inte nu\" vid meddelandet om att använda samma ställe varje gång, kommer webbläsaren ihåg det i 30 dagar. I övrigt sparar vi inget i din webbläsare. Om sidan en dag får statistik frågar vi först."
         }
       ]
     },
@@ -511,7 +512,7 @@ const en: PrivatlivTekst = {
             "**Notifications, followed threads, blocks and upcoming event sign-ups:** deleted when you leave the garage.",
             "**Messages via Contact:** the text stays, your name and reply address are removed.",
             "**Login log:** deleted when you leave the garage.",
-            "**Notifications on your phone:** the device's details are deleted when you turn them off in My garage, when you log out on the device (\"Log out everywhere\" deletes all your devices), and when you leave the garage. If Apple or Google reports that the address no longer works, we delete it automatically.",
+            "**Notifications on your phone:** the device's details are deleted when you turn them off in My garage, when you log out on the device (\"Log out everywhere\" deletes all your devices; if you log in again on the same device, it is registered again automatically), and when you leave the garage. If Apple or Google reports that the address no longer works, we delete it automatically.",
             "**Moderation log:** kept even after you have left the garage.",
             "**Backups:** old copies are replaced continuously, so what you have deleted also disappears from the backups - normally within about 6 months."
           ]
@@ -586,7 +587,7 @@ const en: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "No statistics, advertising or tracking cookies. If you turn on notifications, your browser installs a small helper (a \"service worker\"). It only shows the notifications and opens the right place on the site when you tap. It stores no pages or data. Apart from that, we store nothing in your browser. If the site ever gets statistics, we will ask first."
+          "tekst": "No statistics, advertising or tracking cookies. If you turn on notifications, your browser installs a small helper (a \"service worker\"). It only shows the notifications and opens the right place on the site when you tap. It stores no pages or data. Your browser also remembers that you have turned on notifications on the device (together with an internal account number - not your name or email), so they can start again by themselves when you log in. This is deleted when you turn notifications off in My garage. If you choose \"Not now\" on the message about using the same place every time, your browser remembers it for 30 days. Apart from that, we store nothing in your browser. If the site ever gets statistics, we will ask first."
         }
       ]
     },
@@ -709,7 +710,7 @@ const nb: PrivatlivTekst = {
             "**Varsler, følginger, blokkeringer og kommende påmeldinger til arrangementer:** slettes når du forlater garasjen.",
             "**Henvendelser via Kontakt:** teksten blir, navnet ditt og svar-e-posten din fjernes.",
             "**Innloggingslogg:** slettes når du forlater garasjen.",
-            "**Varsler på telefonen:** enhetens opplysninger slettes når du slår dem av i Min garasje, når du logger ut på enheten (\"Logg ut overalt\" sletter alle enhetene dine), og når du forlater garasjen. Svarer Apple eller Google at adressen ikke virker lenger, sletter vi den automatisk.",
+            "**Varsler på telefonen:** enhetens opplysninger slettes når du slår dem av i Min garasje, når du logger ut på enheten (\"Logg ut overalt\" sletter alle enhetene dine; logger du inn igjen på samme enhet, meldes den på igjen av seg selv), og når du forlater garasjen. Svarer Apple eller Google at adressen ikke virker lenger, sletter vi den automatisk.",
             "**Modereringslogg:** lagres også etter at du har forlatt garasjen.",
             "**Sikkerhetskopier:** de gamle kopiene byttes ut fortløpende, så det du har slettet, forsvinner også fra kopiene - typisk innen ca. 6 måneder."
           ]
@@ -784,7 +785,7 @@ const nb: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Ingen statistikk-, reklame- eller sporingscookies. Slår du på varsler, legger nettleseren inn en liten hjelper (en \"service worker\"). Den viser bare varslene og åpner riktig sted på siden når du trykker. Den lagrer ingen sider eller data. Ellers lagrer vi ingenting i nettleseren din. Kommer det en dag statistikk på siden, spør vi først."
+          "tekst": "Ingen statistikk-, reklame- eller sporingscookies. Slår du på varsler, legger nettleseren inn en liten hjelper (en \"service worker\"). Den viser bare varslene og åpner riktig sted på siden når du trykker. Den lagrer ingen sider eller data. I tillegg husker nettleseren at du har slått på varsler på enheten (sammen med et internt kontonummer - ikke navnet ditt eller e-posten din), slik at de kan starte igjen av seg selv når du logger inn. Det slettes når du slår av varsler i Min garasje. Velger du \"Ikke nå\" ved beskjeden om å bruke det samme stedet hver gang, husker nettleseren det i 30 dager. Ellers lagrer vi ingenting i nettleseren din. Kommer det en dag statistikk på siden, spør vi først."
         }
       ]
     },

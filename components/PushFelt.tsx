@@ -7,11 +7,13 @@ import {
   base64UrlTilBytes,
   enhedsKode,
   enhedsLinje,
-  findEnhed,
   grundTilstand,
+  harNoegle,
   type EnhedInfo,
   type PushTilstand,
 } from '@/lib/push-enhed';
+import { denneEnhed, genoptagPush } from '@/lib/push-genoptag';
+import { glemOensket, saetOensket } from '@/lib/push-oensket';
 import { sendTestPush } from '@/app/garage/push-actions';
 
 // P93b: "Notifikationer på telefonen" i Min garage - design A (Torben 6-12):
@@ -23,22 +25,13 @@ import { sendTestPush } from '@/app/garage/push-actions';
 type Vis = 'indlaeser' | PushTilstand;
 type Besked = { slags: 'ok' | 'fejl'; tekst: string } | null;
 
-function harNoegle(sub: PushSubscription, noegle: Uint8Array): boolean {
-  const k = sub.options?.applicationServerKey;
-  if (!k) return true; // ukendt - lad den være
-  const a = new Uint8Array(k);
-  if (a.length !== noegle.length) return false;
-  for (let i = 0; i < a.length; i++) if (a[i] !== noegle[i]) return false;
-  return true;
-}
-
 async function registrering(): Promise<ServiceWorkerRegistration> {
   const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
   await navigator.serviceWorker.ready;
   return reg;
 }
 
-export default function PushFelt({ vapidNoegle }: { vapidNoegle: string }) {
+export default function PushFelt({ vapidNoegle, userId }: { vapidNoegle: string; userId: string }) {
   const t = useOrdbog().push;
   const sprog = useSprog();
   const [enhed, setEnhed] = useState<EnhedInfo | null>(null);
@@ -50,11 +43,7 @@ export default function PushFelt({ vapidNoegle }: { vapidNoegle: string }) {
   useEffect(() => {
     let aktiv = true;
     (async () => {
-      const nav = navigator as Navigator & { standalone?: boolean };
-      const fraHjem =
-        (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches) ||
-        nav.standalone === true;
-      const e = findEnhed(navigator.userAgent, { touchPunkter: navigator.maxTouchPoints, fraHjem });
+      const e = denneEnhed();
       const understoettet = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
       const tilladelse = 'Notification' in window ? Notification.permission : null;
       setEnhed(e);
@@ -64,6 +53,11 @@ export default function PushFelt({ vapidNoegle }: { vapidNoegle: string }) {
         return;
       }
       try {
+        // P93e: efter log ind kobles enheden selv på igen (samme konto).
+        if ((await genoptagPush(userId, vapidNoegle, sprog)) === 'til') {
+          if (aktiv) setVis('til');
+          return;
+        }
         const reg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
         const sub = await reg.pushManager.getSubscription();
         if (!sub || tilladelse !== 'granted') {
@@ -76,6 +70,8 @@ export default function PushFelt({ vapidNoegle }: { vapidNoegle: string }) {
           .select('id')
           .eq('endpoint', sub.endpoint)
           .maybeSingle();
+        // P93e: tilmeldt før P93e -> husk "push ønsket" fra nu af.
+        if (data) saetOensket(userId);
         if (aktiv) setVis(data ? 'til' : 'fra');
       } catch {
         if (aktiv) setVis('fra');
@@ -122,6 +118,7 @@ export default function PushFelt({ vapidNoegle }: { vapidNoegle: string }) {
         setBesked({ slags: 'fejl', tekst: t.fejlTil });
         return;
       }
+      saetOensket(userId);
       setVis('til');
     } catch {
       setBesked({ slags: 'fejl', tekst: t.fejlTil });
@@ -144,6 +141,8 @@ export default function PushFelt({ vapidNoegle }: { vapidNoegle: string }) {
         }
         await sub.unsubscribe().catch(() => {});
       }
+      // P93e: kun her glemmes "push ønsket".
+      glemOensket();
       setVis('fra');
     } catch {
       setBesked({ slags: 'fejl', tekst: t.fejlFra });
@@ -244,6 +243,13 @@ export default function PushFelt({ vapidNoegle }: { vapidNoegle: string }) {
 
       {vis === 'fra' && <p className="text-xs leading-snug text-grafit-500">{t.spoerger}</p>}
 
+      {/* P93e: iPhone/iPad fra ikonet - ét sted der siger, at ikonet og Safari er hver sit login. */}
+      {enhed?.ios && enhed.fraHjem && (erTil || vis === 'fra') && (
+        <p className="rounded-[10px] border border-kobber-200 bg-kobber-50 px-3.5 py-2.5 text-[13px] leading-snug text-grafit-700">
+          {t.ikonNote}
+        </p>
+      )}
+
       {erTil && (
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -283,6 +289,7 @@ export default function PushFelt({ vapidNoegle }: { vapidNoegle: string }) {
               </li>
             ))}
           </ol>
+          <p className="text-sm leading-snug text-grafit-700">{t.iphoneLogin}</p>
           <p className="text-xs leading-snug text-grafit-500">{t.iphoneNote}</p>
         </div>
       )}

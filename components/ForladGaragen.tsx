@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useOrdbog } from '@/lib/i18n/klient';
 import { forladGaragen, type ForladFejl } from '@/app/garage/actions';
+import { glemOensket } from '@/lib/push-oensket';
 
 // P54: "Forlad garagen" nederst i Min garage. To trin: (1) knappen åbner en
 // boks der siger hvad der slettes og hvad der bliver liggende, (2) brugeren
@@ -31,6 +32,15 @@ export default function ForladGaragen() {
     try {
       const svar = await forladGaragen();
       if (svar.ok) {
+        // P93e: kontoen er væk - glem "push ønsket" og afmeld browseren.
+        glemOensket();
+        try {
+          const reg = await navigator.serviceWorker?.getRegistration('/');
+          const sub = await reg?.pushManager?.getSubscription();
+          await sub?.unsubscribe();
+        } catch {
+          /* best-effort */
+        }
         window.location.assign('/farvel');
         return;
       }

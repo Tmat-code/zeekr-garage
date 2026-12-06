@@ -10,6 +10,11 @@ import { useOrdbog } from '@/lib/i18n/klient';
 // når siden har fået nye kommentarer/indlæg/stemmer (router.refresh), så linjen
 // dukker op lige efter ens første kommentar eller "mig med".
 // Best-effort: fejler opslaget, vises linjen bare ikke.
+// P93e: linjen siger, at valget gælder både klokken og telefonen ("og på
+// telefonen" kun når brugeren har push slået til et sted), og at direkte svar
+// i en tråd altid kommer. Et tryk der fejler (fx udløbet login efter appen
+// har ligget i baggrunden) prøves én gang til med et frisk login, og efter et
+// tryk hentes status fra databasen igen, så det man ser, er det der er gemt.
 
 type Status = { foelger: boolean; slaaet_fra: boolean };
 
@@ -26,6 +31,23 @@ export default function NotifSlaaFra({
   const [status, setStatus] = useState<Status | null>(null);
   const [arbejder, setArbejder] = useState(false);
   const [fejl, setFejl] = useState(false);
+  const [telefon, setTelefon] = useState(false);
+
+  useEffect(() => {
+    let aktiv = true;
+    supabaseBrowser()
+      .from('push_abonnementer')
+      .select('id', { count: 'exact', head: true })
+      .then(
+        ({ count }) => {
+          if (aktiv) setTelefon((count ?? 0) > 0);
+        },
+        () => undefined,
+      );
+    return () => {
+      aktiv = false;
+    };
+  }, []);
 
   useEffect(() => {
     let aktiv = true;
@@ -48,14 +70,24 @@ export default function NotifSlaaFra({
     if (!status) return;
     setArbejder(true);
     setFejl(false);
+    const sb = supabaseBrowser();
+    const oenske = !status.slaaet_fra;
+    const proev = () => sb.rpc('p85_saet_slaaet_fra', { p_hvad: hvad, p_id: id, p_fra: oenske });
     try {
-      const { data, error } = await supabaseBrowser().rpc('p85_saet_slaaet_fra', {
-        p_hvad: hvad,
-        p_id: id,
-        p_fra: !status.slaaet_fra,
-      });
-      if (error || !data) setFejl(true);
-      else setStatus(data as Status);
+      let { data, error } = await proev();
+      if (error || !data) {
+        await sb.auth.refreshSession().catch(() => undefined);
+        ({ data, error } = await proev());
+      }
+      if (error || !data) {
+        setFejl(true);
+        return;
+      }
+      // Læs igen fra databasen - det man ser, skal være det der er gemt.
+      const { data: ny } = await sb.rpc('p85_notif_status', { p_hvad: hvad, p_id: id });
+      const st = ((ny as Status | null) ?? (data as Status));
+      setStatus(st);
+      if (st.slaaet_fra !== oenske) setFejl(true);
     } catch {
       setFejl(true);
     } finally {
@@ -64,7 +96,18 @@ export default function NotifSlaaFra({
   }
 
   const fra = status.slaaet_fra;
-  const tekst = hvad === 'melding' ? (fra ? t.meldingFra : t.meldingTil) : fra ? t.traadFra : t.traadTil;
+  const tekst =
+    hvad === 'melding'
+      ? fra
+        ? t.meldingFra
+        : telefon
+          ? t.meldingTilTelefon
+          : t.meldingTil
+      : fra
+        ? t.traadFra
+        : telefon
+          ? t.traadTilTelefon
+          : t.traadTil;
 
   return (
     <div className="mt-3">
@@ -99,7 +142,7 @@ export default function NotifSlaaFra({
         </button>
       </div>
       {fejl && (
-        <p className="mt-1 text-xs text-kobber-800" role="alert">
+        <p className="mt-1.5 rounded-lg border border-kobber-200 bg-kobber-50 px-3 py-1.5 text-sm text-kobber-800" role="alert">
           {t.fejl}
         </p>
       )}

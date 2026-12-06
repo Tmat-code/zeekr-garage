@@ -69,7 +69,7 @@ export default async function GarageSide() {
           <MinGarageForm models={models} varianter={varianter} initialCars={biler} />
           <SkiftMailForm nuvaerende={user.email ?? ''} />
           <SvarMailFelt initialTil={svarMail?.til !== false} />
-          {vapidNoegle && <PushFelt vapidNoegle={vapidNoegle} />}
+          {vapidNoegle && <PushFelt vapidNoegle={vapidNoegle} userId={user.id} />}
         </div>
       </div>
 

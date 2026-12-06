@@ -27,11 +27,13 @@ const forvent = {
   nb: [`Mette kommenterte meldingen din "${T}"`, `Mette kommenterte "${T}"`,
        `"${T}" har fått ny status: Sendt til Zeekr`, `Det er markert en løsning på "${T}"`],
 };
+// P93e: teksterne er skiftet (gælder klokken + telefonen) - de nye står
+// ordret i scripts/p93e-test.mjs; her tjekkes kun knapperne og at de findes.
 const knapper = {
-  da: ['Du får besked om denne melding', 'Du får ikke besked om denne melding', 'Du får besked om denne tråd', 'Du får ikke besked om denne tråd', 'Slå fra', 'Slå til'],
-  sv: ['Du får notiser om den här rapporten', 'Du får inga notiser om den här rapporten', 'Du får notiser om den här tråden', 'Du får inga notiser om den här tråden', 'Stäng av', 'Slå på'],
-  en: ['You get notifications about this report', "You don't get notifications about this report", 'You get notifications about this thread', "You don't get notifications about this thread", 'Turn off', 'Turn on'],
-  nb: ['Du får varsler om denne meldingen', 'Du får ikke varsler om denne meldingen', 'Du får varsler om denne tråden', 'Du får ikke varsler om denne tråden', 'Slå av', 'Slå på'],
+  da: ['Slå fra', 'Slå til'],
+  sv: ['Stäng av', 'Slå på'],
+  en: ['Turn off', 'Turn on'],
+  nb: ['Slå av', 'Slå på'],
 };
 
 for (const sp of ['da', 'sv', 'en', 'nb']) {
@@ -50,7 +52,7 @@ for (const sp of ['da', 'sv', 'en', 'nb']) {
   t(`${sp} mangler titel -> fallback`, r(sp, 'melding_loesning', {}) === 'FALLBACK');
   // Slå fra-linjen.
   const k = ORDBOGER[sp].notif.slaaFra;
-  t(`${sp} slå-fra tekster`, JSON.stringify([k.meldingTil, k.meldingFra, k.traadTil, k.traadFra, k.knapFra, k.knapTil]) === JSON.stringify(knapper[sp]));
+  t(`${sp} slå-fra tekster`, [k.meldingTil, k.meldingFra, k.traadTil, k.traadFra].every((x) => typeof x === 'string' && x.length > 10) && JSON.stringify([k.knapFra, k.knapTil]) === JSON.stringify(knapper[sp]));
   t(`${sp} ingen lange tankestreger`, !/[–—]/.test(JSON.stringify(k) + f.join('')));
 }
 

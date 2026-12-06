@@ -1048,10 +1048,12 @@ export const da = {
     kunneIkkeRydde: 'Kunne ikke rydde de læste - prøv igen.',
     // P85: "Slå fra"-linjen på en melding og i en forumtråd (kun for følgere).
     slaaFra: {
-      meldingTil: 'Du får besked om denne melding',
-      meldingFra: 'Du får ikke besked om denne melding',
-      traadTil: 'Du får besked om denne tråd',
-      traadFra: 'Du får ikke besked om denne tråd',
+      meldingTil: 'Du får besked om denne melding - under klokken',
+      meldingTilTelefon: 'Du får besked om denne melding - under klokken og på telefonen',
+      meldingFra: 'Du får ikke besked om denne melding - hverken under klokken eller på telefonen',
+      traadTil: 'Du får besked om nye svar i tråden - under klokken',
+      traadTilTelefon: 'Du får besked om nye svar i tråden - under klokken og på telefonen',
+      traadFra: 'Du får ikke besked om nye svar i tråden. Svar direkte til dig kommer stadig.',
       knapFra: 'Slå fra',
       knapTil: 'Slå til',
       fejl: 'Det lykkedes ikke - prøv igen.',
@@ -1379,7 +1381,15 @@ export const da = {
       'Du har sagt nej til notifikationer fra garagen på denne enhed. Tillad dem i browserens indstillinger for zeekr-garage.dk, og prøv igen.',
     ikkeUnderstoettetTitel: 'Ikke muligt i denne browser',
     ikkeUnderstoettetTekst: 'Denne browser kan ikke vise notifikationer fra garagen. Prøv en anden browser.',
-    fod: 'Du får de samme beskeder som under klokken. Slår du en tråd eller melding fra, gælder det også her.',
+    fod: 'Du får de samme beskeder som under klokken. På hver tråd og melding kan du slå dem fra eller til. Logger du ud, holder beskederne pause og starter selv igen, når du logger ind her.',
+    // P93e
+    ikonNote: 'På iPhone er ikonet og Safari hver sit login. Brug altid ikonet - det er dér, beskederne kommer.',
+    iphoneLogin: 'Ikonet har sit eget login - du skal logge ind én gang dér.',
+    bjaelkeTekst:
+      'Du får beskeder fra garagen et andet sted - fra ikonet på hjemmeskærmen eller i en anden browser. Her er du logget ind som {navn}. Brug helst det samme sted hver gang.',
+    bjaelkeLogUd: 'Log ud her',
+    bjaelkeIkkeNu: 'Ikke nu',
+    bjaelkeAria: 'Notifikationer på telefonen',
     ikkeTilladt: 'Du trykkede ikke Tillad. Prøv igen, når du er klar.',
     fejlTil: 'Kunne ikke slå notifikationer til. Prøv igen.',
     fejlFra: 'Kunne ikke slå notifikationer fra. Prøv igen.',
