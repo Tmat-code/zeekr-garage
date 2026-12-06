@@ -29,9 +29,11 @@ type FejlFn = (t: Ordbog) => string;
 export default function AvatarUpload({
   initialPath,
   navn,
+  udenRamme = false,
 }: {
   initialPath: string | null;
   navn: string;
+  udenRamme?: boolean; // P96b: inde i en linje i indstillingslisten
 }) {
   const router = useRouter();
   const t = useOrdbog();
@@ -135,7 +137,7 @@ export default function AvatarUpload({
   }
 
   return (
-    <div className="kort mt-6 space-y-4 p-6">
+    <div className={udenRamme ? 'space-y-4' : 'kort mt-6 space-y-4 p-6'}>
       <div>
         <span className="label">{g.profilbillede}</span>
         <div className="mt-2 flex items-center gap-4">

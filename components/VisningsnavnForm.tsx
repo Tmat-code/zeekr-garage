@@ -9,7 +9,8 @@ import { NAVN_MAKS as MAX, NAVN_MIN as MIN, tjekVisningsnavn } from '@/lib/visni
 
 type Fejl = 'navnForKort' | 'navnForLangt' | 'navnMedSnabel' | 'kunneIkkeGemme';
 
-export default function VisningsnavnForm({ initial }: { initial: string }) {
+// P96b: udenRamme = inde i en linje i Min garages indstillingsliste (ingen egen kort-ramme).
+export default function VisningsnavnForm({ initial, udenRamme = false }: { initial: string; udenRamme?: boolean }) {
   const router = useRouter();
   const g = useOrdbog().garage;
   const [navn, setNavn] = useState(initial);
@@ -53,7 +54,7 @@ export default function VisningsnavnForm({ initial }: { initial: string }) {
   }
 
   return (
-    <div className="kort mt-6 space-y-4 p-6">
+    <div className={udenRamme ? 'space-y-4' : 'kort mt-6 space-y-4 p-6'}>
       <div>
         <label className="label" htmlFor="visningsnavn">
           {g.ditNavn}

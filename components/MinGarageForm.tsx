@@ -28,10 +28,12 @@ export default function MinGarageForm({
   models,
   varianter,
   initialCars,
+  udenRamme = false,
 }: {
   models: Model[];
   varianter: VariantMap;
   initialCars: GarageBil[];
+  udenRamme?: boolean; // P96b: inde i "Dine biler"-linjen (linjen bærer overskriften)
 }) {
   const router = useRouter();
   const g = useOrdbog().garage;
@@ -136,9 +138,9 @@ export default function MinGarageForm({
   }
 
   return (
-    <div className="kort mt-6 space-y-5 p-6">
+    <div className={udenRamme ? 'space-y-5' : 'kort mt-6 space-y-5 p-6'}>
       <div>
-        <label className="label">{g.dineBiler}</label>
+        {!udenRamme && <label className="label">{g.dineBiler}</label>}
         {biler.length === 0 ? (
           <p className="mt-1 text-sm text-grafit-500">{g.ingenBiler}</p>
         ) : (

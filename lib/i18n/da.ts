@@ -919,6 +919,13 @@ export const da = {
   // U4: Min garage (siden + profilbillede, navn, biler, skift e-mail).
   garage: {
     metaTitel: 'Min garage',
+    // P96b: Min garage som indstillingsliste (forslag D)
+    grpProfil: 'Profil',
+    grpBeskeder: 'Beskeder',
+    grpKonto: 'Konto',
+    profilOgNavn: 'Profilbillede og navn',
+    ingenBilerKort: 'Ingen biler endnu',
+    alleEnheder: 'Alle enheder',
     titel: '🚗 Min garage',
     intro:
       'Dit navn og dine Zeekr - navnet vises som forfatter, bilerne bruges til "mig med". Ejer du flere, kan du tilføje dem alle.',

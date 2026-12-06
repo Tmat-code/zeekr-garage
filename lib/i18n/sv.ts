@@ -860,6 +860,13 @@ export const sv: Ordbog = {
 
   garage: {
     metaTitel: 'Mitt garage',
+    // P96b: Min garage som indstillingsliste (forslag D)
+    grpProfil: 'Profil',
+    grpBeskeder: 'Notiser',
+    grpKonto: 'Konto',
+    profilOgNavn: 'Profilbild och namn',
+    ingenBilerKort: 'Inga bilar ännu',
+    alleEnheder: 'Alla enheter',
     titel: '🚗 Mitt garage',
     intro:
       'Ditt namn och dina Zeekr - namnet visas som författare, bilarna används till "jag med". Äger du flera kan du lägga till alla.',

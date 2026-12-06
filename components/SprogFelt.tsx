@@ -10,7 +10,8 @@ import { SPROG_EGET_NAVN, UI_SPROG, erUiSprog, type UiSprog } from '@/lib/i18n/s
 // gemmer på profilen (følger kontoen på tværs af enheder) + cookien.
 // `gemtSprog` = profilens nuværende værdi (null = ikke valgt endnu -> sproget
 // følger browseren/cookien, og det aktuelle sprog kan gemmes som det er).
-export default function SprogFelt({ gemtSprog }: { gemtSprog: UiSprog | null }) {
+// P96b: udenRamme = inde i en linje i Min garages indstillingsliste.
+export default function SprogFelt({ gemtSprog, udenRamme = false }: { gemtSprog: UiSprog | null; udenRamme?: boolean }) {
   const t = useOrdbog();
   const aktuelt = useSprog();
   const router = useRouter();
@@ -35,7 +36,7 @@ export default function SprogFelt({ gemtSprog }: { gemtSprog: UiSprog | null }) 
   }
 
   return (
-    <div className="kort mt-6 space-y-4 p-6">
+    <div className={udenRamme ? 'space-y-4' : 'kort mt-6 space-y-4 p-6'}>
       <div>
         <label className="label" htmlFor="ui-sprog">
           {t.sprog.label}

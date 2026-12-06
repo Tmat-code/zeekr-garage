@@ -15,6 +15,7 @@ import {
 import { denneEnhed, genoptagPush } from '@/lib/push-genoptag';
 import { glemOensket, saetOensket } from '@/lib/push-oensket';
 import { sendTestPush } from '@/app/garage/push-actions';
+import Kontakt from '@/components/Kontakt';
 
 // P93b: "Notifikationer på telefonen" i Min garage - design A (Torben 6-12):
 // én kontakt for DENNE enhed, test-knap når den er slået til, hjælp til
@@ -31,7 +32,19 @@ async function registrering(): Promise<ServiceWorkerRegistration> {
   return reg;
 }
 
-export default function PushFelt({ vapidNoegle, userId }: { vapidNoegle: string; userId: string }) {
+// P96b: iListe = linje i Min garages indstillingsliste (forslag D): titel +
+// "Denne enhed: ..." + Slået til/fra + kontakten i én række; alt andet
+// (spørger-noten, ikon-noten, test-knap, beskeder, iPhone-trin, blokeret/ikke
+// understøttet, foden) står under kontakten som før.
+export default function PushFelt({
+  vapidNoegle,
+  userId,
+  iListe = false,
+}: {
+  vapidNoegle: string;
+  userId: string;
+  iListe?: boolean;
+}) {
   const t = useOrdbog().push;
   const sprog = useSprog();
   const [enhed, setEnhed] = useState<EnhedInfo | null>(null);
@@ -182,7 +195,31 @@ export default function PushFelt({ vapidNoegle, userId }: { vapidNoegle: string;
   const info = enhed ? enhedsLinje(enhed, t) : ' ';
 
   return (
-    <div className="kort mt-6 flex flex-col gap-3.5 p-6">
+    <div className={iListe ? 'flex flex-col gap-3' : 'kort mt-6 flex flex-col gap-3.5 p-6'}>
+      {iListe ? (
+        <div className="flex min-h-[44px] items-center gap-2.5">
+          <div className="min-w-0 flex-1">
+            <span id="push-titel" className="block text-[15px] font-semibold text-grafit-900">
+              {t.titel}
+            </span>
+            <span className="mt-0.5 block text-[13px] leading-snug text-grafit-600">
+              {enhed ? `${t.enhed}: ${info}` : '\u00a0'}
+            </span>
+          </div>
+          <span className={`flex-none text-[13px] font-semibold ${erTil ? 'text-kobber-700' : 'text-grafit-500'}`}>
+            {erTil ? t.slaaetTil : t.slaaetFra}
+          </span>
+          <Kontakt
+            til={erTil}
+            laast={laast}
+            arbejder={arbejder}
+            disabled={laast || arbejder}
+            label={t.kontaktAria}
+            onClick={() => (erTil ? slaaFra() : slaaTil())}
+          />
+        </div>
+      ) : (
+      <>
       <div className="flex items-center gap-2.5">
         <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-kobber-50 text-kobber-600">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -240,6 +277,8 @@ export default function PushFelt({ vapidNoegle, userId }: { vapidNoegle: string;
           />
         </button>
       </div>
+      </>
+      )}
 
       {vis === 'fra' && <p className="text-xs leading-snug text-grafit-500">{t.spoerger}</p>}
 

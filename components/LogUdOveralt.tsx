@@ -8,7 +8,8 @@ import { afmeldDenneEnhed } from '@/lib/push-log-ud';
 // P87: "Log ud overalt" i Min garage, over "Forlad garagen". Ét klik (intet
 // går tabt - man logger bare ind igen). Lykkes det, sendes man til forsiden
 // med en fuld genindlæsning, så header/klokke er logget ud.
-export default function LogUdOveralt() {
+// P96b: udenRamme = inde i "Log ud overalt"-linjen (linjen bærer titlen).
+export default function LogUdOveralt({ udenRamme = false }: { udenRamme?: boolean }) {
   const t = useOrdbog();
   const l = t.garage.logUdOveralt;
   const [busy, setBusy] = useState(false);
@@ -33,9 +34,9 @@ export default function LogUdOveralt() {
   }
 
   return (
-    <div className="kort mt-10 p-6">
-      <h2 className="text-lg font-semibold text-grafit-900">{l.titel}</h2>
-      <p className="mt-1 text-sm text-grafit-600">{l.intro}</p>
+    <div className={udenRamme ? '' : 'kort mt-10 p-6'}>
+      {!udenRamme && <h2 className="text-lg font-semibold text-grafit-900">{l.titel}</h2>}
+      <p className={`${udenRamme ? '' : 'mt-1 '}text-sm text-grafit-600`}>{l.intro}</p>
       {fejl && <p className="mt-3 text-sm font-semibold text-kobber-700">{l.fejl}</p>}
       <button type="button" className="btn-ghost mt-4" disabled={busy} onClick={klik}>
         {busy ? l.arbejder : l.knap}

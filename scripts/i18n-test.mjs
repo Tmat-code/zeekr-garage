@@ -1029,5 +1029,25 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   fs.rmSync(TMP, { recursive: true, force: true });
 }
 
+// P96b: Min garage som indstillingsliste - nye tekster på alle fire sprog,
+// ingen lange tankestreger, og siden bruger dem (ingen hårdkodet dansk).
+{
+  const N = ['grpProfil', 'grpBeskeder', 'grpKonto', 'profilOgNavn', 'ingenBilerKort', 'alleEnheder'];
+  for (const [kode, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
+    lig(`P96b ${kode} alle nøgler`, N.every((k) => typeof o.garage[k] === 'string' && o.garage[k].trim().length > 0), true);
+    lig(`P96b ${kode} ingen lange tankestreger`, /[\u2013\u2014]/.test(N.map((k) => o.garage[k]).join(' ')), false);
+  }
+  lig('P96b da', N.map((k) => da.garage[k]), ['Profil', 'Beskeder', 'Konto', 'Profilbillede og navn', 'Ingen biler endnu', 'Alle enheder']);
+  lig('P96b en', [en.garage.grpBeskeder, en.garage.grpKonto, en.garage.alleEnheder], ['Notifications', 'Account', 'All devices']);
+  lig('P96b sv = pushens ord', [sv.garage.grpBeskeder, sv.push.titel.startsWith('Notiser')], ['Notiser', true]);
+  lig('P96b nb = pushens ord', [nb.garage.grpBeskeder, nb.push.titel.startsWith('Varsler')], ['Varsler', true]);
+  const liste = fs.readFileSync(path.join(ROD, 'components/garage/IndstillingsListe.tsx'), 'utf8');
+  lig('P96b listen bruger nøglerne', N.every((k) => liste.includes(`g.${k}`)), true);
+  lig('P96b listen: ingen biler -> biler-linjen åben', liste.includes("biler.length === 0 ? 'biler' : null"), true);
+  lig('P96b listen: Forlad garagen stille', liste.includes('<ForladGaragen stille />'), true);
+  const side = fs.readFileSync(path.join(ROD, 'app/garage/page.tsx'), 'utf8');
+  lig('P96b siden: én kolonne max 680 px, intet 2-kolonne-gitter', [side.includes('max-w-[680px]'), side.includes('md:grid-cols-2')], [true, false]);
+}
+
 console.log(`\n${ok}/${ok + fejl} assertioner grønne.`);
 process.exit(fejl ? 1 : 0);

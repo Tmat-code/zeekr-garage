@@ -3,10 +3,14 @@
 import { useState, useTransition } from 'react';
 import { supabaseBrowser } from '@/lib/supabase/client';
 import { useOrdbog } from '@/lib/i18n/klient';
+import Kontakt from '@/components/Kontakt';
 
 // P73: "Mail ved svar" i Min garage. Til som standard (ingen række = til).
 // Gemmes med det samme, når fluebenet ændres.
-export default function SvarMailFelt({ initialTil }: { initialTil: boolean }) {
+// P96b: iListe = kontakt (role="switch") direkte i Min garages indstillingsliste.
+// Samme gem som før (ved klik), kun anden opsætning.
+export default function SvarMailFelt({ initialTil, iListe = false }: { initialTil: boolean; iListe?: boolean }) {
+  const ts = useOrdbog().push;
   const t = useOrdbog().svarMail;
   const [til, setTil] = useState(initialTil);
   const [venter, startTransition] = useTransition();
@@ -24,6 +28,35 @@ export default function SvarMailFelt({ initialTil }: { initialTil: boolean }) {
       } else setStatus('gemt');
     });
   }
+
+  if (iListe)
+    return (
+      <div>
+        <div className="flex min-h-[44px] items-center gap-2.5">
+          <div className="min-w-0 flex-1">
+            <span id="svar-mail-titel" className="block text-[15px] font-semibold text-grafit-900">
+              {t.feltTitel}
+            </span>
+            <span id="svar-mail-tekst" className="mt-0.5 block text-[13px] leading-snug text-grafit-600">
+              {t.feltLabel}
+            </span>
+          </div>
+          <span className={`flex-none text-[13px] font-semibold ${til ? 'text-kobber-700' : 'text-grafit-500'}`}>
+            {til ? ts.slaaetTil : ts.slaaetFra}
+          </span>
+          <Kontakt
+            til={til}
+            disabled={venter}
+            labelledBy="svar-mail-titel"
+            describedBy="svar-mail-tekst"
+            onClick={() => skift(!til)}
+          />
+        </div>
+        <p className="mt-1.5 pr-2 text-xs leading-snug text-grafit-500">{t.feltHjaelp}</p>
+        {status === 'gemt' && <p className="mt-1.5 text-sm text-grafit-700">✓ {t.gemt}</p>}
+        {status === 'fejl' && <p className="mt-1.5 text-sm text-kobber-700">{t.fejl}</p>}
+      </div>
+    );
 
   return (
     <div className="kort mt-6 space-y-3 p-6">

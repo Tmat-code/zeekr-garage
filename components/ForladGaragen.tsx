@@ -9,7 +9,9 @@ import { glemOensket } from '@/lib/push-oensket';
 // boks der siger hvad der slettes og hvad der bliver liggende, (2) brugeren
 // skriver ordet (SLET/RADERA/DELETE) og bekræfter. Lykkes det, sendes man til
 // kvitteringssiden med en fuld genindlæsning, så header/klokke er logget ud.
-export default function ForladGaragen() {
+// P96b: stille = en diskret tekstlinje nederst i Min garage ("Vil du ikke være
+// med længere ... Forlad garagen"). Knappen åbner den SAMME to-trins-boks.
+export default function ForladGaragen({ stille = false }: { stille?: boolean }) {
   const t = useOrdbog();
   const f = t.garage.forlad;
   const [aaben, setAaben] = useState(false);
@@ -52,14 +54,33 @@ export default function ForladGaragen() {
   }
 
   return (
-    <div className="kort mt-10 p-6">
-      <h2 className="text-lg font-semibold text-grafit-900">{f.titel}</h2>
-      <p className="mt-1 text-sm text-grafit-600">{f.intro}</p>
+    <div className={stille ? 'mt-3 border-t border-grafit-200 pt-1.5' : 'kort mt-10 p-6'}>
+      {stille ? (
+        <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-grafit-500">
+          {f.intro}{' '}
+          {!aaben && (
+            <button
+              type="button"
+              className="min-h-[44px] text-kobber-700 underline underline-offset-2 hover:text-kobber-800"
+              onClick={() => setAaben(true)}
+            >
+              {f.knap}
+            </button>
+          )}
+        </p>
+      ) : (
+        <>
+          <h2 className="text-lg font-semibold text-grafit-900">{f.titel}</h2>
+          <p className="mt-1 text-sm text-grafit-600">{f.intro}</p>
+        </>
+      )}
 
       {!aaben ? (
-        <button type="button" className="btn-ghost mt-4" onClick={() => setAaben(true)}>
-          {f.knap}
-        </button>
+        !stille && (
+          <button type="button" className="btn-ghost mt-4" onClick={() => setAaben(true)}>
+            {f.knap}
+          </button>
+        )
       ) : (
         <div className="mt-4 space-y-4 rounded-xl border border-kobber-200 bg-kobber-50 p-5">
           <p className="font-semibold text-grafit-900">{f.spoergsmaal}</p>

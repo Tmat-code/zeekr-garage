@@ -856,6 +856,13 @@ export const nb: Ordbog = {
 
   garage: {
     metaTitel: 'Min garasje',
+    // P96b: Min garage som indstillingsliste (forslag D)
+    grpProfil: 'Profil',
+    grpBeskeder: 'Varsler',
+    grpKonto: 'Konto',
+    profilOgNavn: 'Profilbilde og navn',
+    ingenBilerKort: 'Ingen biler ennå',
+    alleEnheder: 'Alle enheter',
     titel: '🚗 Min garasje',
     intro:
       'Navnet ditt og dine Zeekr - navnet vises som forfatter, bilene brukes til "meg også". Eier du flere, kan du legge til alle.',

@@ -859,6 +859,13 @@ export const en: Ordbog = {
 
   garage: {
     metaTitel: 'My garage',
+    // P96b: Min garage som indstillingsliste (forslag D)
+    grpProfil: 'Profile',
+    grpBeskeder: 'Notifications',
+    grpKonto: 'Account',
+    profilOgNavn: 'Profile picture and name',
+    ingenBilerKort: 'No cars yet',
+    alleEnheder: 'All devices',
     titel: '🚗 My garage',
     intro:
       'Your name and your Zeekrs - the name is shown as author, the cars are used for "me too". If you own more than one, you can add them all.',

@@ -20,7 +20,8 @@ function fejlFra(err: unknown): FejlFn {
   return (t) => t.garage.kunneIkkeSendeBekraeftelse;
 }
 
-export default function SkiftMailForm({ nuvaerende }: { nuvaerende: string }) {
+// P96b: udenRamme = inde i en linje i Min garages indstillingsliste.
+export default function SkiftMailForm({ nuvaerende, udenRamme = false }: { nuvaerende: string; udenRamme?: boolean }) {
   const t = useOrdbog();
   const g = t.garage;
   const [mail, setMail] = useState('');
@@ -56,7 +57,7 @@ export default function SkiftMailForm({ nuvaerende }: { nuvaerende: string }) {
   }
 
   return (
-    <div className="kort mt-6 space-y-4 p-6">
+    <div className={udenRamme ? 'space-y-4' : 'kort mt-6 space-y-4 p-6'}>
       <div>
         <label className="label" htmlFor="ny-mail">
           {g.email}
