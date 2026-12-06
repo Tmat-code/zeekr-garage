@@ -19,6 +19,7 @@ import type {
 } from '@/lib/types';
 import { taelModelEjere } from '@/lib/forum-ejertal';
 import { hentMedlemsIder } from '@/lib/medlemmer';
+import { adminGraense, medPaaForsiden } from '@/lib/forside-forum';
 
 // Forfatter + bil (garage-badge) i ét embed. 3-niveau: forum_* -> profiles -> model/variant.
 // (Samme FK-hints som getMyCar bruger på profiles.)
@@ -448,9 +449,11 @@ export async function getIndlaeg(threadId: string, sb: SupabaseClient = supabase
 // --- P66e: nyeste tråde til forsidens forum-kort ---
 // Seneste aktivitet (last_post_at) på tværs af alle rum; fjernede og
 // fastgjorte tråde holdes ude, og det samme gør Community-regler (Torben 2-12).
+// P95 (Torben 6-12): en fastgjort tråd i "Nyt fra admin" står dog med de
+// første 7 dage efter oprettelsen - reglen bor i lib/forside-forum.ts.
 // Rummets navn på læserens sprog; trådens titel som forfatteren skrev den
 // (som forum-listerne). Ingen migration - reply_count/last_post_at findes.
-export const FORSIDE_UDELAD_KATEGORIER = ['regler'];
+export { FORSIDE_UDELAD_KATEGORIER } from '@/lib/forside-forum';
 
 export type ForsideTraad = {
   id: string;
@@ -467,19 +470,25 @@ export async function getNyesteTraadeForside(
   antal = 5,
   sb: SupabaseClient = supabaseServer(),
 ): Promise<ForsideTraad[]> {
+  const nu = new Date();
+  // Ikke-fastgjorte + fastgjorte oprettet inden for 7 dage (kun "Nyt fra
+  // admin" af dem står med - medPaaForsiden afgør det endeligt).
+  const graense = adminGraense(nu).toISOString();
   const byg = (ekstra: string) =>
     sb
       .from('forum_threads')
-      .select(`id, slug, title, last_post_at, reply_count, kategori:forum_categories ( slug, name${ekstra} )`)
+      .select(
+        `id, slug, title, last_post_at, reply_count, is_pinned, created_at, kategori:forum_categories ( slug, name${ekstra} )`,
+      )
       .eq('is_removed', false)
-      .eq('is_pinned', false)
+      .or(`is_pinned.eq.false,created_at.gte.${graense}`)
       .order('last_post_at', { ascending: false })
       .limit(antal + 10);
   let { data, error } = await byg(', oversaettelser'); // i18n-ok (kolonne)
   if (error && String(error.message ?? '').includes('oversaettelser')) ({ data } = await byg(''));
 
   return ((data ?? []) as any[])
-    .filter((r) => r.kategori && !FORSIDE_UDELAD_KATEGORIER.includes(r.kategori.slug))
+    .filter((r) => medPaaForsiden({ is_pinned: !!r.is_pinned, created_at: r.created_at, kategoriSlug: r.kategori?.slug }, nu))
     .slice(0, antal)
     .map((r) => ({
       id: r.id,
