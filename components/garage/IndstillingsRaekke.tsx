@@ -5,6 +5,8 @@ import type { ReactNode } from 'react';
 // P96b: én linje i Min garages indstillingsliste. Hele linjen er en knap
 // (min. 60 px høj): titel til venstre, det valgte nu til højre, pil der drejer.
 // Tryk folder indholdet ud på stedet (aria-expanded + aria-controls).
+// P96c (Torben 6-12): kobber pil + tydelig kobber-baggrund ved mus/tastatur,
+// så det er tydeligt at linjen kan trykkes.
 export default function IndstillingsRaekke({
   id,
   titel,
@@ -30,7 +32,7 @@ export default function IndstillingsRaekke({
         aria-expanded={aaben}
         aria-controls={panelId}
         onClick={onSkift}
-        className="flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] text-grafit-900 hover:bg-grafit-50"
+        className={`group flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left text-[15px] text-grafit-900 transition-colors hover:bg-kobber-50 focus-visible:bg-kobber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-kobber-500 ${aaben ? 'bg-kobber-50/60' : ''}`}
       >
         <span className="shrink-0 font-semibold">{titel}</span>
         <span className="ml-auto min-w-0 truncate text-sm text-grafit-600">{vaerdi}</span>
@@ -44,7 +46,7 @@ export default function IndstillingsRaekke({
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`flex-none text-grafit-500 transition-transform ${aaben ? 'rotate-90' : ''}`}
+          className={`flex-none text-kobber-600 transition-transform group-hover:text-kobber-700 ${aaben ? 'rotate-90' : ''}`}
         >
           <path d="M9 6l6 6-6 6" />
         </svg>
