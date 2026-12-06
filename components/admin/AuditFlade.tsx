@@ -30,6 +30,7 @@ const TABEL_LABEL: Record<string, string> = {
   site_announcements: 'Forside-besked',
   messages: 'Besked',
   issue_sammenlaegninger: 'Feedback-sammenlægning',
+  issue_ota_naevnt: 'OTA-note koblet til fejl', // P94b
 };
 
 const OP_LABEL: Record<string, { tekst: string; klasse: string }> = {

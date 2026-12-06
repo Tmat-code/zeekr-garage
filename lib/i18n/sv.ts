@@ -410,6 +410,9 @@ export const sv: Ordbog = {
     linje: (v: string, stadig: number, rettet: number) =>
       `${v}: finns kvar hos ${stadig} · åtgärdat hos ${rettet}`,
     ikkeLagtInd: '(rapporterad av ägare, inte inlagd än)',
+    // P94b
+    zeekrSiger: (v: string) => `Zeekr säger att ${v} åtgärdar det här felet - är det åtgärdat hos dig?`,
+    noten: 'Noten:',
     kunEjere: (modeller: string) => `Endast ägare av ${modeller} kan svara.`,
     logInd: 'Logga in',
     forAtSvare: ' för att svara, om du äger modellen.',

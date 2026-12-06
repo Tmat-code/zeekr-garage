@@ -7,6 +7,7 @@ import { useOrdbog } from '@/lib/i18n/klient';
 import { tolkVersion } from '@/lib/ota-version';
 import { fjernOtaSvar, svarOta, type OtaSvarFejl } from '@/app/melding/ota-svar-actions';
 import type { OtaSvarKontekst } from '@/lib/ota-svar';
+import { forvalgtNoegle, maerkerForModeller } from '@/lib/ota-kobling-kerne';
 
 // P63: "Stadig der / Rettet for mig" efter en OTA. Holdes adskilt fra "mig med".
 // Ejeren vælger sin version fra OTA-siden for modellen eller skriver den selv
@@ -32,6 +33,7 @@ export default function OtaSvarBoks({
   const [fejl, setFejl] = useState<OtaSvarFejl | null>(null);
 
   const { aktiveModeller, mineModelIds, tal, mine, modelNavne } = kontekst;
+  const maerker = kontekst.maerker ?? [];
   const mineModeller = aktiveModeller.filter((m) => mineModelIds.includes(m.modelId));
   const flereModeller = new Set(tal.map((r) => r.modelId)).size > 1 || aktiveModeller.length > 1;
   const modelNavn = (id: string) => (modelNavne[id] ?? '').replace('Zeekr ', '');
@@ -39,12 +41,18 @@ export default function OtaSvarBoks({
   const [modelId, setModelId] = useState(mineModeller[0]?.modelId ?? '');
   const model = mineModeller.find((m) => m.modelId === modelId) ?? mineModeller[0];
 
-  // Standard: den version jeg senest har svaret på for modellen, ellers nyeste OTA.
+  // P94b: er meldingen koblet til en OTA-note for modellen, står den version
+  // forvalgt. Ellers (P63) den version jeg senest har svaret på, ellers nyeste OTA.
+  const forvalg = (m: { modelId: string; versioner: { noegle: string }[] }) =>
+    forvalgtNoegle(maerker, m.modelId, m.versioner.map((v) => v.noegle));
   const startValg = useMemo(() => {
     if (!model) return '';
+    const koblet = forvalg(model);
+    if (koblet) return koblet;
     const mitSenest = mine.find((s) => s.modelId === model.modelId);
     if (mitSenest && model.versioner.some((v) => v.noegle === mitSenest.noegle)) return mitSenest.noegle;
     return model.versioner[0]?.noegle ?? ANDEN;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [model, mine]);
   const [valg, setValg] = useState(startValg);
   const [skrevet, setSkrevet] = useState('');
@@ -122,8 +130,31 @@ export default function OtaSvarBoks({
     );
   };
 
+  // P94b: mærket "Zeekr siger, at OS x retter denne fejl" - kun hvor spørgsmålet
+  // er åbent (så knapperne/log ind står lige under). Ejer man modellen, vises
+  // mærkerne for den valgte model, ellers for alle meldingens aktive modeller.
+  const visteMaerker =
+    aktiveModeller.length === 0
+      ? []
+      : maerkerForModeller(maerker, model ? [model.modelId] : aktiveModeller.map((m) => m.modelId));
+
   return (
-    <div className="mt-4 rounded-2xl border border-grafit-200 bg-white p-5" id="ota-svar">
+    <div
+      className={`mt-4 rounded-2xl border bg-white p-5 ${visteMaerker.length > 0 ? 'border-kobber-300' : 'border-grafit-200'}`}
+      id="ota-svar"
+    >
+      {visteMaerker.length > 0 && (
+        <div className="mb-4 space-y-2">
+          {visteMaerker.map((m) => (
+            <div key={m.id} className="rounded-lg bg-grafit-800 px-4 py-3 text-white">
+              <p className="font-semibold">{o.zeekrSiger(m.version)}</p>
+              <p className="mt-0.5 text-sm text-grafit-200">
+                {o.noten} <span lang={m.linjeDansk ? 'da' : undefined}>"{m.linje}"</span>
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
       <h2 className="font-semibold text-grafit-900">🔄 {o.titel}</h2>
 
       {aktiveModeller.length > 0 && model && (
@@ -141,7 +172,7 @@ export default function OtaSvarBoks({
                   onChange={(e) => {
                     setModelId(e.target.value);
                     const m = mineModeller.find((x) => x.modelId === e.target.value);
-                    setValg(m?.versioner[0]?.noegle ?? ANDEN);
+                    setValg((m && forvalg(m)) ?? m?.versioner[0]?.noegle ?? ANDEN);
                   }}
                 >
                   {mineModeller.map((m) => (

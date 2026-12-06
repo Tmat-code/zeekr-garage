@@ -3,6 +3,7 @@ import { getModels } from '@/lib/queries';
 import { erAdmin } from '@/lib/admin';
 import OtaStyring from '@/components/admin/OtaStyring';
 import { hentOtaSvarLister } from '@/lib/ota-svar';
+import { hentOtaKoblinger } from '@/lib/ota-kobling';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'OTA-historik - Værkstedet' };
@@ -21,10 +22,11 @@ export default async function AdminOtaSide() {
     );
   }
 
-  const [opdateringer, modeller, otaLister] = await Promise.all([
+  const [opdateringer, modeller, otaLister, koblinger] = await Promise.all([
     getAlleSoftwareUpdates(),
     getModels(),
     hentOtaSvarLister(), // P63: versioner ejerne har skrevet
+    hentOtaKoblinger(), // P94b: note-linjer koblet til meldte fejl
   ]);
 
   return (
@@ -41,13 +43,16 @@ export default async function AdminOtaSide() {
           og indsæt changeloggen som ren tekst - én linje bliver ét punkt. Versionen skrives altid
           på samme måde (fx OS 3.0.5, OS 2.2a eller OTA 5), og når du lægger en ny version ind,
           får åbne fejl på modellen spørgsmålet "Stadig der / Rettet for mig". Samme opdatering kan
-          dække flere modeller på én gang. {opdateringer.length}{' '}
+          dække flere modeller på én gang. Med "Koble til fejl" kobler du en linje i noten til de meldte
+          fejl, den handler om - så får meldingen mærket "Zeekr siger, at ... retter denne fejl" (ingen klokke,
+          ingen mail, status røres ikke). {opdateringer.length}{' '}
           {opdateringer.length === 1 ? 'opslag' : 'opslag'} i alt.
         </p>
         <OtaStyring
           opdateringer={opdateringer}
           modeller={modeller.map((m) => ({ id: m.id, slug: m.slug, name: m.name }))}
           ejerVersioner={otaLister.ikkeLagtInd}
+          koblinger={koblinger}
         />
       </section>
     </div>

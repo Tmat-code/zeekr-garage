@@ -2,6 +2,10 @@ import { supabaseServer } from '@/lib/supabase/server';
 import { sammenlignNoegle } from '@/lib/ota-version';
 import { bygOtaSvarLister, type OtaSvarLister, type OtaSvarRaekke } from '@/lib/ota-svar-lister';
 import type { GarageBil } from '@/lib/types';
+import type { UiSprog } from '@/lib/i18n/sprog';
+import { splitChangelog } from '@/lib/ota';
+import { oversatOtaPunkter } from '@/lib/ota-oversaet';
+import { maerkeLinje, type OtaMaerke } from '@/lib/ota-kobling-kerne';
 
 // P63: data til "Stadig der / Rettet for mig" på en melding.
 // Alt hentes live (tallene er små og ændrer sig, når nogen svarer) - ikke fra
@@ -37,18 +41,65 @@ export type OtaSvarKontekst = {
   mine: OtaMitSvar[];
   // Navne på alle meldingens modeller (til tallene, også når spørgsmålet er lukket).
   modelNavne: Record<string, string>;
+  // P94b: "Zeekr siger, at OS x retter denne fejl" - Torbens koblinger.
+  maerker: OtaMaerke[];
 };
+
+// P94b: koblingerne til meldingen (offentlige) + note-linjen på læserens sprog.
+// Fejl (fx migrationen ikke kørt) -> ingen mærker; resten af boksen virker.
+async function hentMaerker(
+  sb: ReturnType<typeof supabaseServer>,
+  issueId: string,
+  issueModelIds: string[],
+  sprog: UiSprog,
+): Promise<OtaMaerke[]> {
+  const { data, error } = await sb
+    .from('issue_ota_naevnt')
+    .select(
+      'id, update_id, linje_nr, linje_tekst, ' +
+        'ota:software_updates ( id, version, version_noegle, released_at, changelog, note, software_update_models ( model_id ) )',
+    )
+    .eq('issue_id', issueId);
+  if (error || !data) return [];
+  const raekker = (data as any[]).filter((r) => r.ota);
+  const kilder = new Map<string, { id: string; punkter: string[]; note: string | null }>();
+  for (const r of raekker) {
+    if (!kilder.has(r.ota.id)) {
+      kilder.set(r.ota.id, { id: r.ota.id, punkter: splitChangelog(r.ota.changelog ?? ''), note: r.ota.note ?? null });
+    }
+  }
+  const oversat = await oversatOtaPunkter([...kilder.values()], sprog);
+  return raekker
+    .map((r) => {
+      const punkter = kilder.get(r.ota.id)!.punkter;
+      const l = maerkeLinje(punkter, oversat.get(r.ota.id), r.linje_nr, r.linje_tekst);
+      return {
+        id: r.id,
+        updateId: r.ota.id,
+        version: r.ota.version,
+        noegle: r.ota.version_noegle ?? null,
+        releasedAt: r.ota.released_at,
+        modelIds: ((r.ota.software_update_models ?? []) as any[])
+          .map((s) => s.model_id)
+          .filter((id: string) => issueModelIds.includes(id)),
+        linje: l.tekst,
+        linjeDansk: l.dansk,
+      };
+    })
+    .filter((m) => m.modelIds.length > 0);
+}
 
 export async function hentOtaSvarKontekst(
   issue: { id: string; type: string; models: { id: string; name: string }[] },
   userCars: GarageBil[],
   loggetInd: boolean,
+  sprog: UiSprog = 'da',
 ): Promise<OtaSvarKontekst | null> {
   if (issue.type !== 'fejl' || issue.models.length === 0) return null;
   const sb = supabaseServer();
   const modelIds = issue.models.map((m) => m.id);
 
-  const [aktivSvar, otaSvar, talSvar, mineSvar] = await Promise.all([
+  const [aktivSvar, otaSvar, talSvar, mineSvar, maerker] = await Promise.all([
     Promise.all(
       modelIds.map((mid) =>
         sb.rpc('ota_spoergsmaal_aktivt', { p_issue_id: issue.id, p_model_id: mid }),
@@ -65,6 +116,7 @@ export async function hentOtaSvarKontekst(
           .select('model_id, version_noegle, version_visning, svar')
           .eq('issue_id', issue.id)
       : Promise.resolve({ data: [], error: null }),
+    hentMaerker(sb, issue.id, modelIds, sprog),
   ]);
 
   if (aktivSvar.some((r) => r.error) || otaSvar.error || talSvar.error) return null;
@@ -114,7 +166,7 @@ export async function hentOtaSvarKontekst(
 
   if (aktiveModeller.length === 0 && tal.length === 0) return null;
   const modelNavne = Object.fromEntries(issue.models.map((m) => [m.id, m.name]));
-  return { aktiveModeller, mineModelIds, tal, mine, modelNavne };
+  return { aktiveModeller, mineModelIds, tal, mine, modelNavne, maerker };
 }
 
 // Værkstedet: de tre lister. Tom ved fejl (fx migration ikke kørt).

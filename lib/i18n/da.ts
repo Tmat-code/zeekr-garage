@@ -433,6 +433,9 @@ export const da = {
     linje: (v: string, stadig: number, rettet: number) =>
       `${v}: stadig der hos ${stadig} · rettet hos ${rettet}`,
     ikkeLagtInd: '(meldt af ejere, ikke lagt ind endnu)',
+    // P94b: mærket når Torben har koblet en note-linje i en OTA til meldingen
+    zeekrSiger: (v: string) => `Zeekr siger, at ${v} retter denne fejl - er den rettet hos dig?`,
+    noten: 'Noten:',
     kunEjere: (modeller: string) => `Kun ejere af ${modeller} kan svare.`,
     logInd: 'Log ind',
     forAtSvare: ' for at svare, hvis du ejer modellen.',

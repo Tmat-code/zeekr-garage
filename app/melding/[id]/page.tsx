@@ -105,7 +105,7 @@ export default async function MeldingSide({ params }: { params: { id: string } }
   const isLoggedIn = !!ctx.user;
   const naeste = `/melding/${issue.id}`;
   // P63: "Stadig der / Rettet for mig" - hentes live, ikke fra cachen.
-  const otaSvar = await hentOtaSvarKontekst(issue, userCars, isLoggedIn);
+  const otaSvar = await hentOtaSvarKontekst(issue, userCars, isLoggedIn, sprog);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">

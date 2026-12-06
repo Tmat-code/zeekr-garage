@@ -125,3 +125,22 @@ export async function oversaetOtaHistorik(
     opdateringer: m.opdateringer.map((u) => ({ ...u, oversat: oversat.get(u.id) ?? null })),
   }));
 }
+
+// P94b: oversatte note-punkter til mærket på en melding (kun cache, læseren
+// venter aldrig). Mangler en oversættelse, lægges sproget i køen, og mærket
+// viser den danske linje indtil videre.
+export async function oversatOtaPunkter(
+  kilder: OtaKilde[],
+  sprog: UiSprog,
+): Promise<Map<string, string[]>> {
+  const ud = new Map<string, string[]>();
+  if (sprog === 'da' || kilder.length === 0 || !oversaetterKonfigureret()) return ud;
+  try {
+    const oversat = await koerKerne(kilder, sprog, 0);
+    for (const [id, o] of oversat) ud.set(id, o.punkter);
+    if (kilder.some((k) => k.punkter.length > 0 && !oversat.has(k.id))) planlaegOtaOversaettelse([sprog]);
+  } catch (e) {
+    console.error('[ota-oversaet] P94b cache-opslag fejlede, viser original:', e);
+  }
+  return ud;
+}

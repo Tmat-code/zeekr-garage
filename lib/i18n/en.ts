@@ -409,6 +409,9 @@ export const en: Ordbog = {
     linje: (v: string, stadig: number, rettet: number) =>
       `${v}: still there for ${stadig} · fixed for ${rettet}`,
     ikkeLagtInd: '(reported by owners, not added yet)',
+    // P94b
+    zeekrSiger: (v: string) => `Zeekr says ${v} fixes this issue - is it fixed for you?`,
+    noten: 'The note:',
     kunEjere: (modeller: string) => `Only owners of ${modeller} can answer.`,
     logInd: 'Log in',
     forAtSvare: ' to answer if you own the model.',

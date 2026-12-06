@@ -409,6 +409,9 @@ export const nb: Ordbog = {
     linje: (v, stadig, rettet) =>
       `${v}: fortsatt der hos ${stadig} · rettet hos ${rettet}`,
     ikkeLagtInd: '(meldt av eiere, ikke lagt inn ennå)',
+    // P94b
+    zeekrSiger: (v: string) => `Zeekr sier at ${v} retter denne feilen - er den rettet hos deg?`,
+    noten: 'Notatet:',
     kunEjere: (modeller) => `Bare eiere av ${modeller} kan svare.`,
     logInd: 'Logg inn',
     forAtSvare: ' for å svare, hvis du eier modellen.',
