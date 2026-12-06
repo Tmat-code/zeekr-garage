@@ -1286,7 +1286,7 @@ export const nb: Ordbog = {
     fejlFra: 'Kunne ikke slå av varsler. Prøv igjen.',
     fejlTest: 'Kunne ikke sende testvarselet. Prøv igjen om litt.',
     udloebet: 'Enheten er ikke lenger registrert. Slå på varsler igjen.',
-    testTitel: 'Zeekr Garage',
-    testTekst: 'Testvarsel: varsler virker på denne enheten. Trykk for å åpne Min garasje.',
+    testTitel: 'Testvarsel',
+    testTekst: 'Varsler virker på denne enheten. Trykk for å åpne Min garasje.',
   },
 };

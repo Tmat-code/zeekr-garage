@@ -1293,7 +1293,7 @@ export const en: Ordbog = {
     fejlFra: 'Could not turn off notifications. Try again.',
     fejlTest: 'Could not send the test notification. Try again in a moment.',
     udloebet: 'This device is no longer signed up. Turn notifications on again.',
-    testTitel: 'Zeekr Garage',
-    testTekst: 'Test notification: notifications work on this device. Tap to open My garage.',
+    testTitel: 'Test notification',
+    testTekst: 'Notifications work on this device. Tap to open My garage.',
   },
 };

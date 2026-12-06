@@ -1294,7 +1294,7 @@ export const sv: Ordbog = {
     fejlFra: 'Kunde inte stänga av notiser. Försök igen.',
     fejlTest: 'Kunde inte skicka testnotisen. Försök igen om en stund.',
     udloebet: 'Enheten är inte längre registrerad. Slå på notiser igen.',
-    testTitel: 'Zeekr Garage',
-    testTekst: 'Testnotis: notiser fungerar på den här enheten. Tryck för att öppna Mitt garage.',
+    testTitel: 'Testnotis',
+    testTekst: 'Notiser fungerar på den här enheten. Tryck för att öppna Mitt garage.',
   },
 };

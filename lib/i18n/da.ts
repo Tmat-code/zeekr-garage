@@ -1385,8 +1385,8 @@ export const da = {
     fejlFra: 'Kunne ikke slå notifikationer fra. Prøv igen.',
     fejlTest: 'Kunne ikke sende test-beskeden. Prøv igen om lidt.',
     udloebet: 'Enheden er ikke længere tilmeldt. Slå notifikationer til igen.',
-    testTitel: 'Zeekr Garage',
-    testTekst: 'Test-besked: notifikationer virker på denne enhed. Tryk for at åbne Min garage.',
+    testTitel: 'Test-besked',
+    testTekst: 'Notifikationer virker på denne enhed. Tryk for at åbne Min garage.',
   },
 };
 
