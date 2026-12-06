@@ -2,6 +2,7 @@
 // Godkendt ordret af Torben 30-11-2026 - ret IKKE i teksten uden at han har set
 // det (siden må ikke love noget, vi ikke holder). Ligger UDEN FOR ordbogen, så
 // den lange tekst kun hentes af selve siden og ikke kommer med i klient-bundlen.
+// P93d: push-afsnittene (gemmer/hvor/hvor længe/slet/cookies) godkendt af Torben 6-12-2026.
 //
 // Inline-markup (renderes af app/privatliv/page.tsx): **fed**, [tekst](/sti),
 // og mail-adresser bliver til mailto-links.
@@ -25,7 +26,7 @@ const da: PrivatlivTekst = {
   "metaTitel": "Privatliv & cookies",
   "titel": "Privatliv & cookies",
   "intro": "Zeekr Garage er et uofficielt, ikke-kommercielt ejer-community, drevet af en privatperson. Her står i almindeligt sprog, hvad vi gemmer om dig, hvorfor, og hvordan du sletter det.",
-  "opdateret": "Sidst opdateret: 4. december 2026",
+  "opdateret": "Sidst opdateret: 6. december 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -51,6 +52,7 @@ const da: PrivatlivTekst = {
             "**Private beskeder:** kun synlige for dem i samtalen. Anmelder nogen en besked, kan staben læse den.",
             "**Andet:** notifikationer, tråde du følger, brugere du har blokeret, tilmeldinger til events og henvendelser via Kontakt.",
             "**Mail ved svar:** svarer nogen i en tråd, du har startet, får du en mail med starten af svaret - højst én pr. tråd, indtil du har læst den. Du slår det fra i [Min garage](/garage) eller med linket i mailen.",
+            "**Notifikationer på telefonen:** slår du dem til i [Min garage](/garage), gemmer vi for hver enhed: en adresse, som Apple, Google eller din browser har givet enheden (så beskeden kan nå frem), to nøgler der krypterer beskeden, dit sprog, en kort betegnelse for enheden (fx \"iphone hjemmeskaerm\" eller \"android Chrome\") og hvornår den blev tilmeldt og sidst fik en besked. Vi gemmer ikke telefonnummer eller telefonens navn.",
             "**Login-log:** når du logger ind, gemmes tidspunkt og hvilken konto - af sikkerhedshensyn. Selve siden gemmer ikke din IP-adresse - den ser kun Cloudflare (se nedenfor).",
             "**Moderation:** griber staben ind (fx skjuler et indlæg eller giver en advarsel), gemmes en intern log af det."
           ]
@@ -89,13 +91,14 @@ const da: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "To amerikanske tjenester hjælper til, så data kan blive behandlet uden for EU:"
+          "tekst": "Disse amerikanske tjenester hjælper til, så data kan blive behandlet uden for EU:"
         },
         {
           "type": "liste",
           "punkter": [
             "**Cloudflare** - al trafik til siden går igennem Cloudflare, som beskytter mod angreb. Cloudflare ser din IP-adresse og hvilke sider du besøger. Videoer fra forummet gemmes og afspilles fra Cloudflares lager (Cloudflare R2) i EU.",
-            "**Resend** - sender vores mails (bekræft konto, nulstil password, event-opdateringer, svar i dine tråde). Resend ser din mailadresse og mailens indhold."
+            "**Resend** - sender vores mails (bekræft konto, nulstil password, event-opdateringer, svar i dine tråde). Resend ser din mailadresse og mailens indhold.",
+            "**Apples og Googles push-tjenester** - bruges kun, hvis du slår notifikationer til. Beskeden går gennem din telefons egen push-tjeneste: Apple på iPhone, og Google på Android og i Chrome. Bruger du Firefox eller Edge, går den gennem Mozilla eller Microsoft. Indholdet er krypteret, så de kan ikke læse det. De ser kun, at der sendes en besked til din enhed, og hvornår."
           ]
         },
         {
@@ -118,6 +121,7 @@ const da: PrivatlivTekst = {
             "**Notifikationer, følgninger, blokeringer og kommende event-tilmeldinger:** slettes, når du forlader garagen.",
             "**Henvendelser via Kontakt:** teksten bliver, dit navn og din svar-mail fjernes.",
             "**Login-log:** slettes, når du forlader garagen.",
+            "**Notifikationer på telefonen:** enhedens oplysninger slettes, når du slår det fra i Min garage, når du logger ud på enheden (\"Log ud overalt\" sletter alle dine enheder), og når du forlader garagen. Svarer Apple eller Google, at adressen ikke virker længere, sletter vi den automatisk.",
             "**Moderations-log:** gemmes også, efter du har forladt garagen.",
             "**Sikkerhedskopier:** de gamle kopier udskiftes løbende, så det, du har slettet, forsvinder også fra kopierne - typisk inden for ca. 6 måneder."
           ]
@@ -135,7 +139,7 @@ const da: PrivatlivTekst = {
         {
           "type": "liste",
           "punkter": [
-            "Dit navn, profilbillede, sprog, VIN, noter, mail, password og login-log slettes.",
+            "Dit navn, profilbillede, sprog, VIN, noter, mail, password, login-log og tilmeldinger til notifikationer på telefonen slettes.",
             "Du bliver logget ud på alle enheder.",
             "Din mail kan bruges til en ny konto senere.",
             "Indlæg, kommentarer, meldinger og \"mig med\" bliver stående med \"Ejer\" i stedet for dit navn."
@@ -192,7 +196,7 @@ const da: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Ingen statistik-, reklame- eller sporings-cookies, og vi gemmer ikke andet i din browser. Kommer der en dag statistik på siden, spørger vi først."
+          "tekst": "Ingen statistik-, reklame- eller sporings-cookies. Slår du notifikationer til, lægger browseren en lille hjælper ind (en \"service worker\"). Den viser kun beskederne og åbner det rigtige sted på siden, når du trykker. Den gemmer ingen sider eller data. Ellers gemmer vi ikke noget i din browser. Kommer der en dag statistik på siden, spørger vi først."
         }
       ]
     },
@@ -217,7 +221,7 @@ const sv: PrivatlivTekst = {
   "metaTitel": "Integritet & cookies",
   "titel": "Integritet & cookies",
   "intro": "Zeekr Garage är ett inofficiellt, icke-kommersiellt ägarcommunity som drivs av en privatperson. Här står det på vanlig svenska vad vi sparar om dig, varför, och hur du raderar det.",
-  "opdateret": "Senast uppdaterad: 4 december 2026",
+  "opdateret": "Senast uppdaterad: 6 december 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -243,6 +247,7 @@ const sv: PrivatlivTekst = {
             "**Privata meddelanden:** syns bara för dem i konversationen. Anmäler någon ett meddelande kan teamet läsa det.",
             "**Övrigt:** notiser, trådar du följer, användare du har blockerat, anmälningar till events och meddelanden via Kontakt.",
             "**Mejl vid svar:** om någon svarar i en tråd som du har startat får du ett mejl med början av svaret - högst ett per tråd tills du har läst den. Du stänger av det i [Mitt garage](/garage) eller med länken i mejlet.",
+            "**Notiser i telefonen:** om du slår på dem i [Mitt garage](/garage) sparar vi för varje enhet: en adress som Apple, Google eller din webbläsare har gett enheten (så att notisen når fram), två nycklar som krypterar notisen, ditt språk, en kort beteckning för enheten (t.ex. \"iphone hjemmeskaerm\" eller \"android Chrome\") och när den registrerades och senast fick en notis. Vi sparar inte telefonnummer eller telefonens namn.",
             "**Inloggningslogg:** när du loggar in sparas tidpunkt och vilket konto - av säkerhetsskäl. Själva sidan sparar inte din IP-adress - den ser bara Cloudflare (se nedan).",
             "**Moderering:** om teamet ingriper (t.ex. döljer ett inlägg eller ger en varning) sparas en intern logg över det."
           ]
@@ -281,13 +286,14 @@ const sv: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Två amerikanska tjänster hjälper till, så uppgifter kan behandlas utanför EU:"
+          "tekst": "Dessa amerikanska tjänster hjälper till, så uppgifter kan behandlas utanför EU:"
         },
         {
           "type": "liste",
           "punkter": [
             "**Cloudflare** - all trafik till sidan går via Cloudflare, som skyddar mot attacker. Cloudflare ser din IP-adress och vilka sidor du besöker. Videor från forumet sparas och spelas upp från Cloudflares lagring (Cloudflare R2) i EU.",
-            "**Resend** - skickar våra mejl (bekräfta konto, återställ lösenord, event-uppdateringar, svar i dina trådar). Resend ser din e-postadress och mejlets innehåll."
+            "**Resend** - skickar våra mejl (bekräfta konto, återställ lösenord, event-uppdateringar, svar i dina trådar). Resend ser din e-postadress och mejlets innehåll.",
+            "**Apples och Googles push-tjänster** - används bara om du slår på notiser. Notisen går via din telefons egen push-tjänst: Apple på iPhone, och Google på Android och i Chrome. Använder du Firefox eller Edge går den via Mozilla eller Microsoft. Innehållet är krypterat, så de kan inte läsa det. De ser bara att en notis skickas till din enhet, och när."
           ]
         },
         {
@@ -310,6 +316,7 @@ const sv: PrivatlivTekst = {
             "**Notiser, följda trådar, blockeringar och kommande event-anmälningar:** raderas när du lämnar garaget.",
             "**Meddelanden via Kontakt:** texten ligger kvar, ditt namn och din svarsadress tas bort.",
             "**Inloggningslogg:** raderas när du lämnar garaget.",
+            "**Notiser i telefonen:** enhetens uppgifter raderas när du stänger av dem i Mitt garage, när du loggar ut på enheten (\"Logga ut överallt\" raderar alla dina enheter) och när du lämnar garaget. Svarar Apple eller Google att adressen inte fungerar längre, raderar vi den automatiskt.",
             "**Moderingslogg:** sparas även efter att du har lämnat garaget.",
             "**Säkerhetskopior:** de gamla kopiorna byts ut löpande, så det du har raderat försvinner också ur kopiorna - normalt inom ca 6 månader."
           ]
@@ -327,7 +334,7 @@ const sv: PrivatlivTekst = {
         {
           "type": "liste",
           "punkter": [
-            "Ditt namn, din profilbild, ditt språk, VIN, anteckningar, e-post, lösenord och inloggningslogg raderas.",
+            "Ditt namn, din profilbild, ditt språk, VIN, anteckningar, e-post, lösenord, inloggningslogg och registreringar för notiser i telefonen raderas.",
             "Du loggas ut på alla enheter.",
             "Din e-postadress kan användas till ett nytt konto senare.",
             "Inlägg, kommentarer, felrapporter och \"jag med\" ligger kvar med \"Ägare\" i stället för ditt namn."
@@ -384,7 +391,7 @@ const sv: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Inga statistik-, reklam- eller spårningscookies, och vi sparar inget annat i din webbläsare. Om sidan en dag får statistik frågar vi först."
+          "tekst": "Inga statistik-, reklam- eller spårningscookies. Om du slår på notiser lägger webbläsaren in en liten hjälpare (en \"service worker\"). Den visar bara notiserna och öppnar rätt ställe på sidan när du trycker. Den sparar inga sidor eller uppgifter. I övrigt sparar vi inget i din webbläsare. Om sidan en dag får statistik frågar vi först."
         }
       ]
     },
@@ -409,7 +416,7 @@ const en: PrivatlivTekst = {
   "metaTitel": "Privacy & cookies",
   "titel": "Privacy & cookies",
   "intro": "Zeekr Garage is an unofficial, non-commercial owner community run by a private individual. This page explains in plain English what we store about you, why, and how you delete it.",
-  "opdateret": "Last updated: 4 December 2026",
+  "opdateret": "Last updated: 6 December 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -435,6 +442,7 @@ const en: PrivatlivTekst = {
             "**Private messages:** only visible to the people in the conversation. If someone reports a message, the team can read it.",
             "**Other:** notifications, threads you follow, users you have blocked, event sign-ups and messages sent via Contact.",
             "**Email on replies:** if someone replies in a thread you started, you get an email with the start of the reply - at most one per thread until you have read it. You turn it off in [My garage](/garage) or with the link in the email.",
+            "**Notifications on your phone:** if you turn them on in [My garage](/garage), we store for each device: an address that Apple, Google or your browser has given the device (so the notification can reach it), two keys that encrypt the notification, your language, a short label for the device (e.g. \"iphone hjemmeskaerm\" or \"android Chrome\") and when it was registered and last received a notification. We do not store your phone number or the name of your phone.",
             "**Login log:** when you log in, the time and which account are stored - for security. The site itself does not store your IP address - only Cloudflare sees it (see below).",
             "**Moderation:** if the team steps in (e.g. hides a post or gives a warning), an internal log of it is kept."
           ]
@@ -473,13 +481,14 @@ const en: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Two US services help out, so data may be processed outside the EU:"
+          "tekst": "These US services help out, so data may be processed outside the EU:"
         },
         {
           "type": "liste",
           "punkter": [
             "**Cloudflare** - all traffic to the site passes through Cloudflare, which protects against attacks. Cloudflare sees your IP address and which pages you visit. Videos from the forum are stored and played from Cloudflare's storage (Cloudflare R2) in the EU.",
-            "**Resend** - sends our emails (confirm account, reset password, event updates, replies in your threads). Resend sees your email address and the content of the email."
+            "**Resend** - sends our emails (confirm account, reset password, event updates, replies in your threads). Resend sees your email address and the content of the email.",
+            "**Apple's and Google's push services** - only used if you turn on notifications. The notification goes through your phone's own push service: Apple on iPhone, and Google on Android and in Chrome. If you use Firefox or Edge, it goes through Mozilla or Microsoft. The content is encrypted, so they cannot read it. They only see that a notification is sent to your device, and when."
           ]
         },
         {
@@ -502,6 +511,7 @@ const en: PrivatlivTekst = {
             "**Notifications, followed threads, blocks and upcoming event sign-ups:** deleted when you leave the garage.",
             "**Messages via Contact:** the text stays, your name and reply address are removed.",
             "**Login log:** deleted when you leave the garage.",
+            "**Notifications on your phone:** the device's details are deleted when you turn them off in My garage, when you log out on the device (\"Log out everywhere\" deletes all your devices), and when you leave the garage. If Apple or Google reports that the address no longer works, we delete it automatically.",
             "**Moderation log:** kept even after you have left the garage.",
             "**Backups:** old copies are replaced continuously, so what you have deleted also disappears from the backups - normally within about 6 months."
           ]
@@ -519,7 +529,7 @@ const en: PrivatlivTekst = {
         {
           "type": "liste",
           "punkter": [
-            "Your name, profile picture, language, VIN, notes, email, password and login log are deleted.",
+            "Your name, profile picture, language, VIN, notes, email, password, login log and registrations for notifications on your phone are deleted.",
             "You are logged out on all devices.",
             "Your email can be used for a new account later.",
             "Posts, comments, fault reports and \"me too\" votes stay, shown as \"Owner\" instead of your name."
@@ -576,7 +586,7 @@ const en: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "No statistics, advertising or tracking cookies, and we store nothing else in your browser. If the site ever gets statistics, we will ask first."
+          "tekst": "No statistics, advertising or tracking cookies. If you turn on notifications, your browser installs a small helper (a \"service worker\"). It only shows the notifications and opens the right place on the site when you tap. It stores no pages or data. Apart from that, we store nothing in your browser. If the site ever gets statistics, we will ask first."
         }
       ]
     },
@@ -604,7 +614,7 @@ const nb: PrivatlivTekst = {
   "metaTitel": "Personvern & cookies",
   "titel": "Personvern & cookies",
   "intro": "Zeekr Garage er et uoffisielt, ikke-kommersielt eierfellesskap, drevet av en privatperson. Her står det i vanlig språk hva vi lagrer om deg, hvorfor, og hvordan du sletter det.",
-  "opdateret": "Sist oppdatert: 4. desember 2026",
+  "opdateret": "Sist oppdatert: 6. desember 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -630,6 +640,7 @@ const nb: PrivatlivTekst = {
             "**Private meldinger:** bare synlige for dem i samtalen. Rapporterer noen en melding, kan teamet lese den.",
             "**Annet:** varsler, tråder du følger, brukere du har blokkert, påmeldinger til arrangementer og henvendelser via Kontakt.",
             "**E-post ved svar:** svarer noen i en tråd du har startet, får du en e-post med starten av svaret - maks én per tråd, til du har lest den. Du slår det av i [Min garasje](/garage) eller med lenken i e-posten.",
+            "**Varsler på telefonen:** slår du dem på i [Min garasje](/garage), lagrer vi for hver enhet: en adresse som Apple, Google eller nettleseren din har gitt enheten (så varselet kommer fram), to nøkler som krypterer varselet, språket ditt, en kort betegnelse for enheten (f.eks. \"iphone hjemmeskaerm\" eller \"android Chrome\") og når den ble registrert og sist fikk et varsel. Vi lagrer ikke telefonnummer eller telefonens navn.",
             "**Innloggingslogg:** når du logger inn, lagres tidspunkt og hvilken konto - av sikkerhetshensyn. Selve siden lagrer ikke IP-adressen din - den ser bare Cloudflare (se nedenfor).",
             "**Moderering:** griper teamet inn (f.eks. skjuler et innlegg eller gir en advarsel), lagres en intern logg av det."
           ]
@@ -668,13 +679,14 @@ const nb: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "To amerikanske tjenester hjelper til, så data kan bli behandlet utenfor EU/EØS:"
+          "tekst": "Disse amerikanske tjenestene hjelper til, så data kan bli behandlet utenfor EU/EØS:"
         },
         {
           "type": "liste",
           "punkter": [
             "**Cloudflare** - all trafikk til siden går gjennom Cloudflare, som beskytter mot angrep. Cloudflare ser IP-adressen din og hvilke sider du besøker. Videoer fra forumet lagres og spilles av fra Cloudflares lager (Cloudflare R2) i EU.",
-            "**Resend** - sender e-postene våre (bekreft konto, tilbakestill passord, oppdateringer om arrangementer, svar i trådene dine). Resend ser e-postadressen din og innholdet i e-posten."
+            "**Resend** - sender e-postene våre (bekreft konto, tilbakestill passord, oppdateringer om arrangementer, svar i trådene dine). Resend ser e-postadressen din og innholdet i e-posten.",
+            "**Apples og Googles push-tjenester** - brukes bare hvis du slår på varsler. Varselet går gjennom telefonens egen push-tjeneste: Apple på iPhone, og Google på Android og i Chrome. Bruker du Firefox eller Edge, går det gjennom Mozilla eller Microsoft. Innholdet er kryptert, så de kan ikke lese det. De ser bare at et varsel sendes til enheten din, og når."
           ]
         },
         {
@@ -697,6 +709,7 @@ const nb: PrivatlivTekst = {
             "**Varsler, følginger, blokkeringer og kommende påmeldinger til arrangementer:** slettes når du forlater garasjen.",
             "**Henvendelser via Kontakt:** teksten blir, navnet ditt og svar-e-posten din fjernes.",
             "**Innloggingslogg:** slettes når du forlater garasjen.",
+            "**Varsler på telefonen:** enhetens opplysninger slettes når du slår dem av i Min garasje, når du logger ut på enheten (\"Logg ut overalt\" sletter alle enhetene dine), og når du forlater garasjen. Svarer Apple eller Google at adressen ikke virker lenger, sletter vi den automatisk.",
             "**Modereringslogg:** lagres også etter at du har forlatt garasjen.",
             "**Sikkerhetskopier:** de gamle kopiene byttes ut fortløpende, så det du har slettet, forsvinner også fra kopiene - typisk innen ca. 6 måneder."
           ]
@@ -714,7 +727,7 @@ const nb: PrivatlivTekst = {
         {
           "type": "liste",
           "punkter": [
-            "Navn, profilbilde, språk, VIN, notater, e-post, passord og innloggingslogg slettes.",
+            "Navn, profilbilde, språk, VIN, notater, e-post, passord, innloggingslogg og registreringer for varsler på telefonen slettes.",
             "Du blir logget ut på alle enheter.",
             "E-postadressen din kan brukes til en ny konto senere.",
             "Innlegg, kommentarer, innmeldinger og \"meg også\" blir stående med \"Eier\" i stedet for navnet ditt."
@@ -771,7 +784,7 @@ const nb: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Ingen statistikk-, reklame- eller sporingscookies, og vi lagrer ikke noe annet i nettleseren din. Kommer det en dag statistikk på siden, spør vi først."
+          "tekst": "Ingen statistikk-, reklame- eller sporingscookies. Slår du på varsler, legger nettleseren inn en liten hjelper (en \"service worker\"). Den viser bare varslene og åpner riktig sted på siden når du trykker. Den lagrer ingen sider eller data. Ellers lagrer vi ingenting i nettleseren din. Kommer det en dag statistikk på siden, spør vi først."
         }
       ]
     },
