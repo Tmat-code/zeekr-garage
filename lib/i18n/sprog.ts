@@ -20,9 +20,12 @@ export const NORSK_SLAAET_TIL = true;
 
 // De AKTIVE sprog: dem man kan vælge, og de eneste der godtages fra cookie,
 // profil og metadata.
+// Rækkefølgen i vælgerne (sidefod + Min garage): de nordiske sprog først,
+// engelsk sidst (Torben 7-12). ALLE_SPROG' rækkefølge er urørt.
+const VAELGER_RAEKKEFOELGE: readonly UiSprog[] = ['da', 'sv', 'nb', 'en'];
 export const UI_SPROG: readonly UiSprog[] = NORSK_SLAAET_TIL
-  ? ALLE_SPROG
-  : ALLE_SPROG.filter((s) => s !== 'nb');
+  ? VAELGER_RAEKKEFOELGE
+  : VAELGER_RAEKKEFOELGE.filter((s) => s !== 'nb');
 
 export const STANDARD_SPROG: UiSprog = 'da';
 

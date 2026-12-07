@@ -954,7 +954,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
 {
   lig('P77 ALLE_SPROG', [...sprog.ALLE_SPROG], ['da', 'sv', 'en', 'nb']);
   lig('P77N4 norsk er slået til', sprog.NORSK_SLAAET_TIL, true);
-  lig('P77N4 vælgeren med nb sidst', [...sprog.UI_SPROG], ['da', 'sv', 'en', 'nb']);
+  lig('P77N4 vælgeren: nordisk først, engelsk sidst (7-12)', [...sprog.UI_SPROG], ['da', 'sv', 'nb', 'en']);
   lig('P77N4 nb godtages', sprog.erUiSprog('nb'), true);
   lig('P77 nn/no er ikke UI-sprog', [sprog.erUiSprog('nn'), sprog.erUiSprog('no')], [false, false]);
   lig('P77 eget navn nb', sprog.SPROG_EGET_NAVN.nb, 'Norsk');
