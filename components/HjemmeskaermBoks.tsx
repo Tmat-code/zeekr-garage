@@ -107,7 +107,7 @@ export default function HjemmeskaermBoks({ side, className = '' }: { side: BoksS
 
         {tilstand === 'iphone' && (
           <>
-            {/* Torben 7-12: "skal være Safari" står FØR trinene - folk følger dem i rækkefølge. */}
+            {/* Torben 7-12: Safari-linjen ("Nemmest i Safari", Torben 7-12 15.11 - Chrome på iPhone kan også) står FØR trinene - folk følger dem i rækkefølge. */}
             <p className="text-sm font-semibold leading-snug text-grafit-800">{t.iphoneIntro}</p>
             <ol className="flex flex-col gap-2">
               {trin.map((tekst, i) => (

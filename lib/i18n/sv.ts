@@ -1380,7 +1380,7 @@ export const sv: Ordbog = {
     androidTrin: 'Tryck på ⋮ uppe till höger och välj Lägg till på startskärmen eller Installera app.',
     iphoneTrin3: 'Öppna garaget från den nya ikonen',
     iphoneLogin: 'Ikonen har en egen inloggning - du loggar in igen en gång där.',
-    iphoneIntro: 'Det måste vara Safari - gör så här:',
+    iphoneIntro: 'Enklast i Safari - gör så här:',
     luk: 'Stäng',
   },
 };

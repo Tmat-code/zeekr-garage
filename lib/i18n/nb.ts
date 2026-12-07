@@ -1372,7 +1372,7 @@ export const nb: Ordbog = {
     androidTrin: 'Trykk på ⋮ øverst til høyre og velg Legg til på startsiden eller Installer appen.',
     iphoneTrin3: 'Åpne garasjen fra det nye ikonet',
     iphoneLogin: 'Ikonet har sin egen innlogging - du logger inn på nytt én gang der.',
-    iphoneIntro: 'Det må være Safari - slik gjør du:',
+    iphoneIntro: 'Enklest i Safari - slik gjør du:',
     luk: 'Lukk',
   },
 };

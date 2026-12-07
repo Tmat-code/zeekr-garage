@@ -1379,7 +1379,7 @@ export const en: Ordbog = {
     androidTrin: 'Tap ⋮ at the top right and choose Add to Home screen or Install app.',
     iphoneTrin3: 'Open the garage from the new icon',
     iphoneLogin: 'The icon has its own login - you sign in once more there.',
-    iphoneIntro: 'It has to be Safari - here is how:',
+    iphoneIntro: 'Easiest in Safari - here is how:',
     luk: 'Close',
   },
 };

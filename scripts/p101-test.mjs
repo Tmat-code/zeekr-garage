@@ -59,7 +59,7 @@ for (const [kode, o] of Object.entries(ORDBOGER)) {
 lig('knap-ord', ['da', 'sv', 'nb', 'en'].map((k) => ORDBOGER[k].del.knap), ['Del', 'Dela', 'Del', 'Share']);
 lig('kopieret', ['da', 'sv', 'nb', 'en'].map((k) => ORDBOGER[k].del.kopieret), ['Link kopieret', 'Länken kopierad', 'Lenken er kopiert', 'Link copied']);
 t('login-linjen nævner ikonet (da)', /ikonet/i.test(ORDBOGER.da.hjemBoks.iphoneLogin));
-lig('Safari-linjen før trinene', ['da', 'sv', 'nb', 'en'].map((k) => ORDBOGER[k].hjemBoks.iphoneIntro), ['Det skal være Safari - sådan gør du:', 'Det måste vara Safari - gör så här:', 'Det må være Safari - slik gjør du:', 'It has to be Safari - here is how:']);
+lig('Safari-linjen før trinene', ['da', 'sv', 'nb', 'en'].map((k) => ORDBOGER[k].hjemBoks.iphoneIntro), ['Nemmest i Safari - sådan gør du:', 'Enklast i Safari - gör så här:', 'Enklest i Safari - slik gjør du:', 'Easiest in Safari - here is how:']);
 { const k = fs.readFileSync('components/PushFelt.tsx', 'utf8'); t('push-kortet: Safari-linjen over trinene', k.indexOf('hjemBoks.iphoneIntro') > 0 && k.indexOf('hjemBoks.iphoneIntro') < k.indexOf('t.iphoneTrin.map')); }
 for (const [kode, o] of Object.entries(ORDBOGER)) t(`${kode} push.iphoneNote nævner ikke Safari mere`, !/Safari/.test(o.push.iphoneNote) && /16\.4/.test(o.push.iphoneNote), o.push.iphoneNote);
 { const k = fs.readFileSync('components/HjemmeskaermBoks.tsx', 'utf8'); t('Safari-linjen står over trinene', k.indexOf('t.iphoneIntro') > 0 && k.indexOf('t.iphoneIntro') < k.indexOf('<ol')); }
