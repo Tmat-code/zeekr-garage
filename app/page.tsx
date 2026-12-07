@@ -306,7 +306,10 @@ export default async function Forside() {
                         <span className={`block truncate text-sm text-grafit-50 ${tr.fastgjort ? 'font-semibold' : 'font-medium'}`}>{tr.title}</span>
                         <span className={`mt-0.5 block truncate text-xs ${tr.fastgjort ? 'text-grafit-300' : 'text-grafit-400'}`}>
                           {tr.fastgjort && `${t.forum.fastgjort} · `}
-                          {tr.kategoriNavn} · {relativTid(tr.lastPostAt, sprog)}
+                          {tr.kategoriNavn} ·{' '}
+                          {tr.replyCount > 0
+                            ? t.forum.senesteSvarTid(relativTid(tr.lastPostAt, sprog))
+                            : t.forum.oprettetTid(relativTid(tr.createdAt ?? tr.lastPostAt, sprog))}
                         </span>
                       </span>
                       <span className="shrink-0 whitespace-nowrap text-xs tabular-nums text-kobber-300">

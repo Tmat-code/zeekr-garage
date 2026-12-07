@@ -501,6 +501,9 @@ export const sv: Ordbog = {
     ejerIkke: 'Äger ingen Zeekr än',
   },
   forum: {
+    // Forsidens "Nyeste i forummet": tiden siger, hvad den gælder.
+    senesteSvarTid: (tid: string) => `senaste svar ${tid}`,
+    oprettetTid: (tid: string) => `skapad ${tid}`,
     // P80: hjælpe-linje under tekstfelterne (punkter + fed).
     formatHjaelp: 'Börja en rad med "- " för punktlista. Skriv **text** för fetstil.',
     metaTitel: 'Forum',

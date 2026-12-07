@@ -460,6 +460,7 @@ export type ForsideTraad = {
   slug: string;
   title: string;
   lastPostAt: string;
+  createdAt?: string; // forsiden: "oprettet ..." når der ingen svar er
   replyCount: number;
   kategoriSlug: string;
   kategoriNavn: string;
@@ -513,6 +514,7 @@ export async function getNyesteTraadeForside(
     slug: r.slug,
     title: r.title,
     lastPostAt: r.last_post_at,
+    createdAt: r.created_at,
     replyCount: r.reply_count ?? 0,
     kategoriSlug: r.kategori.slug,
     kategoriNavn:

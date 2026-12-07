@@ -500,6 +500,9 @@ export const en: Ordbog = {
     ejerIkke: 'Do not own a Zeekr yet',
   },
   forum: {
+    // Forsidens "Nyeste i forummet": tiden siger, hvad den gælder.
+    senesteSvarTid: (tid: string) => `last reply ${tid}`,
+    oprettetTid: (tid: string) => `posted ${tid}`,
     // P80: hjælpe-linje under tekstfelterne (punkter + fed).
     formatHjaelp: 'Start a line with "- " for a bulleted list. Write **text** for bold.',
     metaTitel: 'Forum',

@@ -531,6 +531,9 @@ export const da = {
   // moderering af tråde). Kategorinavne/-beskrivelser + forum-regler er DB-
   // indhold og forbliver dansk til U7.
   forum: {
+    // Forsidens "Nyeste i forummet": tiden siger, hvad den gælder.
+    senesteSvarTid: (tid: string) => `seneste svar ${tid}`,
+    oprettetTid: (tid: string) => `oprettet ${tid}`,
     // P80: hjælpe-linje under tekstfelterne (punkter + fed).
     formatHjaelp: 'Start en linje med "- " for punktliste. Skriv **tekst** for fed.',
     // Oversigt (/forum)

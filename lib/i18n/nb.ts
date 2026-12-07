@@ -501,6 +501,9 @@ export const nb: Ordbog = {
   },
 
   forum: {
+    // Forsidens "Nyeste i forummet": tiden siger, hvad den gælder.
+    senesteSvarTid: (tid: string) => `siste svar ${tid}`,
+    oprettetTid: (tid: string) => `opprettet ${tid}`,
     // P80: hjælpe-linje under tekstfelterne (punkter + fed).
     formatHjaelp: 'Start en linje med "- " for punktliste. Skriv **tekst** for fet skrift.',
     metaTitel: 'Forum',
