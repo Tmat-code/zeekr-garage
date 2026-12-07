@@ -4,6 +4,7 @@ import ModelBadge from '@/components/forum/ModelBadge';
 import type { ForumGruppe } from '@/lib/types';
 import { ordbog, type UiSprog } from '@/lib/i18n';
 import { FORUM_EMNE_SLUGS } from '@/lib/config';
+import NytChip from '@/components/forum/NytChip';
 
 // Kort undertekst pr. gruppe (Polestar har gruppe-overskrift + undertekst) -
 // bor i ordbogen (forum.gruppeTekst), keyet på gruppens danske DB-navn
@@ -21,6 +22,7 @@ function KategoriRaekke({
   isLocked,
   ejere,
   sprog,
+  nye,
 }: {
   slug: string;
   icon: string | null;
@@ -33,6 +35,7 @@ function KategoriRaekke({
   isLocked: boolean;
   ejere: number;
   sprog: UiSprog;
+  nye?: number;
 }) {
   const f = ordbog(sprog).forum;
   // Social proof paa model-fora: "N ejere" fra Min garage. Vises paa alle
@@ -63,6 +66,8 @@ function KategoriRaekke({
               🔒
             </span>
           )}
+          {/* P102: antal tråde med nyt (kun logget ind, kun > 0). */}
+          <NytChip n={nye} tekst={f.nyeAntal} />
         </div>
         {description && (
           <p className="mt-0.5 line-clamp-1 text-sm text-grafit-500">{description}</p>
@@ -110,9 +115,11 @@ function KategoriRaekke({
 export default function ForumOversigt({
   grupper,
   sprog = 'da',
+  nye,
 }: {
   grupper: ForumGruppe[];
   sprog?: UiSprog;
+  nye?: Record<string, number> | null;
 }) {
   const gruppeTekst = ordbog(sprog).forum.gruppeTekst;
   return (
@@ -142,6 +149,7 @@ export default function ForumOversigt({
                 isLocked={k.isLocked}
                 ejere={k.ejere}
                 sprog={sprog}
+                nye={nye?.[k.id]}
               />
             ))}
           </div>

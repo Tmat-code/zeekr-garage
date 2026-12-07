@@ -530,6 +530,16 @@ export const sv: Ordbog = {
     visningerLabel: 'visningar',
     svarLabel: () => 'svar',
     ny: 'ny',
+    // P102
+    nyeAntal: (n) => (n === 1 ? '1 ny' : `${n > 99 ? '99+' : n} nya`),
+    nyMaerke: 'Ny',
+    nyeSvar: (n) => (n === 1 ? '1 nytt svar' : `${n} nya svar`),
+    nytSidenSidst: 'Nytt sedan sist:',
+    nytTraade: (n) => `${n} ${n === 1 ? 'tråd' : 'trådar'}`,
+    markerAlt: 'Markera allt som läst',
+    markerRum: 'Markera som läst',
+    markeretKvittering: 'Allt är markerat som läst',
+    nytIRummet: (n) => `${n} ${n === 1 ? 'tråd' : 'trådar'} med nytt`,
 
     tilbageForum: '← Forum',
     nyTraad: 'Ny tråd',

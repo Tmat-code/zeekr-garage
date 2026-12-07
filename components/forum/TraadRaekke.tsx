@@ -5,6 +5,7 @@ import type { Ordbog } from '@/lib/i18n/da';
 import { relativTid } from '@/lib/i18n/format';
 import Avatar from '@/components/forum/Avatar';
 import GarageBadge from '@/components/forum/GarageBadge';
+import { traadMaerke, type TraadNyt } from '@/lib/forum-ulaest';
 
 // P50: én tråd-række i en liste (kategori-side, modelside, emneside). Samme
 // rækkedesign som før P50 - udskilt så alle tre lister ser ens ud.
@@ -15,13 +16,24 @@ export function TraadRaekke({
   sprog,
   f,
   emneLabel,
+  nyt,
 }: {
   tr: ForumTraadRow;
   kategoriSlug: string;
   sprog: UiSprog;
   f: Ordbog['forum'];
   emneLabel?: string | null;
+  // P102: undefined = logget ud (rækken som før); objekt = logget ind.
+  nyt?: { laest: true } | TraadNyt;
 }) {
+  const info = nyt && 'laest' in nyt ? undefined : nyt;
+  const maerke = traadMaerke(info, f);
+  const titelKlasse =
+    nyt === undefined
+      ? 'font-semibold text-grafit-900'
+      : maerke
+        ? 'font-bold text-grafit-950'
+        : 'font-medium text-grafit-600';
   return (
     <Link
       href={`/forum/${kategoriSlug}/${tr.slug}`}
@@ -31,8 +43,9 @@ export function TraadRaekke({
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           {tr.isPinned && <span className="shrink-0 text-xs" title={f.fastgjort}>📌</span>}
+          {maerke && <span className="h-2 w-2 shrink-0 rounded-full bg-kobber-500" aria-hidden="true" />}
           {tr.isLocked && <span className="shrink-0 text-xs" title={f.laast}>🔒</span>}
-          <span className="truncate font-semibold text-grafit-900">{tr.title}</span>
+          <span className={`truncate ${titelKlasse}`}>{tr.title}</span>
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-grafit-400">
           <span>{tr.forfatter || f.ejer}</span>
@@ -43,6 +56,7 @@ export function TraadRaekke({
               {emneLabel}
             </span>
           )}
+          {maerke && <span className="whitespace-nowrap font-semibold text-kobber-700">{maerke}</span>}
         </div>
       </div>
       <div className="hidden shrink-0 items-center gap-6 text-right text-sm sm:flex">

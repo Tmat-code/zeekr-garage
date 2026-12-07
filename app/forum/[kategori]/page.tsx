@@ -19,6 +19,27 @@ import { TraadListe, TraadRaekke } from '@/components/forum/TraadRaekke';
 import TraadSoegeForm from '@/components/forum/TraadSoegeForm';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { zeekrManual } from '@/lib/zeekr-manual';
+import { hentUlaest } from '@/lib/forum-ulaest-server';
+import { emneAf, prEmne, prTraad, type TraadNyt, type UlaestTraad } from '@/lib/forum-ulaest';
+import MarkerLaest from '@/components/forum/MarkerLaest';
+import NytChip from '@/components/forum/NytChip';
+
+// P102: hvad TraadRaekke skal have for en tråd (undefined = logget ud).
+function nytFor(ulaest: UlaestTraad[] | null, map: Record<string, TraadNyt>, id: string) {
+  if (!ulaest) return undefined;
+  return map[id] ?? ({ laest: true } as const);
+}
+
+// P102: "3 tråde med nyt · Markér som læst" over rummets/emnets liste.
+function RumLinje({ n, kategoriId, emne, tekst }: { n: number; kategoriId: string; emne?: string | null; tekst: (n: number) => string }) {
+  if (n <= 0) return null;
+  return (
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 px-1 text-sm text-grafit-500">
+      <span>{tekst(n)}</span>
+      <MarkerLaest hvad="rum" kategoriId={kategoriId} emne={emne} />
+    </div>
+  );
+}
 
 export const dynamic = 'force-dynamic';
 
@@ -78,13 +99,16 @@ export default async function KategoriSide({
     return <EmneSide kat={kat} emne={emneParam} sprog={sprog} />;
   }
 
-  const [traade, ctx, ejerTal, otaHistorik, t] = await Promise.all([
+  const [traade, ctx, ejerTal, otaHistorik, t, ulaest] = await Promise.all([
     getTraadeCachet(kat.id, null),
     adminKontekst(),
     kat.modelId ? getModelEjerTalCachet() : Promise.resolve({} as Record<string, ModelEjerTal>),
     kat.modelId ? getNyesteOsPrModelCachet() : Promise.resolve({} as Record<string, { version: string; id: string } | null>),
     hentOrdbog(),
+    hentUlaest(),
   ]);
+  const rumUlaest = ulaest ? ulaest.filter((u) => u.kategoriId === kat.id) : null;
+  const traadMap = prTraad(rumUlaest ?? []);
   const f = t.forum;
   // Ejer-graf (P6) - kun model-fora. Social proof selv med 0 traade.
   const et = kat.modelId ? ejerTal[kat.modelId] : undefined;
@@ -199,8 +223,17 @@ export default async function KategoriSide({
         <TraadSoegeForm scopeSlug={kat.slug} scopeNavn={kat.name} sprog={sprog} />
       </div>
 
+      <RumLinje n={rumUlaest?.length ?? 0} kategoriId={kat.id} tekst={f.nytIRummet} />
+
       {kat.modelId ? (
-        <ModelEmner traade={traade} kategoriSlug={kat.slug} sprog={sprog} f={f} />
+        <ModelEmner
+          traade={traade}
+          kategoriSlug={kat.slug}
+          sprog={sprog}
+          f={f}
+          nyePrEmne={rumUlaest ? prEmne(rumUlaest, kat.id) : null}
+          nytFor={(id) => nytFor(rumUlaest, traadMap, id)}
+        />
       ) : (
         /* Trådliste (generelle rum - uændret) */
         <div className="mt-6">
@@ -216,7 +249,7 @@ export default async function KategoriSide({
           ) : (
             <TraadListe>
               {traade.map((tr) => (
-                <TraadRaekke key={tr.id} tr={tr} kategoriSlug={kat.slug} sprog={sprog} f={f} />
+                <TraadRaekke key={tr.id} tr={tr} kategoriSlug={kat.slug} sprog={sprog} f={f} nyt={nytFor(rumUlaest, traadMap, tr.id)} />
               ))}
             </TraadListe>
           )}
@@ -238,11 +271,15 @@ function ModelEmner({
   kategoriSlug,
   sprog,
   f,
+  nyePrEmne,
+  nytFor: nytForTraad,
 }: {
   traade: ForumTraadRow[];
   kategoriSlug: string;
   sprog: Awaited<ReturnType<typeof hentSprog>>;
   f: Ordbog['forum'];
+  nyePrEmne: Record<string, number> | null;
+  nytFor: (id: string) => ReturnType<typeof nytFor>;
 }) {
   const fastgjorte = traade.filter((tr) => tr.isPinned);
   const stat = new Map<ForumEmneSlug, { antal: number; sidst: string | null }>();
@@ -272,6 +309,7 @@ function ModelEmner({
                 sprog={sprog}
                 f={f}
                 emneLabel={erForumEmne(tr.emne) ? f.emne[tr.emne] : null}
+                nyt={nytForTraad(tr.id)}
               />
             ))}
           </TraadListe>
@@ -291,7 +329,10 @@ function ModelEmner({
                 href={emneUrl(e)}
                 className="group rounded-2xl border border-grafit-200 bg-white px-4 py-3.5 transition-colors hover:border-kobber-300 hover:bg-kobber-50"
               >
-                <div className="font-semibold text-grafit-900 group-hover:text-kobber-800">{f.emne[e]}</div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-grafit-900 group-hover:text-kobber-800">{f.emne[e]}</span>
+                  <NytChip n={nyePrEmne?.[e]} tekst={f.nyeAntal} />
+                </div>
                 <div className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-grafit-500">
                   <span className="font-medium tabular-nums text-grafit-700">{f.emneTraade(s.antal)}</span>
                   {s.sidst && <span>· {f.emneSeneste(relativTid(s.sidst, sprog))}</span>}
@@ -330,7 +371,14 @@ async function EmneSide({
   emne: ForumEmneSlug;
   sprog: Awaited<ReturnType<typeof hentSprog>>;
 }) {
-  const [traade, ctx, t] = await Promise.all([getTraadeCachet(kat.id, emne), adminKontekst(), hentOrdbog()]);
+  const [traade, ctx, t, ulaest] = await Promise.all([
+    getTraadeCachet(kat.id, emne),
+    adminKontekst(),
+    hentOrdbog(),
+    hentUlaest(),
+  ]);
+  const emneUlaest = ulaest ? ulaest.filter((u) => u.kategoriId === kat.id && emneAf(u.emne) === emne) : null;
+  const traadMap = prTraad(emneUlaest ?? []);
   const f = t.forum;
   const erModerator = rolleErModerator(ctx.rolle);
   const kanOprette = !!ctx.user && (!kat.isLocked || erModerator);
@@ -383,6 +431,8 @@ async function EmneSide({
         {f.emneFejlEfter}
       </p>
 
+      <RumLinje n={emneUlaest?.length ?? 0} kategoriId={kat.id} emne={emne} tekst={f.nytIRummet} />
+
       <div className="mt-5">
         {traade.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-grafit-300 bg-white px-6 py-12 text-center">
@@ -396,7 +446,7 @@ async function EmneSide({
         ) : (
           <TraadListe>
             {traade.map((tr) => (
-              <TraadRaekke key={tr.id} tr={tr} kategoriSlug={kat.slug} sprog={sprog} f={f} />
+              <TraadRaekke key={tr.id} tr={tr} kategoriSlug={kat.slug} sprog={sprog} f={f} nyt={nytFor(emneUlaest, traadMap, tr.id)} />
             ))}
           </TraadListe>
         )}

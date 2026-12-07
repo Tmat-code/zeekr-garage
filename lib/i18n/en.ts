@@ -529,6 +529,16 @@ export const en: Ordbog = {
     visningerLabel: 'views',
     svarLabel: (n) => (n === 1 ? 'reply' : 'replies'),
     ny: 'new',
+    // P102
+    nyeAntal: (n) => `${n > 99 ? '99+' : n} new`,
+    nyMaerke: 'New',
+    nyeSvar: (n) => (n === 1 ? '1 new reply' : `${n} new replies`),
+    nytSidenSidst: 'New since last time:',
+    nytTraade: (n) => `${n} ${n === 1 ? 'thread' : 'threads'}`,
+    markerAlt: 'Mark all as read',
+    markerRum: 'Mark as read',
+    markeretKvittering: 'Everything is marked as read',
+    nytIRummet: (n) => `${n} ${n === 1 ? 'thread' : 'threads'} with new posts`,
 
     tilbageForum: '← Forum',
     nyTraad: 'New thread',

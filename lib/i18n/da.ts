@@ -562,6 +562,16 @@ export const da = {
     visningerLabel: 'visninger',
     svarLabel: (_n: number): string => 'svar',
     ny: 'ny',
+    // P102: nyt siden sidst (kun logget ind)
+    nyeAntal: (n: number) => (n === 1 ? '1 ny' : `${n > 99 ? '99+' : n} nye`),
+    nyMaerke: 'Ny',
+    nyeSvar: (n: number) => (n === 1 ? '1 nyt svar' : `${n} nye svar`),
+    nytSidenSidst: 'Nyt siden sidst:',
+    nytTraade: (n: number) => `${n} ${n === 1 ? 'tråd' : 'tråde'}`,
+    markerAlt: 'Markér alt som læst',
+    markerRum: 'Markér som læst',
+    markeretKvittering: 'Alt er markeret som læst',
+    nytIRummet: (n: number) => `${n} ${n === 1 ? 'tråd' : 'tråde'} med nyt`,
 
     // Kategori-side
     tilbageForum: '← Forum',
