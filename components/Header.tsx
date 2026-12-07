@@ -8,6 +8,8 @@ import Nav from './Nav';
 import NotifBell from './NotifBell';
 import PushVedLogin from './PushVedLogin';
 import { vapidOffentlig } from '@/lib/push-send';
+import MeddelelsesLinje from './MeddelelsesLinje';
+import { hentMinMeddelelse } from '@/lib/meddelelse-server';
 
 export default async function Header() {
   // P52: klokke-tallet hentes samtidig med bruger/profil (før: bagefter).
@@ -19,7 +21,11 @@ export default async function Header() {
   ]);
   const erModerator = rolleErModerator(rolle);
   // Åbne forum-rapporter -> badge på Værkstedet (kun moderatorer).
-  const aabneRapporter = erModerator ? await getAabneRapporterAntal() : 0;
+  // P98: meddelelseslinjen hentes kun for indloggede (samtidig med rapporterne).
+  const [aabneRapporter, meddelelse] = await Promise.all([
+    erModerator ? getAabneRapporterAntal() : Promise.resolve(0),
+    user ? hentMinMeddelelse() : Promise.resolve(null),
+  ]);
 
   return (
     <>
@@ -40,6 +46,16 @@ export default async function Header() {
         </div>
       </div>
     </header>
+    {/* P98: meddelelse fra admin - smal linje øverst for indloggede. */}
+    {user && meddelelse && (
+      <MeddelelsesLinje
+        key={meddelelse.threadId}
+        threadId={meddelelse.threadId}
+        userId={user.id}
+        titel={meddelelse.titel}
+        href={meddelelse.href}
+      />
+    )}
     {/* P93e: push starter igen efter log ind + bjælken "et andet sted" (ikke sticky). */}
     {user && <PushVedLogin userId={user.id} vapidNoegle={vapidOffentlig()} />}
     </>

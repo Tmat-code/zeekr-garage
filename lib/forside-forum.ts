@@ -29,3 +29,50 @@ export function medPaaForsiden(
   if (t.kategoriSlug !== FORSIDE_ADMIN_KATEGORI) return false;
   return new Date(t.created_at).getTime() >= adminGraense(nu).getTime();
 }
+
+// P98 (Torben 6-7/12): fastgjorte "Nyt fra admin"-tråde (de første 7 dage)
+// står ØVERST i listen (nyeste først) - de kan ikke længere skubbes ud af nye
+// tråde. Resten sorteres efter seneste aktivitet som før. Mobil viser 3: højst
+// 2 admin-tråde, så der altid står mindst én almindelig tråd.
+export const FORSIDE_MOBIL_ANTAL = 3;
+export const FORSIDE_MOBIL_MAKS_ADMIN = 2;
+
+export type ForsideRaekke = {
+  is_pinned: boolean;
+  created_at: string;
+  last_post_at: string;
+  kategoriSlug: string | null | undefined;
+};
+
+export function ordnForside<T extends ForsideRaekke>(
+  raekker: T[],
+  antal: number,
+  nu: Date = new Date(),
+): (T & { fastgjort: boolean; paaMobil: boolean })[] {
+  const med = raekker.filter((r) => medPaaForsiden(r, nu));
+  const admin = med
+    .filter((r) => r.is_pinned)
+    .sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const oevrige = med
+    .filter((r) => !r.is_pinned)
+    .sort((a, b) => b.last_post_at.localeCompare(a.last_post_at));
+  const liste = [...admin, ...oevrige].slice(0, antal);
+  const adminPaaMobil = Math.min(admin.length, FORSIDE_MOBIL_MAKS_ADMIN);
+  let adminSet = 0;
+  let mobilIalt = 0;
+  return liste.map((r) => {
+    let paaMobil = false;
+    if (mobilIalt < FORSIDE_MOBIL_ANTAL) {
+      if (r.is_pinned) {
+        if (adminSet < adminPaaMobil) {
+          adminSet += 1;
+          paaMobil = true;
+        }
+      } else {
+        paaMobil = true;
+      }
+    }
+    if (paaMobil) mobilIalt += 1;
+    return { ...r, fastgjort: r.is_pinned, paaMobil };
+  });
+}

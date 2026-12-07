@@ -675,6 +675,10 @@ export const en: Ordbog = {
     traadFindesIkke: 'The thread no longer exists.',
     brugerFindesIkke: 'The user no longer exists.',
     intetProfilbillede: 'The user has no profile picture.',
+    // P98: meddelelser fra admin
+    meddelelseOverlap: 'The period overlaps another notice.',
+    meddelelseDatoer: 'Pick a valid period - "up to and including" cannot be before "shown from".',
+    meddelelseKunNytFraAdmin: 'Notices can only be set on threads in News from admin.',
     emne: {
       'opladning-raekkevidde': 'Charging & range',
       'skaerm-infotainment': 'Screen, voice & infotainment',
@@ -1331,5 +1335,26 @@ export const en: Ordbog = {
       kontakt: 'New contact message',
       anden: 'New notification',
     },
+  },
+  // P98: meddelelseslinjen øverst + boksen ved Ny tråd / på tråden.
+  meddelelse: {
+    linjeAria: 'Notice from admin',
+    etiket: 'News from admin:',
+    laes: 'Read',
+    luk: 'Close the notice',
+    boksTitel: 'Show as a notice at the top of the page',
+    boksTekst: 'Signed-in members see a line at the top of every page during the period - until they have opened the post or closed the line. No bell, no email, nothing on the phone.',
+    fra: 'Shown from',
+    til: 'Up to and including',
+    alle: 'All members',
+    proeve: 'Test - only Testbruger sees the line',
+    kunSuperadmin: '(superadmin only)',
+    kunStaben: 'Team only',
+    gem: 'Save',
+    gemmer: 'Saving ...',
+    gemt: 'Saved.',
+    fjernInfo: 'If you save now, the line disappears for everyone right away. The thread stays in the forum.',
+    overlap: (fra, til, titel) =>
+      `There is already a notice ${fra} - ${til} ("${titel}"). Two notices cannot be shown in the same period - pick dates outside it, or untick the other thread first.`,
   },
 };

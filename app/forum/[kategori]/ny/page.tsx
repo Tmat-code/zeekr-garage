@@ -1,7 +1,8 @@
 import { redirect, notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getKategoriCachet } from '@/lib/forum-cache';
-import { adminKontekst, rolleErModerator } from '@/lib/admin';
+import { adminKontekst, rolleErModerator, rolleErSuperadmin } from '@/lib/admin';
+import { MEDDELELSE_KATEGORI } from '@/lib/meddelelse';
 import NyTraadForm from '@/components/forum/NyTraadForm';
 import { FORUM_EMNE_SLUGS, erForumEmne } from '@/lib/config';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
@@ -56,6 +57,11 @@ export default async function NyTraadSide({
         emner={kat.modelId ? FORUM_EMNE_SLUGS.map((e) => ({ slug: e, label: f.emne[e] })) : null}
         forudvalgtEmne={forudvalgt}
         videoTilladt={videoSlaaetTil()}
+        meddelelse={
+          erModerator && kat.slug === MEDDELELSE_KATEGORI
+            ? { proeveTilladt: rolleErSuperadmin(ctx.rolle) && !!process.env.MEDDELELSE_PROEVE_BRUGER }
+            : null
+        }
       />
     </div>
   );

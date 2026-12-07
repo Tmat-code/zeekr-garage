@@ -228,9 +228,15 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
           </Situation>
           <Situation naar="Du vil fortælle brugerne om noget nyt">
             Forummet → Nyt fra admin → opret tråden → 📌 Fastgør. En fastgjort tråd i Nyt fra admin
-            står også på forsiden under &quot;Nyeste i forummet&quot; de første 7 dage efter
-            oprettelsen og falder derefter ud af sig selv. Til en kort besked øverst på forsiden i en
-            bestemt periode: brug i stedet Forside-besked (Overblik-fanen).
+            står øverst på forsiden under &quot;Nyeste i forummet&quot; de første 7 dage efter
+            oprettelsen (på mobil højst 2) og falder derefter ud af sig selv. Er det vigtigt: sæt
+            flueben ved &quot;Vis som meddelelse øverst på siden&quot; og vælg en periode - så ser alle
+            indloggede en smal linje øverst på alle sider, til de har åbnet tråden eller lukket linjen.
+            Der sendes intet (ingen klokke, mail eller besked på telefonen), og to meddelelser kan ikke
+            ligge i samme periode. Ret eller stop den på selve tråden (fjern fluebenet → Gem = væk for
+            alle). Vil du se den først: vælg &quot;Prøve - kun Testbruger ser linjen&quot; (kun superadmin;
+            kræver <code>MEDDELELSE_PROEVE_BRUGER</code> = Testbrugers id i Coolify). Til en kort besked
+            øverst på forsiden i en bestemt periode: brug i stedet Forside-besked (Overblik-fanen).
           </Situation>
           <Situation naar="En bruger får ikke beskeder på telefonen">
             Bed dem gå til Min garage → Beskeder → Notifikationer på telefonen → slå kontakten til →
@@ -448,7 +454,7 @@ function ManualIndhold({ admin, superadmin }: { admin: boolean; superadmin: bool
         <Liste>
           <Punkt navn="📌 Fastgør / Fjern fastgør">
             Sætter tråden øverst i sin kategori. 📌 ved titlen = allerede fastgjort. En fastgjort tråd
-            i Nyt fra admin står desuden på forsiden de første 7 dage.
+            i Nyt fra admin står desuden øverst på forsiden de første 7 dage.
           </Punkt>
           <Punkt navn="🔒 Lås / Lås op">
             Låser for nye svar. 🔒 ved titlen = allerede låst.

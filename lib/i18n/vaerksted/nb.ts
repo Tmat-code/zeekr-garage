@@ -550,7 +550,7 @@ export const vnb: VOrdbog = {
               {
                 naar: 'Du vil fortelle brukerne om noe nytt',
                 tekst:
-                  'Forumet → Nytt fra admin → opprett tråden → 📌 Fest. En festet tråd i Nytt fra admin står også på forsiden under "Nyeste i forumet" de første 7 dagene etter at den ble opprettet, og faller deretter ut av seg selv.',
+                  'Forumet → Nytt fra admin → opprett tråden → 📌 Fest. En festet tråd i Nytt fra admin står øverst på forsiden under "Nyeste i forumet" de første 7 dagene etter at den ble opprettet, og faller deretter ut av seg selv. Er det viktig: huk av for "Vis som melding øverst på siden" og velg en periode - da ser alle innloggede en smal linje øverst på alle sider, til de har åpnet tråden eller lukket linjen. Ingenting sendes, og to meldinger kan ikke ligge i samme periode. Stopp den i tråden: fjern haken → Lagre.',
               },
               {
                 naar: 'En bruker får ikke varsler på telefonen',
@@ -661,7 +661,7 @@ export const vnb: VOrdbog = {
             liste: [
               {
                 navn: '📌 Fest / Løsne',
-                tekst: 'Setter tråden øverst i kategorien sin. 📌 ved tittelen = allerede festet. En festet tråd i Nytt fra admin står dessuten på forsiden de første 7 dagene.',
+                tekst: 'Setter tråden øverst i kategorien sin. 📌 ved tittelen = allerede festet. En festet tråd i Nytt fra admin står dessuten øverst på forsiden de første 7 dagene.',
               },
               { navn: '🔒 Lås / Lås opp', tekst: 'Låser for nye svar. 🔒 ved tittelen = allerede låst.' },
               { navn: '🗑 Fjern tråd', tekst: 'Med grunn + melding til forfatteren.' },

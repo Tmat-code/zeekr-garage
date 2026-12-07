@@ -37,13 +37,28 @@ export const FORUM_FEJL = [
   'traadFindesIkke',
   'brugerFindesIkke',
   'intetProfilbillede',
+  // P98: meddelelser fra admin
+  'meddelelseOverlap',
+  'meddelelseDatoer',
+  'meddelelseKunNytFraAdmin',
 ] as const;
 
 export type ForumFejlNoegle = (typeof FORUM_FEJL)[number];
 // 'video:<nøgle>' = tekst fra ordbogens video.fejl; 'nogetGikGalt' = faellesFejl.
 export type ForumFejl = ForumFejlNoegle | `video:${VideoFejl}` | 'nogetGikGalt';
 
-export type ForumSvar<T = undefined> = { ok: true; data: T } | { ok: false; fejl: ForumFejl };
+// P98: ved overlap fortæller DB'en hvilken meddelelse der ligger i vejen.
+export type MeddelelseOverlap = { fra: string; til: string; titel: string };
+
+export type ForumSvar<T = undefined> =
+  | { ok: true; data: T }
+  | { ok: false; fejl: ForumFejl; overlap?: MeddelelseOverlap };
+
+// 'P98_OVERLAP|2026-12-10|2026-12-20|Titel' -> { fra, til, titel } (null hvis ikke overlap).
+export function meddelelseOverlapFraDb(besked: string | null | undefined): MeddelelseOverlap | null {
+  const m = /P98_OVERLAP\|(\d{4}-\d{2}-\d{2})\|(\d{4}-\d{2}-\d{2})\|([\s\S]*)$/.exec(besked ?? '');
+  return m ? { fra: m[1], til: m[2], titel: m[3] } : null;
+}
 
 export function erForumFejl(x: unknown): x is ForumFejl {
   if (typeof x !== 'string') return false;
@@ -61,6 +76,11 @@ export function forumFejlFraDb(besked: string | null | undefined): ForumFejl | n
   if (!m) return null;
   const v = /video:([a-z-]+)/.exec(raa);
   if (v && (VIDEO_FEJL as readonly string[]).includes(v[1])) return `video:${v[1] as VideoFejl}`;
+  if (m.includes('p98_overlap')) return 'meddelelseOverlap';
+  if (m.includes('p98_kun_nyt_fra_admin')) return 'meddelelseKunNytFraAdmin';
+  if (m.includes('p98_kun_staben')) return 'kunModerator';
+  if (m.includes('p98_kun_superadmin')) return 'ikkeTilladt';
+  if (m.includes('forum_threads_meddelelse_periode')) return 'meddelelseDatoer';
   if (m.includes('p50_emne_paakraevet')) return 'emneMangler';
   if (m.includes('p50_emne_ikke_tilladt')) return 'emneUgyldigt';
   if (m.includes('p81_titel_laengde')) return 'sigendeTitel';

@@ -287,15 +287,23 @@ export default async function Forside() {
               <div className="mt-6 max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-wider text-grafit-400">{f.nyesteTraade}</p>
                 <div className="mt-1 divide-y divide-grafit-800 border-t border-grafit-800">
-                  {nyesteTraade.map((tr, i) => (
+                  {nyesteTraade.map((tr) => (
                     <Link
                       key={tr.id}
                       href={`/forum/${tr.kategoriSlug}/${tr.slug}`}
-                      className={`${i >= 3 ? 'hidden sm:flex' : 'flex'} items-center gap-3 py-2.5 transition-colors hover:bg-grafit-800/60`}
+                      className={`${tr.paaMobil ? 'flex' : 'hidden sm:flex'} items-center gap-3 py-2.5 transition-colors hover:bg-grafit-800/60`}
                     >
+                      {/* P98: fastgjort Nyt fra admin-tråd øverst med en lille nål. */}
+                      {tr.fastgjort && (
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-kobber-300" aria-hidden="true">
+                          <path d="M12 17v5" />
+                          <path d="M9 10.8V4h6v6.8l3 3.2H6z" />
+                        </svg>
+                      )}
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-grafit-50">{tr.title}</span>
-                        <span className="mt-0.5 block truncate text-xs text-grafit-400">
+                        <span className={`block truncate text-sm text-grafit-50 ${tr.fastgjort ? 'font-semibold' : 'font-medium'}`}>{tr.title}</span>
+                        <span className={`mt-0.5 block truncate text-xs ${tr.fastgjort ? 'text-grafit-300' : 'text-grafit-400'}`}>
+                          {tr.fastgjort && `${t.forum.fastgjort} · `}
                           {tr.kategoriNavn} · {relativTid(tr.lastPostAt, sprog)}
                         </span>
                       </span>

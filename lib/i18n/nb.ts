@@ -675,6 +675,10 @@ export const nb: Ordbog = {
     traadFindesIkke: 'Tråden finnes ikke lenger.',
     brugerFindesIkke: 'Brukeren finnes ikke lenger.',
     intetProfilbillede: 'Brukeren har ikke noe profilbilde.',
+    // P98: meddelelser fra admin
+    meddelelseOverlap: 'Perioden overlapper en annen melding.',
+    meddelelseDatoer: 'Velg en gyldig periode - "til og med" kan ikke være før "vises fra".',
+    meddelelseKunNytFraAdmin: 'Meldinger kan bare settes på tråder i Nytt fra admin.',
     emne: {
       'opladning-raekkevidde': 'Lading & rekkevidde',
       'skaerm-infotainment': 'Skjerm, stemme & infotainment',
@@ -1324,5 +1328,26 @@ export const nb: Ordbog = {
       kontakt: 'Ny henvendelse',
       anden: 'Nytt varsel',
     },
+  },
+  // P98: meddelelseslinjen øverst + boksen ved Ny tråd / på tråden.
+  meddelelse: {
+    linjeAria: 'Melding fra admin',
+    etiket: 'Nytt fra admin:',
+    laes: 'Les',
+    luk: 'Lukk meldingen',
+    boksTitel: 'Vis som melding øverst på siden',
+    boksTekst: 'Innloggede medlemmer ser en linje øverst på alle sider i perioden - til de har åpnet innlegget eller lukket linjen. Ingen bjelle, ingen e-post, ingenting på telefonen.',
+    fra: 'Vises fra',
+    til: 'Til og med',
+    alle: 'Alle medlemmer',
+    proeve: 'Test - bare Testbruger ser linjen',
+    kunSuperadmin: '(bare superadmin)',
+    kunStaben: 'Bare teamet',
+    gem: 'Lagre',
+    gemmer: 'Lagrer ...',
+    gemt: 'Lagret.',
+    fjernInfo: 'Lagrer du nå, forsvinner linjen for alle med en gang. Tråden blir stående i forumet.',
+    overlap: (fra, til, titel) =>
+      `Det ligger allerede en melding ${fra} - ${til} ("${titel}"). To meldinger kan ikke vises i samme periode - velg datoer utenfor den, eller fjern haken på den andre tråden først.`,
   },
 };

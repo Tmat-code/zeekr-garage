@@ -13,6 +13,10 @@ import { modelBadge } from '@/lib/model-badge';
 import ForumTraad from '@/components/forum/ForumTraad';
 import NotifSlaaFra from '@/components/NotifSlaaFra';
 import TraadModeration from '@/components/forum/TraadModeration';
+import MeddelelseTraadBoks from '@/components/forum/MeddelelseTraadBoks';
+import { MEDDELELSE_KATEGORI } from '@/lib/meddelelse';
+import { supabaseServer } from '@/lib/supabase/server';
+import { rolleErSuperadmin } from '@/lib/admin';
 import VisningPing from '@/components/forum/VisningPing';
 import TraadLaestPing from '@/components/forum/TraadLaestPing';
 import EmneSkift from '@/components/forum/EmneSkift';
@@ -67,6 +71,20 @@ export default async function TraadSide({
   const [indlaeg, ctx] = await Promise.all([getIndlaegCachet(traad.id), adminKontekst()]);
   const erModerator = rolleErModerator(ctx.rolle);
   const isLoggedIn = !!ctx.user;
+  // P98: meddelelses-boksen (kun staben, kun i Nyt fra admin) - nuværende værdi.
+  const visMeddelelse = erModerator && traad.kategori.slug === MEDDELELSE_KATEGORI;
+  let meddelelseNu: { fra: string; til: string; proeve: boolean } | null = null;
+  if (visMeddelelse) {
+    const { data } = await supabaseServer()
+      .from('forum_threads')
+      .select('meddelelse_fra, meddelelse_til, meddelelse_kun_til')
+      .eq('id', traad.id)
+      .maybeSingle();
+    const r = data as { meddelelse_fra: string | null; meddelelse_til: string | null; meddelelse_kun_til: string | null } | null;
+    if (r?.meddelelse_fra && r.meddelelse_til) {
+      meddelelseNu = { fra: r.meddelelse_fra, til: r.meddelelse_til, proeve: !!r.meddelelse_kun_til };
+    }
+  }
   const naeste = `/forum/${params.kategori}/${traad.slug}`;
   // Trin 3 + U1: laeserens maalsprog = UI-sproget (profil > cookie >
   // Accept-Language > da), saa knap og UI altid er enige. Styrer hvilke indlaeg
@@ -160,6 +178,16 @@ export default async function TraadSide({
           feedbackUrl={feedbackUrl}
           emne={traad.emne}
           erModelforum={!!traad.kategori.modelId}
+        />
+      )}
+
+      {visMeddelelse && (
+        <MeddelelseTraadBoks
+          threadId={traad.id}
+          kategoriSlug={traad.kategori.slug}
+          traadSlug={traad.slug}
+          start={meddelelseNu}
+          proeveTilladt={rolleErSuperadmin(ctx.rolle) && !!process.env.MEDDELELSE_PROEVE_BRUGER}
         />
       )}
 

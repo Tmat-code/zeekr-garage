@@ -676,6 +676,10 @@ export const sv: Ordbog = {
     traadFindesIkke: 'Tråden finns inte längre.',
     brugerFindesIkke: 'Användaren finns inte längre.',
     intetProfilbillede: 'Användaren har ingen profilbild.',
+    // P98: meddelelser fra admin
+    meddelelseOverlap: 'Perioden överlappar ett annat meddelande.',
+    meddelelseDatoer: 'Välj en giltig period - "till och med" kan inte vara före "visas från".',
+    meddelelseKunNytFraAdmin: 'Meddelanden kan bara sättas på trådar i Nytt från admin.',
     emne: {
       'opladning-raekkevidde': 'Laddning & räckvidd',
       'skaerm-infotainment': 'Skärm, röst & infotainment',
@@ -1332,5 +1336,26 @@ export const sv: Ordbog = {
       kontakt: 'Nytt ärende',
       anden: 'Ny notis',
     },
+  },
+  // P98: meddelelseslinjen øverst + boksen ved Ny tråd / på tråden.
+  meddelelse: {
+    linjeAria: 'Meddelande från admin',
+    etiket: 'Nytt från admin:',
+    laes: 'Läs',
+    luk: 'Stäng meddelandet',
+    boksTitel: 'Visa som meddelande högst upp på sidan',
+    boksTekst: 'Inloggade medlemmar ser en rad högst upp på alla sidor under perioden - tills de har öppnat inlägget eller stängt raden. Ingen klocka, inget mejl, inget i telefonen.',
+    fra: 'Visas från',
+    til: 'Till och med',
+    alle: 'Alla medlemmar',
+    proeve: 'Test - bara Testbruger ser raden',
+    kunSuperadmin: '(endast superadmin)',
+    kunStaben: 'Endast teamet',
+    gem: 'Spara',
+    gemmer: 'Sparar ...',
+    gemt: 'Sparat.',
+    fjernInfo: 'Sparar du nu försvinner raden för alla direkt. Tråden står kvar i forumet.',
+    overlap: (fra, til, titel) =>
+      `Det finns redan ett meddelande ${fra} - ${til} ("${titel}"). Två meddelanden kan inte visas under samma period - välj datum utanför den, eller ta bort bocken på den andra tråden först.`,
   },
 };

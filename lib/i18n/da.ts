@@ -718,6 +718,10 @@ export const da = {
     traadFindesIkke: 'Tråden findes ikke længere.',
     brugerFindesIkke: 'Brugeren findes ikke længere.',
     intetProfilbillede: 'Brugeren har intet profilbillede.',
+    // P98: meddelelser fra admin
+    meddelelseOverlap: 'Perioden overlapper en anden meddelelse.',
+    meddelelseDatoer: 'Vælg en gyldig periode - "til og med" kan ikke ligge før "vises fra".',
+    meddelelseKunNytFraAdmin: 'Meddelelser kan kun sættes på tråde i Nyt fra admin.',
     // P50: emner i modelfora (samme 10 for alle modeller; FORUM_EMNE_SLUGS)
     emne: {
       'opladning-raekkevidde': 'Opladning & rækkevidde',
@@ -1423,6 +1427,27 @@ export const da = {
       kontakt: 'Ny henvendelse',
       anden: 'Ny notifikation',
     },
+  },
+  // P98: meddelelseslinjen øverst + boksen ved Ny tråd / på tråden.
+  meddelelse: {
+    linjeAria: 'Meddelelse fra admin',
+    etiket: 'Nyt fra admin:',
+    laes: 'Læs',
+    luk: 'Luk meddelelsen',
+    boksTitel: 'Vis som meddelelse øverst på siden',
+    boksTekst: 'Indloggede medlemmer ser en linje øverst på alle sider i perioden - til de har åbnet opslaget eller lukket linjen. Ingen klokke, ingen mail, intet på telefonen.',
+    fra: 'Vises fra',
+    til: 'Til og med',
+    alle: 'Alle medlemmer',
+    proeve: 'Prøve - kun Testbruger ser linjen',
+    kunSuperadmin: '(kun superadmin)',
+    kunStaben: 'Kun staben',
+    gem: 'Gem',
+    gemmer: 'Gemmer ...',
+    gemt: 'Gemt.',
+    fjernInfo: 'Gemmer du nu, forsvinder linjen for alle med det samme. Tråden bliver stående i forummet.',
+    overlap: (fra: string, til: string, titel: string) =>
+      `Der ligger allerede en meddelelse ${fra} - ${til} ("${titel}"). To meddelelser kan ikke vises i samme periode - vælg datoer uden for den, eller fjern fluebenet på den anden tråd først.`,
   },
 };
 

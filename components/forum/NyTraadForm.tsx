@@ -7,6 +7,9 @@ import { forumFejlTekst, type ForumFejl } from '@/lib/forum-fejl';
 import BilledeUpload from '@/components/forum/BilledeUpload';
 import VideoUpload from '@/components/forum/VideoUpload';
 import { useOrdbog } from '@/lib/i18n/klient';
+import MeddelelseFelt, { type MeddelelseVaerdi } from '@/components/forum/MeddelelseFelt';
+import { dkIdag, plusDage, visDato } from '@/lib/meddelelse';
+import type { MeddelelseOverlap } from '@/lib/forum-fejl';
 
 export default function NyTraadForm({
   kategoriSlug,
@@ -14,6 +17,7 @@ export default function NyTraadForm({
   emner = null,
   forudvalgtEmne = null,
   videoTilladt = false,
+  meddelelse = null,
 }: {
   kategoriSlug: string;
   kategoriNavn: string;
@@ -21,6 +25,8 @@ export default function NyTraadForm({
   emner?: { slug: string; label: string }[] | null;
   forudvalgtEmne?: string | null;
   videoTilladt?: boolean; // P59: R2 er sat op
+  // P98: kun staben i "Nyt fra admin" (null = ingen boks).
+  meddelelse?: { proeveTilladt: boolean } | null;
 }) {
   const tv = useOrdbog().video;
   const t = useOrdbog();
@@ -35,14 +41,29 @@ export default function NyTraadForm({
   // P71: fejlen gemmes som nøgle og slås op ved render (skifter med sproget).
   const [fejl, setFejl] = useState<ForumFejl | 'kunneIkkeOprette' | null>(null);
   const [pending, start] = useTransition();
+  const [md, setMd] = useState<MeddelelseVaerdi>(() => {
+    const idag = dkIdag();
+    return { til: false, fra: idag, tilDato: plusDage(idag, 7), proeve: false };
+  });
+  const [overlap, setOverlap] = useState<MeddelelseOverlap | null>(null);
 
   function send() {
     setFejl(null);
+    setOverlap(null);
     start(async () => {
       try {
-        const r = await opretTraad(kategoriSlug, titel, body, billeder, emner ? emne || null : null, videoId);
+        const r = await opretTraad(
+          kategoriSlug,
+          titel,
+          body,
+          billeder,
+          emner ? emne || null : null,
+          videoId,
+          meddelelse && md.til ? { fra: md.fra, til: md.tilDato, proeve: md.proeve } : null,
+        );
         if (!r.ok) {
           setFejl(r.fejl);
+          setOverlap(r.overlap ?? null);
           return;
         }
         router.push(r.data);
@@ -115,7 +136,10 @@ export default function NyTraadForm({
           <VideoUpload onChange={setVideoId} onTravl={setVideoTravl} disabled={pending} />
         </div>
       )}
-      <div className="flex items-center gap-3">
+      {meddelelse && (
+        <MeddelelseFelt v={md} onChange={setMd} proeveTilladt={meddelelse.proeveTilladt} disabled={pending} />
+      )}
+      <div className="flex flex-wrap items-center gap-3">
         <button
           className="btn-primary"
           disabled={pending || videoTravl || titel.trim().length < 3 || !body.trim() || (!!emner && !emne)}
@@ -125,7 +149,11 @@ export default function NyTraadForm({
         </button>
         {fejl && (
           <span role="alert" className="text-sm text-kobber-700">
-            {fejl === 'kunneIkkeOprette' ? f.kunneIkkeOprette : forumFejlTekst(t, fejl)}
+            {fejl === 'kunneIkkeOprette'
+              ? f.kunneIkkeOprette
+              : overlap
+                ? t.meddelelse.overlap(visDato(overlap.fra), visDato(overlap.til), overlap.titel)
+                : forumFejlTekst(t, fejl)}
           </span>
         )}
       </div>

@@ -568,7 +568,7 @@ export const vda = {
               {
                 naar: 'Du vil fortælle brugerne om noget nyt',
                 tekst:
-                  'Forummet → Nyt fra admin → opret tråden → 📌 Fastgør. En fastgjort tråd i Nyt fra admin står også på forsiden under "Nyeste i forummet" de første 7 dage efter oprettelsen og falder derefter ud af sig selv.',
+                  'Forummet → Nyt fra admin → opret tråden → 📌 Fastgør. En fastgjort tråd i Nyt fra admin står øverst på forsiden under "Nyeste i forummet" de første 7 dage efter oprettelsen og falder derefter ud af sig selv. Er det vigtigt: sæt flueben ved "Vis som meddelelse øverst på siden" og vælg en periode - så ser alle indloggede en smal linje øverst på alle sider, til de har åbnet tråden eller lukket linjen. Der sendes intet, og to meddelelser kan ikke ligge i samme periode. Stop den på tråden: fjern fluebenet → Gem.',
               },
               {
                 naar: 'En bruger får ikke beskeder på telefonen',
@@ -679,7 +679,7 @@ export const vda = {
             liste: [
               {
                 navn: '📌 Fastgør / Fjern fastgør',
-                tekst: 'Sætter tråden øverst i sin kategori. 📌 ved titlen = allerede fastgjort. En fastgjort tråd i Nyt fra admin står desuden på forsiden de første 7 dage.',
+                tekst: 'Sætter tråden øverst i sin kategori. 📌 ved titlen = allerede fastgjort. En fastgjort tråd i Nyt fra admin står desuden øverst på forsiden de første 7 dage.',
               },
               { navn: '🔒 Lås / Lås op', tekst: 'Låser for nye svar. 🔒 ved titlen = allerede låst.' },
               { navn: '🗑 Fjern tråd', tekst: 'Med grund + besked til forfatteren.' },

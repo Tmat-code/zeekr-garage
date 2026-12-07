@@ -10,7 +10,9 @@ import { MOD_GRUND_VALUES } from '@/lib/moderering';
 import { foersteUrl, normaliserUrl } from '@/lib/forum-links';
 import { hentLinkPreview } from '@/lib/link-preview';
 import { erForumEmne } from '@/lib/config';
-import { forumFejlFraDb, type ForumFejl, type ForumSvar } from '@/lib/forum-fejl';
+import { forumFejlFraDb, meddelelseOverlapFraDb, type ForumFejl, type ForumSvar } from '@/lib/forum-fejl';
+import { erSuperadmin } from '@/lib/admin';
+import { gyldigPeriode, MEDDELELSE_KATEGORI, type MeddelelseInput } from '@/lib/meddelelse';
 import { sendSvarMail } from '@/lib/svar-mail-send';
 import {
   oversaetIndlaeg as _oversaetIndlaeg,
@@ -28,10 +30,39 @@ function fejlSvar(fejl: ForumFejl): { ok: false; fejl: ForumFejl } {
 }
 const OK: { ok: true; data: undefined } = { ok: true, data: undefined };
 
-function dbFejl(error: { message?: string } | null | undefined): { ok: false; fejl: ForumFejl } {
+function dbFejl(error: { message?: string } | null | undefined): Extract<ForumSvar<never>, { ok: false }> {
   const kendt = forumFejlFraDb(error?.message);
+  // P98: overlap er en forventet afvisning (ikke en fejl) - vis hvilken meddelelse.
+  const overlap = meddelelseOverlapFraDb(error?.message);
+  if (overlap) return { ok: false, fejl: 'meddelelseOverlap', overlap };
   console.error(`[forum] DB-fejl${kendt ? ` (${kendt})` : ''}:`, error?.message);
   return fejlSvar(kendt ?? 'nogetGikGalt');
+}
+
+// P98: kolonnerne for en meddelelse (null = ingen). Kun staben, kun i "Nyt fra
+// admin"; prøve kun superadmin og kun når MEDDELELSE_PROEVE_BRUGER (Testbrugers
+// id) er sat i Coolify. DB-triggeren p98_meddelelse_vagt håndhæver det samme
+// + at to rigtige meddelelser ikke overlapper.
+type MeddelelseKolonner = {
+  meddelelse_fra: string | null;
+  meddelelse_til: string | null;
+  meddelelse_kun_til: string | null;
+};
+async function meddelelseKolonner(
+  kategoriSlug: string,
+  m: MeddelelseInput | null,
+): Promise<{ ok: true; kol: MeddelelseKolonner } | { ok: false; fejl: ForumFejl }> {
+  if (!m) return { ok: true, kol: { meddelelse_fra: null, meddelelse_til: null, meddelelse_kun_til: null } };
+  if (kategoriSlug !== MEDDELELSE_KATEGORI) return { ok: false, fejl: 'meddelelseKunNytFraAdmin' };
+  if (!(await erModerator())) return { ok: false, fejl: 'kunModerator' };
+  if (!gyldigPeriode(m.fra, m.til)) return { ok: false, fejl: 'meddelelseDatoer' };
+  let kunTil: string | null = null;
+  if (m.proeve) {
+    const proeve = (process.env.MEDDELELSE_PROEVE_BRUGER ?? '').trim();
+    if (!(await erSuperadmin()) || !/^[0-9a-f-]{36}$/i.test(proeve)) return { ok: false, fejl: 'ikkeTilladt' };
+    kunTil = proeve;
+  }
+  return { ok: true, kol: { meddelelse_fra: m.fra, meddelelse_til: m.til, meddelelse_kun_til: kunTil } };
 }
 
 // Trin 3 (nordisk i18n): on-demand GIST-oversaettelse af ÉT forum-indlaeg til
@@ -210,6 +241,7 @@ export async function opretTraad(
   billeder: string[] = [],
   emne: string | null = null,
   videoId: string | null = null,
+  meddelelse: MeddelelseInput | null = null,
 ): Promise<ForumSvar<string>> {
   const sb = supabaseServer();
   const {
@@ -240,13 +272,18 @@ export async function opretTraad(
     emneVaerdi = emne;
   }
 
+  // P98: meddelelse (flueben + periode) - afvises før tråden oprettes.
+  const md = await meddelelseKolonner(kategoriSlug, meddelelse);
+  if (!md.ok) return fejlSvar(md.fejl);
+  const mdKol = meddelelse ? md.kol : {};
+
   const videoKlar = await videoKlarTilKobling(sb, videoId);
 
   const slug = `${slugify(t)}-${Math.random().toString(36).slice(2, 8)}`;
 
   const { data: traad, error } = await sb
     .from('forum_threads')
-    .insert({ category_id: kat.id, author_id: user.id, title: t, slug, emne: emneVaerdi })
+    .insert({ category_id: kat.id, author_id: user.id, title: t, slug, emne: emneVaerdi, ...mdKol })
     .select('id, slug')
     .single();
   if (error || !traad) return dbFejl(error);
@@ -529,6 +566,25 @@ export async function saetLaast(
   const { error } = await sb.from('forum_threads').update({ is_locked: vaerd }).eq('id', threadId);
   if (error) return dbFejl(error);
   revalider(kategoriSlug, traadSlug);
+  return OK;
+}
+
+// P98: slå meddelelsen til/fra eller ret perioden på en tråd i "Nyt fra admin"
+// (null = slå fra: linjen forsvinder for alle med det samme).
+export async function saetMeddelelse(
+  threadId: string,
+  kategoriSlug: string,
+  traadSlug: string,
+  meddelelse: MeddelelseInput | null,
+): Promise<ForumSvar> {
+  if (!(await erModerator())) return fejlSvar('kunModerator');
+  const md = await meddelelseKolonner(kategoriSlug, meddelelse);
+  if (!md.ok) return fejlSvar(md.fejl);
+  const sb = supabaseServer();
+  const { error } = await sb.from('forum_threads').update(md.kol).eq('id', threadId);
+  if (error) return dbFejl(error);
+  revalider(kategoriSlug, traadSlug);
+  revalidatePath('/', 'layout'); // linjen øverst på alle sider
   return OK;
 }
 

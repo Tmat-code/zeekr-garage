@@ -545,7 +545,7 @@ export const ven: VOrdbog = {
               {
                 naar: 'You want to tell users about something new',
                 tekst:
-                  'The forum → News from admin → create the thread → 📌 Pin. A pinned thread in News from admin also appears on the front page under "Latest in the forum" for the first 7 days after it was created, and then drops off by itself.',
+                  'The forum → News from admin → create the thread → 📌 Pin. A pinned thread in News from admin appears at the top of the front page under "Latest in the forum" for the first 7 days after it was created, and then drops off by itself. If it matters: tick "Show as a notice at the top of the page" and pick a period - every signed-in member then sees a thin line at the top of every page until they have opened the thread or closed the line. Nothing is sent, and two notices cannot share a period. Stop it on the thread: untick → Save.',
               },
               {
                 naar: 'A user doesn\'t get notifications on their phone',
@@ -656,7 +656,7 @@ export const ven: VOrdbog = {
             liste: [
               {
                 navn: '📌 Pin / Unpin',
-                tekst: 'Puts the thread at the top of its category. 📌 by the title = already pinned. A pinned thread in News from admin also appears on the front page for the first 7 days.',
+                tekst: 'Puts the thread at the top of its category. 📌 by the title = already pinned. A pinned thread in News from admin also appears at the top of the front page for the first 7 days.',
               },
               { navn: '🔒 Lock / Unlock', tekst: 'Locks it for new replies. 🔒 by the title = already locked.' },
               { navn: '🗑 Remove thread', tekst: 'With a reason + a message to the author.' },

@@ -544,7 +544,7 @@ export const vsv: VOrdbog = {
               {
                 naar: 'Du vill berätta något nytt för användarna',
                 tekst:
-                  'Forumet → Nytt från admin → skapa tråden → 📌 Fäst. En fäst tråd i Nytt från admin visas också på startsidan under "Senaste i forumet" de första 7 dagarna efter att den skapades och försvinner sedan av sig själv.',
+                  'Forumet → Nytt från admin → skapa tråden → 📌 Fäst. En fäst tråd i Nytt från admin visas överst på startsidan under "Senaste i forumet" de första 7 dagarna efter att den skapades och försvinner sedan av sig själv. Är det viktigt: bocka i "Visa som meddelande högst upp på sidan" och välj en period - då ser alla inloggade en smal rad högst upp på alla sidor, tills de har öppnat tråden eller stängt raden. Inget skickas, och två meddelanden kan inte ligga i samma period. Stoppa det i tråden: ta bort bocken → Spara.',
               },
               {
                 naar: 'En användare får inga notiser i telefonen',
@@ -656,7 +656,7 @@ export const vsv: VOrdbog = {
             liste: [
               {
                 navn: '📌 Fäst / Ta bort fästning',
-                tekst: 'Lägger tråden överst i sin kategori. 📌 vid rubriken = redan fäst. En fäst tråd i Nytt från admin visas dessutom på startsidan de första 7 dagarna.',
+                tekst: 'Lägger tråden överst i sin kategori. 📌 vid rubriken = redan fäst. En fäst tråd i Nytt från admin visas dessutom överst på startsidan de första 7 dagarna.',
               },
               { navn: '🔒 Lås / Lås upp', tekst: 'Låser för nya svar. 🔒 vid rubriken = redan låst.' },
               { navn: '🗑 Ta bort tråd', tekst: 'Med anledning + meddelande till författaren.' },

@@ -19,7 +19,7 @@ import type {
 } from '@/lib/types';
 import { taelModelEjere } from '@/lib/forum-ejertal';
 import { hentMedlemsIder } from '@/lib/medlemmer';
-import { adminGraense, medPaaForsiden } from '@/lib/forside-forum';
+import { adminGraense, ordnForside } from '@/lib/forside-forum';
 
 // Forfatter + bil (garage-badge) i ét embed. 3-niveau: forum_* -> profiles -> model/variant.
 // (Samme FK-hints som getMyCar bruger på profiles.)
@@ -463,6 +463,8 @@ export type ForsideTraad = {
   replyCount: number;
   kategoriSlug: string;
   kategoriNavn: string;
+  fastgjort: boolean; // P98: fastgjort Nyt fra admin-tråd øverst
+  paaMobil: boolean; // P98: vises også på mobil (3 i alt, højst 2 admin)
 };
 
 export async function getNyesteTraadeForside(
@@ -471,33 +473,51 @@ export async function getNyesteTraadeForside(
   sb: SupabaseClient = supabaseServer(),
 ): Promise<ForsideTraad[]> {
   const nu = new Date();
-  // Ikke-fastgjorte + fastgjorte oprettet inden for 7 dage (kun "Nyt fra
-  // admin" af dem står med - medPaaForsiden afgør det endeligt).
+  // P98: to opslag - fastgjorte tråde oprettet inden for 7 dage (kun "Nyt fra
+  // admin" af dem står med, medPaaForsiden afgør det) hentes for sig, så en
+  // gammel last_post_at aldrig skubber dem ud; resten efter seneste aktivitet.
   const graense = adminGraense(nu).toISOString();
+  const kol = (ekstra: string) =>
+    `id, slug, title, last_post_at, reply_count, is_pinned, created_at, kategori:forum_categories ( slug, name${ekstra} )`;
   const byg = (ekstra: string) =>
-    sb
-      .from('forum_threads')
-      .select(
-        `id, slug, title, last_post_at, reply_count, is_pinned, created_at, kategori:forum_categories ( slug, name${ekstra} )`,
-      )
-      .eq('is_removed', false)
-      .or(`is_pinned.eq.false,created_at.gte.${graense}`)
-      .order('last_post_at', { ascending: false })
-      .limit(antal + 10);
-  let { data, error } = await byg(', oversaettelser'); // i18n-ok (kolonne)
-  if (error && String(error.message ?? '').includes('oversaettelser')) ({ data } = await byg(''));
+    Promise.all([
+      sb
+        .from('forum_threads')
+        .select(kol(ekstra))
+        .eq('is_removed', false)
+        .eq('is_pinned', true)
+        .gte('created_at', graense)
+        .order('created_at', { ascending: false })
+        .limit(20),
+      sb
+        .from('forum_threads')
+        .select(kol(ekstra))
+        .eq('is_removed', false)
+        .eq('is_pinned', false)
+        .order('last_post_at', { ascending: false })
+        .limit(antal + 10),
+    ]);
+  let [fast, oevrige] = await byg(', oversaettelser'); // i18n-ok (kolonne)
+  const kolonneMangler = (e: { message?: string } | null) => !!e && String(e.message ?? '').includes('oversaettelser');
+  if (kolonneMangler(fast.error) || kolonneMangler(oevrige.error)) [fast, oevrige] = await byg('');
 
-  return ((data ?? []) as any[])
-    .filter((r) => medPaaForsiden({ is_pinned: !!r.is_pinned, created_at: r.created_at, kategoriSlug: r.kategori?.slug }, nu))
-    .slice(0, antal)
-    .map((r) => ({
-      id: r.id,
-      slug: r.slug,
-      title: r.title,
-      lastPostAt: r.last_post_at,
-      replyCount: r.reply_count ?? 0,
-      kategoriSlug: r.kategori.slug,
-      kategoriNavn:
-        oversatFelt(r.kategori.name ?? '', laesKategoriOversaettelser(r.kategori.oversaettelser), sprog, 'name') ?? '',
-    }));
+  const raekker = ([...(fast.data ?? []), ...(oevrige.data ?? [])] as any[]).map((r) => ({
+    ...r,
+    is_pinned: !!r.is_pinned,
+    last_post_at: r.last_post_at ?? r.created_at,
+    kategoriSlug: r.kategori?.slug,
+  }));
+
+  return ordnForside(raekker, antal, nu).map((r: any) => ({
+    id: r.id,
+    slug: r.slug,
+    title: r.title,
+    lastPostAt: r.last_post_at,
+    replyCount: r.reply_count ?? 0,
+    kategoriSlug: r.kategori.slug,
+    kategoriNavn:
+      oversatFelt(r.kategori.name ?? '', laesKategoriOversaettelser(r.kategori.oversaettelser), sprog, 'name') ?? '',
+    fastgjort: r.fastgjort,
+    paaMobil: r.paaMobil,
+  }));
 }
