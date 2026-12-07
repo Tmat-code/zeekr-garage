@@ -6,7 +6,7 @@ import TraadSoegeForm from '@/components/forum/TraadSoegeForm';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { hentUlaest } from '@/lib/forum-ulaest-server';
 import { prKategori } from '@/lib/forum-ulaest';
-import MarkerLaest from '@/components/forum/MarkerLaest';
+import NytLinje from '@/components/forum/NytLinje';
 
 export async function generateMetadata() {
   const f = (await hentOrdbog()).forum;
@@ -74,17 +74,8 @@ export default async function ForumSide() {
         <TraadSoegeForm stor kategorier={kategorier} sprog={sprog} />
       </div>
 
-      {/* P102: nyt siden sidst - kun logget ind og kun når der er nyt. */}
-      {nyeListe.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-0 px-1 text-sm text-grafit-500">
-          <span>
-            {f.nytSidenSidst}{' '}
-            <span className="font-semibold text-kobber-700">{f.nytTraade(nyeListe.length)}</span>
-          </span>
-          <span aria-hidden="true">·</span>
-          <MarkerLaest hvad="alt" />
-        </div>
-      )}
+      {/* P102: nyt siden sidst - kun logget ind (komponenten skjuler sig ved 0). */}
+      {ulaest && <NytLinje variant="forum" n={nyeListe.length} />}
 
       <div className="mt-8">
         <ForumOversigt grupper={grupper} sprog={sprog} nye={nye} />

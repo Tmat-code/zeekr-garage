@@ -21,7 +21,7 @@ import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { zeekrManual } from '@/lib/zeekr-manual';
 import { hentUlaest } from '@/lib/forum-ulaest-server';
 import { emneAf, prEmne, prTraad, type TraadNyt, type UlaestTraad } from '@/lib/forum-ulaest';
-import MarkerLaest from '@/components/forum/MarkerLaest';
+import NytLinje from '@/components/forum/NytLinje';
 import NytChip from '@/components/forum/NytChip';
 
 // P102: hvad TraadRaekke skal have for en tråd (undefined = logget ud).
@@ -30,16 +30,6 @@ function nytFor(ulaest: UlaestTraad[] | null, map: Record<string, TraadNyt>, id:
   return map[id] ?? ({ laest: true } as const);
 }
 
-// P102: "3 tråde med nyt · Markér som læst" over rummets/emnets liste.
-function RumLinje({ n, kategoriId, emne, tekst }: { n: number; kategoriId: string; emne?: string | null; tekst: (n: number) => string }) {
-  if (n <= 0) return null;
-  return (
-    <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 px-1 text-sm text-grafit-500">
-      <span>{tekst(n)}</span>
-      <MarkerLaest hvad="rum" kategoriId={kategoriId} emne={emne} />
-    </div>
-  );
-}
 
 export const dynamic = 'force-dynamic';
 
@@ -223,7 +213,7 @@ export default async function KategoriSide({
         <TraadSoegeForm scopeSlug={kat.slug} scopeNavn={kat.name} sprog={sprog} />
       </div>
 
-      <RumLinje n={rumUlaest?.length ?? 0} kategoriId={kat.id} tekst={f.nytIRummet} />
+      {rumUlaest && <NytLinje variant="rum" n={rumUlaest.length} kategoriId={kat.id} />}
 
       {kat.modelId ? (
         <ModelEmner
@@ -431,7 +421,7 @@ async function EmneSide({
         {f.emneFejlEfter}
       </p>
 
-      <RumLinje n={emneUlaest?.length ?? 0} kategoriId={kat.id} emne={emne} tekst={f.nytIRummet} />
+      {emneUlaest && <NytLinje variant="rum" n={emneUlaest.length} kategoriId={kat.id} emne={emne} />}
 
       <div className="mt-5">
         {traade.length === 0 ? (
