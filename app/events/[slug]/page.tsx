@@ -35,7 +35,7 @@ export default async function EventDetaljeSide({ params }: { params: { slug: str
     <>
     <TilbageRaekke href="/events" navn={nav.events} />
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Link href="/events" className="text-sm text-grafit-500 hover:text-kobber-700">
+      <Link href="/events" className="hidden text-sm text-grafit-500 hover:text-kobber-700 sm:inline">
         {t.tilbage}
       </Link>
 

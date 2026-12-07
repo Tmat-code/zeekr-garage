@@ -42,7 +42,7 @@ export default async function ForumSoegSide({
     <>
     <TilbageRaekke href="/forum" navn={f.titel} />
     <div className="mx-auto max-w-4xl px-4 py-8">
-      <Link href="/forum" className="text-sm text-grafit-500 hover:text-kobber-700">
+      <Link href="/forum" className="hidden text-sm text-grafit-500 hover:text-kobber-700 sm:inline">
         {f.tilbageForum}
       </Link>
 

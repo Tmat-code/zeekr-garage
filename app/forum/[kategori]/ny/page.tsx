@@ -45,7 +45,7 @@ export default async function NyTraadSide({
     <>
     <TilbageRaekke href={tilbage} navn={forudvalgt ? f.emne[forudvalgt] : kat.name} />
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <Link href={tilbage} className="text-sm text-grafit-500 hover:text-kobber-700">
+      <Link href={tilbage} className="hidden text-sm text-grafit-500 hover:text-kobber-700 sm:inline">
         ← {forudvalgt ? `${kat.name} › ${f.emne[forudvalgt]}` : kat.name}
       </Link>
       <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-grafit-900">

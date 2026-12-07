@@ -1090,6 +1090,7 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
     'app/melding/[id]/page.tsx', 'app/beskeder/[id]/page.tsx', 'app/events/[slug]/page.tsx',
   ];
   for (const f of sider) lig(`P100b ${f} har tilbage-rækken`, laes(f).includes('<TilbageRaekke'), true);
+  lig('P100b gamle "← Forum" skjult på telefon (modelforum)', laes('app/forum/[kategori]/page.tsx').includes('hidden text-sm text-grafit-500 hover:text-kobber-700 sm:inline'), true);
   lig('P100b model + emne = to rækker', (laes('app/forum/[kategori]/page.tsx').match(/<TilbageRaekke/g) || []).length, 2);
   const menu = laes('components/BundMenu.tsx');
   lig('P100b bundmenu kun telefon + skjult ved tastatur', [menu.includes('sm:hidden'), menu.includes("'focusin'"), menu.includes("'focusout'")], [true, true, true]);

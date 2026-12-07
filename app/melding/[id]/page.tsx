@@ -76,7 +76,7 @@ export default async function MeldingSide({ params }: { params: { id: string } }
       <>
       <TilbageRaekke href="/feedback" navn={t.nav.feedback} />
       <div className="mx-auto max-w-3xl px-4 py-8">
-        <Link href="/feedback" className="text-sm text-grafit-500 hover:text-kobber-700">
+        <Link href="/feedback" className="hidden text-sm text-grafit-500 hover:text-kobber-700 sm:inline">
           {md.tilbage}
         </Link>
         <div className="mt-3">
@@ -115,7 +115,7 @@ export default async function MeldingSide({ params }: { params: { id: string } }
     <>
     <TilbageRaekke href="/feedback" navn={t.nav.feedback} />
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Link href="/" className="text-sm text-grafit-500 hover:text-kobber-700">
+      <Link href="/" className="hidden text-sm text-grafit-500 hover:text-kobber-700 sm:inline">
         {md.tilbage}
       </Link>
 

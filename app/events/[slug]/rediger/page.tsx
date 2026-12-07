@@ -24,7 +24,7 @@ export default async function RedigerEventSide({ params }: { params: { slug: str
     <>
     <TilbageRaekke href={`/events/${event.slug}`} navn={event.title} />
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <Link href={`/events/${event.slug}`} className="text-sm text-grafit-500 hover:text-kobber-700">
+      <Link href={`/events/${event.slug}`} className="hidden text-sm text-grafit-500 hover:text-kobber-700 sm:inline">
         ← {event.title}
       </Link>
       <h1 className="mt-3 font-display text-2xl font-bold tracking-tight text-grafit-900">

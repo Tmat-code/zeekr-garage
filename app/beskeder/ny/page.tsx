@@ -32,7 +32,7 @@ export default async function NyBeskedSide() {
     <>
     <TilbageRaekke href="/beskeder" navn={o.nav.beskeder} />
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <Link href="/beskeder" className="text-sm text-grafit-500 hover:text-kobber-700">
+      <Link href="/beskeder" className="hidden text-sm text-grafit-500 hover:text-kobber-700 sm:inline">
         {t.tilbage}
       </Link>
       <h1 className="mt-2 text-2xl font-semibold tracking-tight text-grafit-900">{t.nyBesked}</h1>
