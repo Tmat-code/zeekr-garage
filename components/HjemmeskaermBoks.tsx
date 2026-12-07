@@ -107,6 +107,8 @@ export default function HjemmeskaermBoks({ side, className = '' }: { side: BoksS
 
         {tilstand === 'iphone' && (
           <>
+            {/* Torben 7-12: "skal være Safari" står FØR trinene - folk følger dem i rækkefølge. */}
+            <p className="text-sm font-semibold leading-snug text-grafit-800">{t.iphoneIntro}</p>
             <ol className="flex flex-col gap-2">
               {trin.map((tekst, i) => (
                 <li key={i} className="flex items-start gap-2.5">
@@ -118,7 +120,6 @@ export default function HjemmeskaermBoks({ side, className = '' }: { side: BoksS
               ))}
             </ol>
             <p className="text-sm leading-snug text-grafit-800">{t.iphoneLogin}</p>
-            <p className="text-xs leading-snug text-grafit-500">{t.iphoneNote}</p>
           </>
         )}
       </section>

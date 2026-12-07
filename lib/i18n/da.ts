@@ -1471,7 +1471,7 @@ export const da = {
     androidTrin: 'Tryk på ⋮ øverst til højre og vælg Føj til startskærm eller Installer app.',
     iphoneTrin3: 'Åbn garagen fra det nye ikon',
     iphoneLogin: 'Ikonet har sit eget login - du logger ind igen én gang dér.',
-    iphoneNote: 'Det skal være Safari.',
+    iphoneIntro: 'Det skal være Safari - sådan gør du:',
     luk: 'Luk',
   },
 };
