@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import { getForumReglerCachet } from '@/lib/forum-cache';
 import { relativTid } from '@/lib/i18n/format';
 import ReglerIndhold from '@/components/forum/ReglerIndhold';
@@ -18,6 +19,8 @@ export default async function ForumReglerSide() {
   const harIndhold = content.trim().length > 0;
 
   return (
+    <>
+    <TilbageRaekke href="/forum" navn={f.titel} />
     <div className="mx-auto max-w-3xl px-4 py-8">
       <nav className="mb-4 text-sm text-grafit-400">
         <Link href="/forum" className="hover:text-kobber-700 hover:underline">
@@ -54,5 +57,6 @@ export default async function ForumReglerSide() {
         {f.reglerFejlEfter}
       </p>
     </div>
+    </>
   );
 }

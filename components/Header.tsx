@@ -9,6 +9,8 @@ import NotifBell from './NotifBell';
 import PushVedLogin from './PushVedLogin';
 import { vapidOffentlig } from '@/lib/push-send';
 import MeddelelsesLinje from './MeddelelsesLinje';
+import BundMenu from './BundMenu';
+import HovedHoejde from './HovedHoejde';
 import { hentMinMeddelelse } from '@/lib/meddelelse-server';
 
 export default async function Header() {
@@ -29,7 +31,7 @@ export default async function Header() {
 
   return (
     <>
-    <header className="sticky top-0 z-40 border-b border-grafit-200 bg-white/90 backdrop-blur">
+    <header id="hoved" className="hoved sticky top-0 z-40 border-b border-grafit-200 bg-white/90 backdrop-blur">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <Link href="/" className="flex items-baseline gap-2">
           <span className="whitespace-nowrap font-display text-lg font-extrabold tracking-tight text-grafit-900">
@@ -41,11 +43,18 @@ export default async function Header() {
         </Link>
 
         <div className="flex items-center gap-1">
-          {user && <NotifBell userId={user.id} initialUnread={ulaest} />}
+          {/* P100b: på telefon står klokken i bundmenuen. Klokken monteres
+              stadig (skjult), så den ejer realtime og melder tallet videre. */}
+          {user && (
+            <div className="hidden sm:block">
+              <NotifBell userId={user.id} initialUnread={ulaest} />
+            </div>
+          )}
           <Nav erModerator={erModerator} indlogget={!!user} aabneRapporter={aabneRapporter} />
         </div>
       </div>
     </header>
+    <HovedHoejde id="hoved" />
     {/* P98: meddelelse fra admin - smal linje øverst for indloggede. */}
     {user && meddelelse && (
       <MeddelelsesLinje
@@ -58,6 +67,8 @@ export default async function Header() {
     )}
     {/* P93e: push starter igen efter log ind + bjælken "et andet sted" (ikke sticky). */}
     {user && <PushVedLogin userId={user.id} vapidNoegle={vapidOffentlig()} />}
+    {/* P100b: fast bundmenu på telefon (forslag C). Computer: skjult. */}
+    <BundMenu indlogget={!!user} startUlaest={ulaest} />
     </>
   );
 }

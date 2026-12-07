@@ -39,6 +39,10 @@ export const sv: Ordbog = {
     logInd: 'Logga in',
     aabnMenu: 'Öppna menyn',
     lukMenu: 'Stäng menyn',
+    // P100b: bundmenu + tilbage-række på telefon.
+    forside: 'Start',
+    tilbageTil: (navn: string) => `Tillbaka till ${navn}`,
+    bundmenuAria: 'Huvudmeny',
   },
 
   sprog: {

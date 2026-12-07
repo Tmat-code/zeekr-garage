@@ -43,6 +43,10 @@ export const nb: Ordbog = {
     logInd: 'Logg inn',
     aabnMenu: 'Åpne meny',
     lukMenu: 'Lukk meny',
+    // P100b: bundmenu + tilbage-række på telefon.
+    forside: 'Forside',
+    tilbageTil: (navn: string) => `Tilbake til ${navn}`,
+    bundmenuAria: 'Hovedmeny',
   },
 
   sprog: {

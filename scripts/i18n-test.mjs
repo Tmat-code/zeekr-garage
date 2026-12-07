@@ -1075,5 +1075,30 @@ lig('U2 profilbillede uden navn', [da.billeder.profilbillede(null), en.billeder.
   lig('P96b siden: én kolonne max 680 px, intet 2-kolonne-gitter', [side.includes('max-w-[680px]'), side.includes('md:grid-cols-2')], [true, false]);
 }
 
+// P100b: bundmenu + tilbage-række på telefon.
+{
+  lig('P100b nav.forside', [da.nav.forside, sv.nav.forside, nb.nav.forside, en.nav.forside], ['Forside', 'Start', 'Forside', 'Home']);
+  lig('P100b tilbageTil', [da.nav.tilbageTil('Forum'), sv.nav.tilbageTil('Forum'), nb.nav.tilbageTil('Forum'), en.nav.tilbageTil('Forum')],
+    ['Tilbage til Forum', 'Tillbaka till Forum', 'Tilbake til Forum', 'Back to Forum']);
+  for (const [kode, o] of [['da', da], ['sv', sv], ['en', en], ['nb', nb]]) {
+    lig(`P100b ${kode} bundmenuAria`, typeof o.nav.bundmenuAria === 'string' && o.nav.bundmenuAria.length > 0, true);
+    lig(`P100b ${kode} ingen lange tankestreger`, /[–—]/.test([o.nav.forside, o.nav.tilbageTil('x'), o.nav.bundmenuAria].join(' ')), false);
+  }
+  const laes = (f) => fs.readFileSync(path.join(ROD, f), 'utf8');
+  const sider = [
+    'app/forum/[kategori]/page.tsx', 'app/forum/[kategori]/[traad]/page.tsx', 'app/forum/[kategori]/ny/page.tsx',
+    'app/melding/[id]/page.tsx', 'app/beskeder/[id]/page.tsx', 'app/events/[slug]/page.tsx',
+  ];
+  for (const f of sider) lig(`P100b ${f} har tilbage-rækken`, laes(f).includes('<TilbageRaekke'), true);
+  lig('P100b model + emne = to rækker', (laes('app/forum/[kategori]/page.tsx').match(/<TilbageRaekke/g) || []).length, 2);
+  const menu = laes('components/BundMenu.tsx');
+  lig('P100b bundmenu kun telefon + skjult ved tastatur', [menu.includes('sm:hidden'), menu.includes("'focusin'"), menu.includes("'focusout'")], [true, true, true]);
+  lig('P100b bundmenu: klokke-tal 9+', menu.includes('klokkeBadge'), true);
+  const hoved = laes('components/Header.tsx');
+  lig('P100b klokken skjult på telefon, vist på sm+', hoved.includes('<div className="hidden sm:block">'), true);
+  lig('P100b viewportFit cover', laes('app/layout.tsx').includes("viewportFit: 'cover'"), true);
+  lig('P100b safe-area i bunden', laes('app/globals.css').includes('env(safe-area-inset-bottom)'), true);
+}
+
 console.log(`\n${ok}/${ok + fejl} assertioner grønne.`);
 process.exit(fejl ? 1 : 0);

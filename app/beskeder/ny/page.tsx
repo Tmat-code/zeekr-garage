@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import { adminKontekst } from '@/lib/admin';
 import NyBeskedView from '@/components/beskeder/NyBeskedView';
 import { hentOrdbog } from '@/lib/i18n/server';
@@ -28,6 +29,8 @@ export default async function NyBeskedSide() {
   }
 
   return (
+    <>
+    <TilbageRaekke href="/beskeder" navn={o.nav.beskeder} />
     <div className="mx-auto max-w-2xl px-4 py-8">
       <Link href="/beskeder" className="text-sm text-grafit-500 hover:text-kobber-700">
         {t.tilbage}
@@ -36,5 +39,6 @@ export default async function NyBeskedSide() {
       <p className="mt-1 text-sm text-grafit-500">{t.nyIntro}</p>
       <NyBeskedView />
     </div>
+    </>
   );
 }

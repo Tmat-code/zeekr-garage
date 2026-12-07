@@ -1,4 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import type { getKategori } from '@/lib/forum';
@@ -100,6 +101,8 @@ export default async function KategoriSide({
   const nyUrl = `/forum/${kat.slug}/ny`;
 
   return (
+    <>
+    <TilbageRaekke href="/forum" navn={f.titel} />
     <div className="mx-auto max-w-4xl px-4 py-8">
       <Link href="/forum" className="text-sm text-grafit-500 hover:text-kobber-700">
         {f.tilbageForum}
@@ -220,6 +223,7 @@ export default async function KategoriSide({
         </div>
       )}
     </div>
+    </>
   );
 }
 
@@ -334,6 +338,8 @@ async function EmneSide({
   const navn = f.emne[emne];
 
   return (
+    <>
+    <TilbageRaekke href={`/forum/${kat.slug}`} navn={kat.name} />
     <div className="mx-auto max-w-4xl px-4 py-8">
       <nav className="flex flex-wrap items-center gap-1.5 text-sm text-grafit-500">
         <Link href="/forum" className="hover:text-kobber-700">
@@ -396,5 +402,6 @@ async function EmneSide({
         )}
       </div>
     </div>
+    </>
   );
 }

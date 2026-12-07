@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import Link from 'next/link';
 import { getEvent, getMinTilmelding } from '@/lib/events';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
@@ -29,7 +30,10 @@ export default async function EventDetaljeSide({ params }: { params: { slug: str
   const erModerator = rolleErModerator(ctx.rolle);
   const naeste = `/events/${event.slug}`;
 
+  const nav = (await hentOrdbog()).nav;
   return (
+    <>
+    <TilbageRaekke href="/events" navn={nav.events} />
     <div className="mx-auto max-w-3xl px-4 py-8">
       <Link href="/events" className="text-sm text-grafit-500 hover:text-kobber-700">
         {t.tilbage}
@@ -118,5 +122,6 @@ export default async function EventDetaljeSide({ params }: { params: { slug: str
         />
       )}
     </div>
+    </>
   );
 }

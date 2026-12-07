@@ -49,6 +49,35 @@ body {
   .live-prik { animation: none; }
 }
 
+/* P100b: viewportFit 'cover' (app/layout.tsx) lader siden gå helt ud til
+   iPhones kanter. Sider: luft om notch/kamera på tværs (0 alle andre steder).
+   Bund: på telefon står bundmenuen fast nederst, så sidens bund får plads til
+   menuen (56 px) + hjem-stregen; menuen selv får hjem-stregens luft under
+   knapperne. Computer (sm og op): ingen bundmenu, ingen ekstra luft. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.bundmenu {
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+@media (max-width: 639.98px) {
+  body {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
+}
+/* P100b: headerens top (statuslinjen, hvis den nogensinde ligger over siden). */
+.hoved {
+  padding-top: env(safe-area-inset-top);
+}
+/* P100b: tilbage-rækken står fast lige under den faste header. Headerens
+   højde måles (HovedHoejde) og lægges i --hoved-h. */
+.tilbage-raekke {
+  top: var(--hoved-h, 61px);
+}
+
 /* Fokus-ring i kobber i stedet for browser-blaa */
 *:focus-visible {
   outline: 2px solid #c2683f;

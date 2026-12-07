@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import { getForumSoeg } from '@/lib/forum';
 import { getKategoriListeCachet } from '@/lib/forum-cache';
 import { relativTid } from '@/lib/i18n/format';
@@ -38,6 +39,8 @@ export default async function ForumSoegSide({
   const resultater = q ? await getForumSoeg(q, scopeSlug || null, 50, sprog) : [];
 
   return (
+    <>
+    <TilbageRaekke href="/forum" navn={f.titel} />
     <div className="mx-auto max-w-4xl px-4 py-8">
       <Link href="/forum" className="text-sm text-grafit-500 hover:text-kobber-700">
         {f.tilbageForum}
@@ -147,5 +150,6 @@ export default async function ForumSoegSide({
         </>
       )}
     </div>
+    </>
   );
 }

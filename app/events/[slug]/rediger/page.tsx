@@ -1,4 +1,5 @@
 import { redirect, notFound } from 'next/navigation';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import Link from 'next/link';
 import { getEvent } from '@/lib/events';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
@@ -20,6 +21,8 @@ export default async function RedigerEventSide({ params }: { params: { slug: str
   if (!erModerator) redirect(`/events/${params.slug}`);
 
   return (
+    <>
+    <TilbageRaekke href={`/events/${event.slug}`} navn={event.title} />
     <div className="mx-auto max-w-2xl px-4 py-8">
       <Link href={`/events/${event.slug}`} className="text-sm text-grafit-500 hover:text-kobber-700">
         ← {event.title}
@@ -39,5 +42,6 @@ export default async function RedigerEventSide({ params }: { params: { slug: str
         }}
       />
     </div>
+    </>
   );
 }

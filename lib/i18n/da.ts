@@ -52,6 +52,10 @@ export const da = {
     logInd: 'Log ind',
     aabnMenu: 'Åbn menu',
     lukMenu: 'Luk menu',
+    // P100b: bundmenu + tilbage-række på telefon.
+    forside: 'Forside',
+    tilbageTil: (navn: string) => `Tilbage til ${navn}`,
+    bundmenuAria: 'Hovedmenu',
   },
 
   sprog: {

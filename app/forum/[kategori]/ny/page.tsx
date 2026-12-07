@@ -1,4 +1,5 @@
 import { redirect, notFound } from 'next/navigation';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import Link from 'next/link';
 import { getKategoriCachet } from '@/lib/forum-cache';
 import { adminKontekst, rolleErModerator, rolleErSuperadmin } from '@/lib/admin';
@@ -41,6 +42,8 @@ export default async function NyTraadSide({
   if (kat.isLocked && !erModerator) redirect(`/forum/${kat.slug}`);
 
   return (
+    <>
+    <TilbageRaekke href={tilbage} navn={forudvalgt ? f.emne[forudvalgt] : kat.name} />
     <div className="mx-auto max-w-2xl px-4 py-8">
       <Link href={tilbage} className="text-sm text-grafit-500 hover:text-kobber-700">
         ← {forudvalgt ? `${kat.name} › ${f.emne[forudvalgt]}` : kat.name}
@@ -64,5 +67,6 @@ export default async function NyTraadSide({
         }
       />
     </div>
+    </>
   );
 }

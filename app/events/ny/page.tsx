@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import Link from 'next/link';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
 import EventForm from '@/components/events/EventForm';
@@ -16,7 +17,10 @@ export default async function NytEventSide() {
   if (!erModerator) redirect('/events');
   const t = (await hentOrdbog()).events;
 
+  const nav = (await hentOrdbog()).nav;
   return (
+    <>
+    <TilbageRaekke href="/events" navn={nav.events} />
     <div className="mx-auto max-w-2xl px-4 py-8">
       <Link href="/events" className="text-sm text-grafit-500 hover:text-kobber-700">
         {t.tilbage}
@@ -27,5 +31,6 @@ export default async function NytEventSide() {
       <p className="mt-1 text-sm text-grafit-500">{t.ny.intro}</p>
       <EventForm />
     </div>
+    </>
   );
 }

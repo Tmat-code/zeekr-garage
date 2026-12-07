@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { fjernFed } from '@/lib/forum-format';
@@ -116,6 +117,11 @@ export default async function TraadSide({
   );
 
   return (
+    <>
+    <TilbageRaekke
+      href={traad.kategori.modelId && erForumEmne(traad.emne) ? `/forum/${traad.kategori.slug}?emne=${traad.emne}` : `/forum/${traad.kategori.slug}`}
+      navn={traad.kategori.modelId && erForumEmne(traad.emne) ? f.emne[traad.emne] : traad.kategori.name}
+    />
     <div className="mx-auto max-w-3xl px-4 py-8">
       {strukturdata && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdTekst(strukturdata) }} />
@@ -216,5 +222,6 @@ export default async function TraadSide({
         videoTilladt={videoSlaaetTil()}
       />
     </div>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import Link from 'next/link';
 import { getMyConfirmedCounts, getMyCars } from '@/lib/queries';
 import { getMeldingCachet } from '@/lib/melding-cache';
@@ -72,6 +73,8 @@ export default async function MeldingSide({ params }: { params: { id: string } }
     const dublet = issue;
     const original = data.original;
     return (
+      <>
+      <TilbageRaekke href="/feedback" navn={t.nav.feedback} />
       <div className="mx-auto max-w-3xl px-4 py-8">
         <Link href="/feedback" className="text-sm text-grafit-500 hover:text-kobber-700">
           {md.tilbage}
@@ -96,6 +99,7 @@ export default async function MeldingSide({ params }: { params: { id: string } }
           </Link>
         </div>
       </div>
+      </>
     );
   }
 
@@ -108,6 +112,8 @@ export default async function MeldingSide({ params }: { params: { id: string } }
   const otaSvar = await hentOtaSvarKontekst(issue, userCars, isLoggedIn, sprog);
 
   return (
+    <>
+    <TilbageRaekke href="/feedback" navn={t.nav.feedback} />
     <div className="mx-auto max-w-3xl px-4 py-8">
       <Link href="/" className="text-sm text-grafit-500 hover:text-kobber-700">
         {md.tilbage}
@@ -223,5 +229,6 @@ export default async function MeldingSide({ params }: { params: { id: string } }
         naeste={naeste}
       />
     </div>
+    </>
   );
 }

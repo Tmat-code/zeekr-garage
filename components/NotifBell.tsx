@@ -8,6 +8,7 @@ import { relativTid } from '@/lib/i18n/format';
 import { useOrdbog, useSprog } from '@/lib/i18n/klient';
 import type { Notifikation } from '@/lib/types';
 import { NOTIF_KOLONNER, notifTekst } from '@/lib/notif-tekst';
+import { saetKlokkeTal } from '@/lib/klokke-tal';
 
 // Facebook-agtig klokke: ulaest-badge + dropdown. Supabase Realtime -> badgen
 // opdaterer live uden refresh. SSR giver start-tallet (ingen tom-blink).
@@ -219,6 +220,11 @@ export default function NotifBell({ userId, initialUnread }: Props) {
     setLoaded(true);
   }, [userId]);
   hentRef.current = hent;
+
+  // --- P100b: bundmenuen på telefon viser samme tal (én realtime-kanal) ---
+  useEffect(() => {
+    saetKlokkeTal(unread);
+  }, [unread]);
 
   // --- P93c: prikken/tallet på hjemmeskærms-ikonet følger klokken ---
   // Service workeren sætter tallet, når en push kommer; her rettes det, når

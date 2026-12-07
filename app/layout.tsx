@@ -54,8 +54,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Grafit tema-farve (browser-UI/adresselinje + app-splash). Matcher ikonet.
+// P100b: viewportFit 'cover' giver env(safe-area-inset-*) rigtige tal på
+// iPhone (hjem-stregen under bundmenuen) - se app/globals.css.
 export const viewport: Viewport = {
   themeColor: '#17191d',
+  viewportFit: 'cover',
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

@@ -38,6 +38,10 @@ export const en: Ordbog = {
     logInd: 'Log in',
     aabnMenu: 'Open menu',
     lukMenu: 'Close menu',
+    // P100b: bundmenu + tilbage-række på telefon.
+    forside: 'Home',
+    tilbageTil: (navn: string) => `Back to ${navn}`,
+    bundmenuAria: 'Main menu',
   },
 
   sprog: {

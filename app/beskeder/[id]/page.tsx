@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import TilbageRaekke from '@/components/TilbageRaekke';
 import { notFound } from 'next/navigation';
 import { adminKontekst } from '@/lib/admin';
 import { getSamtale } from '@/lib/beskeder';
@@ -35,6 +36,8 @@ export default async function SamtaleSide({ params }: { params: { id: string } }
   if (!samtale) notFound();
 
   return (
+    <>
+    <TilbageRaekke href="/beskeder" navn={o.nav.beskeder} />
     <div className="mx-auto max-w-2xl px-4 py-6">
       <Link href="/beskeder" className="text-sm text-grafit-500 hover:text-kobber-700">
         {o.beskeder.tilbageAlle}
@@ -52,5 +55,6 @@ export default async function SamtaleSide({ params }: { params: { id: string } }
         initialBlokeret={samtale.jegHarBlokeret}
       />
     </div>
+    </>
   );
 }
