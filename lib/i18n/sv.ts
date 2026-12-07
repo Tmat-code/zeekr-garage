@@ -1306,7 +1306,7 @@ export const sv: Ordbog = {
       'Välj Lägg till på hemskärmen och tryck Lägg till',
       'Öppna garaget från den nya ikonen och kom tillbaka hit',
     ],
-    iphoneNote: 'Det måste vara Safari. Kräver iOS 16.4 eller senare.',
+    iphoneNote: 'Kräver iOS 16.4 eller senare.',
     blokTitel: 'Notiser är blockerade',
     blokTekst:
       'Du har sagt nej till notiser från garaget på den här enheten. Tillåt dem i webbläsarens inställningar för zeekr-garage.dk och försök igen.',

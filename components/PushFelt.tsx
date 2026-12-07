@@ -45,7 +45,8 @@ export default function PushFelt({
   userId: string;
   iListe?: boolean;
 }) {
-  const t = useOrdbog().push;
+  const ord = useOrdbog();
+  const t = ord.push;
   const sprog = useSprog();
   const [enhed, setEnhed] = useState<EnhedInfo | null>(null);
   const [vis, setVis] = useState<Vis>('indlaeser');
@@ -318,6 +319,8 @@ export default function PushFelt({
       {vis === 'iphone' && (
         <div className="flex flex-col gap-2.5 rounded-[10px] border border-kobber-200 bg-kobber-50 px-4 py-3.5">
           <div className="text-sm font-bold text-kobber-900">{t.iphoneTitel}</div>
+          {/* Torben 7-12 (P101): "skal være Safari" står FØR trinene, som i hjemmeskærms-boksen. */}
+          <p className="text-sm font-semibold leading-snug text-grafit-800">{ord.hjemBoks.iphoneIntro}</p>
           <ol className="flex flex-col gap-2.5">
             {t.iphoneTrin.map((trin, i) => (
               <li key={i} className="flex items-start gap-2.5">

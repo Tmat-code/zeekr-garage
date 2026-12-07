@@ -1397,7 +1397,7 @@ export const da = {
       'Vælg Føj til hjemmeskærm og tryk Tilføj',
       'Åbn garagen fra det nye ikon og kom tilbage hertil',
     ],
-    iphoneNote: 'Det skal være Safari. Kræver iOS 16.4 eller nyere.',
+    iphoneNote: 'Kræver iOS 16.4 eller nyere.',
     blokTitel: 'Notifikationer er blokeret',
     blokTekst:
       'Du har sagt nej til notifikationer fra garagen på denne enhed. Tillad dem i browserens indstillinger for zeekr-garage.dk, og prøv igen.',

@@ -1298,7 +1298,7 @@ export const nb: Ordbog = {
       'Velg Legg til på Hjem-skjerm og trykk Legg til',
       'Åpne garasjen fra det nye ikonet og kom tilbake hit',
     ],
-    iphoneNote: 'Det må være Safari. Krever iOS 16.4 eller nyere.',
+    iphoneNote: 'Krever iOS 16.4 eller nyere.',
     blokTitel: 'Varsler er blokkert',
     blokTekst:
       'Du har sagt nei til varsler fra garasjen på denne enheten. Tillat dem i nettleserens innstillinger for zeekr-garage.dk, og prøv igjen.',

@@ -1305,7 +1305,7 @@ export const en: Ordbog = {
       'Choose Add to Home Screen and tap Add',
       'Open the garage from the new icon and come back here',
     ],
-    iphoneNote: 'It has to be Safari. Requires iOS 16.4 or later.',
+    iphoneNote: 'Requires iOS 16.4 or later.',
     blokTitel: 'Notifications are blocked',
     blokTekst:
       'You have said no to notifications from the garage on this device. Allow them in your browser settings for zeekr-garage.dk and try again.',
