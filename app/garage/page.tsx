@@ -8,6 +8,7 @@ import {
   getMitAvatar,
 } from '@/lib/queries';
 import IndstillingsListe from '@/components/garage/IndstillingsListe';
+import HjemmeskaermBoks from '@/components/HjemmeskaermBoks';
 import Avatar from '@/components/forum/Avatar';
 import { avatarUrl } from '@/lib/billeder';
 import { vapidOffentlig } from '@/lib/push-send';
@@ -60,6 +61,8 @@ export default async function GarageSide() {
         </div>
       </div>
       <p className="mt-4 text-grafit-600">{t.garage.intro}</p>
+      {/* P101: kun Android i Min garage (iPhone-trinene står i notifikations-kortet). */}
+      <HjemmeskaermBoks side="garage" className="mt-5" />
 
       <IndstillingsListe
         navn={mitNavn}

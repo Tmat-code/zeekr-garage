@@ -1457,6 +1457,23 @@ export const da = {
     overlap: (fra: string, til: string, titel: string) =>
       `Der ligger allerede en meddelelse ${fra} - ${til} ("${titel}"). To meddelelser kan ikke vises i samme periode - vælg datoer uden for den, eller fjern fluebenet på den anden tråd først.`,
   },
+  // P101: del-knap + boksen "Få garagen på hjemmeskærmen".
+  del: {
+    knap: 'Del',
+    aria: 'Del siden',
+    kopieret: 'Link kopieret',
+    kopiFejl: 'Kunne ikke kopiere - kopiér adressen i browseren',
+  },
+  hjemBoks: {
+    titel: 'Få garagen på hjemmeskærmen',
+    tekst: 'Åbner i fuld skærm som en app - og kan give dig besked på telefonen.',
+    knap: 'Føj til hjemmeskærm',
+    androidTrin: 'Tryk på ⋮ øverst til højre og vælg Føj til startskærm eller Installer app.',
+    iphoneTrin3: 'Åbn garagen fra det nye ikon',
+    iphoneLogin: 'Ikonet har sit eget login - du logger ind igen én gang dér.',
+    iphoneNote: 'Det skal være Safari.',
+    luk: 'Luk',
+  },
 };
 
 export type Ordbog = typeof da;

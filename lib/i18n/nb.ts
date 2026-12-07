@@ -1358,4 +1358,21 @@ export const nb: Ordbog = {
     overlap: (fra, til, titel) =>
       `Det ligger allerede en melding ${fra} - ${til} ("${titel}"). To meldinger kan ikke vises i samme periode - velg datoer utenfor den, eller fjern haken på den andre tråden først.`,
   },
+  // P101: del-knap + boksen "Få garagen på hjemmeskærmen".
+  del: {
+    knap: 'Del',
+    aria: 'Del siden',
+    kopieret: 'Lenken er kopiert',
+    kopiFejl: 'Kunne ikke kopiere - kopier adressen i nettleseren',
+  },
+  hjemBoks: {
+    titel: 'Få garasjen på Hjem-skjermen',
+    tekst: 'Åpnes i fullskjerm som en app - og kan gi deg varsler på telefonen.',
+    knap: 'Legg til på Hjem-skjerm',
+    androidTrin: 'Trykk på ⋮ øverst til høyre og velg Legg til på startsiden eller Installer appen.',
+    iphoneTrin3: 'Åpne garasjen fra det nye ikonet',
+    iphoneLogin: 'Ikonet har sin egen innlogging - du logger inn på nytt én gang der.',
+    iphoneNote: 'Det må være Safari.',
+    luk: 'Lukk',
+  },
 };

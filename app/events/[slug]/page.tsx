@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import TilbageRaekke from '@/components/TilbageRaekke';
+import DelKnap from '@/components/DelKnap';
 import Link from 'next/link';
 import { getEvent, getMinTilmelding } from '@/lib/events';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
@@ -53,17 +54,18 @@ export default async function EventDetaljeSide({ params }: { params: { slug: str
         {event.opretter && <p className="text-sm text-grafit-400">{t.oprettetAf(event.opretter)}</p>}
       </div>
 
-      {/* Føj til kalender (.ics) - kun når eventet har en dato */}
-      {event.startsAt && (
-        <div className="mt-3">
+      {/* Føj til kalender (.ics) - kun når eventet har en dato. P101: Del ved siden af. */}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {event.startsAt && (
           <a
             href={`/events/${event.slug}/ics`}
             className="inline-flex items-center gap-1.5 rounded-lg border border-grafit-200 bg-white px-3 py-1.5 text-sm font-medium text-grafit-700 hover:border-kobber-300 hover:text-kobber-700"
           >
             {t.foejTilKalender}
           </a>
-        </div>
-      )}
+        )}
+        <DelKnap titel={event.title} sti={`/events/${event.slug}`} />
+      </div>
 
       {event.description && (
         <div className="mt-5 rounded-2xl border border-grafit-200 bg-white p-5">

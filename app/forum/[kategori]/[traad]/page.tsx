@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import TilbageRaekke from '@/components/TilbageRaekke';
+import DelKnap from '@/components/DelKnap';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { fjernFed } from '@/lib/forum-format';
@@ -170,6 +171,10 @@ export default async function TraadSide({
       <p className="mt-1 text-sm text-grafit-500">
         {f.traadMeta(dato(traad.createdAt, minSprog), traad.replyCount, traad.viewCount)}
       </p>
+      {/* P101 (forslag A): del-knap under titlen - også fra hjemmeskærms-ikonet. */}
+      <div className="mt-3">
+        <DelKnap titel={traad.title} sti={`/forum/${traad.kategori.slug}/${traad.slug}`} />
+      </div>
 
       {/* P85: "Slå fra" for den, der følger tråden (har skrevet i den). */}
       {ctx.user && <NotifSlaaFra hvad="traad" id={traad.id} opfrisk={String(indlaeg.length)} />}

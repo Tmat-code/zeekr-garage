@@ -4,6 +4,7 @@
 // den lange tekst kun hentes af selve siden og ikke kommer med i klient-bundlen.
 // P93d: push-afsnittene (gemmer/hvor/hvor længe/slet/cookies) godkendt af Torben 6-12-2026.
 // P93e: Hvor længe (log ind igen) + Cookies (push ønsket + "Ikke nu") godkendt af Torben 6-12-2026.
+// P101: Cookies nævner "Luk" på boksen om hjemmeskærmen (7-12-2026).
 //
 // Inline-markup (renderes af app/privatliv/page.tsx): **fed**, [tekst](/sti),
 // og mail-adresser bliver til mailto-links.
@@ -27,7 +28,7 @@ const da: PrivatlivTekst = {
   "metaTitel": "Privatliv & cookies",
   "titel": "Privatliv & cookies",
   "intro": "Zeekr Garage er et uofficielt, ikke-kommercielt ejer-community, drevet af en privatperson. Her står i almindeligt sprog, hvad vi gemmer om dig, hvorfor, og hvordan du sletter det.",
-  "opdateret": "Sidst opdateret: 6. december 2026",
+  "opdateret": "Sidst opdateret: 7. december 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -197,7 +198,7 @@ const da: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Ingen statistik-, reklame- eller sporings-cookies. Slår du notifikationer til, lægger browseren en lille hjælper ind (en \"service worker\"). Den viser kun beskederne og åbner det rigtige sted på siden, når du trykker. Den gemmer ingen sider eller data. Desuden husker browseren, at du har slået notifikationer til på enheden (sammen med et internt kontonummer - ikke dit navn eller din mail), så de kan starte igen af sig selv, når du logger ind. Det slettes, når du slår notifikationer fra i Min garage. Vælger du \"Ikke nu\" ved beskeden om at bruge det samme sted hver gang, husker browseren det i 30 dage. Ellers gemmer vi ikke noget i din browser. Kommer der en dag statistik på siden, spørger vi først."
+          "tekst": "Ingen statistik-, reklame- eller sporings-cookies. Slår du notifikationer til, lægger browseren en lille hjælper ind (en \"service worker\"). Den viser kun beskederne og åbner det rigtige sted på siden, når du trykker. Den gemmer ingen sider eller data. Desuden husker browseren, at du har slået notifikationer til på enheden (sammen med et internt kontonummer - ikke dit navn eller din mail), så de kan starte igen af sig selv, når du logger ind. Det slettes, når du slår notifikationer fra i Min garage. Vælger du \"Ikke nu\" ved beskeden om at bruge det samme sted hver gang, husker browseren det i 30 dage. Lukker du boksen om at lægge garagen på hjemmeskærmen, husker browseren det. Ellers gemmer vi ikke noget i din browser. Kommer der en dag statistik på siden, spørger vi først."
         }
       ]
     },
@@ -222,7 +223,7 @@ const sv: PrivatlivTekst = {
   "metaTitel": "Integritet & cookies",
   "titel": "Integritet & cookies",
   "intro": "Zeekr Garage är ett inofficiellt, icke-kommersiellt ägarcommunity som drivs av en privatperson. Här står det på vanlig svenska vad vi sparar om dig, varför, och hur du raderar det.",
-  "opdateret": "Senast uppdaterad: 6 december 2026",
+  "opdateret": "Senast uppdaterad: 7 december 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -392,7 +393,7 @@ const sv: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Inga statistik-, reklam- eller spårningscookies. Om du slår på notiser lägger webbläsaren in en liten hjälpare (en \"service worker\"). Den visar bara notiserna och öppnar rätt ställe på sidan när du trycker. Den sparar inga sidor eller uppgifter. Dessutom kommer webbläsaren ihåg att du har slagit på notiser på enheten (tillsammans med ett internt kontonummer - inte ditt namn eller din mejladress), så att de kan starta igen av sig själva när du loggar in. Det raderas när du stänger av notiser i Mitt garage. Väljer du \"Inte nu\" vid meddelandet om att använda samma ställe varje gång, kommer webbläsaren ihåg det i 30 dagar. I övrigt sparar vi inget i din webbläsare. Om sidan en dag får statistik frågar vi först."
+          "tekst": "Inga statistik-, reklam- eller spårningscookies. Om du slår på notiser lägger webbläsaren in en liten hjälpare (en \"service worker\"). Den visar bara notiserna och öppnar rätt ställe på sidan när du trycker. Den sparar inga sidor eller uppgifter. Dessutom kommer webbläsaren ihåg att du har slagit på notiser på enheten (tillsammans med ett internt kontonummer - inte ditt namn eller din mejladress), så att de kan starta igen av sig själva när du loggar in. Det raderas när du stänger av notiser i Mitt garage. Väljer du \"Inte nu\" vid meddelandet om att använda samma ställe varje gång, kommer webbläsaren ihåg det i 30 dagar. Stänger du rutan om att lägga garaget på hemskärmen, kommer webbläsaren ihåg det. I övrigt sparar vi inget i din webbläsare. Om sidan en dag får statistik frågar vi först."
         }
       ]
     },
@@ -417,7 +418,7 @@ const en: PrivatlivTekst = {
   "metaTitel": "Privacy & cookies",
   "titel": "Privacy & cookies",
   "intro": "Zeekr Garage is an unofficial, non-commercial owner community run by a private individual. This page explains in plain English what we store about you, why, and how you delete it.",
-  "opdateret": "Last updated: 6 December 2026",
+  "opdateret": "Last updated: 7 December 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -587,7 +588,7 @@ const en: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "No statistics, advertising or tracking cookies. If you turn on notifications, your browser installs a small helper (a \"service worker\"). It only shows the notifications and opens the right place on the site when you tap. It stores no pages or data. Your browser also remembers that you have turned on notifications on the device (together with an internal account number - not your name or email), so they can start again by themselves when you log in. This is deleted when you turn notifications off in My garage. If you choose \"Not now\" on the message about using the same place every time, your browser remembers it for 30 days. Apart from that, we store nothing in your browser. If the site ever gets statistics, we will ask first."
+          "tekst": "No statistics, advertising or tracking cookies. If you turn on notifications, your browser installs a small helper (a \"service worker\"). It only shows the notifications and opens the right place on the site when you tap. It stores no pages or data. Your browser also remembers that you have turned on notifications on the device (together with an internal account number - not your name or email), so they can start again by themselves when you log in. This is deleted when you turn notifications off in My garage. If you choose \"Not now\" on the message about using the same place every time, your browser remembers it for 30 days. If you close the box about adding the garage to your home screen, the browser remembers that. Apart from that, we store nothing in your browser. If the site ever gets statistics, we will ask first."
         }
       ]
     },
@@ -615,7 +616,7 @@ const nb: PrivatlivTekst = {
   "metaTitel": "Personvern & cookies",
   "titel": "Personvern & cookies",
   "intro": "Zeekr Garage er et uoffisielt, ikke-kommersielt eierfellesskap, drevet av en privatperson. Her står det i vanlig språk hva vi lagrer om deg, hvorfor, og hvordan du sletter det.",
-  "opdateret": "Sist oppdatert: 6. desember 2026",
+  "opdateret": "Sist oppdatert: 7. desember 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -785,7 +786,7 @@ const nb: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Ingen statistikk-, reklame- eller sporingscookies. Slår du på varsler, legger nettleseren inn en liten hjelper (en \"service worker\"). Den viser bare varslene og åpner riktig sted på siden når du trykker. Den lagrer ingen sider eller data. I tillegg husker nettleseren at du har slått på varsler på enheten (sammen med et internt kontonummer - ikke navnet ditt eller e-posten din), slik at de kan starte igjen av seg selv når du logger inn. Det slettes når du slår av varsler i Min garasje. Velger du \"Ikke nå\" ved beskjeden om å bruke det samme stedet hver gang, husker nettleseren det i 30 dager. Ellers lagrer vi ingenting i nettleseren din. Kommer det en dag statistikk på siden, spør vi først."
+          "tekst": "Ingen statistikk-, reklame- eller sporingscookies. Slår du på varsler, legger nettleseren inn en liten hjelper (en \"service worker\"). Den viser bare varslene og åpner riktig sted på siden når du trykker. Den lagrer ingen sider eller data. I tillegg husker nettleseren at du har slått på varsler på enheten (sammen med et internt kontonummer - ikke navnet ditt eller e-posten din), slik at de kan starte igjen av seg selv når du logger inn. Det slettes når du slår av varsler i Min garasje. Velger du \"Ikke nå\" ved beskjeden om å bruke det samme stedet hver gang, husker nettleseren det i 30 dager. Lukker du boksen om å legge garasjen på Hjem-skjermen, husker nettleseren det. Ellers lagrer vi ingenting i nettleseren din. Kommer det en dag statistikk på siden, spør vi først."
         }
       ]
     },

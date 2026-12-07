@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import TilbageRaekke from '@/components/TilbageRaekke';
+import DelKnap from '@/components/DelKnap';
 import Link from 'next/link';
 import { getMyConfirmedCounts, getMyCars } from '@/lib/queries';
 import { getMeldingCachet } from '@/lib/melding-cache';
@@ -153,6 +154,10 @@ export default async function MeldingSide({ params }: { params: { id: string } }
         />
       </div>
       <p className="mt-1 text-sm text-grafit-500">{md.meldt(dato(issue.created_at, sprog), issue.confirmations)}</p>
+      {/* P101 (forslag A): del-knap under titlen. */}
+      <div className="mt-3">
+        <DelKnap titel={issue.title} sti={`/melding/${issue.id}`} />
+      </div>
 
       {/* P85: klokke-besked om meldingen - "Slå fra" for følgere + læst ved åbning. */}
       {ctx.user && (

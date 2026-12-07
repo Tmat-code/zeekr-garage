@@ -12,6 +12,7 @@ import { relativTid, datoTid, datoBrik } from '@/lib/i18n/format';
 import { getNaesteEvent, getMinTilmelding } from '@/lib/events';
 import { getVaekstCachet } from '@/lib/vaekst';
 import { VaekstBoks } from '@/components/VaekstBoks';
+import HjemmeskaermBoks from '@/components/HjemmeskaermBoks';
 import { SITE } from '@/lib/config';
 import { SITE_ORIGIN } from '@/lib/seo';
 import { da } from '@/lib/i18n/da';
@@ -186,6 +187,9 @@ export default async function Forside() {
           </div>
         </div>
       </section>
+
+      {/* P101: "Få garagen på hjemmeskærmen" - kun telefon i browseren (ikke fra ikonet). */}
+      <HjemmeskaermBoks side="forside" className="mx-auto max-w-5xl px-4 pt-6" />
 
       {/* P66d + P66f: én boks med kobber-ramme - OTA-linje(r) øverst, næste event nederst
           (Torben 2-12: to forskellige bokse så underlige ud sammen). Ingen af delene = ingen boks. */}

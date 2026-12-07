@@ -1365,4 +1365,21 @@ export const en: Ordbog = {
     overlap: (fra, til, titel) =>
       `There is already a notice ${fra} - ${til} ("${titel}"). Two notices cannot be shown in the same period - pick dates outside it, or untick the other thread first.`,
   },
+  // P101: del-knap + boksen "Få garagen på hjemmeskærmen".
+  del: {
+    knap: 'Share',
+    aria: 'Share this page',
+    kopieret: 'Link copied',
+    kopiFejl: 'Could not copy - copy the address from the browser',
+  },
+  hjemBoks: {
+    titel: 'Get the garage on your home screen',
+    tekst: 'Opens full screen like an app - and can notify you on your phone.',
+    knap: 'Add to home screen',
+    androidTrin: 'Tap ⋮ at the top right and choose Add to Home screen or Install app.',
+    iphoneTrin3: 'Open the garage from the new icon',
+    iphoneLogin: 'The icon has its own login - you sign in once more there.',
+    iphoneNote: 'It has to be Safari.',
+    luk: 'Close',
+  },
 };

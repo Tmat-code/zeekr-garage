@@ -7,6 +7,7 @@ import '@fontsource/archivo/800.css';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import InstallerLytter from '@/components/InstallerLytter';
 import { SITE } from '@/lib/config';
 import { hentSprog } from '@/lib/i18n/server';
 import { ordbog } from '@/lib/i18n';
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="flex min-h-screen flex-col">
         <SprogProvider sprog={sprog}>
           <Header />
+          <InstallerLytter />
           <main className="flex-1 overflow-x-clip">{children}</main>
           <Footer />
         </SprogProvider>
