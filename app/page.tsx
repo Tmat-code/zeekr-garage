@@ -140,18 +140,20 @@ export default async function Forside() {
             <p className="mt-5 max-w-xl text-lg text-grafit-300">
               {f.heroTekst}
             </p>
+            {/* P99: "Åbn forummet" står først (samme rækkefølge som resten af forsiden).
+                Logget ind: "Stem med" -> /feedback. Logget ud: "Vær med" -> /login. */}
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
-                href={user ? '/feedback' : '/login'}
+                href="/forum"
                 className="inline-flex items-center justify-center rounded-lg bg-kobber-500 px-5 py-2.5 font-semibold text-white transition-colors hover:bg-kobber-600"
               >
-                {f.vaerMed}
+                {f.aabnForum}
               </Link>
               <Link
-                href="/forum"
+                href={user ? '/feedback' : '/login'}
                 className="inline-flex items-center justify-center rounded-lg border border-grafit-600 px-5 py-2.5 font-semibold text-grafit-100 transition-colors hover:border-kobber-500 hover:text-white"
               >
-                {f.aabnForum}
+                {user ? f.stemMed : f.vaerMed}
               </Link>
             </div>
             {/* P66c: velkomsten (forside-beskeden) står nu under knapperne som en
@@ -271,7 +273,7 @@ export default async function Forside() {
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="font-display text-2xl font-bold tracking-tight">{f.forumTitel}</h2>
               <span className="chip bg-kobber-700/25 text-grafit-50 ring-1 ring-inset ring-kobber-500/50">
-                <span className="text-kobber-300" aria-hidden="true">●</span> {f.liveNu}
+                <span className="live-prik" aria-hidden="true" /> {f.liveNu}
               </span>
             </div>
             <p className="mt-3 max-w-xl text-grafit-300">
@@ -365,7 +367,7 @@ export default async function Forside() {
               <div className="flex min-w-0 items-center gap-2.5">
                 <h2 className="font-display text-xl font-bold tracking-tight text-grafit-900">{f.feedbackTitel}</h2>
                 <span className="chip shrink-0 bg-kobber-50 text-kobber-700 ring-1 ring-inset ring-kobber-700/25">
-                  ● {f.liveNu}
+                  <span className="live-prik live-prik-lys" aria-hidden="true" /> {f.liveNu}
                 </span>
               </div>
               <Link href="/feedback" className="shrink-0 whitespace-nowrap text-sm font-semibold text-kobber-700 hover:text-kobber-600">

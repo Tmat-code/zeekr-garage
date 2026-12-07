@@ -142,6 +142,7 @@ export const da = {
     heroTekst:
       'Et uofficielt fællesskab, hvor ejere mødes, deler erfaringer og hjælper hinanden. Vi samler fejl og ønsker som konstruktiv feedback til Zeekr - fordi vi vil se gode biler blive endnu bedre.',
     vaerMed: 'Vær med',
+    stemMed: 'Stem med', // P99: knappen øverst på forsiden for indloggede
     aabnForum: 'Åbn forummet',
     heroNote: 'Uofficielt ejer-community · ikke tilknyttet eller sponsoreret af Zeekr.',
     talMeldinger: 'Meldinger',

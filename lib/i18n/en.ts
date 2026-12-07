@@ -127,6 +127,7 @@ export const en: Ordbog = {
     heroTekst:
       'An unofficial community where owners meet, share experiences and help each other. We collect bugs and wishes as constructive feedback to Zeekr - because we want to see good cars get even better.',
     vaerMed: 'Join in',
+    stemMed: 'Cast your vote', // P99: knappen øverst på forsiden for indloggede
     aabnForum: 'Open the forum',
     heroNote: 'Unofficial owner community · not affiliated with or sponsored by Zeekr.',
     talMeldinger: 'Issues',

@@ -128,6 +128,7 @@ export const sv: Ordbog = {
     heroTekst:
       'En inofficiell gemenskap där ägare möts, delar erfarenheter och hjälper varandra. Vi samlar fel och önskemål som konstruktiv feedback till Zeekr - för att vi vill se bra bilar bli ännu bättre.',
     vaerMed: 'Var med',
+    stemMed: 'Rösta med', // P99: knappen øverst på forsiden for indloggede
     aabnForum: 'Öppna forumet',
     heroNote: 'Inofficiell ägargemenskap · inte knuten till eller sponsrad av Zeekr.',
     talMeldinger: 'Ärenden',

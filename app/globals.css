@@ -25,6 +25,30 @@ body {
   .hero-streaks > * { animation: none; }
 }
 
+/* P99: "Live nu"-prikken blinker grønt. Bevidst undtagelse fra grafit + kobber
+   (kun prikken). Står stille, hvis brugeren har slået "reducér bevægelse" til. */
+@keyframes live-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .25; }
+}
+.live-prik {
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 9999px;
+  background-color: #4ade80;
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, .25);
+  vertical-align: middle;
+  animation: live-blink 1.6s ease-in-out infinite;
+}
+.live-prik-lys {
+  background-color: #16a34a;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, .2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-prik { animation: none; }
+}
+
 /* Fokus-ring i kobber i stedet for browser-blaa */
 *:focus-visible {
   outline: 2px solid #c2683f;

@@ -131,6 +131,7 @@ export const nb: Ordbog = {
     heroTekst:
       'Et uoffisielt fellesskap der eiere møtes, deler erfaringer og hjelper hverandre. Vi samler feil og ønsker som konstruktiv tilbakemelding til Zeekr - fordi vi vil se gode biler bli enda bedre.',
     vaerMed: 'Bli med',
+    stemMed: 'Stem med', // P99: knappen øverst på forsiden for indloggede
     aabnForum: 'Åpne forumet',
     heroNote: 'Uoffisielt eierfellesskap · ikke tilknyttet eller sponset av Zeekr.',
     talMeldinger: 'Innmeldinger',
