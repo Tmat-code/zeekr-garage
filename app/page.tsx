@@ -306,7 +306,15 @@ export default async function Forside() {
                         <span className={`block truncate text-sm text-grafit-50 ${tr.fastgjort ? 'font-semibold' : 'font-medium'}`}>{tr.title}</span>
                         <span className={`mt-0.5 block truncate text-xs ${tr.fastgjort ? 'text-grafit-300' : 'text-grafit-400'}`}>
                           {tr.fastgjort && `${t.forum.fastgjort} · `}
-                          {tr.kategoriNavn} ·{' '}
+                          {/* Modeltråde: modellen som lille chip (kobberkant, som
+                              modelchipsene nedenfor); andre rum som tekst. */}
+                          {tr.erModel ? (
+                            <span className="mr-1.5 inline-block rounded border border-kobber-400/50 px-1.5 py-px font-medium text-kobber-200">
+                              {tr.kategoriNavn}
+                            </span>
+                          ) : (
+                            `${tr.kategoriNavn} · `
+                          )}
                           {tr.replyCount > 0
                             ? t.forum.senesteSvarTid(relativTid(tr.lastPostAt, sprog))
                             : t.forum.oprettetTid(relativTid(tr.createdAt ?? tr.lastPostAt, sprog))}

@@ -464,6 +464,7 @@ export type ForsideTraad = {
   replyCount: number;
   kategoriSlug: string;
   kategoriNavn: string;
+  erModel?: boolean; // modelforum -> modellen vises som chip på forsiden
   fastgjort: boolean; // P98: fastgjort Nyt fra admin-tråd øverst
   paaMobil: boolean; // P98: vises også på mobil (3 i alt, højst 2 admin)
 };
@@ -479,7 +480,7 @@ export async function getNyesteTraadeForside(
   // gammel last_post_at aldrig skubber dem ud; resten efter seneste aktivitet.
   const graense = adminGraense(nu).toISOString();
   const kol = (ekstra: string) =>
-    `id, slug, title, last_post_at, reply_count, is_pinned, created_at, kategori:forum_categories ( slug, name${ekstra} )`;
+    `id, slug, title, last_post_at, reply_count, is_pinned, created_at, kategori:forum_categories ( slug, name, model_id${ekstra} )`;
   const byg = (ekstra: string) =>
     Promise.all([
       sb
@@ -517,6 +518,7 @@ export async function getNyesteTraadeForside(
     createdAt: r.created_at,
     replyCount: r.reply_count ?? 0,
     kategoriSlug: r.kategori.slug,
+    erModel: !!r.kategori.model_id,
     kategoriNavn:
       oversatFelt(r.kategori.name ?? '', laesKategoriOversaettelser(r.kategori.oversaettelser), sprog, 'name') ?? '',
     fastgjort: r.fastgjort,
