@@ -17,8 +17,12 @@ function Post({ p, loestKnap }: { p: OtaListePost; loestKnap: boolean }) {
   return (
     <li className="flex items-center gap-2 border-t border-grafit-100 py-2 first:border-t-0">
       <div className="min-w-0 flex-1">
-        <Link href={`/melding/${p.issueId}`} className="block truncate text-sm font-medium text-grafit-900 hover:text-kobber-700">
-          {p.titel}
+        {/* 8-12 (Torben): tydeligt link - titlen åbner meldingen. */}
+        <Link
+          href={`/melding/${p.issueId}`}
+          className="block truncate text-sm font-medium text-kobber-700 underline decoration-kobber-300 underline-offset-2 hover:text-kobber-800 hover:decoration-kobber-600"
+        >
+          {p.titel} <span aria-hidden>→</span>
         </Link>
         <p className="text-xs text-grafit-500">
           {p.modelNavn.replace('Zeekr ', '')} {p.visning}: {o.tal(p.stadig, p.rettet)}

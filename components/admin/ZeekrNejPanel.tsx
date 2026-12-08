@@ -16,9 +16,9 @@ function Post({ p }: { p: ZeekrNejListePost }) {
     <li className="border-t border-grafit-100 py-2 first:border-t-0">
       <Link
         href={`/melding/${p.issueId}`}
-        className="block text-sm font-medium text-grafit-900 [overflow-wrap:anywhere] hover:text-kobber-700"
+        className="block text-sm font-medium text-kobber-700 underline decoration-kobber-300 underline-offset-2 [overflow-wrap:anywhere] hover:text-kobber-800 hover:decoration-kobber-600"
       >
-        {p.titel}
+        {p.titel} <span aria-hidden>→</span>
       </Link>
       <p className="mt-0.5 border-l-2 border-kobber-300 pl-2 text-xs text-grafit-600 [overflow-wrap:anywhere]">
         <span className="font-medium text-grafit-700">

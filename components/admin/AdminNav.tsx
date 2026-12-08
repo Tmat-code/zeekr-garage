@@ -74,7 +74,9 @@ export default function AdminNav({
         return (
           <Link
             key={f.href}
-            href={f.href}
+            // 8-12 (Torben): er der noget på listerne efter OTA, hopper
+            // Feedback-fanen direkte ned til dem (sektionen #efter-ota).
+            href={f.href === '/admin/feedback' && badge > 0 ? '/admin/feedback#efter-ota' : f.href}
             aria-current={aktiv ? 'page' : undefined}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
               aktiv
