@@ -15,7 +15,9 @@ import { VaekstBoks } from '@/components/VaekstBoks';
 import HjemmeskaermBoks from '@/components/HjemmeskaermBoks';
 import { hentHjemBoksKonto } from '@/lib/hjem-boks-server';
 import { SITE } from '@/lib/config';
-import { SITE_ORIGIN, sideAlternates } from '@/lib/seo';
+import { SITE_ORIGIN } from '@/lib/seo';
+import { headers } from 'next/headers';
+import { SPROG_URL_HEADER, erUiSprog } from '@/lib/i18n/sprog';
 import { da } from '@/lib/i18n/da';
 import { jsonLdTekst, websiteJsonLd } from '@/lib/strukturdata';
 
@@ -23,8 +25,12 @@ import { jsonLdTekst, websiteJsonLd } from '@/lib/strukturdata';
 export const dynamic = 'force-dynamic';
 
 // P46: canonical (titel/beskrivelse/OG kommer fra layoutet).
+// 8-12: på forsiden taber Next ?sprog i <head> (resolve-url.js gør '/?x' til
+// bare origin), så sprog-udgaverne af forsiden står KUN i sitemap'en (det
+// godtager Google). En sprog-udgave får ingen canonical (= sig selv), ellers
+// ville den pege på den danske forside.
 export function generateMetadata() {
-  return { alternates: sideAlternates('/') };
+  return erUiSprog(headers().get(SPROG_URL_HEADER)) ? {} : { alternates: { canonical: '/' } };
 }
 
 function kortModel(navn: string) {
