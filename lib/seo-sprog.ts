@@ -23,3 +23,14 @@ export function sprogAlternates(sti: string, aktivt: UiSprog | null): {
   languages['x-default'] = sti;
   return { canonical: aktivt ? medSprog(sti, aktivt) : sti, languages };
 }
+
+// 8-12: forsidens sprog-udgaver som HTTP Link-header (se middleware.ts).
+// En sprog-udgave får også canonical = sig selv; den danske forside har sin
+// canonical i siden.
+export function forsideSprogLink(origin: string, aktivt: UiSprog | null): string {
+  const url = (s: UiSprog) => (s === 'da' ? `${origin}/` : `${origin}/?${SPROG_PARAM}=${s}`);
+  const dele = UI_SPROG.map((s) => `<${url(s)}>; rel="alternate"; hreflang="${s}"`);
+  dele.push(`<${origin}/>; rel="alternate"; hreflang="x-default"`);
+  if (aktivt && aktivt !== 'da') dele.push(`<${url(aktivt)}>; rel="canonical"`);
+  return dele.join(', ');
+}

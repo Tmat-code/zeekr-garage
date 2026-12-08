@@ -26,9 +26,9 @@ export const dynamic = 'force-dynamic';
 
 // P46: canonical (titel/beskrivelse/OG kommer fra layoutet).
 // 8-12: på forsiden taber Next ?sprog i <head> (resolve-url.js gør '/?x' til
-// bare origin), så sprog-udgaverne af forsiden står KUN i sitemap'en (det
-// godtager Google). En sprog-udgave får ingen canonical (= sig selv), ellers
-// ville den pege på den danske forside.
+// bare origin), så forsidens sprog-udgaver + deres canonical sendes som HTTP
+// Link-header fra middleware.ts (og står i sitemap'en). Her får en
+// sprog-udgave derfor ingen canonical, ellers ville den pege på den danske.
 export function generateMetadata() {
   return erUiSprog(headers().get(SPROG_URL_HEADER)) ? {} : { alternates: { canonical: '/' } };
 }

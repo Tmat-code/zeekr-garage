@@ -1,6 +1,8 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { SPROG_PARAM, SPROG_URL_HEADER, erUiSprog } from '@/lib/i18n/sprog';
+import { forsideSprogLink } from '@/lib/seo-sprog';
+import { SITE } from '@/lib/config';
 
 // Holder Supabase-login-sessionen frisk ved hver navigation (anbefalet af @supabase/ssr).
 export async function middleware(request: NextRequest) {
@@ -43,6 +45,14 @@ export async function middleware(request: NextRequest) {
   // med RLS, som begge validerer tokenet. Middlewarens eneste job er at holde
   // cookien frisk, og det goer getSession() lige saa vel.
   await supabase.auth.getSession();
+
+  // 8-12: forsidens sprog-udgaver til Google. Next taber ?sprog i <head> på '/'
+  // (resolve-url.js, også i Next 15), så de sendes som HTTP Link-header i
+  // stedet - den læser Google på lige fod med <link> i siden.
+  if (request.nextUrl.pathname === '/') {
+    const link = forsideSprogLink(`https://${SITE.domain}`, erUiSprog(sprogParam) ? sprogParam : null);
+    response.headers.set('Link', link);
+  }
   return response;
 }
 
