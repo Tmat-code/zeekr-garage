@@ -93,5 +93,12 @@ export function sideAlternates(sti: string) {
   } catch {
     aktivt = null;
   }
-  return sprogAlternates(sti, aktivt);
+  // Absolutte adresser: Next tabte ?sprog på forsiden ('/'), når den selv
+  // gjorde '/?sprog=sv' absolut (set live 8-12).
+  const r = sprogAlternates(sti, aktivt);
+  const abs = (u: string) => (u === '/' ? SITE_ORIGIN : u.startsWith('/?') ? `${SITE_ORIGIN}${u}` : u);
+  return {
+    canonical: abs(r.canonical),
+    languages: Object.fromEntries(Object.entries(r.languages).map(([k, v]) => [k, abs(v)])),
+  };
 }
