@@ -35,6 +35,8 @@ import GrundVaelger from '@/components/forum/GrundVaelger';
 import RapporterKnap from '@/components/forum/RapporterKnap';
 import ForumTekst from '@/components/forum/ForumTekst';
 import LinkPreviewKort from '@/components/forum/LinkPreviewKort';
+import { udenKortUrl } from '@/lib/forum-links';
+import LinkForhaandsvisning from '@/components/forum/LinkForhaandsvisning';
 import { gaetSprog, type ForumSprog } from '@/lib/forum-sprog';
 import { useOrdbog, useSprog } from '@/lib/i18n/klient';
 
@@ -142,7 +144,8 @@ function IndlaegKort({
   const kanGemme = p.isOpening ? tekst.trim().length > 0 : harIndhold;
   // P38 (FB-stil): er indlægget KUN linket (intet andet), skjul URL-teksten og
   // vis bare kortet. Er der også tekst, beholdes den (med linket klikbart) + kort.
-  const kunLink = !!p.linkPreview && p.body.trim() === p.linkPreview.url;
+  // 8-12: står linket for sig selv / sidst på en linje, vises det kun som kort.
+  const kunLink = !!p.linkPreview && udenKortUrl(p.body, p.linkPreview.url) === '';
 
   // Trin 3 (FB-stil "Oversæt"): vis knappen når indlægget har tekst der IKKE ser
   // ud til at være på læserens sprog (billigt gæt - LT afgør det autoritativt ved
@@ -151,7 +154,8 @@ function IndlaegKort({
   const kanOversaette =
     harProsa && !p.isRemoved && gaetSprog(p.body) !== minSprog;
   // Hvilken krop renderes: den oversatte (når slået til) ellers originalen.
-  const visBody = visOversat && oversat != null ? oversat : p.body;
+  const raaBody = visOversat && oversat != null ? oversat : p.body;
+  const visBody = p.linkPreview ? udenKortUrl(raaBody, p.linkPreview.url) : raaBody;
 
   function haandterOversaet() {
     // Toggle tilbage til original uden nyt kald, hvis vi allerede har oversat.
@@ -258,6 +262,7 @@ function IndlaegKort({
             placeholder={p.isOpening ? f.traadTekstPh : f.svarPh}
           />
           <p className="-mt-1 text-xs text-grafit-400">{f.formatHjaelp}</p>
+          <LinkForhaandsvisning tekst={tekst} />
 
           {/* Eksisterende billeder - klik × for at markere til fjernelse */}
           {p.billederPaths.length > 0 && (
@@ -830,6 +835,7 @@ export default function ForumTraad({
               placeholder={svarTil ? f.svarTilPh(svarTil.navn) : f.svarPh}
             />
             <p className="-mt-1 text-xs text-grafit-400">{f.formatHjaelp}</p>
+            <LinkForhaandsvisning tekst={ny} />
             <BilledeUpload key={billedNulstil} onChange={setSvarBilleder} disabled={pending} />
             {videoTilladt && (
               <VideoUpload

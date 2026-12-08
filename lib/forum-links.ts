@@ -96,3 +96,27 @@ export function vaertAf(url: string): string {
     return url;
   }
 }
+
+// 8-12 (Torben): når et indlæg får et link-kort, skal linket ikke OGSÅ stå som
+// tekst. Fjernes kun, når kortets URL står for sig selv på en linje eller sidst
+// på en linje ("Jeg har købt denne https://..."). Står linket midt i en
+// sætning, bliver det stående, ellers går sætningen i stykker. Kun den første
+// forekomst (kortet er for den første URL). Tomme linjer, der bliver tilbage,
+// slås sammen, så der højst er én tom linje.
+export function udenKortUrl(text: string, kortUrl: string): string {
+  if (!text || !kortUrl) return text;
+  const maal = normaliserUrl(kortUrl);
+  const linjer = text.split('\n');
+  for (let i = 0; i < linjer.length; i++) {
+    const segs = autolinkSegmenter(linjer[i]);
+    const idx = segs.findIndex((s) => s.t === 'url');
+    if (idx === -1) continue;
+    const seg = segs[idx];
+    if (normaliserUrl(seg.s) !== maal) return text; // første URL er en anden -> rør intet
+    const efter = segs.slice(idx + 1).map((s) => s.s).join('');
+    if (!/^[\s.,!?;:)]*$/.test(efter)) return text; // midt i en sætning -> behold (tegn som '.' til sidst er ok)
+    linjer[i] = segs.slice(0, idx).map((s) => s.s).join('').replace(/[ \t:–-]+$/, '').trimEnd();
+    break;
+  }
+  return linjer.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}

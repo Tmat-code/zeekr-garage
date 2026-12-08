@@ -27,6 +27,7 @@ export const nb: Ordbog = {
   },
 
   nav: {
+    forumNyt: 'Nytt i forumet',
     forum: 'Forum',
     feedback: 'Feedback',
     events: 'Arrangementer',
@@ -501,6 +502,8 @@ export const nb: Ordbog = {
   },
 
   forum: {
+    linkHenter: 'Henter lenkekort ...',
+    linkKortVises: 'Slik vises lenken i innlegget ditt:',
     // Forsidens "Nyeste i forummet": tiden siger, hvad den gælder.
     senesteSvarTid: (tid: string) => `siste svar ${tid}`,
     oprettetTid: (tid: string) => `opprettet ${tid}`,

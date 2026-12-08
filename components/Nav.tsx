@@ -4,12 +4,26 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useOrdbog } from '@/lib/i18n/klient';
 import LogUdForm from '@/components/LogUdForm';
+import { useForumNyt } from '@/components/useForumNyt';
 
 type Props = {
   erModerator: boolean;
   indlogget: boolean;
   aabneRapporter?: number;
+  forumNyt?: boolean;
 };
+
+// 8-12: lille kobberprik ved "Forum", når der er noget ulæst (ingen tal).
+function NytPrik({ titel }: { titel: string }) {
+  return (
+    <span
+      role="img"
+      aria-label={titel}
+      title={titel}
+      className="ml-1 inline-block h-2 w-2 rounded-full bg-kobber-600 align-middle"
+    />
+  );
+}
 
 // Lille kobber-tal-badge til "kræver opmærksomhed" (åbne forum-rapporter).
 function Badge({ antal }: { antal: number }) {
@@ -32,8 +46,9 @@ const LINKS: { href: string; noegle: NavNoegle }[] = [
   { href: '/om', noegle: 'om' },
 ];
 
-export default function Nav({ erModerator, indlogget, aabneRapporter = 0 }: Props) {
+export default function Nav({ erModerator, indlogget, aabneRapporter = 0, forumNyt = false }: Props) {
   const t = useOrdbog();
+  const nyt = useForumNyt(forumNyt, indlogget);
   const [open, setOpen] = useState(false);
   const luk = () => setOpen(false);
   // P44: den fulde menu fylder mere end headeren har plads til på tablet/smal
@@ -53,6 +68,7 @@ export default function Nav({ erModerator, indlogget, aabneRapporter = 0 }: Prop
             className="rounded-lg px-2.5 py-1.5 text-grafit-600 hover:bg-grafit-100"
           >
             {t.nav[l.noegle]}
+            {l.noegle === 'forum' && nyt && <NytPrik titel={t.nav.forumNyt} />}
           </Link>
         ))}
         {erModerator && (
@@ -122,6 +138,7 @@ export default function Nav({ erModerator, indlogget, aabneRapporter = 0 }: Prop
                 className="rounded-lg px-3 py-2.5 text-grafit-700 hover:bg-grafit-100"
               >
                 {t.nav[l.noegle]}
+                {l.noegle === 'forum' && nyt && <NytPrik titel={t.nav.forumNyt} />}
               </Link>
             ))}
             {erModerator && (

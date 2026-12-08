@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useOrdbog } from '@/lib/i18n/klient';
+import { useForumNyt } from '@/components/useForumNyt';
 import { klokkeBadge, useKlokkeTal } from '@/lib/klokke-tal';
 
 // P100b (forslag C): fast bundmenu på telefon (under sm = 640 px), både i
@@ -93,8 +94,17 @@ function Ikon({ hvad }: { hvad: Punkt }) {
   }
 }
 
-export default function BundMenu({ indlogget, startUlaest }: { indlogget: boolean; startUlaest: number }) {
+export default function BundMenu({
+  indlogget,
+  startUlaest,
+  forumNyt = false,
+}: {
+  indlogget: boolean;
+  startUlaest: number;
+  forumNyt?: boolean;
+}) {
   const t = useOrdbog();
+  const nyt = useForumNyt(forumNyt, indlogget);
   const sti = usePathname() ?? '/';
   const ulaest = useKlokkeTal(startUlaest);
   const [tastatur, setTastatur] = useState(false);
@@ -129,7 +139,7 @@ export default function BundMenu({ indlogget, startUlaest }: { indlogget: boolea
 
   const punkter: { id: Punkt; href: string; tekst: string; aria?: string }[] = [
     { id: 'forside', href: '/', tekst: t.nav.forside },
-    { id: 'forum', href: '/forum', tekst: t.nav.forum },
+    { id: 'forum', href: '/forum', tekst: t.nav.forum, aria: nyt ? `${t.nav.forum} - ${t.nav.forumNyt}` : undefined },
     { id: 'feedback', href: '/feedback', tekst: t.nav.feedback },
     ...(indlogget
       ? [
@@ -161,6 +171,10 @@ export default function BundMenu({ indlogget, startUlaest }: { indlogget: boolea
               >
                 <span className="relative inline-flex">
                   <Ikon hvad={p.id} />
+                  {/* 8-12: kobberprik på Forum, når der er noget ulæst. */}
+                  {p.id === 'forum' && nyt && (
+                    <span className="absolute -right-[3px] -top-[2px] h-[10px] w-[10px] rounded-full border-2 border-white bg-kobber-600" aria-hidden />
+                  )}
                   {p.id === 'notif' && badge && (
                     <span className="absolute -top-[5px] left-[13px] inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-white bg-kobber-600 px-1 text-[10px] font-bold leading-none text-white">
                       {badge}

@@ -23,6 +23,7 @@ export const sv: Ordbog = {
   },
 
   nav: {
+    forumNyt: 'Nytt i forumet',
     forum: 'Forum',
     feedback: 'Feedback',
     events: 'Evenemang',
@@ -501,6 +502,8 @@ export const sv: Ordbog = {
     ejerIkke: 'Äger ingen Zeekr än',
   },
   forum: {
+    linkHenter: 'Hämtar länkkort ...',
+    linkKortVises: 'Så här visas länken i ditt inlägg:',
     // Forsidens "Nyeste i forummet": tiden siger, hvad den gælder.
     senesteSvarTid: (tid: string) => `senaste svar ${tid}`,
     oprettetTid: (tid: string) => `skapad ${tid}`,

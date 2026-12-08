@@ -10,6 +10,7 @@ import PushVedLogin from './PushVedLogin';
 import { vapidOffentlig } from '@/lib/push-send';
 import MeddelelsesLinje from './MeddelelsesLinje';
 import WebappMarkoer from './WebappMarkoer';
+import { hentUlaest } from '@/lib/forum-ulaest-server';
 import BundMenu from './BundMenu';
 import HovedHoejde from './HovedHoejde';
 import { hentMinMeddelelse } from '@/lib/meddelelse-server';
@@ -25,10 +26,13 @@ export default async function Header() {
   const erModerator = rolleErModerator(rolle);
   // Åbne forum-rapporter -> badge på Værkstedet (kun moderatorer).
   // P98: meddelelseslinjen hentes kun for indloggede (samtidig med rapporterne).
-  const [aabneRapporter, meddelelse] = await Promise.all([
+  // 8-12: prikken på "Forum" (noget ulæst i forummet, P102-reglerne).
+  const [aabneRapporter, meddelelse, forumUlaest] = await Promise.all([
     erModerator ? getAabneRapporterAntal() : Promise.resolve(0),
     user ? hentMinMeddelelse() : Promise.resolve(null),
+    user ? hentUlaest() : Promise.resolve(null),
   ]);
+  const forumNyt = !!forumUlaest && forumUlaest.length > 0;
 
   return (
     <>
@@ -51,7 +55,7 @@ export default async function Header() {
               <NotifBell userId={user.id} initialUnread={ulaest} />
             </div>
           )}
-          <Nav erModerator={erModerator} indlogget={!!user} aabneRapporter={aabneRapporter} />
+          <Nav erModerator={erModerator} indlogget={!!user} aabneRapporter={aabneRapporter} forumNyt={forumNyt} />
         </div>
       </div>
     </header>
@@ -71,7 +75,7 @@ export default async function Header() {
     {/* P93e: push starter igen efter log ind + bjælken "et andet sted" (ikke sticky). */}
     {user && <PushVedLogin userId={user.id} vapidNoegle={vapidOffentlig()} />}
     {/* P100b: fast bundmenu på telefon (forslag C). Computer: skjult. */}
-    <BundMenu indlogget={!!user} startUlaest={ulaest} />
+    <BundMenu indlogget={!!user} startUlaest={ulaest} forumNyt={forumNyt} />
     </>
   );
 }

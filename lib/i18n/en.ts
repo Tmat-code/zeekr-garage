@@ -22,6 +22,7 @@ export const en: Ordbog = {
   },
 
   nav: {
+    forumNyt: 'New in the forum',
     forum: 'Forum',
     feedback: 'Feedback',
     events: 'Events',
@@ -500,6 +501,8 @@ export const en: Ordbog = {
     ejerIkke: 'Do not own a Zeekr yet',
   },
   forum: {
+    linkHenter: 'Fetching link card ...',
+    linkKortVises: 'This is how the link will show in your post:',
     // Forsidens "Nyeste i forummet": tiden siger, hvad den gælder.
     senesteSvarTid: (tid: string) => `last reply ${tid}`,
     oprettetTid: (tid: string) => `posted ${tid}`,

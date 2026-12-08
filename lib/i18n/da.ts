@@ -36,6 +36,7 @@ export const da = {
   },
 
   nav: {
+    forumNyt: 'Nyt i forummet',
     forum: 'Forum',
     feedback: 'Feedback',
     events: 'Events',
@@ -531,6 +532,8 @@ export const da = {
   // moderering af tråde). Kategorinavne/-beskrivelser + forum-regler er DB-
   // indhold og forbliver dansk til U7.
   forum: {
+    linkHenter: 'Henter link-kort ...',
+    linkKortVises: 'Sådan vises linket i dit indlæg:',
     // Forsidens "Nyeste i forummet": tiden siger, hvad den gælder.
     senesteSvarTid: (tid: string) => `seneste svar ${tid}`,
     oprettetTid: (tid: string) => `oprettet ${tid}`,

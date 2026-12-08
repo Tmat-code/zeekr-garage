@@ -10,6 +10,7 @@ import { useOrdbog } from '@/lib/i18n/klient';
 import MeddelelseFelt, { type MeddelelseVaerdi } from '@/components/forum/MeddelelseFelt';
 import { dkIdag, plusDage, visDato } from '@/lib/meddelelse';
 import type { MeddelelseOverlap } from '@/lib/forum-fejl';
+import LinkForhaandsvisning from '@/components/forum/LinkForhaandsvisning';
 
 export default function NyTraadForm({
   kategoriSlug,
@@ -125,6 +126,9 @@ export default function NyTraadForm({
           placeholder={f.indlaegPh}
         />
         <p className="mt-1 text-xs text-grafit-400">{f.formatHjaelp}</p>
+        <div className="mt-2">
+          <LinkForhaandsvisning tekst={body} />
+        </div>
       </div>
       <div>
         <label className="label">{f.billederValgfrit}</label>
