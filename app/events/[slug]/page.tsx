@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { sideAlternates } from '@/lib/seo';
 import TilbageRaekke from '@/components/TilbageRaekke';
 import DelKnap from '@/components/DelKnap';
 import Link from 'next/link';
@@ -14,7 +15,7 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: { params: { slug: string } }) {
   const [e, o] = await Promise.all([getEvent(params.slug), hentOrdbog()]);
   return e
-    ? { title: e.title, alternates: { canonical: `/events/${e.slug}` } }
+    ? { title: e.title, alternates: sideAlternates(`/events/${e.slug}`) }
     : { title: o.events.metaEvent, robots: { index: false, follow: true } };
 }
 

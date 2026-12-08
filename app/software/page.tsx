@@ -1,4 +1,5 @@
 import { getSoftwareHistorikPerModel } from '@/lib/ota';
+import { sideAlternates } from '@/lib/seo';
 import SoftwareHistorik from '@/components/SoftwareHistorik';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { oversaetOtaHistorik } from '@/lib/ota-oversaet';
@@ -7,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const t = await hentOrdbog();
-  return { title: t.software.titel, description: t.software.metaBeskrivelse, alternates: { canonical: '/software' } };
+  return { title: t.software.titel, description: t.software.metaBeskrivelse, alternates: sideAlternates('/software') };
 }
 
 export default async function SoftwareSide({

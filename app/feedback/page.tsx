@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { sideAlternates } from '@/lib/seo';
 import {
   getModels,
   getMyConfirmedCounts,
@@ -11,7 +12,7 @@ import { getMeldingerCachet } from '@/lib/melding-cache';
 
 export async function generateMetadata() {
   const t = await hentOrdbog();
-  return { title: t.feedback.metaTitel, alternates: { canonical: '/feedback' } };
+  return { title: t.feedback.metaTitel, alternates: sideAlternates('/feedback') };
 }
 
 // Altid frisk fra databasen (offentlig læsning, ingen statisk caching).

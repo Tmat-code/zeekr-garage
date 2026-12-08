@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { sideAlternates } from '@/lib/seo';
 import { SITE } from '@/lib/config';
 import { hentOrdbog } from '@/lib/i18n/server';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await hentOrdbog();
-  return { title: t.om.metaTitel, alternates: { canonical: '/om' } };
+  return { title: t.om.metaTitel, alternates: sideAlternates('/om') };
 }
 
 export default async function OmSide() {

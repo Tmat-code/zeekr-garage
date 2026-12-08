@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { sideAlternates } from '@/lib/seo';
 import { getEvents } from '@/lib/events';
 import { adminKontekst, rolleErModerator } from '@/lib/admin';
 import { datoTid } from '@/lib/i18n/format';
@@ -8,7 +9,7 @@ import type { Ordbog, UiSprog } from '@/lib/i18n';
 
 export async function generateMetadata() {
   const t = (await hentOrdbog()).events;
-  return { title: t.titel, description: t.metaBeskrivelse, alternates: { canonical: '/events' } };
+  return { title: t.titel, description: t.metaBeskrivelse, alternates: sideAlternates('/events') };
 }
 export const dynamic = 'force-dynamic';
 

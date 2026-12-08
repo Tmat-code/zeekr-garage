@@ -1,4 +1,5 @@
 import { getLinkGrupper, lokaliserLinkGrupper } from '@/lib/links';
+import { sideAlternates } from '@/lib/seo';
 import { getModels } from '@/lib/queries';
 import LinksVisning from '@/components/LinksVisning';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
@@ -7,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const t = await hentOrdbog();
-  return { title: t.links.titel, description: t.links.metaBeskrivelse, alternates: { canonical: '/links' } };
+  return { title: t.links.titel, description: t.links.metaBeskrivelse, alternates: sideAlternates('/links') };
 }
 
 export default async function LinksSide() {

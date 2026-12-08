@@ -21,6 +21,13 @@ export default function SprogVaelger() {
     startTransition(async () => {
       const res = await saetSprog(sprog);
       if (!res.ok) setValgt(aktuelt);
+      // 8-12: står siden på en sprog-adresse (?sprog=xx), fjernes den, så
+      // valget ikke overstyres af adressen.
+      const u = new URL(window.location.href);
+      if (u.searchParams.has('sprog')) {
+        u.searchParams.delete('sprog');
+        router.replace(u.pathname + u.search + u.hash);
+      }
       router.refresh();
     });
   }

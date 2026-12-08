@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { sideAlternates } from '@/lib/seo';
 import { supabaseServer } from '@/lib/supabase/server';
 import KontaktForm from '@/components/KontaktForm';
 import { hentOrdbog } from '@/lib/i18n/server';
@@ -7,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const t = await hentOrdbog();
-  return { title: t.kontakt.metaTitel, alternates: { canonical: '/kontakt' } };
+  return { title: t.kontakt.metaTitel, alternates: sideAlternates('/kontakt') };
 }
 
 // Privat henvendelses-kanal til staben - IKKE den offentlige feedback (/feedback

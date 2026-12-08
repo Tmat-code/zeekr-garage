@@ -15,7 +15,7 @@ import { VaekstBoks } from '@/components/VaekstBoks';
 import HjemmeskaermBoks from '@/components/HjemmeskaermBoks';
 import { hentHjemBoksKonto } from '@/lib/hjem-boks-server';
 import { SITE } from '@/lib/config';
-import { SITE_ORIGIN } from '@/lib/seo';
+import { SITE_ORIGIN, sideAlternates } from '@/lib/seo';
 import { da } from '@/lib/i18n/da';
 import { jsonLdTekst, websiteJsonLd } from '@/lib/strukturdata';
 
@@ -23,7 +23,9 @@ import { jsonLdTekst, websiteJsonLd } from '@/lib/strukturdata';
 export const dynamic = 'force-dynamic';
 
 // P46: canonical (titel/beskrivelse/OG kommer fra layoutet).
-export const metadata = { alternates: { canonical: '/' } };
+export function generateMetadata() {
+  return { alternates: sideAlternates('/') };
+}
 
 function kortModel(navn: string) {
   return navn.replace(/^Zeekr\s+/i, '');

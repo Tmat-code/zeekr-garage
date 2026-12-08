@@ -1,8 +1,15 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { SPROG_PARAM, SPROG_URL_HEADER, erUiSprog } from '@/lib/i18n/sprog';
 
 // Holder Supabase-login-sessionen frisk ved hver navigation (anbefalet af @supabase/ssr).
 export async function middleware(request: NextRequest) {
+  // 8-12: sprog-adresser (?sprog=sv osv.) til Google. Kun gyldige sprog sendes
+  // videre som header; alt andet ignoreres. Headeren fra klienten stoles aldrig på.
+  request.headers.delete(SPROG_URL_HEADER);
+  const sprogParam = request.nextUrl.searchParams.get(SPROG_PARAM);
+  if (erUiSprog(sprogParam)) request.headers.set(SPROG_URL_HEADER, sprogParam);
+
   let response = NextResponse.next({ request });
 
   const url =

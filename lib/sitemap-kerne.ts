@@ -5,7 +5,19 @@ export type SitemapPost = {
   lastModified?: string;
   changeFrequency?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
   priority?: number;
+  // 8-12: sprog-udgaver (hreflang) for sider, hvis rammer oversættes.
+  alternates?: { languages: Record<string, string> };
 };
+
+// 8-12: sprog-udgaverne af en adresse (dansk = den bare adresse = x-default).
+// Holdt fri for app-imports (testes af p46-seo-test); sprogene sendes ind.
+export function sprogUdgaver(url: string, sprog: readonly string[]): { languages: Record<string, string> } {
+  const languages: Record<string, string> = {};
+  const base = /^https?:\/\/[^/]+$/.test(url) ? `${url}/` : url; // forsiden: https://x.dk/?sprog=sv
+  for (const s of sprog) languages[s] = s === 'da' ? url : `${base}${base.includes('?') ? '&' : '?'}sprog=${s}`;
+  languages['x-default'] = url;
+  return { languages };
+}
 
 export type RaaMelding = { id: string; updated_at?: string | null; created_at?: string | null; sammenlagt_i?: string | null };
 export type RaaKategori = { slug: string; created_at?: string | null };
@@ -44,12 +56,16 @@ function nyeste(a: string | null | undefined, b: string | null | undefined): str
 export function bygSitemap(
   origin: string,
   d: { meldinger: RaaMelding[]; kategorier: RaaKategori[]; traade: RaaTraad[]; events: RaaEvent[] },
+  sprog: readonly string[] = [],
 ): SitemapPost[] {
-  const ud: SitemapPost[] = STATISKE_SIDER.map((s) => ({
-    url: `${origin}${s.sti === '/' ? '' : s.sti}`,
-    changeFrequency: s.changeFrequency,
-    priority: s.priority,
-  }));
+  // 8-12: sprog-udgaver på de faste sider og forummets rum/emner (deres rammer
+  // og beskrivelser oversættes). Meldinger og tråde er skrevet på ét sprog og
+  // får dem kun på selve siden.
+  const alt = (url: string) => (sprog.length > 1 ? { alternates: sprogUdgaver(url, sprog) } : {});
+  const ud: SitemapPost[] = STATISKE_SIDER.map((s) => {
+    const url = `${origin}${s.sti === '/' ? '' : s.sti}`;
+    return { url, changeFrequency: s.changeFrequency, priority: s.priority, ...alt(url) };
+  });
 
   for (const m of d.meldinger) {
     if (!m.id || m.sammenlagt_i) continue;
@@ -86,18 +102,22 @@ export function bygSitemap(
   }
   for (const k of d.kategorier) {
     if (!k.slug) continue;
+    const katUrl = `${origin}/forum/${encodeURIComponent(k.slug)}`;
     ud.push({
-      url: `${origin}/forum/${encodeURIComponent(k.slug)}`,
+      url: katUrl,
       lastModified: sidstPrKat.get(k.slug) ?? k.created_at ?? undefined,
       changeFrequency: 'daily',
       priority: 0.6,
+      ...alt(katUrl),
     });
     for (const [emne, sidst] of sidstPrEmne.get(k.slug) ?? []) {
+      const emneUrl = `${origin}/forum/${encodeURIComponent(k.slug)}?emne=${encodeURIComponent(emne)}`;
       ud.push({
-        url: `${origin}/forum/${encodeURIComponent(k.slug)}?emne=${encodeURIComponent(emne)}`,
+        url: emneUrl,
         lastModified: sidst,
         changeFrequency: 'daily',
         priority: 0.5,
+        ...alt(emneUrl),
       });
     }
   }

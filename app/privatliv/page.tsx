@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { sideAlternates } from '@/lib/seo';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { hentSprog } from '@/lib/i18n/server';
@@ -9,7 +10,7 @@ import { PRIVATLIV, type PrivatlivBlok } from '@/lib/i18n/privatliv';
 
 export async function generateMetadata(): Promise<Metadata> {
   const p = PRIVATLIV[await hentSprog()];
-  return { title: p.metaTitel, alternates: { canonical: '/privatliv' } };
+  return { title: p.metaTitel, alternates: sideAlternates('/privatliv') };
 }
 
 // Inline-markup: **fed**, [tekst](sti) og mail-adresser -> links.

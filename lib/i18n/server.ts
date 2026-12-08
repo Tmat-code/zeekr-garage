@@ -2,6 +2,7 @@
 // Må KUN importeres fra server-komponenter, server-actions og route-handlere.
 //
 // Rækkefølge (låst 27-11): profil.sprog > cookie zg_sprog > Accept-Language > da.
+// 8-12: ?sprog=xx i adressen (via middlewarens header) går forud for det hele.
 // Profil-opslaget er defensivt: findes kolonnen ikke endnu (migrationen ikke
 // kørt), eller fejler opslaget, behandles det som "ikke sat".
 
@@ -13,6 +14,7 @@ import { ordbog, type Ordbog } from './index';
 import {
   SPROG_COOKIE,
   SPROG_COOKIE_MAKS_ALDER,
+  SPROG_URL_HEADER,
   erUiSprog,
   oploesSprog,
   synkPlan,
@@ -34,6 +36,7 @@ async function profilSprog(sb: SupabaseClient, userId: string): Promise<string |
 export const hentSprog = cache(async (): Promise<UiSprog> => {
   const cookie = cookies().get(SPROG_COOKIE)?.value ?? null;
   const header = headers().get('accept-language');
+  const url = headers().get(SPROG_URL_HEADER);
   // P49: bruger + profil deles med adminKontekst() (ét GoTrue-kald og ét
   // profil-opslag pr. request i stedet for et sæt pr. hjælper).
   let profil: string | null = null;
@@ -42,7 +45,7 @@ export const hentSprog = cache(async (): Promise<UiSprog> => {
   } catch {
     profil = null;
   }
-  return oploesSprog({ profil, cookie, header });
+  return oploesSprog({ url, profil, cookie, header });
 });
 
 // Den indloggede brugers GEMTE sprog (profiles.sprog) - null hvis ikke valgt,

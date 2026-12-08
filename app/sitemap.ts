@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_ORIGIN, supabaseAnonym } from '@/lib/seo';
+import { UI_SPROG } from '@/lib/i18n/sprog';
 import { bygSitemap, type RaaEvent, type RaaKategori, type RaaMelding, type RaaTraad } from '@/lib/sitemap-kerne';
 
 // P46: sitemap.xml. Hentes pr. request (Google henter den sjældent), så nye
@@ -62,10 +63,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (r.fejl) console.error(`[sitemap] kunne ikke hente ${navn} (delvis sitemap)`);
   }
 
-  return bygSitemap(SITE_ORIGIN, {
-    meldinger: meldinger.rows,
-    kategorier: kategorier.rows,
-    traade: traade.rows,
-    events: events.rows,
-  });
+  return bygSitemap(
+    SITE_ORIGIN,
+    {
+      meldinger: meldinger.rows,
+      kategorier: kategorier.rows,
+      traade: traade.rows,
+      events: events.rows,
+    },
+    UI_SPROG, // 8-12: sprog-udgaver (hreflang)
+  );
 }

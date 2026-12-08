@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { sideAlternates } from '@/lib/seo';
 import { getForumGrupperCachet, getKategoriListeCachet } from '@/lib/forum-cache';
 import { getCurrentUser } from '@/lib/queries';
 import ForumOversigt from '@/components/forum/ForumOversigt';
@@ -10,7 +11,7 @@ import NytLinje from '@/components/forum/NytLinje';
 
 export async function generateMetadata() {
   const f = (await hentOrdbog()).forum;
-  return { title: f.metaTitel, description: f.metaBeskrivelse, alternates: { canonical: '/forum' } };
+  return { title: f.metaTitel, description: f.metaBeskrivelse, alternates: sideAlternates('/forum') };
 }
 
 export const dynamic = 'force-dynamic';

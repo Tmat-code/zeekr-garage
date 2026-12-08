@@ -5,9 +5,14 @@
 // SAMME URL (intet /sv- eller /en-præfiks), så der er ingen sprog-URL'er at pege
 // på med hreflang. Canonical = den ene URL; Google (uden cookie og uden
 // Accept-Language) ser den danske udgave. Derfor INGEN hreflang.
+// ÆNDRET 8-12 (Torben): sider findes nu også som ?sprog=sv/nb/en med hreflang -
+// se lib/seo-sprog.ts og sideAlternates() nederst.
 import type { Metadata } from 'next';
 import { createClient } from '@supabase/supabase-js';
+import { headers } from 'next/headers';
 import { SITE } from '@/lib/config';
+import { SPROG_URL_HEADER, erUiSprog, type UiSprog } from '@/lib/i18n/sprog';
+import { sprogAlternates } from '@/lib/seo-sprog';
 
 export { metaBeskrivelse } from '@/lib/sitemap-kerne';
 
@@ -26,7 +31,7 @@ export function sideMeta(o: {
   return {
     title: o.titel,
     ...(o.beskrivelse ? { description: o.beskrivelse } : {}),
-    alternates: { canonical: o.sti },
+    alternates: sideAlternates(o.sti),
     openGraph: {
       type: o.type ?? 'website',
       locale: o.ogLocale,
@@ -76,3 +81,17 @@ export const ROBOTS_DISALLOW = [
   '/events/*/rediger',
   '/events/*/ics',
 ];
+
+// 8-12: canonical + hreflang for en side. Læser ?sprog fra middlewarens header
+// (kun sat, når adressen har et gyldigt ?sprog=). Uden for en request (tests)
+// opfører den sig som før: canonical = den bare adresse.
+export function sideAlternates(sti: string) {
+  let aktivt: UiSprog | null = null;
+  try {
+    const v = headers().get(SPROG_URL_HEADER);
+    aktivt = erUiSprog(v) ? v : null;
+  } catch {
+    aktivt = null;
+  }
+  return sprogAlternates(sti, aktivt);
+}

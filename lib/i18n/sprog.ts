@@ -73,11 +73,19 @@ export function uiSprogFraHeader(acceptLanguage: string | null | undefined): UiS
 // Opløsnings-rækkefølgen for UI-sproget: (1) indlogget brugers profil-sprog,
 // (2) cookien fra sprogvælgeren, (3) browserens Accept-Language, (4) dansk.
 // Ugyldige værdier (fx en manipuleret cookie) springes over.
+// 8-12 (Torben): sprog-adresser til Google. ?sprog=sv|nb|en|da i adressen
+// vinder over alt andet - KUN for den side (sættes ikke i cookie/profil).
+// Middlewaren lægger det i request-headeren SPROG_URL_HEADER.
+export const SPROG_PARAM = 'sprog';
+export const SPROG_URL_HEADER = 'x-zg-sprog';
+
 export function oploesSprog(kilder: {
+  url?: string | null;
   profil?: string | null;
   cookie?: string | null;
   header?: string | null;
 }): UiSprog {
+  if (erUiSprog(kilder.url)) return kilder.url;
   if (erUiSprog(kilder.profil)) return kilder.profil;
   if (erUiSprog(kilder.cookie)) return kilder.cookie;
   return uiSprogFraHeader(kilder.header);
