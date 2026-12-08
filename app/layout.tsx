@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 // Display-font Archivo via @fontsource (self-hosted, ingen Google-request ved build/runtime).
 import '@fontsource/archivo/500.css';
 import '@fontsource/archivo/600.css';
@@ -76,6 +77,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main className="flex-1 overflow-x-clip">{children}</main>
           <Footer />
         </SprogProvider>
+        {/* 8-12 (Torben): Cloudflare Web Analytics - cookieløs besøgsstatistik
+            (nævnt på /privatliv). Site-tokenet sætter Torben selv i Coolify som
+            CF_WEB_ANALYTICS_TOKEN; uden det indlæses intet. spa: tæller også
+            sideskift i appen. */}
+        {process.env.CF_WEB_ANALYTICS_TOKEN && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            strategy="afterInteractive"
+            data-cf-beacon={JSON.stringify({ token: process.env.CF_WEB_ANALYTICS_TOKEN, spa: true })}
+          />
+        )}
       </body>
     </html>
   );
