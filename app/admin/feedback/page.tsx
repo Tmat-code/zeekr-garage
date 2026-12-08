@@ -43,7 +43,7 @@ export default async function AdminFeedbackSide() {
   return (
     <div className="space-y-6">
       {/* P63: ejernes svar efter en OTA */}
-      <section className="rounded-2xl border border-grafit-200 bg-grafit-50 p-5 sm:p-6" id="efter-ota">
+      <section className="scroll-mt-24 rounded-2xl border border-grafit-200 bg-grafit-50 p-5 sm:p-6" id="efter-ota">
         <h2 className="mb-1 text-lg font-semibold text-grafit-900">🔄 {v.otaSvar.titel}</h2>
         <p className="mb-4 text-sm text-grafit-500">{v.otaSvar.intro}</p>
         {/* P94c: "Zeekr siger rettet, ejerne siger nej" ved P63's tre lister */}
