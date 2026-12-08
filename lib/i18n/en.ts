@@ -230,6 +230,19 @@ export const en: Ordbog = {
     oversatFraDansk: 'Translated from Danish · machine translation',
     visOriginal: 'Show original',
     visOversaettelse: 'Show translation',
+    // 8-12: egen side pr. OTA-version.
+    versionMetaTitel: (model: string, version: string) => `${model} ${version} - what's new`,
+    versionMetaBeskrivelse: (model: string, version: string) =>
+      `What's new in ${version} for ${model}: the changes in the update, collected by owners on Zeekr Garage.`,
+    hvadErNyt: "What's new",
+    nyesteMaerke: 'Latest version',
+    alleVersioner: (model: string) => `All updates for ${model}`,
+    nyereVersion: 'Newer version',
+    aeldreVersion: 'Older version',
+    gaelderOgsaa: 'Also applies to:',
+    fejlRettetSpoerg: 'Got the update?',
+    fejlRettetLink: 'Tell us if your faults are fixed',
+    egenSide: 'Open as its own page',
   },
   // ===== U3: Feedback + contact =====
   faellesFejl: {

@@ -231,6 +231,19 @@ export const nb: Ordbog = {
     oversatFraDansk: 'Oversatt fra dansk · maskinoversatt',
     visOriginal: 'Vis original',
     visOversaettelse: 'Vis oversettelse',
+    // 8-12: egen side pr. OTA-version.
+    versionMetaTitel: (model: string, version: string) => `${model} ${version} - hva er nytt`,
+    versionMetaBeskrivelse: (model: string, version: string) =>
+      `Hva er nytt i ${version} for ${model}: endringene i oppdateringen, samlet av eiere på Zeekr Garage.`,
+    hvadErNyt: 'Hva er nytt',
+    nyesteMaerke: 'Nyeste versjon',
+    alleVersioner: (model: string) => `Alle oppdateringer for ${model}`,
+    nyereVersion: 'Nyere versjon',
+    aeldreVersion: 'Eldre versjon',
+    gaelderOgsaa: 'Gjelder også:',
+    fejlRettetSpoerg: 'Har du fått oppdateringen?',
+    fejlRettetLink: 'Fortell om feilene dine er rettet',
+    egenSide: 'Åpne som egen side',
   },
 
   faellesFejl: {

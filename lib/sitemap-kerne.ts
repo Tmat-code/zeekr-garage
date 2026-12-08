@@ -30,6 +30,20 @@ export type RaaTraad = {
   kategori?: { slug?: string | null } | null;
 };
 export type RaaEvent = { slug: string; updated_at?: string | null };
+// 8-12: en OTA-version pr. model (egen side /software/<model>/<version>).
+export type RaaOta = { version: string; modelSlug: string; released_at?: string | null; updated_at?: string | null };
+
+// 8-12: OTA-versionens del af adressen: "OS 3.0.4" -> "os-3.0.4", "OTA 5" -> "ota-5".
+// Ligger her (ingen imports), så sitemap-testen kan bruge den; lib/ota-side.ts
+// genbruger den.
+export function versionSlug(version: string): string {
+  return (version || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9.]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 // Faste offentlige sider (sti, prioritet, frekvens).
 export const STATISKE_SIDER: { sti: string; priority: number; changeFrequency: SitemapPost['changeFrequency'] }[] = [
@@ -55,7 +69,7 @@ function nyeste(a: string | null | undefined, b: string | null | undefined): str
 // tråde udelades; tråde uden kategori-slug udelades (URL'en ville 404'e).
 export function bygSitemap(
   origin: string,
-  d: { meldinger: RaaMelding[]; kategorier: RaaKategori[]; traade: RaaTraad[]; events: RaaEvent[] },
+  d: { meldinger: RaaMelding[]; kategorier: RaaKategori[]; traade: RaaTraad[]; events: RaaEvent[]; ota?: RaaOta[] },
   sprog: readonly string[] = [],
 ): SitemapPost[] {
   // 8-12: sprog-udgaver på de faste sider og forummets rum/emner (deres rammer
@@ -130,6 +144,20 @@ export function bygSitemap(
       lastModified: e.updated_at ?? undefined,
       changeFrequency: 'weekly',
       priority: 0.4,
+    });
+  }
+
+  // 8-12: en side pr. OTA-version pr. model (rammer + changelog oversættes).
+  for (const o of d.ota ?? []) {
+    const vs = versionSlug(o.version);
+    if (!vs || !o.modelSlug) continue;
+    const url = `${origin}/software/${encodeURIComponent(o.modelSlug)}/${encodeURIComponent(vs)}`;
+    ud.push({
+      url,
+      lastModified: o.updated_at ?? o.released_at ?? undefined,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+      ...alt(url),
     });
   }
 

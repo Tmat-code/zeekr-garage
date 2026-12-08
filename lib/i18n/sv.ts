@@ -231,6 +231,19 @@ export const sv: Ordbog = {
     oversatFraDansk: 'Översatt från danska · maskinöversatt',
     visOriginal: 'Visa original',
     visOversaettelse: 'Visa översättning',
+    // 8-12: egen side pr. OTA-version.
+    versionMetaTitel: (model: string, version: string) => `${model} ${version} - vad är nytt`,
+    versionMetaBeskrivelse: (model: string, version: string) =>
+      `Vad är nytt i ${version} för ${model}: ändringarna i uppdateringen, samlade av ägare på Zeekr Garage.`,
+    hvadErNyt: 'Vad är nytt',
+    nyesteMaerke: 'Senaste versionen',
+    alleVersioner: (model: string) => `Alla uppdateringar för ${model}`,
+    nyereVersion: 'Nyare version',
+    aeldreVersion: 'Äldre version',
+    gaelderOgsaa: 'Gäller även:',
+    fejlRettetSpoerg: 'Har du fått uppdateringen?',
+    fejlRettetLink: 'Berätta om dina fel är åtgärdade',
+    egenSide: 'Öppna som egen sida',
   },
   // ===== U3: Feedback + kontakt =====
   faellesFejl: {

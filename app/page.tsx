@@ -16,6 +16,7 @@ import HjemmeskaermBoks from '@/components/HjemmeskaermBoks';
 import { hentHjemBoksKonto } from '@/lib/hjem-boks-server';
 import { SITE } from '@/lib/config';
 import { SITE_ORIGIN } from '@/lib/seo';
+import { otaSti } from '@/lib/ota-side';
 import { headers } from 'next/headers';
 import { SPROG_URL_HEADER, erUiSprog } from '@/lib/i18n/sprog';
 import { da } from '@/lib/i18n/da';
@@ -223,7 +224,7 @@ export default async function Forside() {
                   </span>
                 )}
                 <span className="flex flex-col gap-1 text-sm font-semibold sm:ml-auto sm:flex-row sm:gap-4">
-                  <Link href={`/software?model=${ota.slug}&ota=${ota.id}#ota-${ota.id}`} className="text-kobber-700 hover:text-kobber-600">
+                  <Link href={otaSti(ota.slug, ota.version)} className="text-kobber-700 hover:text-kobber-600">
                     {f.otaSeNyt} →
                   </Link>
                   {ota.aabne > 0 && (

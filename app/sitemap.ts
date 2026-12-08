@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_ORIGIN, supabaseAnonym } from '@/lib/seo';
 import { UI_SPROG } from '@/lib/i18n/sprog';
-import { bygSitemap, type RaaEvent, type RaaKategori, type RaaMelding, type RaaTraad } from '@/lib/sitemap-kerne';
+import { bygSitemap, type RaaEvent, type RaaKategori, type RaaOta, type RaaMelding, type RaaTraad } from '@/lib/sitemap-kerne';
 
 // P46: sitemap.xml. Hentes pr. request (Google henter den sjældent), så nye
 // meldinger/tråde er med med det samme og bygget aldrig rører databasen.
@@ -28,7 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sb = supabaseAnonym();
   if (!sb) return bygSitemap(SITE_ORIGIN, { meldinger: [], kategorier: [], traade: [], events: [] });
 
-  const [meldinger, kategorier, traade, events] = await Promise.all([
+  const [meldinger, kategorier, traade, events, otaRaa] = await Promise.all([
     // P43: sammenlagte dubletter er skjult overalt - også her.
     alle<RaaMelding>((fra, til) =>
       sb
@@ -57,9 +57,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     alle<RaaEvent>((fra, til) =>
       sb.from('events').select('slug, updated_at').order('starts_at', { ascending: true }).range(fra, til),
     ),
+    // 8-12: en side pr. OTA-version pr. (ikke-arkiveret) model.
+    alle<{ version: string; released_at: string | null; created_at: string | null; software_update_models: { model: { slug: string; archived: boolean } | null }[] | null }>((fra, til) =>
+      sb
+        .from('software_updates')
+        .select('version, released_at, created_at, software_update_models ( model:models ( slug, archived ) )')
+        .order('released_at', { ascending: false })
+        .range(fra, til),
+    ),
   ]);
+  const ota: RaaOta[] = otaRaa.rows.flatMap((r) =>
+    (r.software_update_models ?? [])
+      .filter((sm) => sm.model && !sm.model.archived)
+      .map((sm) => ({ version: r.version, modelSlug: sm.model!.slug, released_at: r.released_at ?? r.created_at })),
+  );
 
-  for (const [navn, r] of Object.entries({ meldinger, kategorier, traade, events })) {
+  for (const [navn, r] of Object.entries({ meldinger, kategorier, traade, events, ota: otaRaa })) {
     if (r.fejl) console.error(`[sitemap] kunne ikke hente ${navn} (delvis sitemap)`);
   }
 
@@ -70,6 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       kategorier: kategorier.rows,
       traade: traade.rows,
       events: events.rows,
+      ota,
     },
     UI_SPROG, // 8-12: sprog-udgaver (hreflang)
   );

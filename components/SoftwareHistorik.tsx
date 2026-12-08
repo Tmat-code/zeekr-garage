@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { OtaModelHistorik, SoftwareUpdate } from '@/lib/types';
 import { useOrdbog, useSprog } from '@/lib/i18n/klient';
 import { otaDato } from '@/lib/i18n/format';
+import { otaSti } from '@/lib/ota-side';
 
 // Record<->snak: OTA-historikken her er record'en; selve diskussionen bor i det
 // relevante MODEL-forum (beslutning 27-11: den tvaergaaende Software & OTA-kategori
@@ -21,6 +22,7 @@ function VersionBlok({
   aaben,
   toggle,
   forumHref,
+  sideHref,
   modelLabel,
   fremhaevet,
 }: {
@@ -28,6 +30,7 @@ function VersionBlok({
   aaben: boolean;
   toggle: () => void;
   forumHref: string;
+  sideHref: string;
   modelLabel: string;
   fremhaevet?: boolean;
 }) {
@@ -109,12 +112,21 @@ function VersionBlok({
               </button>
             </div>
           )}
-          <a
-            href={forumHref}
-            className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-kobber-700 hover:text-kobber-800 hover:underline"
-          >
-            {t.software.diskuter(modelLabel)} <span aria-hidden="true">→</span>
-          </a>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+            <a
+              href={forumHref}
+              className="inline-flex items-center gap-1 text-sm font-medium text-kobber-700 hover:text-kobber-800 hover:underline"
+            >
+              {t.software.diskuter(modelLabel)} <span aria-hidden="true">→</span>
+            </a>
+            {/* 8-12: fast side for versionen (til deling og Google). */}
+            <a
+              href={sideHref}
+              className="inline-flex items-center gap-1 text-sm font-medium text-kobber-700 hover:text-kobber-800 hover:underline"
+            >
+              {t.software.egenSide} <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       )}
     </div>
@@ -204,6 +216,7 @@ export default function SoftwareHistorik({
                 aaben={aabne.has(u.id)}
                 toggle={() => toggle(u.id)}
                 forumHref={`/forum/${m.slug}`}
+                sideHref={otaSti(m.slug, u.version)}
                 modelLabel={kort(m.name)}
                 fremhaevet={u.id === startOta}
               />

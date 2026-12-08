@@ -246,6 +246,19 @@ export const da = {
     oversatFraDansk: 'Oversat fra dansk · maskinoversat',
     visOriginal: 'Vis original',
     visOversaettelse: 'Vis oversættelse',
+    // 8-12: egen side pr. OTA-version.
+    versionMetaTitel: (model: string, version: string) => `${model} ${version} - hvad er nyt`,
+    versionMetaBeskrivelse: (model: string, version: string) =>
+      `Hvad er nyt i ${version} til ${model}: ændringerne i opdateringen, samlet af ejere på Zeekr Garage.`,
+    hvadErNyt: 'Hvad er nyt',
+    nyesteMaerke: 'Nyeste version',
+    alleVersioner: (model: string) => `Alle opdateringer til ${model}`,
+    nyereVersion: 'Nyere version',
+    aeldreVersion: 'Ældre version',
+    gaelderOgsaa: 'Gælder også:',
+    fejlRettetSpoerg: 'Har du fået opdateringen?',
+    fejlRettetLink: 'Fortæl om dine fejl er rettet',
+    egenSide: 'Åbn som egen side',
   },
   // ===== U3: Feedback + kontakt =====
   faellesFejl: {
