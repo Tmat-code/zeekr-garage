@@ -97,7 +97,7 @@ export const vnb: VOrdbog = {
       `${svar} ${svar === 1 ? 'svar' : 'svar'} på ${meldinger} ${meldinger === 1 ? 'innmelding' : 'innmeldinger'}`,
     loestIOta: 'Løst i OTA',
     markeret: 'Markert som løst i OTA.',
-    badge: (n: number) => `${n} på listene etter OTA`,
+    badge: (n: number) => `${n} ${n === 1 ? 'nytt punkt' : 'nye punkter'} på listene etter OTA`,
     // P94c
     zeekrNej: 'Zeekr sier rettet, eierne sier nei',
     zeekrNejIntro:

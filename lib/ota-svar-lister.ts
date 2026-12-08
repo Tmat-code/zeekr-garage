@@ -113,3 +113,21 @@ export function bygOtaSvarLister(raekker: OtaSvarRaekke[]): OtaSvarLister {
 export function antalIOtaLister(l: OtaSvarLister): number {
   return l.mangeRettet.length + l.stadigDer.length + l.ikkeLagtInd.length;
 }
+
+// --- 8-12 (Torben): Feedback-tallet viser kun NYE punkter siden sidst ---
+// Hvert punkt på de tre lister får en fast nøgle. Har man åbnet Feedback-siden,
+// gemmes nøglerne som set (pr. bruger, tabellen vaerksted_ota_set), og tallet
+// tæller kun punkter, man ikke har set. Flere svar på et punkt, der allerede
+// står der, ændrer ikke nøglen -> tallet kommer ikke igen (Torben: nej).
+// En ny OTA-version giver nye nøgler -> tallet kommer igen.
+export function otaListeNoegler(l: OtaSvarLister): string[] {
+  return [
+    ...l.mangeRettet.map((p) => `rettet|${p.issueId}|${p.modelNavn}|${p.visning}`),
+    ...l.stadigDer.map((p) => `stadig|${p.issueId}|${p.modelNavn}|${p.visning}`),
+    ...l.ikkeLagtInd.map((u) => `ukendt|${u.modelId}|${u.noegle}`),
+  ];
+}
+
+export function antalNyeIOtaLister(l: OtaSvarLister, set: ReadonlySet<string>): number {
+  return otaListeNoegler(l).filter((k) => !set.has(k)).length;
+}

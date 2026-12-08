@@ -91,7 +91,7 @@ export const ven: VOrdbog = {
       `${svar} ${svar === 1 ? 'answer' : 'answers'} on ${meldinger} ${meldinger === 1 ? 'report' : 'reports'}`,
     loestIOta: 'Fixed in OTA',
     markeret: 'Marked as fixed in OTA.',
-    badge: (n: number) => `${n} on the lists after OTA`,
+    badge: (n: number) => `${n} new ${n === 1 ? 'item' : 'items'} on the lists after OTA`,
     // P94c
     zeekrNej: 'Zeekr says fixed, owners say no',
     zeekrNejIntro:

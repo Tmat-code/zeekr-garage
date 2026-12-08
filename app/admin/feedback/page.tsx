@@ -15,6 +15,10 @@ import OtaSvarPanel from '@/components/admin/OtaSvarPanel';
 import { hentOtaSvarLister } from '@/lib/ota-svar';
 import ZeekrNejPanel from '@/components/admin/ZeekrNejPanel';
 import { hentZeekrNejListe } from '@/lib/zeekr-nej';
+import OtaSetMarkoer from '@/components/admin/OtaSetMarkoer';
+import { hentOtaSet } from '@/lib/ota-set-server';
+import { antalNyeIOtaLister, otaListeNoegler } from '@/lib/ota-svar-lister';
+import { getCurrentUser } from '@/lib/queries';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +28,7 @@ export async function generateMetadata() {
 }
 
 export default async function AdminFeedbackSide() {
-  const [raaIssues, aktivitet, kanAdmin, sprog, sammenlagte, otaLister, zeekrNej] = await Promise.all([
+  const [raaIssues, aktivitet, kanAdmin, sprog, sammenlagte, otaLister, zeekrNej, bruger] = await Promise.all([
     getIssues(),
     getFeedbackAktivitet(12),
     erAdmin(),
@@ -32,7 +36,10 @@ export default async function AdminFeedbackSide() {
     getSammenlaegninger(50),
     hentOtaSvarLister(),
     hentZeekrNejListe(), // P94c
+    getCurrentUser(),
   ]);
+  // 8-12: hvor mange punkter er nye for mig? (Markøren gemmer dem som set.)
+  const nyeOta = bruger ? antalNyeIOtaLister(otaLister, await hentOtaSet(bruger.id, otaLister)) : 0;
   // P43: titlernes oversættelser med, så "Læg sammen"-søgningen finder en
   // original på tværs af sprog (svensk dublet -> dansk original).
   const issues = await medTitelOversaettelser(raaIssues);
@@ -49,6 +56,7 @@ export default async function AdminFeedbackSide() {
         {/* P94c: "Zeekr siger rettet, ejerne siger nej" ved P63's tre lister */}
         <ZeekrNejPanel poster={zeekrNej} />
         <OtaSvarPanel lister={otaLister} />
+        {bruger && <OtaSetMarkoer userId={bruger.id} noegler={otaListeNoegler(otaLister)} nye={nyeOta} />}
       </section>
 
       <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5 sm:p-6">

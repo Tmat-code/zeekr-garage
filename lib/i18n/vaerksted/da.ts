@@ -111,7 +111,7 @@ export const vda = {
       `${svar} ${svar === 1 ? 'svar' : 'svar'} på ${meldinger} ${meldinger === 1 ? 'melding' : 'meldinger'}`,
     loestIOta: 'Løst i OTA',
     markeret: 'Markeret som løst i OTA.',
-    badge: (n: number) => `${n} på listerne efter OTA`,
+    badge: (n: number) => `${n} ${n === 1 ? 'nyt punkt' : 'nye punkter'} på listerne efter OTA`,
     // P94c: "Zeekr siger rettet, ejerne siger nej" (koblinger fra P94b).
     zeekrNej: 'Zeekr siger rettet, ejerne siger nej',
     zeekrNejIntro:

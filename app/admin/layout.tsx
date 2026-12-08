@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { adminKontekst, rolleErAdmin, rolleErModerator, rolleErSuperadmin } from '@/lib/admin';
 import { getAabneRapporterAntal } from '@/lib/queries-admin';
 import { hentOtaSvarLister } from '@/lib/ota-svar';
-import { antalIOtaLister } from '@/lib/ota-svar-lister';
+import { antalNyeIOtaLister } from '@/lib/ota-svar-lister';
+import { hentOtaSet } from '@/lib/ota-set-server';
 import AdminNav from '@/components/admin/AdminNav';
 import { hentVOrdbog } from '@/lib/i18n/vaerksted/server';
 import LogUdForm from '@/components/LogUdForm';
@@ -23,6 +24,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     hentVOrdbog(),
     hentOtaSvarLister(), // P63: tal på Feedback-fanen
   ]);
+  // 8-12 (Torben): tallet tæller kun punkter, man ikke har set (pr. bruger).
+  const otaSet = await hentOtaSet(user.id, otaLister);
   const rolleLabel = (v.roller as Record<string, string>)[rolle ?? ''] ?? rolle;
 
   return (
@@ -62,7 +65,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="mb-6 border-b border-grafit-200 pb-4">
         <AdminNav
           aabneRapporter={aabneRapporter}
-          otaSvarAntal={antalIOtaLister(otaLister)}
+          otaSvarAntal={antalNyeIOtaLister(otaLister, otaSet)}
           erAdmin={rolleErAdmin(rolle)}
           erSuperadmin={rolleErSuperadmin(rolle)}
         />
