@@ -1391,6 +1391,7 @@ export const sv: Ordbog = {
     iphoneTrin3: 'Öppna garaget från den nya ikonen',
     iphoneLogin: 'Ikonen har en egen inloggning - du loggar in igen en gång där.',
     iphoneIntro: 'Enklast i Safari - gör så här:',
-    luk: 'Stäng',
+    luk: 'Inte nu',
+    visIkkeIgen: 'Visa inte igen',
   },
 };

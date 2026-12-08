@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 
 const dir = process.argv[2];
-const { findEnhed, boksTilstand, delMaade, ORDBOGER } = await import(`${dir}/p101.js`);
+const { findEnhed, boksTilstand, delMaade, lokalSkjult, kontoSkjult, PAUSE_MS, ORDBOGER } = await import(`${dir}/p101.js`);
 
 let ok = 0, fejl = 0;
 const t = (navn, b, info = '') => { if (b) ok++; else { fejl++; console.log(`FEJL ${navn} ${info}`); } };
@@ -38,6 +38,28 @@ lig('Android fra ikonet -> ingen', b(UA.android, { fraHjem: true }, { harPrompt:
 lig('Lukket -> ingen (iPhone)', b(UA.iphone, {}, { lukket: true }), null);
 lig('Lukket -> ingen (Android)', b(UA.android, {}, { lukket: true, harPrompt: true }), null);
 lig('Installeret -> ingen', b(UA.android, {}, { installeret: true }), null);
+
+// --- 8-12: hver 7. dag, indtil man har webappen ---
+const NU = Date.parse('2026-12-08T08:00:00Z');
+const DAG = 24 * 60 * 60 * 1000;
+lig('pause er 7 dage', PAUSE_MS, 7 * DAG);
+lig('lokal: intet gemt -> vis', lokalSkjult(null, NU), false);
+lig('lokal: lukket for 1 dag siden -> skjult', lokalSkjult(String(NU - DAG + PAUSE_MS), NU), true);
+lig('lokal: lukket for 8 dage siden -> vis igen', lokalSkjult(String(NU - 8 * DAG + PAUSE_MS), NU), false);
+lig('lokal: præcis 7 dage -> vis igen', lokalSkjult(String(NU), NU), false);
+lig('lokal: Vis ikke igen -> skjult', lokalSkjult('aldrig', NU), true);
+lig('lokal: gammel P101-værdi 1 -> skjult (skrives om til 7 dage)', lokalSkjult('1', NU), true);
+lig('lokal: rod i værdien -> vis', lokalSkjult('xyz', NU), false);
+const K = { harWebapp: false, visIkkeIgen: false, ikkeFoer: null };
+lig('konto: logget ud -> vis', kontoSkjult(null, NU), false);
+lig('konto: intet valgt -> vis', kontoSkjult(K, NU), false);
+lig('konto: har webapp -> skjult', kontoSkjult({ ...K, harWebapp: true }, NU), true);
+lig('konto: har webapp, selv om pausen er udløbet -> skjult', kontoSkjult({ ...K, harWebapp: true, ikkeFoer: new Date(NU - DAG).toISOString() }, NU), true);
+lig('konto: Vis ikke igen -> skjult', kontoSkjult({ ...K, visIkkeIgen: true }, NU), true);
+lig('konto: pause i 3 dage endnu -> skjult', kontoSkjult({ ...K, ikkeFoer: new Date(NU + 3 * DAG).toISOString() }, NU), true);
+lig('konto: pause udløbet -> vis', kontoSkjult({ ...K, ikkeFoer: new Date(NU - 1000).toISOString() }, NU), false);
+lig('knap-tekster', ['da', 'sv', 'nb', 'en'].map((k) => [ORDBOGER[k].hjemBoks.luk, ORDBOGER[k].hjemBoks.visIkkeIgen]),
+  [['Ikke nu', 'Vis ikke igen'], ['Inte nu', 'Visa inte igen'], ['Ikke nå', 'Ikke vis igjen'], ['Not now', "Don't show again"]]);
 
 // --- del-knappen ---
 lig('iPhone med share -> share', delMaade(findEnhed(UA.iphone), true), 'share');

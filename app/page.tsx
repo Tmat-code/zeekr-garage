@@ -13,6 +13,7 @@ import { getNaesteEvent, getMinTilmelding } from '@/lib/events';
 import { getVaekstCachet } from '@/lib/vaekst';
 import { VaekstBoks } from '@/components/VaekstBoks';
 import HjemmeskaermBoks from '@/components/HjemmeskaermBoks';
+import { hentHjemBoksKonto } from '@/lib/hjem-boks-server';
 import { SITE } from '@/lib/config';
 import { SITE_ORIGIN } from '@/lib/seo';
 import { da } from '@/lib/i18n/da';
@@ -29,7 +30,7 @@ function kortModel(navn: string) {
 }
 
 export default async function Forside() {
-  const [models, issues, user, besked, t, otaGrupper, mineBiler, naesteEvent, vaekst] = await Promise.all([
+  const [models, issues, user, besked, t, otaGrupper, mineBiler, naesteEvent, vaekst, hjemBoksKonto] = await Promise.all([
     getModels(),
     getMeldingerCachet(), // P53: cachet (inkl. titel-oversættelser)
     getCurrentUser(),
@@ -39,6 +40,7 @@ export default async function Forside() {
     getMyCars(), // P66d: [] når man er logget ud
     getNaesteEvent(), // P66f
     getVaekstCachet(), // P76: null = boksen vises ikke
+    hentHjemBoksKonto(), // 8-12: hjemmeskærms-boksen skjult for kontoen?
   ]);
   const f = t.forside;
 
@@ -189,7 +191,7 @@ export default async function Forside() {
       </section>
 
       {/* P101: "Få garagen på hjemmeskærmen" - kun telefon i browseren (ikke fra ikonet). */}
-      <HjemmeskaermBoks side="forside" className="mx-auto max-w-5xl px-4 pt-6" />
+      <HjemmeskaermBoks side="forside" konto={hjemBoksKonto} className="mx-auto max-w-5xl px-4 pt-6" />
 
       {/* P66d + P66f: én boks med kobber-ramme - OTA-linje(r) øverst, næste event nederst
           (Torben 2-12: to forskellige bokse så underlige ud sammen). Ingen af delene = ingen boks. */}

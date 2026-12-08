@@ -1482,7 +1482,8 @@ export const da = {
     iphoneTrin3: 'Åbn garagen fra det nye ikon',
     iphoneLogin: 'Ikonet har sit eget login - du logger ind igen én gang dér.',
     iphoneIntro: 'Nemmest i Safari - sådan gør du:',
-    luk: 'Luk',
+    luk: 'Ikke nu',
+    visIkkeIgen: 'Vis ikke igen',
   },
 };
 

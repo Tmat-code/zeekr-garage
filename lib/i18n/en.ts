@@ -1390,6 +1390,7 @@ export const en: Ordbog = {
     iphoneTrin3: 'Open the garage from the new icon',
     iphoneLogin: 'The icon has its own login - you sign in once more there.',
     iphoneIntro: 'Easiest in Safari - here is how:',
-    luk: 'Close',
+    luk: 'Not now',
+    visIkkeIgen: 'Don\'t show again',
   },
 };

@@ -1383,6 +1383,7 @@ export const nb: Ordbog = {
     iphoneTrin3: 'Åpne garasjen fra det nye ikonet',
     iphoneLogin: 'Ikonet har sin egen innlogging - du logger inn på nytt én gang der.',
     iphoneIntro: 'Enklest i Safari - slik gjør du:',
-    luk: 'Lukk',
+    luk: 'Ikke nå',
+    visIkkeIgen: 'Ikke vis igjen',
   },
 };

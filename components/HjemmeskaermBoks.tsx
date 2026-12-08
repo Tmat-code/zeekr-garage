@@ -4,24 +4,51 @@
 // Skjult fra ikonet og på computer; i Min garage kun på Android (på iPhone viser
 // notifikations-kortet allerede trinene). Android/Chrome: én knap, der åbner
 // Chromes egen installations-dialog. iPhone/Safari: trinene fra push-kortet +
-// at ikonet har sit eget login. × huskes for altid på enheden.
+// at ikonet har sit eget login.
+// 8-12 (Torben): × = "ikke nu" (kommer igen om 7 dage), "Vis ikke igen" =
+// aldrig mere. Logget ind gemmes valget også på kontoen (hjem_boks), og har
+// kontoen åbnet garagen fra ikonet, skjuler serveren boksen (konto.skjul).
 // Tegnes først i browseren (ingen boks i server-HTML'en).
 
 import { useEffect, useState } from 'react';
 import { useOrdbog } from '@/lib/i18n/klient';
 import { denneEnhed } from '@/lib/push-genoptag';
 import { boksTilstand, type BoksSide, type BoksTilstand } from '@/lib/hjem-boks';
-import { boksErLukket, brugtPrompt, erInstalleret, hentPrompt, lukBoks, lyt } from '@/lib/hjem-boks-lager';
+import { aldrigBoks, boksErLukket, brugtPrompt, erInstalleret, hentPrompt, lyt, pauseBoks } from '@/lib/hjem-boks-lager';
+import type { HjemBoksKonto } from '@/lib/hjem-boks-server';
+import { supabaseBrowser } from '@/lib/supabase/client';
 
 // Så længe venter vi på Chromes tilbud, før vi viser trinene i stedet.
 const VENT_MS = 1500;
 
-export default function HjemmeskaermBoks({ side, className = '' }: { side: BoksSide; className?: string }) {
+// Gemmer valget på kontoen (best-effort - browseren husker det under alle omstændigheder).
+function gemPaaKonto(userId: string, felter: { ikke_foer?: string; vis_ikke_igen?: boolean }) {
+  supabaseBrowser()
+    .from('hjem_boks')
+    .upsert({ user_id: userId, ...felter, opdateret: new Date().toISOString() }, { onConflict: 'user_id' })
+    .then(
+      ({ error }) => {
+        if (error) console.error('[hjem-boks] kunne ikke gemme', error.message);
+      },
+      () => undefined,
+    );
+}
+
+export default function HjemmeskaermBoks({
+  side,
+  konto = null,
+  className = '',
+}: {
+  side: BoksSide;
+  konto?: HjemBoksKonto | null;
+  className?: string;
+}) {
   const ord = useOrdbog();
   const t = ord.hjemBoks;
   const [tilstand, setTilstand] = useState<BoksTilstand | null>(null);
 
   useEffect(() => {
+    if (konto?.skjul) return;
     const enhed = denneEnhed();
     let venter = true;
     const opdater = () =>
@@ -44,12 +71,19 @@ export default function HjemmeskaermBoks({ side, className = '' }: { side: BoksS
       stop();
       clearTimeout(timer);
     };
-  }, [side]);
+  }, [side, konto?.skjul]);
 
-  if (!tilstand) return null;
+  if (!tilstand || konto?.skjul) return null;
 
   function luk() {
-    lukBoks();
+    const til = pauseBoks();
+    if (konto) gemPaaKonto(konto.userId, { ikke_foer: new Date(til).toISOString() });
+    setTilstand(null);
+  }
+
+  function aldrig() {
+    aldrigBoks();
+    if (konto) gemPaaKonto(konto.userId, { vis_ikke_igen: true });
     setTilstand(null);
   }
 
@@ -122,6 +156,15 @@ export default function HjemmeskaermBoks({ side, className = '' }: { side: BoksS
             <p className="text-sm leading-snug text-grafit-800">{t.iphoneLogin}</p>
           </>
         )}
+
+        {/* 8-12: × = ikke nu (7 dage); denne = aldrig mere. Stille linje nederst. */}
+        <button
+          type="button"
+          onClick={aldrig}
+          className="-mb-1 self-end px-1 py-2 text-xs text-grafit-500 underline underline-offset-2 hover:text-kobber-700"
+        >
+          {t.visIkkeIgen}
+        </button>
       </section>
     </div>
   );

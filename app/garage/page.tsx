@@ -9,6 +9,7 @@ import {
 } from '@/lib/queries';
 import IndstillingsListe from '@/components/garage/IndstillingsListe';
 import HjemmeskaermBoks from '@/components/HjemmeskaermBoks';
+import { hentHjemBoksKonto } from '@/lib/hjem-boks-server';
 import Avatar from '@/components/forum/Avatar';
 import { avatarUrl } from '@/lib/billeder';
 import { vapidOffentlig } from '@/lib/push-send';
@@ -25,7 +26,7 @@ export default async function GarageSide() {
   const user = await getCurrentUser();
   if (!user) redirect('/login?naeste=/garage');
 
-  const [models, varianter, biler, mitNavn, mitAvatar, profilSprog, t] = await Promise.all([
+  const [models, varianter, biler, mitNavn, mitAvatar, profilSprog, t, hjemBoksKonto] = await Promise.all([
     getModels(),
     getVarianter(),
     getMyCars(),
@@ -33,6 +34,7 @@ export default async function GarageSide() {
     getMitAvatar(),
     hentProfilSprog(),
     hentOrdbog(),
+    hentHjemBoksKonto(), // 8-12
   ]);
   // P73: mail ved svar - ingen række = til (standard).
   const { data: svarMail } = await supabaseServer()
@@ -62,7 +64,7 @@ export default async function GarageSide() {
       </div>
       <p className="mt-4 text-grafit-600">{t.garage.intro}</p>
       {/* P101: kun Android i Min garage (iPhone-trinene står i notifikations-kortet). */}
-      <HjemmeskaermBoks side="garage" className="mt-5" />
+      <HjemmeskaermBoks side="garage" konto={hjemBoksKonto} className="mt-5" />
 
       <IndstillingsListe
         navn={mitNavn}

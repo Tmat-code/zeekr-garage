@@ -9,6 +9,7 @@ import NotifBell from './NotifBell';
 import PushVedLogin from './PushVedLogin';
 import { vapidOffentlig } from '@/lib/push-send';
 import MeddelelsesLinje from './MeddelelsesLinje';
+import WebappMarkoer from './WebappMarkoer';
 import BundMenu from './BundMenu';
 import HovedHoejde from './HovedHoejde';
 import { hentMinMeddelelse } from '@/lib/meddelelse-server';
@@ -55,6 +56,8 @@ export default async function Header() {
       </div>
     </header>
     <HovedHoejde id="hoved" />
+    {/* 8-12: noterer på kontoen, når garagen åbnes fra hjemmeskærms-ikonet. */}
+    {user && <WebappMarkoer userId={user.id} />}
     {/* P98: meddelelse fra admin - smal linje øverst for indloggede. */}
     {user && meddelelse && (
       <MeddelelsesLinje
