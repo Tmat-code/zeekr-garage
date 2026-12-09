@@ -10,7 +10,7 @@ import PushVedLogin from './PushVedLogin';
 import { vapidOffentlig } from '@/lib/push-send';
 import MeddelelsesLinje from './MeddelelsesLinje';
 import WebappMarkoer from './WebappMarkoer';
-import { hentUlaest } from '@/lib/forum-ulaest-server';
+import { harSynligForumNyt } from '@/lib/forum-ulaest-server';
 import BundMenu from './BundMenu';
 import HovedHoejde from './HovedHoejde';
 import { hentMinMeddelelse } from '@/lib/meddelelse-server';
@@ -30,9 +30,9 @@ export default async function Header() {
   const [aabneRapporter, meddelelse, forumUlaest] = await Promise.all([
     erModerator ? getAabneRapporterAntal() : Promise.resolve(0),
     user ? hentMinMeddelelse() : Promise.resolve(null),
-    user ? hentUlaest() : Promise.resolve(null),
+    user ? harSynligForumNyt() : Promise.resolve(false),
   ]);
-  const forumNyt = !!forumUlaest && forumUlaest.length > 0;
+  const forumNyt = forumUlaest;
 
   return (
     <>
