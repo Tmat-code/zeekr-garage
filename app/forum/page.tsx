@@ -7,7 +7,9 @@ import TraadSoegeForm from '@/components/forum/TraadSoegeForm';
 import { hentOrdbog, hentSprog } from '@/lib/i18n/server';
 import { hentUlaest } from '@/lib/forum-ulaest-server';
 import { prKategori } from '@/lib/forum-ulaest';
-import NytLinje from '@/components/forum/NytLinje';
+import NytBoks, { type NytBoksTraad } from '@/components/forum/NytBoks';
+import { supabaseServer } from '@/lib/supabase/server';
+import { erForumEmne } from '@/lib/config';
 
 export async function generateMetadata() {
   const f = (await hentOrdbog()).forum;
@@ -31,8 +33,39 @@ export default async function ForumSide() {
   const nyeListe = (ulaest ?? []).filter((u) => synlige.has(u.kategoriId));
   const nye = ulaest ? prKategori(nyeListe) : null;
 
+  // 9-12 (Torben): de ulæste tråde som links øverst - samme sæt som prikken.
+  let nytTraade: NytBoksTraad[] = [];
+  if (nyeListe.length > 0) {
+    const katById = new Map(grupper.flatMap((g) => g.kategorier).map((k) => [k.id, k]));
+    const { data } = await supabaseServer()
+      .from('forum_threads')
+      .select('id, slug, title')
+      .in('id', nyeListe.map((u) => u.threadId));
+    const traadById = new Map((data ?? []).map((r: { id: string; slug: string; title: string }) => [r.id, r]));
+    nytTraade = nyeListe
+      .map((u) => {
+        const tr = traadById.get(u.threadId);
+        const kat = katById.get(u.kategoriId);
+        if (!tr || !kat) return null;
+        const emne = erForumEmne(u.emne) ? f.emne[u.emne] : null;
+        return {
+          id: tr.id,
+          titel: tr.title,
+          href: `/forum/${kat.slug}/${tr.slug}`,
+          sted: emne ? `${kat.name} · ${emne}` : kat.name,
+          ny: u.ny,
+          nyeSvar: u.nyeSvar,
+        };
+      })
+      .filter((x): x is NytBoksTraad => x !== null)
+      .sort((a, b) => Number(b.ny) - Number(a.ny));
+  }
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-8">
+      {/* 9-12: nyt siden sidst - øverst, med trådene som links (kun logget ind). */}
+      {ulaest && <NytBoks traade={nytTraade} />}
+
       {/* Intro */}
       <section className="rounded-2xl border border-grafit-200 bg-white px-6 py-8 sm:px-8">
         <h1 className="font-display text-2xl font-bold tracking-tight text-grafit-900 sm:text-3xl">
@@ -75,8 +108,6 @@ export default async function ForumSide() {
         <TraadSoegeForm stor kategorier={kategorier} sprog={sprog} />
       </div>
 
-      {/* P102: nyt siden sidst - kun logget ind (komponenten skjuler sig ved 0). */}
-      {ulaest && <NytLinje variant="forum" n={nyeListe.length} />}
 
       <div className="mt-8">
         <ForumOversigt grupper={grupper} sprog={sprog} nye={nye} />

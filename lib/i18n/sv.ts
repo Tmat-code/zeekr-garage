@@ -552,6 +552,10 @@ export const sv: Ordbog = {
     nyeSvar: (n) => (n === 1 ? '1 nytt svar' : `${n} nya svar`),
     nytSidenSidst: 'Nytt sedan sist:',
     nytTraade: (n) => `${n} ${n === 1 ? 'tråd' : 'trådar'}`,
+    // 9-12: ulæste tråde øverst på /forum.
+    nyTraadMaerke: 'Ny tråd',
+    nyeSvarMaerke: (n: number) => (n === 1 ? '1 nytt svar' : `${n} nya svar`),
+    nyFlere: (n: number) => `+ ${n} till - se markeringarna i rummen nedan`,
     markerAlt: 'Markera allt som läst',
     markerRum: 'Markera som läst',
     markeretKvittering: 'Allt är markerat som läst',

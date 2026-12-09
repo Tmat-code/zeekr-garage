@@ -551,6 +551,10 @@ export const en: Ordbog = {
     nyeSvar: (n) => (n === 1 ? '1 new reply' : `${n} new replies`),
     nytSidenSidst: 'New since last time:',
     nytTraade: (n) => `${n} ${n === 1 ? 'thread' : 'threads'}`,
+    // 9-12: ulæste tråde øverst på /forum.
+    nyTraadMaerke: 'New thread',
+    nyeSvarMaerke: (n: number) => (n === 1 ? '1 new reply' : `${n} new replies`),
+    nyFlere: (n: number) => `+ ${n} more - see the markers in the rooms below`,
     markerAlt: 'Mark all as read',
     markerRum: 'Mark as read',
     markeretKvittering: 'Everything is marked as read',

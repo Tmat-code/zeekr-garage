@@ -584,6 +584,10 @@ export const da = {
     nyeSvar: (n: number) => (n === 1 ? '1 nyt svar' : `${n} nye svar`),
     nytSidenSidst: 'Nyt siden sidst:',
     nytTraade: (n: number) => `${n} ${n === 1 ? 'tråd' : 'tråde'}`,
+    // 9-12: ulæste tråde øverst på /forum.
+    nyTraadMaerke: 'Ny tråd',
+    nyeSvarMaerke: (n: number) => (n === 1 ? '1 nyt svar' : `${n} nye svar`),
+    nyFlere: (n: number) => `+ ${n} flere - se markeringerne i rummene nedenfor`,
     markerAlt: 'Markér alt som læst',
     markerRum: 'Markér som læst',
     markeretKvittering: 'Alt er markeret som læst',
