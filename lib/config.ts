@@ -37,7 +37,7 @@ export const TYPE_META: Record<
   IssueType,
   { navn: string; flertal: string; badge: string; chip: string }
 > = {
-  fejl: { ...da.config.type.fejl, chip: 'bg-grafit-900 text-white' },
+  fejl: { ...da.config.type.fejl, chip: 'bg-grafit-900 text-white fast-palet' },
   oenske: { ...da.config.type.oenske, chip: 'bg-kobber-100 text-kobber-800' },
 };
 
@@ -53,7 +53,7 @@ export const SEVERITY_STYLE: Record<Severity, { label: string; chip: string }> =
   lav: { label: da.config.alvor.lav, chip: 'bg-grafit-100 text-grafit-600' },
   middel: { label: da.config.alvor.middel, chip: 'bg-kobber-100 text-kobber-800' },
   hoej: { label: da.config.alvor.hoej, chip: 'bg-kobber-200 text-kobber-900' },
-  kritisk: { label: da.config.alvor.kritisk, chip: 'bg-grafit-900 text-white' },
+  kritisk: { label: da.config.alvor.kritisk, chip: 'bg-grafit-900 text-white fast-palet' },
 };
 
 // --- Status-flow ---
@@ -65,7 +65,7 @@ export type Status = (typeof STATUSES)[number];
 export const STATUS_STYLE: Record<Status, { label: string; chip: string; ikon: string }> = {
   ny: { label: da.config.status.ny, chip: 'bg-grafit-100 text-grafit-600', ikon: '•' },
   bekraeftet: { label: da.config.status.bekraeftet, chip: 'bg-kobber-500 text-white', ikon: '✓' },
-  sendt_til_zeekr: { label: da.config.status.sendt_til_zeekr, chip: 'bg-grafit-900 text-white', ikon: '→' },
+  sendt_til_zeekr: { label: da.config.status.sendt_til_zeekr, chip: 'bg-grafit-900 text-white fast-palet', ikon: '→' },
   afklaret: { label: da.config.status.afklaret, chip: 'bg-grafit-200 text-grafit-700', ikon: '💬' },
   loest_i_ota: { label: da.config.status.loest_i_ota, chip: 'bg-flade text-kobber-700 ring-1 ring-inset ring-kobber-700', ikon: '✓' },
 };

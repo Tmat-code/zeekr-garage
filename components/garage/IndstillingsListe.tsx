@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { hentValg, lytTema, type TemaValg } from '@/lib/tema';
 import { useOrdbog, useSprog } from '@/lib/i18n/klient';
 import { SPROG_EGET_NAVN, type UiSprog } from '@/lib/i18n/sprog';
 import type { Model, VariantMap, GarageBil } from '@/lib/types';
@@ -51,6 +52,12 @@ export default function IndstillingsListe({
   userId: string;
 }) {
   const t = useOrdbog();
+  // 10-12: vis det aktuelle skærmvalg i rækken.
+  const [temaValg, setTemaValg] = useState<TemaValg | null>(null);
+  useEffect(() => {
+    setTemaValg(hentValg());
+    return lytTema(() => setTemaValg(hentValg()));
+  }, []);
   const g = t.garage;
   const sprog = useSprog();
   // Ingen biler endnu -> "Dine biler" er åben fra start, så "mig med" -> /garage
@@ -112,7 +119,7 @@ export default function IndstillingsListe({
         <IndstillingsRaekke
           id="tema"
           titel={t.tema.titel}
-          vaerdi=""
+          vaerdi={temaValg === 'lys' ? t.tema.lys : temaValg === 'moerk' ? t.tema.moerk : temaValg ? t.tema.foelg : ''}
           aaben={aaben === 'tema'}
           onSkift={() => skift('tema')}
         >
