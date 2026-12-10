@@ -148,7 +148,7 @@ export default function MinGarageForm({
             {biler.map((b) => (
               <li
                 key={b.carId}
-                className="flex items-center justify-between gap-3 rounded-lg border border-grafit-200 bg-white px-3 py-2"
+                className="flex items-center justify-between gap-3 rounded-lg border border-grafit-200 bg-flade px-3 py-2"
               >
                 <span className="min-w-0 text-sm text-grafit-800">
                   <span className="font-medium">{b.modelName}</span>

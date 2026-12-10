@@ -93,7 +93,7 @@ function Blok({ b }: { b: ManualBlok }) {
 
 function Kort({ kort }: { kort: ManualKort }) {
   return (
-    <section className="rounded-2xl border border-grafit-200 bg-white p-5 sm:p-6">
+    <section className="rounded-2xl border border-grafit-200 bg-flade p-5 sm:p-6">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <span aria-hidden className="text-lg">
           {kort.ikon}
@@ -137,7 +137,7 @@ function VaelgerKnap({
       onClick={onClick}
       aria-pressed={aktiv}
       className={`${forbundet ? 'border-l border-grafit-300 ' : ''}px-4 py-2 text-sm font-medium ${
-        aktiv ? 'bg-kobber-50 text-kobber-800' : 'bg-white text-grafit-600 hover:bg-grafit-50'
+        aktiv ? 'bg-kobber-50 text-kobber-800' : 'bg-flade text-grafit-600 hover:bg-grafit-50'
       }`}
     >
       {children}

@@ -21,6 +21,15 @@ export const en: Ordbog = {
       `${domaene} is an unofficial, independent owner community. The site is not affiliated with, sponsored or endorsed by ZEEKR, Geely or their subsidiaries.`,
   },
 
+  tema: {
+    tilMoerk: 'Switch to dark mode',
+    tilLys: 'Switch to light mode',
+    titel: 'Display',
+    foelg: 'Follow device',
+    lys: 'Light',
+    moerk: 'Dark',
+    hjaelp: 'Applies to this device. "Follow device" uses your phone or computer setting.',
+  },
   nav: {
     forumNyt: 'New in the forum',
     forum: 'Forum',

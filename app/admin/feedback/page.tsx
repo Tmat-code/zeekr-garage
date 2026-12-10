@@ -59,7 +59,7 @@ export default async function AdminFeedbackSide() {
         {bruger && <OtaSetMarkoer userId={bruger.id} noegler={otaListeNoegler(otaLister)} nye={nyeOta} />}
       </section>
 
-      <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5 sm:p-6">
         <div className="mb-4 flex items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold text-grafit-900">{v.feedback.alleMeldinger}</h2>
           <span className="text-sm text-grafit-400">{v.faelles.iAlt(issues.length)}</span>
@@ -67,7 +67,7 @@ export default async function AdminFeedbackSide() {
         <ModereringsTabel issues={issues} />
       </section>
 
-      <section className="rounded-2xl border border-grafit-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-grafit-200 bg-flade p-5 sm:p-6">
         <div className="mb-1 flex items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold text-grafit-900">{v.feedback.sammenlagtTitel}</h2>
           <span className="text-sm text-grafit-400">{v.faelles.iAlt(sammenlagte.length)}</span>

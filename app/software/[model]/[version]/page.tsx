@@ -83,7 +83,7 @@ export default async function OtaVersionSide({ params }: Params) {
         )}
       </div>
 
-      <section className="mt-8 rounded-xl border border-grafit-200 bg-white p-5 sm:p-6">
+      <section className="mt-8 rounded-xl border border-grafit-200 bg-flade p-5 sm:p-6">
         <h2 className="mb-4 font-display text-lg font-bold text-grafit-900">{sw.hvadErNyt}</h2>
         <OtaPunkter punkter={update.punkter} note={update.note} oversat={update.oversat ?? null} />
       </section>

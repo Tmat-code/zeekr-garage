@@ -84,7 +84,7 @@ function KategoriRaekke({
   );
 
   return (
-    <div className={`rounded-xl border border-grafit-200 bg-white p-3 ${pending ? 'opacity-60' : ''}`}>
+    <div className={`rounded-xl border border-grafit-200 bg-flade p-3 ${pending ? 'opacity-60' : ''}`}>
       {redigerer ? (
         <div className="space-y-2">
           <div className="flex gap-2">

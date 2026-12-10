@@ -35,7 +35,7 @@ export default function Genveje({ v, erAdmin = false }: { v: VOrdbog; erAdmin?: 
           <Link
             key={g.href}
             href={g.href}
-            className={`flex items-start gap-3 rounded-xl border bg-white p-4 transition-colors hover:border-kobber-500 ${
+            className={`flex items-start gap-3 rounded-xl border bg-flade p-4 transition-colors hover:border-kobber-500 ${
               g.fremhaev ? 'border-kobber-300' : 'border-grafit-200'
             }`}
           >

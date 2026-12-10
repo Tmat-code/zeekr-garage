@@ -63,13 +63,13 @@ export default function BilledeGalleri({
           aria-modal="true"
           aria-label={`${alt} ${aaben + 1}`}
           onClick={luk}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-grafit-900/80 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-grafit-900/80 p-4 fast-palet"
         >
           <button
             type="button"
             onClick={luk}
             aria-label={tb.luk}
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-xl font-semibold text-grafit-700 shadow-lg transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-kobber-400"
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-flade/90 text-xl font-semibold text-grafit-700 shadow-lg transition hover:bg-flade focus:outline-none focus-visible:ring-2 focus-visible:ring-kobber-400"
           >
             ✕
           </button>

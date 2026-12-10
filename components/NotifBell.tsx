@@ -345,7 +345,7 @@ export default function NotifBell({ userId, initialUnread }: Props) {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-1 w-80 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border border-grafit-200 bg-white shadow-lg">
+        <div className="absolute right-0 top-full z-50 mt-1 w-80 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border border-grafit-200 bg-flade shadow-lg">
           <div className="flex items-center justify-between border-b border-grafit-100 px-3 py-2">
             <span className="text-sm font-semibold text-grafit-800">{nt.notifikationer}</span>
             {unread > 0 && (

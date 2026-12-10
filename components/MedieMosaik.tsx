@@ -89,7 +89,7 @@ export default function MedieMosaik({
                   <VideoFlise video={el.video} />
                 )}
                 {plus > 0 && (
-                  <span className="absolute inset-0 flex items-center justify-center bg-grafit-900/60 font-display text-2xl font-bold text-white">
+                  <span className="absolute inset-0 flex items-center justify-center bg-grafit-900/60 font-display text-2xl font-bold text-white fast-palet">
                     +{plus}
                   </span>
                 )}
@@ -133,7 +133,7 @@ function VideoFlise({ video }: { video: ForumVideo }) {
   const v = useVideoStatus(video);
   const klar = v.status === 'klar' && !!v.url;
   return (
-    <span className="absolute inset-0 block bg-grafit-800">
+    <span className="absolute inset-0 block bg-grafit-800 fast-palet">
       {v.poster && (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -191,7 +191,7 @@ function Fuldskaerm({
 
   const el = elementer[i];
   const pilKlasse =
-    'absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl font-semibold text-grafit-700 shadow-lg transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-kobber-400';
+    'absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-flade/90 text-xl font-semibold text-grafit-700 shadow-lg transition hover:bg-flade focus:outline-none focus-visible:ring-2 focus-visible:ring-kobber-400';
 
   return (
     <div
@@ -207,13 +207,13 @@ function Fuldskaerm({
         if (dx > 50) forrige();
         else if (dx < -50) naeste();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-grafit-900/85 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-grafit-900/85 p-4 fast-palet"
     >
       <button
         type="button"
         onClick={onLuk}
         aria-label={tb.luk}
-        className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-xl font-semibold text-grafit-700 shadow-lg transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-kobber-400"
+        className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-flade/90 text-xl font-semibold text-grafit-700 shadow-lg transition hover:bg-flade focus:outline-none focus-visible:ring-2 focus-visible:ring-kobber-400"
       >
         ✕
       </button>
@@ -255,7 +255,7 @@ function Fuldskaerm({
           >
             ›
           </button>
-          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-grafit-900/80 px-3 py-1 text-sm text-white">
+          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-grafit-900/80 px-3 py-1 text-sm text-white fast-palet">
             {tb.nrAf(i + 1, k)}
           </p>
         </>
@@ -284,7 +284,7 @@ function FuldskaermVideo({ video }: { video: ForumVideo }) {
   return (
     <p
       onClick={(e) => e.stopPropagation()}
-      className="flex items-center gap-2 rounded-lg bg-grafit-900/90 px-4 py-3 text-center text-sm text-white"
+      className="flex items-center gap-2 rounded-lg bg-grafit-900/90 px-4 py-3 text-center text-sm text-white fast-palet"
     >
       <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-kobber-300 border-t-transparent" />
       {tv.behandles}

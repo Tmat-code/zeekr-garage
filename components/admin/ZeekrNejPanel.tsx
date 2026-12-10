@@ -40,7 +40,7 @@ export default function ZeekrNejPanel({ poster }: { poster: ZeekrNejListePost[] 
   const ikkeNej = poster.filter((p) => p.udfald === 'ikkeNej');
   const antalNej = poster.filter((p) => p.udfald === 'nej').length;
   return (
-    <div className={`mb-3 rounded-xl border bg-white p-4 ${antalNej > 0 ? 'border-kobber-500' : 'border-grafit-200'}`}>
+    <div className={`mb-3 rounded-xl border bg-flade p-4 ${antalNej > 0 ? 'border-kobber-500' : 'border-grafit-200'}`}>
       <div className="flex items-baseline gap-2">
         <h3 className={`font-semibold ${antalNej > 0 ? 'text-kobber-800' : 'text-grafit-900'}`}>{o.zeekrNej}</h3>
         <span className="chip bg-kobber-100 text-kobber-800">{antalNej}</span>

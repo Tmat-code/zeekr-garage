@@ -77,7 +77,7 @@ export function TraadRaekke({
 // En liste af tråd-rækker i samme ramme som før.
 export function TraadListe({ children }: { children: React.ReactNode }) {
   return (
-    <div className="divide-y divide-grafit-100 overflow-hidden rounded-2xl border border-grafit-200 bg-white">
+    <div className="divide-y divide-grafit-100 overflow-hidden rounded-2xl border border-grafit-200 bg-flade">
       {children}
     </div>
   );

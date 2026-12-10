@@ -61,7 +61,7 @@ function RolleBadge({ rolle, v }: { rolle: string | null; v: VOrdbog }) {
           : rolle === 'admin'
             ? 'bg-kobber-500 text-white'
             : 'bg-grafit-200 text-grafit-700'
-      }`}
+      } fast-palet`}
     >
       {(v.roller as Record<string, string>)[rolle] ?? rolle}
     </span>
@@ -133,7 +133,7 @@ function BrugerRaekke({
             <RolleBadge rolle={b.rolle} v={v} />
             <StatusBadge b={b} t={t} sprog={sprog} />
             {b.ubekraeftet && (
-              <span className="chip border border-kobber-300 bg-white text-kobber-700">{t.ikkeBekraeftet}</span>
+              <span className="chip border border-kobber-300 bg-flade text-kobber-700">{t.ikkeBekraeftet}</span>
             )}
             {erMig && <span className="text-xs text-grafit-400">{t.dig}</span>}
           </div>
@@ -233,7 +233,7 @@ function BrugerRaekke({
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-grafit-600">{t.varighed}</span>
             <select
-              className="rounded-lg border border-grafit-300 bg-white px-2 py-1 text-sm"
+              className="rounded-lg border border-grafit-300 bg-flade px-2 py-1 text-sm"
               value={dage}
               disabled={pending}
               onChange={(e) => setDage(Number(e.target.value))}
@@ -368,7 +368,7 @@ export default function BrugerAdministration({
   }
 
   return (
-    <section className="rounded-2xl border border-grafit-200 bg-white p-5 sm:p-6">
+    <section className="rounded-2xl border border-grafit-200 bg-flade p-5 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
         <span aria-hidden>🧑‍🔧</span>
         <h3 className="text-lg font-semibold text-grafit-900">{t.titel}</h3>
@@ -396,7 +396,7 @@ export default function BrugerAdministration({
         <div>
           <label className="label">{t.rolle}</label>
           <select
-            className="rounded-lg border border-grafit-300 bg-white px-2 py-2.5 text-sm"
+            className="rounded-lg border border-grafit-300 bg-flade px-2 py-2.5 text-sm"
             value={rolle}
             onChange={(e) => setRolle(e.target.value)}
           >
@@ -409,7 +409,7 @@ export default function BrugerAdministration({
         <div>
           <label className="label">{t.status}</label>
           <select
-            className="rounded-lg border border-grafit-300 bg-white px-2 py-2.5 text-sm"
+            className="rounded-lg border border-grafit-300 bg-flade px-2 py-2.5 text-sm"
             value={status}
             onChange={(e) => setStatus(e.target.value)}
           >
@@ -423,7 +423,7 @@ export default function BrugerAdministration({
         <div>
           <label className="label">{t.sorter}</label>
           <select
-            className="rounded-lg border border-grafit-300 bg-white px-2 py-2.5 text-sm"
+            className="rounded-lg border border-grafit-300 bg-flade px-2 py-2.5 text-sm"
             value={sort}
             onChange={(e) => setSort(e.target.value)}
           >

@@ -14,7 +14,7 @@ function RolleBadge({ rolle }: { rolle: string }) {
           : rolle === 'admin'
             ? 'bg-kobber-500 text-white'
             : 'bg-grafit-200 text-grafit-700'
-      }`}
+      } fast-palet`}
     >
       {rolle}
     </span>
@@ -114,7 +114,7 @@ export default function AdgangePanel({
   return (
     <div className="space-y-5">
       {/* Giv adgang */}
-      <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5 sm:p-6">
         <div className="mb-1 flex items-center gap-2">
           <span aria-hidden>👥</span>
           <h2 className="text-lg font-semibold text-grafit-900">Adgange</h2>
@@ -139,7 +139,7 @@ export default function AdgangePanel({
           <div>
             <label className="label">Rolle</label>
             <select
-              className="rounded-lg border border-grafit-300 bg-white px-3 py-2.5 text-grafit-900"
+              className="rounded-lg border border-grafit-300 bg-flade px-3 py-2.5 text-grafit-900"
               value={rolle}
               onChange={(e) => setRolle(e.target.value)}
             >
@@ -161,7 +161,7 @@ export default function AdgangePanel({
       </section>
 
       {/* Søg blandt alle oprettede brugere */}
-      <section className="rounded-2xl border border-grafit-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-grafit-200 bg-flade p-5 sm:p-6">
         <h3 className="mb-1 text-lg font-semibold text-grafit-900">Søg brugere</h3>
         <p className="mb-3 text-sm text-grafit-500">
           Find en hvilken som helst oprettet bruger på navn eller email, og giv rollen direkte -
@@ -230,7 +230,7 @@ export default function AdgangePanel({
                         <span className="text-xs text-grafit-400">kan ikke ændre egen adgang</span>
                       ) : (
                         <select
-                          className="rounded-lg border border-grafit-300 bg-white px-2 py-1 text-sm"
+                          className="rounded-lg border border-grafit-300 bg-flade px-2 py-1 text-sm"
                           value={b.role ?? 'ingen'}
                           disabled={pending}
                           onChange={(e) => saetRolleFraSoeg(b.id, e.target.value)}
@@ -253,7 +253,7 @@ export default function AdgangePanel({
       </section>
 
       {/* Personer med adgang */}
-      <section className="rounded-2xl border border-grafit-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-grafit-200 bg-flade p-5 sm:p-6">
         <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-grafit-400">
           Personer med adgang
         </h3>
@@ -288,7 +288,7 @@ export default function AdgangePanel({
                   ) : (
                     <div className="flex items-center gap-2">
                       <select
-                        className="rounded-lg border border-grafit-300 bg-white px-2 py-1 text-sm"
+                        className="rounded-lg border border-grafit-300 bg-flade px-2 py-1 text-sm"
                         value={b.role}
                         disabled={pending}
                         onChange={(e) => koer(() => saetRolle(b.id, e.target.value))}
@@ -314,7 +314,7 @@ export default function AdgangePanel({
 
       {/* Afventende invitationer */}
       {invitationer.length > 0 && (
-        <section className="rounded-2xl border border-grafit-200 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-grafit-200 bg-flade p-5 sm:p-6">
           <h3 className="mb-3 text-xs font-semibold uppercase tracking-wide text-grafit-400">
             Afventende invitationer
           </h3>

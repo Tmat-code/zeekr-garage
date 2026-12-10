@@ -172,7 +172,7 @@ export default async function MeldingSide({ params }: { params: { id: string } }
       )}
 
       {/* Beskrivelse */}
-      <div className="mt-5 rounded-2xl border border-grafit-200 bg-white p-5">
+      <div className="mt-5 rounded-2xl border border-grafit-200 bg-flade p-5">
         <h2 className="text-xs font-semibold uppercase tracking-wide text-grafit-400">
           {issue.type === 'fejl' ? md.saadanOpleves : md.oensket}
         </h2>
@@ -194,7 +194,7 @@ export default async function MeldingSide({ params }: { params: { id: string } }
       </div>
 
       {/* Stem */}
-      <div className="mt-4 flex items-center gap-4 rounded-2xl border border-grafit-200 bg-white p-5">
+      <div className="mt-4 flex items-center gap-4 rounded-2xl border border-grafit-200 bg-flade p-5">
         <ConfirmButton
           issueId={issue.id}
           issueModelIds={issue.models.map((m) => m.id)}

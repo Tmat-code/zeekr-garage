@@ -126,7 +126,7 @@ export default function GruppePanel({
         {deltagere.map((d) => (
           <li
             key={d.id}
-            className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm"
+            className="flex items-center gap-2 rounded-lg bg-flade px-3 py-2 text-sm"
           >
             <span className="min-w-0 flex-1 truncate font-medium text-grafit-800">
               {d.navn || t.ejer}
@@ -179,7 +179,7 @@ export default function GruppePanel({
                     },
                   )
                 }
-                className="flex w-full items-center gap-2 rounded-lg border border-grafit-200 bg-white px-3 py-2 text-left text-sm hover:border-kobber-300 disabled:opacity-60"
+                className="flex w-full items-center gap-2 rounded-lg border border-grafit-200 bg-flade px-3 py-2 text-left text-sm hover:border-kobber-300 disabled:opacity-60"
               >
                 <span className="min-w-0 flex-1 truncate font-medium text-grafit-800">
                   {p.navn || t.ejer}

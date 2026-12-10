@@ -22,6 +22,15 @@ export const sv: Ordbog = {
       `${domaene} är en inofficiell, oberoende ägargemenskap. Sidan är inte knuten till, sponsrad av eller godkänd av ZEEKR, Geely eller deras dotterbolag.`,
   },
 
+  tema: {
+    tilMoerk: 'Byt till mörk skärm',
+    tilLys: 'Byt till ljus skärm',
+    titel: 'Skärm',
+    foelg: 'Följ enheten',
+    lys: 'Ljus',
+    moerk: 'Mörk',
+    hjaelp: 'Gäller den här enheten. "Följ enheten" använder telefonens eller datorns inställning.',
+  },
   nav: {
     forumNyt: 'Nytt i forumet',
     forum: 'Forum',

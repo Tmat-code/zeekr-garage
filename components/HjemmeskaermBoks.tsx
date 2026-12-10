@@ -106,7 +106,7 @@ export default function HjemmeskaermBoks({
     <div className={className}>
       <section
         aria-label={t.titel}
-        className="relative flex max-w-xl flex-col gap-2.5 rounded-xl border border-kobber-200 bg-white px-4 py-3.5 shadow-sm"
+        className="relative flex max-w-xl flex-col gap-2.5 rounded-xl border border-kobber-200 bg-flade px-4 py-3.5 shadow-sm"
       >
         <button
           type="button"

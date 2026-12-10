@@ -10,7 +10,7 @@ import { hentOrdbog } from '@/lib/i18n/server';
 export default async function TilbageRaekke({ href, navn }: { href: string; navn: string }) {
   const t = await hentOrdbog();
   return (
-    <div className="tilbage-raekke sticky z-30 border-b border-grafit-100 bg-white sm:hidden">
+    <div className="tilbage-raekke sticky z-30 border-b border-grafit-100 bg-flade sm:hidden">
       <Link
         href={href}
         aria-label={t.nav.tilbageTil(navn)}

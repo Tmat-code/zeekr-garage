@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useOrdbog } from '@/lib/i18n/klient';
 import LogUdForm from '@/components/LogUdForm';
+import TemaKnap from '@/components/TemaKnap';
 import { useForumNyt } from '@/components/useForumNyt';
 
 type Props = {
@@ -81,6 +82,8 @@ export default function Nav({ erModerator, indlogget, aabneRapporter = 0, forumN
             <Badge antal={aabneRapporter} />
           </Link>
         )}
+        {/* 10-12: lys/mørk skærm. */}
+        <TemaKnap />
         {indlogget ? (
           <div className="flex items-center gap-2 pl-1">
             <Link href="/beskeder" className="rounded-lg px-2.5 py-1.5 text-grafit-600 hover:bg-grafit-100">
@@ -101,6 +104,9 @@ export default function Nav({ erModerator, indlogget, aabneRapporter = 0, forumN
           </Link>
         )}
       </nav>
+
+      {/* 10-12: lys/mørk skærm - på mobil ved siden af burgeren. */}
+      <TemaKnap className={skjul} />
 
       {/* Mobil: burger-knap */}
       <button
@@ -128,7 +134,7 @@ export default function Nav({ erModerator, indlogget, aabneRapporter = 0, forumN
 
       {/* Mobil: udfoldet panel */}
       {open && (
-        <div className={`absolute inset-x-0 top-full border-b border-grafit-200 bg-white shadow-sm ${skjul}`}>
+        <div className={`absolute inset-x-0 top-full border-b border-grafit-200 bg-flade shadow-sm ${skjul}`}>
           <nav className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-3 text-sm">
             {LINKS.map((l) => (
               <Link

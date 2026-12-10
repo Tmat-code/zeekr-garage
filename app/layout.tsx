@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
+import { TEMA_SCRIPT } from '@/lib/tema';
 // Display-font Archivo via @fontsource (self-hosted, ingen Google-request ved build/runtime).
 import '@fontsource/archivo/500.css';
 import '@fontsource/archivo/600.css';
@@ -69,7 +70,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   getUlaestAntal().catch(() => undefined);
   const sprog = await hentSprog();
   return (
-    <html lang={sprog}>
+    // suppressHydrationWarning: data-tema sættes af TEMA_SCRIPT før React.
+    <html lang={sprog} suppressHydrationWarning>
+      <head>
+        {/* 10-12: lys/mørk skærm - sættes før første maling, så siden ikke blinker. */}
+        <script dangerouslySetInnerHTML={{ __html: TEMA_SCRIPT }} />
+      </head>
       <body className="flex min-h-screen flex-col">
         <SprogProvider sprog={sprog}>
           <Header />

@@ -111,7 +111,7 @@ export default function NotifSlaaFra({
 
   return (
     <div className="mt-3">
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border border-grafit-200 bg-white px-3.5 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-xl border border-grafit-200 bg-flade px-3.5 py-2">
         <span className="flex items-center gap-2 text-sm text-grafit-700">
           <svg
             width="16"
@@ -136,7 +136,7 @@ export default function NotifSlaaFra({
           onClick={skift}
           disabled={arbejder}
           aria-pressed={fra}
-          className="min-h-[36px] rounded-lg border border-grafit-200 bg-white px-3 text-sm font-semibold text-kobber-700 hover:bg-kobber-50 disabled:opacity-60"
+          className="min-h-[36px] rounded-lg border border-grafit-200 bg-flade px-3 text-sm font-semibold text-kobber-700 hover:bg-kobber-50 disabled:opacity-60"
         >
           {fra ? t.knapTil : t.knapFra}
         </button>

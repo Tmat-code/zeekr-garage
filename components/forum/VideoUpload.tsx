@@ -218,7 +218,7 @@ export default function VideoUpload({
           <button
             type="button"
             onClick={fjern}
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-grafit-900 text-xs leading-none text-white"
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-grafit-900 text-xs leading-none text-white fast-palet"
             aria-label={t.fjern}
           >
             ×

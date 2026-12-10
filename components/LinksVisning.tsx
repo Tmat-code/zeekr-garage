@@ -103,7 +103,7 @@ export default function LinksVisning({
   const chipKlasse = (aktiv: boolean) =>
     aktiv
       ? 'rounded-full bg-kobber-600 px-3 py-1 text-sm font-medium text-white'
-      : 'rounded-full border border-grafit-200 bg-white px-3 py-1 text-sm text-grafit-600 hover:border-grafit-300';
+      : 'rounded-full border border-grafit-200 bg-flade px-3 py-1 text-sm text-grafit-600 hover:border-grafit-300';
 
   return (
     <div>
@@ -128,7 +128,7 @@ export default function LinksVisning({
           const aaben = aabne.has(gruppe.id);
           const panelId = `links-${gruppe.id}`;
           return (
-            <section key={gruppe.id} className="overflow-hidden rounded-xl border border-grafit-200 bg-white">
+            <section key={gruppe.id} className="overflow-hidden rounded-xl border border-grafit-200 bg-flade">
               <h2>
                 <button
                   type="button"

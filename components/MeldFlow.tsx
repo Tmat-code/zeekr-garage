@@ -100,14 +100,14 @@ export default function MeldFlow({
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <button
               onClick={() => vaelgType('fejl')}
-              className="rounded-xl border border-grafit-200 bg-white p-5 text-left transition-colors hover:border-kobber-500 hover:bg-kobber-50"
+              className="rounded-xl border border-grafit-200 bg-flade p-5 text-left transition-colors hover:border-kobber-500 hover:bg-kobber-50"
             >
               <span className="block text-base font-semibold text-grafit-900">{m.enFejl}</span>
               <span className="mt-0.5 block text-sm text-grafit-500">{m.enFejlTekst}</span>
             </button>
             <button
               onClick={() => vaelgType('oenske')}
-              className="rounded-xl border border-grafit-200 bg-white p-5 text-left transition-colors hover:border-kobber-500 hover:bg-kobber-50"
+              className="rounded-xl border border-grafit-200 bg-flade p-5 text-left transition-colors hover:border-kobber-500 hover:bg-kobber-50"
             >
               <span className="block text-base font-semibold text-grafit-900">{m.etOenske}</span>
               <span className="mt-0.5 block text-sm text-grafit-500">{m.etOenskeTekst}</span>
@@ -131,7 +131,7 @@ export default function MeldFlow({
                     : faerdig
                       ? 'bg-grafit-900 text-white'
                       : 'bg-grafit-100 text-grafit-400'
-                }`}
+                } fast-palet`}
               >
                 {t.navn}
               </li>
@@ -175,7 +175,7 @@ export default function MeldFlow({
                   <p className="font-semibold text-kobber-800">{m.findesHerunder}</p>
                   <ul className="mt-3 grid gap-2">
                     {match.map((i) => (
-                      <li key={i.id} className="flex gap-3 rounded-lg border border-grafit-200 bg-white p-3">
+                      <li key={i.id} className="flex gap-3 rounded-lg border border-grafit-200 bg-flade p-3">
                         <ConfirmButton
                           issueId={i.id}
                           issueModelIds={i.models.map((m) => m.id)}

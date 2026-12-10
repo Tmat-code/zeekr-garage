@@ -9,6 +9,7 @@ import VisningsnavnForm from '@/components/VisningsnavnForm';
 import AvatarUpload from '@/components/AvatarUpload';
 import SkiftMailForm from '@/components/SkiftMailForm';
 import SprogFelt from '@/components/SprogFelt';
+import TemaFelt from '@/components/TemaFelt';
 import ForladGaragen from '@/components/ForladGaragen';
 import LogUdOveralt from '@/components/LogUdOveralt';
 import SvarMailFelt from '@/components/SvarMailFelt';
@@ -24,7 +25,7 @@ import IndstillingsRaekke from '@/components/garage/IndstillingsRaekke';
 // Værdierne på linjerne kommer fra serveren og opdateres, når et felt efter
 // gem kalder router.refresh() (navn, biler, sprog; mailen først efter bekræftelse).
 
-type Aaben = 'navn' | 'biler' | 'sprog' | 'email' | 'logud' | null;
+type Aaben = 'navn' | 'biler' | 'sprog' | 'tema' | 'email' | 'logud' | null;
 
 export default function IndstillingsListe({
   navn,
@@ -107,6 +108,16 @@ export default function IndstillingsListe({
         >
           <SprogFelt gemtSprog={profilSprog} udenRamme />
         </IndstillingsRaekke>
+        {/* 10-12: lys/mørk skærm (gemmes på enheden). */}
+        <IndstillingsRaekke
+          id="tema"
+          titel={t.tema.titel}
+          vaerdi=""
+          aaben={aaben === 'tema'}
+          onSkift={() => skift('tema')}
+        >
+          <TemaFelt />
+        </IndstillingsRaekke>
         <IndstillingsRaekke
           id="email"
           titel={g.email}
@@ -138,7 +149,7 @@ function Gruppe({ titel, children }: { titel: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
       <h2 className="ml-1 text-[17px] font-semibold text-grafit-700">{titel}</h2>
-      <div className="overflow-hidden rounded-xl border border-grafit-200 bg-white">{children}</div>
+      <div className="overflow-hidden rounded-xl border border-grafit-200 bg-flade">{children}</div>
     </section>
   );
 }

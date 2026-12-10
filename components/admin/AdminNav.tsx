@@ -81,7 +81,7 @@ export default function AdminNav({
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
               aktiv
                 ? 'border-kobber-500 bg-kobber-50 text-kobber-800'
-                : 'border-grafit-200 bg-white text-grafit-700 hover:border-kobber-500 hover:text-kobber-700'
+                : 'border-grafit-200 bg-flade text-grafit-700 hover:border-kobber-500 hover:text-kobber-700'
             }`}
           >
             <span aria-hidden>{f.ikon}</span>

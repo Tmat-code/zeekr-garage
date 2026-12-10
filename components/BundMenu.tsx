@@ -152,7 +152,7 @@ export default function BundMenu({
   return (
     <nav
       aria-label={t.nav.bundmenuAria}
-      className={`bundmenu fixed inset-x-0 bottom-0 z-40 border-t border-grafit-200 bg-white sm:hidden ${
+      className={`bundmenu fixed inset-x-0 bottom-0 z-40 border-t border-grafit-200 bg-flade sm:hidden ${
         tastatur ? 'hidden' : ''
       }`}
     >
@@ -173,10 +173,10 @@ export default function BundMenu({
                   <Ikon hvad={p.id} />
                   {/* 8-12: kobberprik på Forum, når der er noget ulæst. */}
                   {p.id === 'forum' && nyt && (
-                    <span className="absolute -right-[3px] -top-[2px] h-[10px] w-[10px] rounded-full border-2 border-white bg-kobber-600" aria-hidden />
+                    <span className="absolute -right-[3px] -top-[2px] h-[10px] w-[10px] rounded-full border-2 border-flade bg-kobber-600" aria-hidden />
                   )}
                   {p.id === 'notif' && badge && (
-                    <span className="absolute -top-[5px] left-[13px] inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-white bg-kobber-600 px-1 text-[10px] font-bold leading-none text-white">
+                    <span className="absolute -top-[5px] left-[13px] inline-flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-flade bg-kobber-600 px-1 text-[10px] font-bold leading-none text-white">
                       {badge}
                     </span>
                   )}

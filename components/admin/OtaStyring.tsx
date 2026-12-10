@@ -82,7 +82,7 @@ function ModelVaelger({
               className={
                 aktiv
                   ? 'rounded-full bg-kobber-600 px-2.5 py-1 text-xs font-medium text-white'
-                  : 'rounded-full border border-grafit-200 bg-white px-2.5 py-1 text-xs text-grafit-600 hover:border-grafit-300'
+                  : 'rounded-full border border-grafit-200 bg-flade px-2.5 py-1 text-xs text-grafit-600 hover:border-grafit-300'
               }
             >
               {kort(m.name)}
@@ -303,7 +303,7 @@ function OtaRaekke({
 
   if (redigerer) {
     return (
-      <div className="rounded-xl border border-grafit-200 bg-white p-3">
+      <div className="rounded-xl border border-grafit-200 bg-flade p-3">
         <OtaForm
           modeller={modeller}
           start={{
@@ -329,7 +329,7 @@ function OtaRaekke({
   }
 
   return (
-    <div className={`rounded-xl border border-grafit-200 bg-white p-3 ${pending ? 'opacity-60' : ''}`}>
+    <div className={`rounded-xl border border-grafit-200 bg-flade p-3 ${pending ? 'opacity-60' : ''}`}>
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">

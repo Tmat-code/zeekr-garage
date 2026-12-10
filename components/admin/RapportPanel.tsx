@@ -76,7 +76,7 @@ export default function RapportPanel({ erAdmin }: { erAdmin: boolean }) {
   }
 
   return (
-    <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5 sm:p-6">
+    <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
         <span aria-hidden>📮</span>
         <h2 className="text-lg font-semibold text-grafit-900">Eksport til Zeekr</h2>
@@ -287,7 +287,7 @@ export default function RapportPanel({ erAdmin }: { erAdmin: boolean }) {
           <p className="font-semibold text-grafit-900">Svensk kilde (U3b-måling)</p>
           <ul className="mt-2 space-y-2">
             {oversat.svensk.map((m, i) => (
-              <li key={i} className="rounded-lg border border-grafit-200 bg-white p-2">
+              <li key={i} className="rounded-lg border border-grafit-200 bg-flade p-2">
                 <p className="font-medium">&quot;{m.kilde}&quot;</p>
                 <p>Heuristik: {m.heuristik} · LibreTranslate detect: {m.ltDetekt ?? '-'}</p>
                 {m.fejl ? (

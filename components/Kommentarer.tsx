@@ -47,7 +47,7 @@ function KommentarKort({
     <div
       id={`kommentar-${k.id}`}
       className={`scroll-mt-24 rounded-xl border p-4 ${
-        k.is_solution ? 'border-l-4 border-l-kobber-500 border-grafit-200 bg-grafit-50' : 'border-grafit-200 bg-white'
+        k.is_solution ? 'border-l-4 border-l-kobber-500 border-grafit-200 bg-grafit-50' : 'border-grafit-200 bg-flade'
       }`}
     >
       <div className="flex items-center justify-between gap-2">

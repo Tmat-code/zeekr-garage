@@ -208,7 +208,7 @@ export default function MeldForm({
                 className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
                   valgt
                     ? 'border-kobber-500 bg-kobber-50 text-kobber-700'
-                    : 'border-grafit-300 bg-white text-grafit-700 hover:border-kobber-400'
+                    : 'border-grafit-300 bg-flade text-grafit-700 hover:border-kobber-400'
                 }`}
               >
                 {mo.name}

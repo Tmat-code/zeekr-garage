@@ -31,7 +31,7 @@ export default async function ForumReglerSide() {
         <span className="text-grafit-600">{f.reglerBroedkrumme}</span>
       </nav>
 
-      <section className="rounded-2xl border border-grafit-200 bg-white px-6 py-8 sm:px-8">
+      <section className="rounded-2xl border border-grafit-200 bg-flade px-6 py-8 sm:px-8">
         <h1 className="font-display text-2xl font-bold tracking-tight text-grafit-900 sm:text-3xl">
           {f.reglerTitel}
         </h1>

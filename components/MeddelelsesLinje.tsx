@@ -82,7 +82,7 @@ export default function MeddelelsesLinje({
           type="button"
           aria-label={m.luk}
           onClick={() => klaret('lukket')}
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-grafit-200 bg-white text-grafit-600 hover:bg-grafit-50 hover:text-grafit-900"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-grafit-200 bg-flade text-grafit-600 hover:bg-grafit-50 hover:text-grafit-900"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />

@@ -2,13 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 10-12 (Torben): lys/mørk skærm. <html data-tema="lys|moerk"> sættes af et lille
+   script i <head> (lib/tema.ts) før første maling. Lys = den oprindelige palet.
+   .fast-palet: bevidst mørke flader (forsidens top, mørke kort/knapper) beholder
+   den lyse palets værdier, så deres tekst ikke vendes om. */
+:root,
+.fast-palet {
+  --g-50: 247 248 248;
+  --g-100: 236 238 240;
+  --g-200: 213 217 221;
+  --g-300: 176 183 191;
+  --g-400: 132 141 152;
+  --g-500: 101 110 122;
+  --g-600: 80 88 98;
+  --g-700: 66 72 81;
+  --g-800: 38 42 48;
+  --g-900: 23 25 29;
+  --g-950: 14 15 18;
+  --k-50: 252 245 240;
+  --k-100: 247 230 216;
+  --k-200: 238 200 174;
+  --k-300: 227 163 126;
+  --k-400: 214 124 79;
+  --k-500: 194 104 63;
+  --k-600: 169 82 47;
+  --k-700: 138 64 40;
+  --k-800: 112 54 38;
+  --k-900: 93 47 34;
+  --flade: 255 255 255;
+}
 :root {
   color-scheme: light;
 }
+[data-tema='moerk'] {
+  --g-50: 17 19 22;
+  --g-100: 30 33 38;
+  --g-200: 48 53 60;
+  --g-300: 72 79 88;
+  --g-400: 112 120 131;
+  --g-500: 140 148 158;
+  --g-600: 168 175 183;
+  --g-700: 196 201 207;
+  --g-800: 220 223 227;
+  --g-900: 236 238 240;
+  --g-950: 247 248 248;
+  --k-50: 43 28 22;
+  --k-100: 58 36 27;
+  --k-200: 93 47 34;
+  --k-300: 112 54 38;
+  --k-400: 169 82 47;
+  --k-500: 194 104 63;
+  --k-600: 184 92 54;
+  --k-700: 227 163 126;
+  --k-800: 238 200 174;
+  --k-900: 247 230 216;
+  --flade: 26 29 33;
+  color-scheme: dark;
+}
+[data-tema='moerk'] .fast-palet {
+  --g-50: 247 248 248;
+  --g-100: 236 238 240;
+  --g-200: 213 217 221;
+  --g-300: 176 183 191;
+  --g-400: 132 141 152;
+  --g-500: 101 110 122;
+  --g-600: 80 88 98;
+  --g-700: 66 72 81;
+  --g-800: 38 42 48;
+  --g-900: 23 25 29;
+  --g-950: 14 15 18;
+  --k-50: 252 245 240;
+  --k-100: 247 230 216;
+  --k-200: 238 200 174;
+  --k-300: 227 163 126;
+  --k-400: 214 124 79;
+  --k-500: 194 104 63;
+  --k-600: 169 82 47;
+  --k-700: 138 64 40;
+  --k-800: 112 54 38;
+  --k-900: 93 47 34;
+  --flade: 255 255 255;
+}
 
 body {
-  background-color: #f7f8f8;
-  color: #17191d;
+  background-color: rgb(var(--g-50));
+  color: rgb(var(--g-900));
 }
 
 /* Hero: kobber-lysstreger suser ind én gang ved load. Respekterer reduced-motion. */
@@ -92,16 +170,16 @@ body {
     @apply btn bg-kobber-500 text-white hover:bg-kobber-600 px-5 py-2.5;
   }
   .btn-secondary {
-    @apply btn bg-grafit-900 text-white hover:bg-grafit-800 px-5 py-2.5;
+    @apply btn bg-grafit-900 text-flade hover:bg-grafit-800 px-5 py-2.5;
   }
   .btn-ghost {
-    @apply btn bg-white border border-grafit-200 text-grafit-700 hover:border-kobber-500 hover:text-kobber-700 px-4 py-2;
+    @apply btn bg-flade border border-grafit-200 text-grafit-700 hover:border-kobber-500 hover:text-kobber-700 px-4 py-2;
   }
   .kort {
-    @apply bg-white rounded-xl border border-grafit-200 shadow-sm hover:shadow-md transition-all;
+    @apply bg-flade rounded-xl border border-grafit-200 shadow-sm hover:shadow-md transition-all;
   }
   .input {
-    @apply w-full rounded-lg border border-grafit-300 bg-white px-4 py-2.5 text-grafit-900 placeholder:text-grafit-400 focus:border-kobber-500 focus:outline-none;
+    @apply w-full rounded-lg border border-grafit-300 bg-flade px-4 py-2.5 text-grafit-900 placeholder:text-grafit-400 focus:border-kobber-500 focus:outline-none;
   }
   .label {
     @apply block text-sm font-semibold text-grafit-700 mb-1.5;

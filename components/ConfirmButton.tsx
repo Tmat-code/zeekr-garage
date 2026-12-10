@@ -32,7 +32,7 @@ function Boks({
       className={`flex w-16 shrink-0 flex-col items-center rounded-lg border py-2 transition-colors disabled:cursor-default ${
         aktiv
           ? 'border-kobber-500 bg-kobber-50 text-kobber-700'
-          : 'border-grafit-300 bg-white text-grafit-700 enabled:hover:border-kobber-500 enabled:hover:text-kobber-700'
+          : 'border-grafit-300 bg-flade text-grafit-700 enabled:hover:border-kobber-500 enabled:hover:text-kobber-700'
       }`}
     >
       <span aria-hidden className="text-base leading-none">▲</span>

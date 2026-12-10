@@ -60,7 +60,7 @@ export default function VideoVisning({ video, visFejl }: { video: ForumVideo; vi
 
   if (v.status === 'klar' && v.url) {
     return (
-      <div className={`mt-2 overflow-hidden rounded-xl bg-grafit-900 ${staaende ? 'max-w-xs' : 'max-w-md'}`}>
+      <div className={`mt-2 overflow-hidden rounded-xl bg-grafit-900 ${staaende ? 'max-w-xs' : 'max-w-md'} fast-palet`}>
         <video
           className="block max-h-[70vh] w-full"
           style={{ aspectRatio: forhold }}
@@ -85,7 +85,7 @@ export default function VideoVisning({ video, visFejl }: { video: ForumVideo; vi
 
   return (
     <div
-      className={`relative mt-2 overflow-hidden rounded-xl bg-grafit-800 ${staaende ? 'max-w-xs' : 'max-w-md'}`}
+      className={`relative mt-2 overflow-hidden rounded-xl bg-grafit-800 ${staaende ? 'max-w-xs' : 'max-w-md'} fast-palet`}
       style={{ aspectRatio: forhold }}
     >
       {v.poster && (
@@ -93,7 +93,7 @@ export default function VideoVisning({ video, visFejl }: { video: ForumVideo; vi
         <img src={v.poster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
       )}
       <div className="absolute inset-0 flex items-center justify-center p-4">
-        <p className="flex items-center gap-2 rounded-lg bg-grafit-900/80 px-3 py-2 text-center text-sm text-white">
+        <p className="flex items-center gap-2 rounded-lg bg-grafit-900/80 px-3 py-2 text-center text-sm text-white fast-palet">
           <span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-kobber-300 border-t-transparent" />
           {t.behandles}
         </p>

@@ -32,7 +32,7 @@ function BeskedKort({
 
   return (
     <div
-      className={`rounded-xl border bg-white p-4 ${
+      className={`rounded-xl border bg-flade p-4 ${
         b.behandlet ? 'border-grafit-200 opacity-75' : 'border-kobber-200'
       } ${pending ? 'opacity-60' : ''}`}
     >

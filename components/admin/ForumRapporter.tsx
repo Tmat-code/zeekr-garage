@@ -29,7 +29,7 @@ function RapportKort({ r, onHandlet }: { r: ForumRapport; onHandlet: () => void 
     r.kategoriSlug && r.traadSlug ? `/forum/${r.kategoriSlug}/${r.traadSlug}` : null;
 
   return (
-    <div className={`rounded-xl border border-grafit-200 bg-white p-4 ${pending ? 'opacity-60' : ''}`}>
+    <div className={`rounded-xl border border-grafit-200 bg-flade p-4 ${pending ? 'opacity-60' : ''}`}>
       <div className="flex flex-wrap items-center gap-2 text-xs text-grafit-500">
         <span className="rounded-full bg-kobber-50 px-2 py-0.5 font-medium text-kobber-700">
           {erPost ? t.indlaeg : t.traad}

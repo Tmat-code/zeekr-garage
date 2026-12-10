@@ -272,7 +272,7 @@ export default function PushFelt({
             } ${arbejder ? 'opacity-60' : ''}`}
           />
           <span
-            className={`absolute left-[7px] top-[11px] h-[22px] w-[22px] rounded-full bg-white shadow transition-transform ${
+            className={`absolute left-[7px] top-[11px] h-[22px] w-[22px] rounded-full bg-flade shadow transition-transform ${
               erTil ? 'translate-x-6' : 'translate-x-0'
             }`}
           />
@@ -296,7 +296,7 @@ export default function PushFelt({
             type="button"
             onClick={test}
             disabled={sender}
-            className="min-h-[44px] rounded-lg border border-grafit-200 bg-white px-4 text-sm font-semibold text-grafit-700 hover:bg-grafit-50 disabled:opacity-60"
+            className="min-h-[44px] rounded-lg border border-grafit-200 bg-flade px-4 text-sm font-semibold text-grafit-700 hover:bg-grafit-50 disabled:opacity-60"
           >
             {sender ? t.sender : t.knapTest}
           </button>

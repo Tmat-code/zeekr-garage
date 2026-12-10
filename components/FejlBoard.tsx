@@ -125,7 +125,7 @@ export default function FejlBoard({
               key={t.key}
               onClick={() => setStatusFilter(t.key)}
               className={`rounded-md px-3 py-1 text-sm font-medium transition-colors ${
-                statusFilter === t.key ? 'bg-white text-grafit-900 shadow-sm' : 'text-grafit-500'
+                statusFilter === t.key ? 'bg-flade text-grafit-900 shadow-sm' : 'text-grafit-500'
               }`}
             >
               {t.navn} <span className="font-normal opacity-60">({t.antal})</span>
@@ -149,7 +149,7 @@ export default function FejlBoard({
               key={t.key}
               onClick={() => setTypeFilter(t.key)}
               className={`rounded-md px-3 py-1 text-sm font-medium transition-colors ${
-                typeFilter === t.key ? 'bg-white text-grafit-900 shadow-sm' : 'text-grafit-500'
+                typeFilter === t.key ? 'bg-flade text-grafit-900 shadow-sm' : 'text-grafit-500'
               }`}
             >
               {t.navn} <span className="font-normal opacity-60">({t.antal})</span>
@@ -324,7 +324,7 @@ function FilterChip({
       onClick={onClick}
       className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
         aktiv ? 'bg-grafit-900 text-white' : 'bg-grafit-100 text-grafit-600 hover:bg-grafit-200'
-      }`}
+      } fast-palet`}
     >
       {children}
     </button>
@@ -344,7 +344,7 @@ function SortKnap({
     <button
       onClick={onClick}
       className={`rounded-md px-3 py-1 text-sm font-medium transition-colors ${
-        aktiv ? 'bg-white text-grafit-900 shadow-sm' : 'text-grafit-500'
+        aktiv ? 'bg-flade text-grafit-900 shadow-sm' : 'text-grafit-500'
       }`}
     >
       {children}

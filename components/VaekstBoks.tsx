@@ -10,7 +10,7 @@ export function VaekstBoks({ v, f, stor }: { v: Vaekst; f: Ordbog['forside']; st
 
   if (!stor) {
     return (
-      <div className="rounded-xl border border-grafit-800 bg-grafit-950 p-3.5">
+      <div className="rounded-xl border border-grafit-800 bg-grafit-950 p-3.5 fast-palet">
         <div className="flex items-baseline justify-between gap-2">
           <span>
             <span className="font-mono text-2xl font-bold tabular-nums text-kobber-400">{v.ialt}</span>{' '}
@@ -31,7 +31,7 @@ export function VaekstBoks({ v, f, stor }: { v: Vaekst; f: Ordbog['forside']; st
   }
 
   return (
-    <div className="w-72 rounded-xl border border-grafit-800 bg-grafit-950 p-4">
+    <div className="w-72 rounded-xl border border-grafit-800 bg-grafit-950 p-4 fast-palet">
       <p className="text-xs font-semibold uppercase tracking-wider text-grafit-400">{f.vaekstTitel}</p>
       <div className="mt-1.5 flex items-baseline gap-2">
         <span className="font-mono text-3xl font-bold tabular-nums text-kobber-400">{v.ialt}</span>

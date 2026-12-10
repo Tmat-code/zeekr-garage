@@ -30,7 +30,7 @@ import {
 } from '@/app/admin/actions';
 
 const selectKlasse =
-  'rounded-lg border border-grafit-300 bg-white px-2 py-1 text-sm text-grafit-900';
+  'rounded-lg border border-grafit-300 bg-flade px-2 py-1 text-sm text-grafit-900';
 
 // Ét klassificerings-felt: lille label over en dropdown, så de tre
 // (status/alvor/kategori) laeser som én enhed i stedet for tre loese ting.
@@ -144,7 +144,7 @@ function HandlingerMenu({
             ref={menuRef}
             role="menu"
             aria-label={label}
-            className="absolute right-0 z-20 mt-1 min-w-[160px] overflow-hidden rounded-lg border border-grafit-200 bg-white py-1 shadow-lg"
+            className="absolute right-0 z-20 mt-1 min-w-[160px] overflow-hidden rounded-lg border border-grafit-200 bg-flade py-1 shadow-lg"
             onKeyDown={menuTaster}
             onClick={() => luk(false)}
           >
@@ -254,7 +254,7 @@ function SamlPanel({
             <p className="text-xs text-grafit-500">{f.samlIngenTraef}</p>
           )}
           {kandidater.length > 0 && (
-            <ul className="divide-y divide-grafit-100 overflow-hidden rounded-lg border border-grafit-200 bg-white">
+            <ul className="divide-y divide-grafit-100 overflow-hidden rounded-lg border border-grafit-200 bg-flade">
               {kandidater.map((k) => {
                 const oversat = titelPaaSprog(k, sprog);
                 return (
@@ -310,7 +310,7 @@ function Raekke({ issue, alle }: { issue: IssueRow; alle: IssueRow[] }) {
 
   return (
     <div
-      className={`rounded-xl border border-grafit-200 bg-white p-4 ${
+      className={`rounded-xl border border-grafit-200 bg-flade p-4 ${
         pending ? 'opacity-60' : ''
       }`}
     >

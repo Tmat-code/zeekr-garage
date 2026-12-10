@@ -40,7 +40,7 @@ function ModelRaekke({ m }: { m: ModelOversigt }) {
       className={`flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border p-3 ${
         m.archived
           ? 'border-grafit-200 bg-grafit-50 opacity-70'
-          : 'border-grafit-200 bg-white'
+          : 'border-grafit-200 bg-flade'
       }`}
     >
       <ModelBadge slug={m.slug} size="sm" />

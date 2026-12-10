@@ -63,7 +63,7 @@ export default async function ForumSoegSide({
           {f.soegTom}
         </p>
       ) : resultater.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-grafit-300 bg-white px-6 py-12 text-center">
+        <div className="mt-8 rounded-2xl border border-dashed border-grafit-300 bg-flade px-6 py-12 text-center">
           <p className="text-grafit-600">
             {f.ingenMatch} <span className="font-semibold">“{q}”</span>
             {scope && <> {f.iScope} <span className="font-semibold">{scope.name}</span></>}.
@@ -97,7 +97,7 @@ export default async function ForumSoegSide({
             {f.antalMatcher(resultater.length)} “{q}”
             {scope && <> {f.iScope} {scope.name}</>}
           </p>
-          <div className="mt-3 divide-y divide-grafit-100 overflow-hidden rounded-2xl border border-grafit-200 bg-white">
+          <div className="mt-3 divide-y divide-grafit-100 overflow-hidden rounded-2xl border border-grafit-200 bg-flade">
             {resultater.map((r) => (
               <Link
                 key={r.id}

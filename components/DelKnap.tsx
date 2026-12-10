@@ -71,7 +71,7 @@ export default function DelKnap({ titel, sti }: { titel: string; sti: string }) 
         type="button"
         onClick={del}
         aria-label={t.aria}
-        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-grafit-200 bg-white px-3 py-1.5 text-sm font-medium text-grafit-700 hover:border-kobber-300 hover:text-kobber-700"
+        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-grafit-200 bg-flade px-3 py-1.5 text-sm font-medium text-grafit-700 hover:border-kobber-300 hover:text-kobber-700"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-kobber-600">
           <path d="M12 3v12" />

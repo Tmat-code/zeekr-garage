@@ -57,7 +57,7 @@ export default async function BeskederSide() {
           {samtaler.map((s) => (
             <div
               key={s.id}
-              className="flex items-stretch gap-2 rounded-xl border border-grafit-200 bg-white pr-3 hover:border-kobber-300"
+              className="flex items-stretch gap-2 rounded-xl border border-grafit-200 bg-flade pr-3 hover:border-kobber-300"
             >
               <Link
                 href={`/beskeder/${s.id}`}
@@ -76,7 +76,7 @@ export default async function BeskederSide() {
                   )}
                   {s.ulaest && (
                     <span
-                      className="absolute -right-0.5 -top-0.5 inline-block h-2.5 w-2.5 rounded-full border-2 border-white bg-kobber-500"
+                      className="absolute -right-0.5 -top-0.5 inline-block h-2.5 w-2.5 rounded-full border-2 border-flade bg-kobber-500"
                       aria-hidden="true"
                     />
                   )}

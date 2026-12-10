@@ -270,11 +270,11 @@ export default function NotifikationerListe({ userId, initial }: Props) {
       </div>
 
       {items.length === 0 ? (
-        <p className="rounded-xl border border-grafit-200 bg-white px-4 py-10 text-center text-sm text-grafit-400">
+        <p className="rounded-xl border border-grafit-200 bg-flade px-4 py-10 text-center text-sm text-grafit-400">
           {nt.ingenEndnuSide}
         </p>
       ) : (
-        <ul className="divide-y divide-grafit-100 overflow-hidden rounded-xl border border-grafit-200 bg-white">
+        <ul className="divide-y divide-grafit-100 overflow-hidden rounded-xl border border-grafit-200 bg-flade">
           {items.map((n) => (
             <li
               key={n.id}

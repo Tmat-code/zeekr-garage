@@ -27,7 +27,7 @@ export default async function IkkeFundet() {
         </Link>
         <Link
           href="/forum"
-          className="inline-flex items-center justify-center rounded-lg border border-grafit-300 bg-white px-5 py-2.5 font-semibold text-grafit-700 transition-colors hover:bg-grafit-50"
+          className="inline-flex items-center justify-center rounded-lg border border-grafit-300 bg-flade px-5 py-2.5 font-semibold text-grafit-700 transition-colors hover:bg-grafit-50"
         >
           {f.forum}
         </Link>

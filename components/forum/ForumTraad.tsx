@@ -218,7 +218,7 @@ function IndlaegKort({
     <div
       id={`post-${p.id}`}
       className={`scroll-mt-24 rounded-xl border p-4 transition-colors duration-700 ${
-        fremhaevet ? 'border-kobber-400 bg-kobber-50 ring-2 ring-kobber-300' : 'border-grafit-200 bg-white'
+        fremhaevet ? 'border-kobber-400 bg-kobber-50 ring-2 ring-kobber-300' : 'border-grafit-200 bg-flade'
       }`}
     >
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -286,7 +286,7 @@ function IndlaegKort({
                           markeret ? f.filter((x) => x !== path) : [...f, path],
                         )
                       }
-                      className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-grafit-900 text-xs leading-none text-white"
+                      className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-grafit-900 text-xs leading-none text-white fast-palet"
                       aria-label={markeret ? t.billeder.fortrydFjern : t.billeder.fjern}
                     >
                       {markeret ? '↺' : '×'}

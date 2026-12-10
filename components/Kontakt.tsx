@@ -39,7 +39,7 @@ export default function Kontakt({
         } ${arbejder || (disabled && !laast) ? 'opacity-60' : ''}`}
       />
       <span
-        className={`absolute left-[7px] top-[11px] h-[22px] w-[22px] rounded-full bg-white shadow transition-transform ${
+        className={`absolute left-[7px] top-[11px] h-[22px] w-[22px] rounded-full bg-flade shadow transition-transform ${
           til ? 'translate-x-6' : 'translate-x-0'
         }`}
       />

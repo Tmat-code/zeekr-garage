@@ -122,7 +122,7 @@ export default function OtaSvarBoks({
         className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors disabled:opacity-60 ${
           aktiv
             ? 'border-kobber-600 bg-kobber-600 text-white'
-            : 'border-grafit-300 bg-white text-grafit-700 hover:border-kobber-500 hover:text-kobber-700'
+            : 'border-grafit-300 bg-flade text-grafit-700 hover:border-kobber-500 hover:text-kobber-700'
         }`}
       >
         {s === 'stadig' ? o.stadig : o.rettet}
@@ -140,13 +140,13 @@ export default function OtaSvarBoks({
 
   return (
     <div
-      className={`mt-4 rounded-2xl border bg-white p-5 ${visteMaerker.length > 0 ? 'border-kobber-300' : 'border-grafit-200'}`}
+      className={`mt-4 rounded-2xl border bg-flade p-5 ${visteMaerker.length > 0 ? 'border-kobber-300' : 'border-grafit-200'}`}
       id="ota-svar"
     >
       {visteMaerker.length > 0 && (
         <div className="mb-4 space-y-2">
           {visteMaerker.map((m) => (
-            <div key={m.id} className="rounded-lg bg-grafit-800 px-4 py-3 text-white">
+            <div key={m.id} className="rounded-lg bg-grafit-800 px-4 py-3 text-white fast-palet">
               <p className="font-semibold">{o.zeekrSiger(m.version)}</p>
               <p className="mt-0.5 text-sm text-grafit-200">
                 {o.noten} <span lang={m.linjeDansk ? 'da' : undefined}>"{m.linje}"</span>

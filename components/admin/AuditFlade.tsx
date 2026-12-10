@@ -36,7 +36,7 @@ const TABEL_LABEL: Record<string, string> = {
 const OP_LABEL: Record<string, { tekst: string; klasse: string }> = {
   INSERT: { tekst: 'Oprettet', klasse: 'bg-grafit-100 text-grafit-600' },
   UPDATE: { tekst: 'Ændret', klasse: 'bg-kobber-100 text-kobber-800' },
-  DELETE: { tekst: 'Slettet', klasse: 'bg-grafit-800 text-white' },
+  DELETE: { tekst: 'Slettet', klasse: 'bg-grafit-800 text-white fast-palet' },
 };
 
 function kort(v: any): string {
@@ -311,7 +311,7 @@ export default function AuditFlade({
             className={`rounded-lg border px-3 py-1.5 text-sm font-medium ${
               visning === v
                 ? 'border-kobber-500 bg-kobber-50 text-kobber-800'
-                : 'border-grafit-200 bg-white text-grafit-700 hover:border-kobber-500'
+                : 'border-grafit-200 bg-flade text-grafit-700 hover:border-kobber-500'
             }`}
           >
             {v === 'personer' ? '👤 Pr. person' : '🕒 Seneste'}
@@ -333,7 +333,7 @@ export default function AuditFlade({
                   className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-sm ${
                     valgt?.aktoer === a.aktoer
                       ? 'border-kobber-500 bg-kobber-50'
-                      : 'border-grafit-100 bg-white hover:border-kobber-300'
+                      : 'border-grafit-100 bg-flade hover:border-kobber-300'
                   }`}
                 >
                   <span className="min-w-0">

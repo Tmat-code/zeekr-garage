@@ -40,7 +40,7 @@ export default async function RapportSide() {
       </div>
 
       {/* Siden sidste rapport */}
-      <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5 sm:p-6">
         <h3 className="font-semibold text-grafit-900">Siden sidste rapport</h3>
         <p className="mt-0.5 text-sm text-grafit-500">
           {overblik.sidst
@@ -99,7 +99,7 @@ export default async function RapportSide() {
       <RapportPanel erAdmin={erAdmin} />
 
       {/* Rapport-log */}
-      <section className="rounded-2xl border border-grafit-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-grafit-200 bg-flade p-5 sm:p-6">
         <h3 className="font-semibold text-grafit-900">Rapport-log</h3>
         <p className="mt-0.5 mb-3 text-sm text-grafit-500">Hvem har downloadet rapporter - med dato og tidspunkt.</p>
         {log.length === 0 ? (

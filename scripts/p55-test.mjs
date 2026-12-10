@@ -67,7 +67,8 @@ function filer(dir) {
 // P93e: ÉN undtagelse - lib/push-oensket.ts (push ønsket + "Ikke nu"), som
 // /privatliv beskriver under Cookies på alle sprog. Kun localStorage dér.
 // P101: + lib/hjem-boks-lager.ts ("Luk" på boksen om hjemmeskærmen, også under Cookies).
-const LAGRING_OK = ['lib/push-oensket.ts', 'lib/hjem-boks-lager.ts'];
+// 10-12: + lib/tema.ts (lys/mørk skærm, også under Cookies).
+const LAGRING_OK = ['lib/push-oensket.ts', 'lib/hjem-boks-lager.ts', 'lib/tema.ts'];
 for (const f of [...filer('app'), ...filer('components'), ...filer('lib'), 'middleware.ts']) {
   const s = laes(f).replace(/\/\/.*$/gm, '');
   if (LAGRING_OK.includes(f)) {

@@ -134,7 +134,7 @@ export default function ForumOversigt({
               <p className="text-sm text-grafit-500">{gruppeTekst[g.noegle]}</p>
             )}
           </div>
-          <div className="divide-y divide-grafit-100 overflow-hidden rounded-2xl border border-grafit-200 bg-white">
+          <div className="divide-y divide-grafit-100 overflow-hidden rounded-2xl border border-grafit-200 bg-flade">
             {g.kategorier.map((k) => (
               <KategoriRaekke
                 key={k.id}

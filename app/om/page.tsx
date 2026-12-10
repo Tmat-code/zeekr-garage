@@ -29,7 +29,7 @@ export default async function OmSide() {
         </p>
       </div>
 
-      <div className="mt-8 rounded-xl border border-grafit-200 bg-white p-5 text-sm text-grafit-500">
+      <div className="mt-8 rounded-xl border border-grafit-200 bg-flade p-5 text-sm text-grafit-500">
         <p className="font-semibold text-grafit-700">{o.disclaimerTitel}</p>
         <p className="mt-1">{t.ramme.disclaimer(SITE.domain)}</p>
       </div>

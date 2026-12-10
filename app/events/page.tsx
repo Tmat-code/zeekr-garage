@@ -17,7 +17,7 @@ function EventKort({ e, t, sprog }: { e: EventRow; t: Ordbog['events']; sprog: U
   return (
     <Link
       href={`/events/${e.slug}`}
-      className="block rounded-2xl border border-grafit-200 bg-white p-5 transition-shadow hover:shadow-md"
+      className="block rounded-2xl border border-grafit-200 bg-flade p-5 transition-shadow hover:shadow-md"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="font-semibold text-grafit-900">{e.title}</h3>
@@ -45,7 +45,7 @@ export default async function EventsSide() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <section className="rounded-2xl border border-grafit-200 bg-white px-6 py-8 sm:px-8">
+      <section className="rounded-2xl border border-grafit-200 bg-flade px-6 py-8 sm:px-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="font-display text-2xl font-bold tracking-tight text-grafit-900 sm:text-3xl">
@@ -69,7 +69,7 @@ export default async function EventsSide() {
           {t.kommende}
         </h2>
         {kommende.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-grafit-300 bg-white px-6 py-10 text-center text-grafit-500">
+          <p className="rounded-2xl border border-dashed border-grafit-300 bg-flade px-6 py-10 text-center text-grafit-500">
             {t.ingenKommende}
           </p>
         ) : (

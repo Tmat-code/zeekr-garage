@@ -57,7 +57,7 @@ function Boks({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`rounded-xl border bg-white p-4 ${fremhaev && antal > 0 ? 'border-kobber-500' : 'border-grafit-200'}`}>
+    <div className={`rounded-xl border bg-flade p-4 ${fremhaev && antal > 0 ? 'border-kobber-500' : 'border-grafit-200'}`}>
       <div className="flex items-baseline gap-2">
         <h3 className={`font-semibold ${fremhaev && antal > 0 ? 'text-kobber-800' : 'text-grafit-900'}`}>{titel}</h3>
         <span className="chip bg-kobber-100 text-kobber-800">{antal}</span>

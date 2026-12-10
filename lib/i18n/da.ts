@@ -35,6 +35,16 @@ export const da = {
       `${domaene} er et uofficielt, uafhængigt ejer-community. Siden er ikke tilknyttet, sponsoreret eller godkendt af ZEEKR, Geely eller deres datterselskaber.`,
   },
 
+  // 10-12: lys/mørk skærm.
+  tema: {
+    tilMoerk: 'Skift til mørk skærm',
+    tilLys: 'Skift til lys skærm',
+    titel: 'Skærm',
+    foelg: 'Følg enheden',
+    lys: 'Lys',
+    moerk: 'Mørk',
+    hjaelp: 'Gælder denne enhed. "Følg enheden" bruger telefonens eller computerens indstilling.',
+  },
   nav: {
     forumNyt: 'Nyt i forummet',
     forum: 'Forum',

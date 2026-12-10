@@ -26,6 +26,15 @@ export const nb: Ordbog = {
       `${domaene} er et uoffisielt, uavhengig eierfellesskap. Siden er ikke tilknyttet, sponset eller godkjent av ZEEKR, Geely eller deres datterselskaper.`,
   },
 
+  tema: {
+    tilMoerk: 'Bytt til mørk skjerm',
+    tilLys: 'Bytt til lys skjerm',
+    titel: 'Skjerm',
+    foelg: 'Følg enheten',
+    lys: 'Lys',
+    moerk: 'Mørk',
+    hjaelp: 'Gjelder denne enheten. «Følg enheten» bruker innstillingen på telefonen eller datamaskinen.',
+  },
   nav: {
     forumNyt: 'Nytt i forumet',
     forum: 'Forum',

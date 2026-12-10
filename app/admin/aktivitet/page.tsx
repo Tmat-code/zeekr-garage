@@ -16,7 +16,7 @@ export async function generateMetadata() {
 
 function Tile({ tal, label }: { tal: number; label: string }) {
   return (
-    <div className="rounded-xl border border-grafit-200 bg-white px-4 py-4 text-center">
+    <div className="rounded-xl border border-grafit-200 bg-flade px-4 py-4 text-center">
       <div className="text-2xl font-semibold tabular-nums text-grafit-900">{tal}</div>
       <div className="mt-0.5 text-xs font-medium text-grafit-500">{label}</div>
     </div>
@@ -97,7 +97,7 @@ function PeriodeTabel({
 function SlettedeBoks({ s, t }: { s: Slettede | null; t: VOrdbog['aktivitet']['slettede'] }) {
   if (!s) {
     return (
-      <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5">
+      <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5">
         <h3 className="mb-1 font-semibold text-grafit-900">{t.titel}</h3>
         <p className="text-sm text-grafit-500">{t.fejl}</p>
       </section>
@@ -114,7 +114,7 @@ function SlettedeBoks({ s, t }: { s: Slettede | null; t: VOrdbog['aktivitet']['s
     timeZone: 'UTC',
   });
   return (
-    <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5">
+    <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5">
       <h3 className="mb-1 font-semibold text-grafit-900">{t.titel}</h3>
       <p className="mb-3 text-xs text-grafit-400">{t.intro}</p>
 
@@ -195,14 +195,14 @@ export default async function AktivitetSide() {
 
       <SlettedeBoks s={slettede} t={t.slettede} />
 
-      <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5">
+      <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5">
         <h3 className="mb-1 font-semibold text-grafit-900">{t.aktivePrDag}</h3>
         <p className="mb-3 text-xs text-grafit-400">{t.aktiveForklaring}</p>
         <BarGraf soejler={aktiveSoejler} visVaerdi />
         {!a.harData && <p className="mt-2 text-xs text-grafit-400">{t.ingenData}</p>}
       </section>
 
-      <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5">
+      <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5">
         <h3 className="mb-1 font-semibold text-grafit-900">{t.nyePrDag}</h3>
         <p className="mb-3 text-xs text-grafit-400">{t.nyeForklaring}</p>
         <BarGraf soejler={nyeSoejler} visVaerdi />

@@ -99,7 +99,7 @@ export default async function Forside() {
         }}
       />
       {/* HERO */}
-      <section className="relative overflow-hidden bg-grafit-950 text-white">
+      <section className="relative overflow-hidden bg-grafit-950 text-white fast-palet">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div
             className="absolute -right-32 -top-40 h-[32rem] w-[32rem] rounded-full"
@@ -181,14 +181,14 @@ export default async function Forside() {
           </div>
 
           {/* INSTRUMENT-STRIBE */}
-          <div className="relative mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-t-xl border border-b-0 border-grafit-800 bg-grafit-800 sm:grid-cols-4">
+          <div className="relative mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-t-xl border border-b-0 border-grafit-800 bg-grafit-800 sm:grid-cols-4 fast-palet">
             {[
               { v: tal.meldinger, l: f.talMeldinger },
               { v: tal.bekraeftelser, l: f.talBekraeftelser },
               { v: tal.modeller, l: f.talModeller },
               { v: tal.sendt, l: f.talSendt },
             ].map((x) => (
-              <div key={x.l} className="bg-grafit-950 px-5 py-5">
+              <div key={x.l} className="bg-grafit-950 px-5 py-5 fast-palet">
                 <div className="font-mono text-3xl font-bold tabular-nums text-kobber-400">{x.v}</div>
                 <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-grafit-400">
                   {x.l}
@@ -206,7 +206,7 @@ export default async function Forside() {
           (Torben 2-12: to forskellige bokse så underlige ud sammen). Ingen af delene = ingen boks. */}
       {(otaLinjer.length > 0 || (naesteEvent && eventBrik)) && (
         <section className="mx-auto max-w-5xl px-4 pt-8">
-          <div className="divide-y divide-grafit-300 overflow-hidden rounded-xl border-2 border-kobber-500 bg-white">
+          <div className="divide-y divide-grafit-300 overflow-hidden rounded-xl border-2 border-kobber-500 bg-flade">
             {otaLinjer.map((ota) => (
               <div
                 key={`${ota.version}-${ota.slug}`}
@@ -242,7 +242,7 @@ export default async function Forside() {
             >
               <span className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
                 <span
-                  className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-grafit-900 text-white"
+                  className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg bg-grafit-900 text-white fast-palet"
                   aria-hidden="true"
                 >
                   <span className="text-[10px] font-semibold uppercase leading-tight text-kobber-300">{eventBrik.ugedag}</span>
@@ -276,7 +276,7 @@ export default async function Forside() {
 
       {/* FORUM - det bærende rum (live) */}
       <section className={`mx-auto max-w-5xl px-4 ${otaLinjer.length > 0 || naesteEvent ? 'pt-6' : 'pt-14'}`}>
-        <div className="relative overflow-hidden rounded-2xl bg-grafit-900 p-6 text-white ring-1 ring-grafit-800 sm:p-9">
+        <div className="relative overflow-hidden rounded-2xl bg-grafit-900 p-6 text-white ring-1 ring-grafit-800 sm:p-9 fast-palet">
           <div
             className="absolute right-0 top-0 h-48 w-48"
             style={{ background: 'radial-gradient(closest-side, rgba(194,104,63,.22), rgba(194,104,63,0) 70%)' }}
@@ -349,14 +349,14 @@ export default async function Forside() {
                 <Link
                   key={m.id}
                   href={`/forum/${m.slug}`}
-                  className="rounded-lg bg-grafit-800 px-3 py-1.5 text-sm text-grafit-200 transition-colors hover:bg-grafit-700 hover:text-white"
+                  className="rounded-lg bg-grafit-800 px-3 py-1.5 text-sm text-grafit-200 transition-colors hover:bg-grafit-700 hover:text-white fast-palet"
                 >
                   {m.name}
                 </Link>
               ))}
               <Link
                 href="/forum"
-                className="rounded-lg bg-grafit-800 px-3 py-1.5 text-sm text-kobber-300 transition-colors hover:bg-grafit-700 hover:text-kobber-200"
+                className="rounded-lg bg-grafit-800 px-3 py-1.5 text-sm text-kobber-300 transition-colors hover:bg-grafit-700 hover:text-kobber-200 fast-palet"
               >
                 {f.flereRum}
               </Link>
@@ -388,7 +388,7 @@ export default async function Forside() {
       {/* FEEDBACK (sekundært, men live) + MIN GARAGE / OM */}
       <section className="mx-auto max-w-5xl px-4 py-14">
         <div className="grid gap-4 lg:grid-cols-5">
-          <div className="min-w-0 rounded-2xl border border-grafit-200 bg-white p-6 sm:p-7 lg:col-span-3">
+          <div className="min-w-0 rounded-2xl border border-grafit-200 bg-flade p-6 sm:p-7 lg:col-span-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2.5">
                 <h2 className="font-display text-xl font-bold tracking-tight text-grafit-900">{f.feedbackTitel}</h2>
@@ -458,7 +458,7 @@ export default async function Forside() {
           </div>
 
           <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
-            <div className="flex-1 rounded-2xl border border-grafit-200 bg-white p-6">
+            <div className="flex-1 rounded-2xl border border-grafit-200 bg-flade p-6">
               <h3 className="font-display text-lg font-bold tracking-tight text-grafit-900">{f.garageTitel}</h3>
               <p className="mt-2 text-sm text-grafit-600">
                 {f.garageTekst}
@@ -470,7 +470,7 @@ export default async function Forside() {
                 {f.registrerBil}
               </Link>
             </div>
-            <div className="flex-1 rounded-2xl border border-grafit-200 bg-white p-6">
+            <div className="flex-1 rounded-2xl border border-grafit-200 bg-flade p-6">
               <h3 className="font-display text-lg font-bold tracking-tight text-grafit-900">{f.linksTitel}</h3>
               <p className="mt-2 text-sm text-grafit-600">
                 {f.linksTekst}

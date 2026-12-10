@@ -162,7 +162,7 @@ export default function NyBeskedView() {
                   className={`flex w-full items-center gap-2 rounded-xl border px-4 py-3 text-left disabled:opacity-60 ${
                     valgt
                       ? 'border-kobber-300 bg-kobber-50'
-                      : 'border-grafit-200 bg-white hover:border-kobber-300'
+                      : 'border-grafit-200 bg-flade hover:border-kobber-300'
                   }`}
                 >
                   <span className="min-w-0 flex-1 truncate font-medium text-grafit-800">
@@ -197,7 +197,7 @@ export default function NyBeskedView() {
               className={`flex w-full items-center gap-2 rounded-xl border px-4 py-3 text-left disabled:opacity-60 ${
                 valgt
                   ? 'border-kobber-300 bg-kobber-50'
-                  : 'border-grafit-200 bg-white hover:border-kobber-300'
+                  : 'border-grafit-200 bg-flade hover:border-kobber-300'
               }`}
             >
               <span className="min-w-0 flex-1 truncate font-medium text-grafit-800">

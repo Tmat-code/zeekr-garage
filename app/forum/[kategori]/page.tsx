@@ -197,7 +197,7 @@ export default async function KategoriSide({
           href={manual.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl border border-grafit-200 bg-white px-4 py-2.5 text-sm text-grafit-700 transition-colors hover:border-kobber-300 hover:bg-kobber-50"
+          className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl border border-grafit-200 bg-flade px-4 py-2.5 text-sm text-grafit-700 transition-colors hover:border-kobber-300 hover:bg-kobber-50"
         >
           <span aria-hidden="true">📖</span>
           <span>
@@ -228,7 +228,7 @@ export default async function KategoriSide({
         /* Trådliste (generelle rum - uændret) */
         <div className="mt-6">
           {traade.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-grafit-300 bg-white px-6 py-12 text-center">
+            <div className="rounded-2xl border border-dashed border-grafit-300 bg-flade px-6 py-12 text-center">
               <p className="text-grafit-500">{f.ingenTraade}</p>
               {kanOprette && (
                 <Link href={nyUrl} className="mt-3 inline-block font-medium text-kobber-700 hover:underline">
@@ -317,7 +317,7 @@ function ModelEmner({
               <Link
                 key={e}
                 href={emneUrl(e)}
-                className="group rounded-2xl border border-grafit-200 bg-white px-4 py-3.5 transition-colors hover:border-kobber-300 hover:bg-kobber-50"
+                className="group rounded-2xl border border-grafit-200 bg-flade px-4 py-3.5 transition-colors hover:border-kobber-300 hover:bg-kobber-50"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-grafit-900 group-hover:text-kobber-800">{f.emne[e]}</span>
@@ -339,7 +339,7 @@ function ModelEmner({
             <Link
               key={e}
               href={emneUrl(e)}
-              className="rounded-full border border-grafit-200 bg-white px-2.5 py-1 text-xs text-grafit-600 transition-colors hover:border-kobber-300 hover:text-kobber-700"
+              className="rounded-full border border-grafit-200 bg-flade px-2.5 py-1 text-xs text-grafit-600 transition-colors hover:border-kobber-300 hover:text-kobber-700"
             >
               {f.emne[e]}
             </Link>
@@ -425,7 +425,7 @@ async function EmneSide({
 
       <div className="mt-5">
         {traade.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-grafit-300 bg-white px-6 py-12 text-center">
+          <div className="rounded-2xl border border-dashed border-grafit-300 bg-flade px-6 py-12 text-center">
             <p className="text-grafit-500">{f.emneIngenTraade}</p>
             {kanOprette && (
               <Link href={nyUrl} className="mt-3 inline-block font-medium text-kobber-700 hover:underline">

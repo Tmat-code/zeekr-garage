@@ -22,11 +22,11 @@ export default function MeddelelseFelt({
   const m = useOrdbog().meddelelse;
   const saet = (d: Partial<MeddelelseVaerdi>) => onChange({ ...v, ...d });
   const dato =
-    'min-h-[40px] rounded-lg border border-grafit-200 bg-white px-2.5 text-sm text-grafit-900 focus:border-kobber-500 focus:outline-none focus:ring-2 focus:ring-kobber-200';
+    'min-h-[40px] rounded-lg border border-grafit-200 bg-flade px-2.5 text-sm text-grafit-900 focus:border-kobber-500 focus:outline-none focus:ring-2 focus:ring-kobber-200';
 
   return (
     <div
-      className={`rounded-xl border p-4 ${v.til ? 'border-kobber-300 bg-kobber-50' : 'border-grafit-200 bg-white'}`}
+      className={`rounded-xl border p-4 ${v.til ? 'border-kobber-300 bg-kobber-50' : 'border-grafit-200 bg-flade'}`}
     >
       <label className="flex cursor-pointer items-start gap-3">
         <input

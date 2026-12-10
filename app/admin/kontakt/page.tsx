@@ -18,7 +18,7 @@ export default async function AdminKontaktSide() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5 sm:p-6">
         <div className="mb-1 flex items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold text-grafit-900">{k.henvendelser}</h2>
           <span className="text-sm text-grafit-400">

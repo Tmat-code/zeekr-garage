@@ -22,7 +22,7 @@ function AnmeldelseKort({ a }: { a: BeskedAnmeldelse }) {
 
   return (
     <div
-      className={`rounded-xl border bg-white p-4 ${
+      className={`rounded-xl border bg-flade p-4 ${
         a.handled ? 'border-grafit-200 opacity-70' : 'border-kobber-200'
       } ${pending ? 'opacity-60' : ''}`}
     >
@@ -142,7 +142,7 @@ export default function AnmeldelserPanel({
       </div>
 
       {vist.length === 0 ? (
-        <p className="rounded-xl border border-grafit-200 bg-white px-4 py-8 text-center text-sm text-grafit-500">
+        <p className="rounded-xl border border-grafit-200 bg-flade px-4 py-8 text-center text-sm text-grafit-500">
           {visHaandterede ? t.ingenEndnu : t.ingenNye}
         </p>
       ) : (

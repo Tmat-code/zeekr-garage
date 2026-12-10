@@ -65,7 +65,7 @@ function TraadRaekke({ t, onHandlet }: { t: AdminForumTraad; onHandlet: () => vo
 
   return (
     <div
-      className={`rounded-xl border bg-white p-4 ${opmRamme(t.harRapport, t.forfatterSpaerret)} ${
+      className={`rounded-xl border bg-flade p-4 ${opmRamme(t.harRapport, t.forfatterSpaerret)} ${
         pending ? 'opacity-60' : ''
       }`}
     >
@@ -142,7 +142,7 @@ function IndlaegRaekke({ p, onHandlet }: { p: AdminForumIndlaeg; onHandlet: () =
 
   return (
     <div
-      className={`rounded-xl border bg-white p-4 ${opmRamme(p.harRapport, p.forfatterSpaerret)} ${
+      className={`rounded-xl border bg-flade p-4 ${opmRamme(p.harRapport, p.forfatterSpaerret)} ${
         pending ? 'opacity-60' : ''
       }`}
     >
@@ -316,7 +316,7 @@ export default function ForumModerering({
               type="button"
               onClick={() => saetFilter(false)}
               className={`px-3 py-2 text-sm font-medium ${
-                kunOpm ? 'bg-white text-grafit-600 hover:bg-grafit-50' : 'bg-kobber-50 text-kobber-800'
+                kunOpm ? 'bg-flade text-grafit-600 hover:bg-grafit-50' : 'bg-kobber-50 text-kobber-800'
               }`}
             >
               {v.faelles.alle}
@@ -325,7 +325,7 @@ export default function ForumModerering({
               type="button"
               onClick={() => saetFilter(true)}
               className={`border-l border-grafit-300 px-3 py-2 text-sm font-medium ${
-                kunOpm ? 'bg-kobber-50 text-kobber-800' : 'bg-white text-grafit-600 hover:bg-grafit-50'
+                kunOpm ? 'bg-kobber-50 text-kobber-800' : 'bg-flade text-grafit-600 hover:bg-grafit-50'
               }`}
             >
               {m.kraeverOpm}

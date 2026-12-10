@@ -51,7 +51,7 @@ export default function NytBoks({ traade }: { traade: NytBoksTraad[] }) {
   const flere = traade.length - vis.length;
 
   return (
-    <section className="mb-5 rounded-2xl border border-kobber-200 bg-white px-5 py-4 sm:px-6" aria-labelledby="nyt-siden-sidst">
+    <section className="mb-5 rounded-2xl border border-kobber-200 bg-flade px-5 py-4 sm:px-6" aria-labelledby="nyt-siden-sidst">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 id="nyt-siden-sidst" className="flex items-center gap-2 font-display text-base font-bold text-grafit-900">
           <span className="inline-block h-2 w-2 rounded-full bg-kobber-600" aria-hidden />

@@ -45,7 +45,7 @@ export default async function KontaktSide() {
         {user ? (
           <KontaktForm svarMailStandard={user.email ?? ''} />
         ) : (
-          <div className="rounded-xl border border-grafit-200 bg-white p-5">
+          <div className="rounded-xl border border-grafit-200 bg-flade p-5">
             <p className="font-semibold text-grafit-800">{k.logIndTitel}</p>
             <p className="mt-1 text-sm text-grafit-500">{k.logIndTekst}</p>
             <Link

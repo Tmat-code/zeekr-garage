@@ -28,7 +28,7 @@ function Kort({ s }: { s: Sammenlaegning }) {
   });
 
   return (
-    <div className={`rounded-xl border border-grafit-200 bg-white p-4 ${pending ? 'opacity-60' : ''}`}>
+    <div className={`rounded-xl border border-grafit-200 bg-flade p-4 ${pending ? 'opacity-60' : ''}`}>
       <div className="grid gap-1.5 text-sm sm:grid-cols-[auto,1fr]">
         <span className="text-[10px] font-medium uppercase tracking-wide text-grafit-400 sm:pt-0.5">
           {f.dublet}

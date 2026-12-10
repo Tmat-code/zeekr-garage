@@ -60,7 +60,7 @@ export default async function EventDetaljeSide({ params }: { params: { slug: str
         {event.startsAt && (
           <a
             href={`/events/${event.slug}/ics`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-grafit-200 bg-white px-3 py-1.5 text-sm font-medium text-grafit-700 hover:border-kobber-300 hover:text-kobber-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-grafit-200 bg-flade px-3 py-1.5 text-sm font-medium text-grafit-700 hover:border-kobber-300 hover:text-kobber-700"
           >
             {t.foejTilKalender}
           </a>
@@ -69,7 +69,7 @@ export default async function EventDetaljeSide({ params }: { params: { slug: str
       </div>
 
       {event.description && (
-        <div className="mt-5 rounded-2xl border border-grafit-200 bg-white p-5">
+        <div className="mt-5 rounded-2xl border border-grafit-200 bg-flade p-5">
           <p className="whitespace-pre-line text-grafit-800">{event.description}</p>
         </div>
       )}
@@ -105,7 +105,7 @@ export default async function EventDetaljeSide({ params }: { params: { slug: str
           </h2>
           <div className="space-y-3">
             {event.opdateringer.map((o) => (
-              <div key={o.id} className="rounded-xl border border-grafit-200 bg-white p-4">
+              <div key={o.id} className="rounded-xl border border-grafit-200 bg-flade p-4">
                 <p className="whitespace-pre-line text-grafit-800">{o.body}</p>
                 <p className="mt-1.5 text-xs text-grafit-400">
                   {o.forfatter || t.holdet} · {relativTid(o.createdAt, sprog)}

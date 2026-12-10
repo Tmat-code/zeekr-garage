@@ -64,7 +64,7 @@ function Blok({ blok }: { blok: PrivatlivBlok }) {
     );
   }
   return (
-    <div className="overflow-x-auto rounded-xl border border-grafit-200 bg-white">
+    <div className="overflow-x-auto rounded-xl border border-grafit-200 bg-flade">
       <table className="w-full text-left text-sm">
         <thead className="bg-grafit-50 text-grafit-600">
           <tr>
@@ -104,7 +104,7 @@ export default async function PrivatlivSide() {
           <a
             key={s.id}
             href={`#${s.id}`}
-            className="rounded-full border border-grafit-200 bg-white px-3 py-1 text-grafit-600 hover:border-kobber-300 hover:text-kobber-700"
+            className="rounded-full border border-grafit-200 bg-flade px-3 py-1 text-grafit-600 hover:border-kobber-300 hover:text-kobber-700"
           >
             {s.overskrift}
           </a>

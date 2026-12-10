@@ -4,7 +4,7 @@ import type { VOrdbog } from '@/lib/i18n/vaerksted';
 
 function Tile({ tal, label, under }: { tal: number; label: string; under?: string }) {
   return (
-    <div className="rounded-xl border border-grafit-200 bg-white px-4 py-4 text-center">
+    <div className="rounded-xl border border-grafit-200 bg-flade px-4 py-4 text-center">
       <div className="text-2xl font-semibold tabular-nums text-grafit-900">{tal}</div>
       <div className="mt-0.5 text-xs font-medium text-grafit-500">{label}</div>
       {under && <div className="mt-0.5 text-[11px] text-grafit-400">{under}</div>}
@@ -36,7 +36,7 @@ export default function Overblik({
   const aabne = stats.perStatus.ny + stats.perStatus.bekraeftet;
 
   return (
-    <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5 sm:p-6">
+    <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5 sm:p-6">
       <h2 className="mb-4 text-lg font-semibold text-grafit-900">{o.titel}</h2>
 
       <OmraadeOverskrift

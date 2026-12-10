@@ -210,7 +210,7 @@ export default function OtaKoblingPanel({
           return (
             <div
               key={nr}
-              className={`space-y-2 rounded-xl border bg-white px-3 py-3 sm:px-4 ${pr[i].length ? 'border-kobber-300' : 'border-grafit-200'}`}
+              className={`space-y-2 rounded-xl border bg-flade px-3 py-3 sm:px-4 ${pr[i].length ? 'border-kobber-300' : 'border-grafit-200'}`}
             >
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <div className="min-w-0 flex-1 basis-72 text-sm text-grafit-800">
@@ -222,7 +222,7 @@ export default function OtaKoblingPanel({
                   <button
                     type="button"
                     onClick={() => setAabenLinje(nr)}
-                    className="min-h-[2.75rem] rounded-lg border border-kobber-500 bg-white px-3 text-sm font-semibold text-kobber-700 hover:bg-kobber-50"
+                    className="min-h-[2.75rem] rounded-lg border border-kobber-500 bg-flade px-3 text-sm font-semibold text-kobber-700 hover:bg-kobber-50"
                   >
                     Koble til fejl
                   </button>
@@ -245,7 +245,7 @@ export default function OtaKoblingPanel({
       </div>
 
       {aendrede.length > 0 && (
-        <div className="space-y-2 rounded-xl border border-dashed border-grafit-300 bg-white px-3 py-3 sm:px-4">
+        <div className="space-y-2 rounded-xl border border-dashed border-grafit-300 bg-flade px-3 py-3 sm:px-4">
           <p className="text-sm text-grafit-700">
             Koblet til en linje, der ikke står i noten længere. Mærket viser den gamle linje - fjern koblingen, eller
             kobl fejlen til en af linjerne ovenfor.

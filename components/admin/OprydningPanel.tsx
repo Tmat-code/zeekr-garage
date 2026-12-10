@@ -42,7 +42,7 @@ export default function OprydningPanel() {
   }
 
   return (
-    <section className="rounded-2xl border-2 border-kobber-200 bg-white p-5 sm:p-6">
+    <section className="rounded-2xl border-2 border-kobber-200 bg-flade p-5 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
         <span aria-hidden>🧹</span>
         <h2 className="text-lg font-semibold text-grafit-900">Oprydning</h2>

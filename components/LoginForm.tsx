@@ -203,14 +203,14 @@ export default function LoginForm({
           <button
             type="button"
             onClick={() => skift('ind')}
-            className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium ${mode === 'ind' ? 'bg-white text-grafit-900 shadow-sm' : 'text-grafit-500'}`}
+            className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium ${mode === 'ind' ? 'bg-flade text-grafit-900 shadow-sm' : 'text-grafit-500'}`}
           >
             {k.fanLogInd}
           </button>
           <button
             type="button"
             onClick={() => skift('opret')}
-            className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium ${mode === 'opret' ? 'bg-white text-grafit-900 shadow-sm' : 'text-grafit-500'}`}
+            className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium ${mode === 'opret' ? 'bg-flade text-grafit-900 shadow-sm' : 'text-grafit-500'}`}
           >
             {k.fanOpret}
           </button>

@@ -28,7 +28,7 @@ const da: PrivatlivTekst = {
   "metaTitel": "Privatliv & cookies",
   "titel": "Privatliv & cookies",
   "intro": "Zeekr Garage er et uofficielt, ikke-kommercielt ejer-community, drevet af en privatperson. Her står i almindeligt sprog, hvad vi gemmer om dig, hvorfor, og hvordan du sletter det.",
-  "opdateret": "Sidst opdateret: 8. december 2026",
+  "opdateret": "Sidst opdateret: 10. december 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -198,7 +198,7 @@ const da: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Ingen statistik-, reklame- eller sporings-cookies. Slår du notifikationer til, lægger browseren en lille hjælper ind (en \"service worker\"). Den viser kun beskederne og åbner det rigtige sted på siden, når du trykker. Den gemmer ingen sider eller data. Desuden husker browseren, at du har slået notifikationer til på enheden (sammen med et internt kontonummer - ikke dit navn eller din mail), så de kan starte igen af sig selv, når du logger ind. Det slettes, når du slår notifikationer fra i Min garage. Vælger du \"Ikke nu\" ved beskeden om at bruge det samme sted hver gang, husker browseren det i 30 dage. Lukker du boksen om at lægge garagen på hjemmeskærmen, husker browseren det i 7 dage - vælger du \"Vis ikke igen\", husker den det for altid. Er du logget ind, gemmes det også på din konto, sammen med om du har åbnet garagen fra hjemmeskærmen, så boksen ikke kommer igen på dine andre enheder. Ellers gemmer vi ikke noget i din browser. Til besøgsstatistik bruger vi Cloudflare Web Analytics. Den bruger ingen cookies, bruger ikke din IP-adresse til at genkende dig og følger dig ikke på tværs af sider eller dage. Vi ser kun samlede tal: antal besøg, hvilke sider der læses, hvilket land og hvilken slags enhed besøget kommer fra, og om man kom fra fx Google eller Facebook."
+          "tekst": "Ingen statistik-, reklame- eller sporings-cookies. Slår du notifikationer til, lægger browseren en lille hjælper ind (en \"service worker\"). Den viser kun beskederne og åbner det rigtige sted på siden, når du trykker. Den gemmer ingen sider eller data. Desuden husker browseren, at du har slået notifikationer til på enheden (sammen med et internt kontonummer - ikke dit navn eller din mail), så de kan starte igen af sig selv, når du logger ind. Det slettes, når du slår notifikationer fra i Min garage. Vælger du \"Ikke nu\" ved beskeden om at bruge det samme sted hver gang, husker browseren det i 30 dage. Lukker du boksen om at lægge garagen på hjemmeskærmen, husker browseren det i 7 dage - vælger du \"Vis ikke igen\", husker den det for altid. Er du logget ind, gemmes det også på din konto, sammen med om du har åbnet garagen fra hjemmeskærmen, så boksen ikke kommer igen på dine andre enheder. Vælger du lys eller mørk skærm, husker browseren det på enheden. Ellers gemmer vi ikke noget i din browser. Til besøgsstatistik bruger vi Cloudflare Web Analytics. Den bruger ingen cookies, bruger ikke din IP-adresse til at genkende dig og følger dig ikke på tværs af sider eller dage. Vi ser kun samlede tal: antal besøg, hvilke sider der læses, hvilket land og hvilken slags enhed besøget kommer fra, og om man kom fra fx Google eller Facebook."
         }
       ]
     },
@@ -223,7 +223,7 @@ const sv: PrivatlivTekst = {
   "metaTitel": "Integritet & cookies",
   "titel": "Integritet & cookies",
   "intro": "Zeekr Garage är ett inofficiellt, icke-kommersiellt ägarcommunity som drivs av en privatperson. Här står det på vanlig svenska vad vi sparar om dig, varför, och hur du raderar det.",
-  "opdateret": "Senast uppdaterad: 8 december 2026",
+  "opdateret": "Senast uppdaterad: 10 december 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -393,7 +393,7 @@ const sv: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Inga statistik-, reklam- eller spårningscookies. Om du slår på notiser lägger webbläsaren in en liten hjälpare (en \"service worker\"). Den visar bara notiserna och öppnar rätt ställe på sidan när du trycker. Den sparar inga sidor eller uppgifter. Dessutom kommer webbläsaren ihåg att du har slagit på notiser på enheten (tillsammans med ett internt kontonummer - inte ditt namn eller din mejladress), så att de kan starta igen av sig själva när du loggar in. Det raderas när du stänger av notiser i Mitt garage. Väljer du \"Inte nu\" vid meddelandet om att använda samma ställe varje gång, kommer webbläsaren ihåg det i 30 dagar. Stänger du rutan om att lägga garaget på hemskärmen, kommer webbläsaren ihåg det i 7 dagar - väljer du \"Visa inte igen\", kommer den ihåg det för alltid. Är du inloggad sparas det också på ditt konto, tillsammans med om du har öppnat garaget från hemskärmen, så att rutan inte kommer tillbaka på dina andra enheter. I övrigt sparar vi inget i din webbläsare. För besöksstatistik använder vi Cloudflare Web Analytics. Den använder inga cookies, använder inte din IP-adress för att känna igen dig och följer dig inte mellan sidor eller dagar. Vi ser bara samlade siffror: antal besök, vilka sidor som läses, vilket land och vilken typ av enhet besöket kommer från, och om man kom från t.ex. Google eller Facebook."
+          "tekst": "Inga statistik-, reklam- eller spårningscookies. Om du slår på notiser lägger webbläsaren in en liten hjälpare (en \"service worker\"). Den visar bara notiserna och öppnar rätt ställe på sidan när du trycker. Den sparar inga sidor eller uppgifter. Dessutom kommer webbläsaren ihåg att du har slagit på notiser på enheten (tillsammans med ett internt kontonummer - inte ditt namn eller din mejladress), så att de kan starta igen av sig själva när du loggar in. Det raderas när du stänger av notiser i Mitt garage. Väljer du \"Inte nu\" vid meddelandet om att använda samma ställe varje gång, kommer webbläsaren ihåg det i 30 dagar. Stänger du rutan om att lägga garaget på hemskärmen, kommer webbläsaren ihåg det i 7 dagar - väljer du \"Visa inte igen\", kommer den ihåg det för alltid. Är du inloggad sparas det också på ditt konto, tillsammans med om du har öppnat garaget från hemskärmen, så att rutan inte kommer tillbaka på dina andra enheter. Väljer du ljus eller mörk skärm kommer webbläsaren ihåg det på enheten. I övrigt sparar vi inget i din webbläsare. För besöksstatistik använder vi Cloudflare Web Analytics. Den använder inga cookies, använder inte din IP-adress för att känna igen dig och följer dig inte mellan sidor eller dagar. Vi ser bara samlade siffror: antal besök, vilka sidor som läses, vilket land och vilken typ av enhet besöket kommer från, och om man kom från t.ex. Google eller Facebook."
         }
       ]
     },
@@ -418,7 +418,7 @@ const en: PrivatlivTekst = {
   "metaTitel": "Privacy & cookies",
   "titel": "Privacy & cookies",
   "intro": "Zeekr Garage is an unofficial, non-commercial owner community run by a private individual. This page explains in plain English what we store about you, why, and how you delete it.",
-  "opdateret": "Last updated: 8 December 2026",
+  "opdateret": "Last updated: 10 December 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -588,7 +588,7 @@ const en: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "No statistics, advertising or tracking cookies. If you turn on notifications, your browser installs a small helper (a \"service worker\"). It only shows the notifications and opens the right place on the site when you tap. It stores no pages or data. Your browser also remembers that you have turned on notifications on the device (together with an internal account number - not your name or email), so they can start again by themselves when you log in. This is deleted when you turn notifications off in My garage. If you choose \"Not now\" on the message about using the same place every time, your browser remembers it for 30 days. If you close the box about adding the garage to your home screen, the browser remembers that for 7 days - if you choose \"Don't show again\", it remembers it for good. If you are signed in, it is also saved on your account, along with whether you have opened the garage from the home screen, so the box does not come back on your other devices. Apart from that, we store nothing in your browser. For visitor statistics we use Cloudflare Web Analytics. It uses no cookies, does not use your IP address to recognise you and does not follow you across pages or days. We only see combined numbers: the number of visits, which pages are read, which country and type of device a visit comes from, and whether people came from, for example, Google or Facebook."
+          "tekst": "No statistics, advertising or tracking cookies. If you turn on notifications, your browser installs a small helper (a \"service worker\"). It only shows the notifications and opens the right place on the site when you tap. It stores no pages or data. Your browser also remembers that you have turned on notifications on the device (together with an internal account number - not your name or email), so they can start again by themselves when you log in. This is deleted when you turn notifications off in My garage. If you choose \"Not now\" on the message about using the same place every time, your browser remembers it for 30 days. If you close the box about adding the garage to your home screen, the browser remembers that for 7 days - if you choose \"Don't show again\", it remembers it for good. If you are signed in, it is also saved on your account, along with whether you have opened the garage from the home screen, so the box does not come back on your other devices. If you choose light or dark mode, the browser remembers it on the device. Apart from that, we store nothing in your browser. For visitor statistics we use Cloudflare Web Analytics. It uses no cookies, does not use your IP address to recognise you and does not follow you across pages or days. We only see combined numbers: the number of visits, which pages are read, which country and type of device a visit comes from, and whether people came from, for example, Google or Facebook."
         }
       ]
     },
@@ -616,7 +616,7 @@ const nb: PrivatlivTekst = {
   "metaTitel": "Personvern & cookies",
   "titel": "Personvern & cookies",
   "intro": "Zeekr Garage er et uoffisielt, ikke-kommersielt eierfellesskap, drevet av en privatperson. Her står det i vanlig språk hva vi lagrer om deg, hvorfor, og hvordan du sletter det.",
-  "opdateret": "Sist oppdatert: 8. desember 2026",
+  "opdateret": "Sist oppdatert: 10. desember 2026",
   "sektioner": [
     {
       "id": "bag",
@@ -786,7 +786,7 @@ const nb: PrivatlivTekst = {
         },
         {
           "type": "p",
-          "tekst": "Ingen statistikk-, reklame- eller sporingscookies. Slår du på varsler, legger nettleseren inn en liten hjelper (en \"service worker\"). Den viser bare varslene og åpner riktig sted på siden når du trykker. Den lagrer ingen sider eller data. I tillegg husker nettleseren at du har slått på varsler på enheten (sammen med et internt kontonummer - ikke navnet ditt eller e-posten din), slik at de kan starte igjen av seg selv når du logger inn. Det slettes når du slår av varsler i Min garasje. Velger du \"Ikke nå\" ved beskjeden om å bruke det samme stedet hver gang, husker nettleseren det i 30 dager. Lukker du boksen om å legge garasjen på Hjem-skjermen, husker nettleseren det i 7 dager - velger du \"Ikke vis igjen\", husker den det for alltid. Er du logget inn, lagres det også på kontoen din, sammen med om du har åpnet garasjen fra Hjem-skjermen, slik at boksen ikke kommer igjen på de andre enhetene dine. Ellers lagrer vi ingenting i nettleseren din. Til besøksstatistikk bruker vi Cloudflare Web Analytics. Den bruker ingen cookies, bruker ikke IP-adressen din til å kjenne deg igjen og følger deg ikke på tvers av sider eller dager. Vi ser bare samlede tall: antall besøk, hvilke sider som leses, hvilket land og hvilken type enhet besøket kommer fra, og om man kom fra for eksempel Google eller Facebook."
+          "tekst": "Ingen statistikk-, reklame- eller sporingscookies. Slår du på varsler, legger nettleseren inn en liten hjelper (en \"service worker\"). Den viser bare varslene og åpner riktig sted på siden når du trykker. Den lagrer ingen sider eller data. I tillegg husker nettleseren at du har slått på varsler på enheten (sammen med et internt kontonummer - ikke navnet ditt eller e-posten din), slik at de kan starte igjen av seg selv når du logger inn. Det slettes når du slår av varsler i Min garasje. Velger du \"Ikke nå\" ved beskjeden om å bruke det samme stedet hver gang, husker nettleseren det i 30 dager. Lukker du boksen om å legge garasjen på Hjem-skjermen, husker nettleseren det i 7 dager - velger du \"Ikke vis igjen\", husker den det for alltid. Er du logget inn, lagres det også på kontoen din, sammen med om du har åpnet garasjen fra Hjem-skjermen, slik at boksen ikke kommer igjen på de andre enhetene dine. Velger du lys eller mørk skjerm, husker nettleseren det på enheten. Ellers lagrer vi ingenting i nettleseren din. Til besøksstatistikk bruker vi Cloudflare Web Analytics. Den bruker ingen cookies, bruker ikke IP-adressen din til å kjenne deg igjen og følger deg ikke på tvers av sider eller dager. Vi ser bare samlede tall: antall besøk, hvilke sider som leses, hvilket land og hvilken type enhet besøket kommer fra, og om man kom fra for eksempel Google eller Facebook."
         }
       ]
     },

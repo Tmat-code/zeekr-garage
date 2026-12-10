@@ -29,7 +29,7 @@ export default async function VideoForbrugPanel() {
   const fuld = bytes >= loft;
 
   return (
-    <section className="rounded-2xl border border-grafit-200 bg-white p-5 sm:p-6">
+    <section className="rounded-2xl border border-grafit-200 bg-flade p-5 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
         <span aria-hidden>🎬</span>
         <h2 className="text-lg font-semibold text-grafit-900">Videoer i forummet (Cloudflare R2)</h2>

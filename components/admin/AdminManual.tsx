@@ -26,13 +26,13 @@ function Kort({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-grafit-200 bg-white p-5 sm:p-6">
+    <section className="rounded-2xl border border-grafit-200 bg-flade p-5 sm:p-6">
       <div className="mb-2 flex flex-wrap items-center gap-2">
         <span aria-hidden className="text-lg">
           {ikon}
         </span>
         <h3 className="text-lg font-semibold text-grafit-900">{titel}</h3>
-        {kunSuperadmin && <span className="chip bg-grafit-900 text-white">kun dig (superadmin)</span>}
+        {kunSuperadmin && <span className="chip bg-grafit-900 text-white fast-palet">kun dig (superadmin)</span>}
         {kunAdmin && <span className="chip bg-kobber-100 text-kobber-800">kun admin</span>}
       </div>
       <div className="space-y-3 text-sm leading-relaxed text-grafit-700">{children}</div>

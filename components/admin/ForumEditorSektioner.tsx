@@ -66,7 +66,7 @@ export default function ForumEditorSektioner({
         </section>
       )}
 
-      <section className="rounded-2xl border border-grafit-200 bg-white p-5 sm:p-6">
+      <section className="rounded-2xl border border-grafit-200 bg-flade p-5 sm:p-6">
         <div className="mb-1 flex items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold text-grafit-900">Forum-regler</h2>
           <a

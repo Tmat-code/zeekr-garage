@@ -79,7 +79,7 @@ export default function PushVedLogin({ userId, vapidNoegle }: { userId: string; 
               skjulBjaelke();
               setNavn(null);
             }}
-            className="min-h-[40px] rounded-lg border border-grafit-200 bg-white px-3.5 text-sm font-semibold text-grafit-700 hover:bg-grafit-50"
+            className="min-h-[40px] rounded-lg border border-grafit-200 bg-flade px-3.5 text-sm font-semibold text-grafit-700 hover:bg-grafit-50"
           >
             {t.bjaelkeIkkeNu}
           </button>

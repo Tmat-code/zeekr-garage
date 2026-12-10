@@ -51,7 +51,7 @@ export default function TilmeldKnap({
   }
 
   return (
-    <div className="rounded-2xl border border-grafit-200 bg-white p-5">
+    <div className="rounded-2xl border border-grafit-200 bg-flade p-5">
       <div className="flex flex-wrap items-center gap-4">
         {!isLoggedIn ? (
           <Link href={`/login?naeste=${encodeURIComponent(naeste)}`} className="btn-primary">

@@ -145,7 +145,7 @@ export default function BilledeUpload({
               <button
                 type="button"
                 onClick={() => fjern(i.path)}
-                className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-grafit-900 text-xs leading-none text-white"
+                className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-grafit-900 text-xs leading-none text-white fast-palet"
                 aria-label={tb.fjern}
               >
                 ×

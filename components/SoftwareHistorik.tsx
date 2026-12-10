@@ -177,7 +177,7 @@ export default function SoftwareHistorik({
   const chipKlasse = (aktiv: boolean) =>
     aktiv
       ? 'rounded-full bg-kobber-600 px-3 py-1 text-sm font-medium text-white'
-      : 'rounded-full border border-grafit-200 bg-white px-3 py-1 text-sm text-grafit-600 hover:border-grafit-300';
+      : 'rounded-full border border-grafit-200 bg-flade px-3 py-1 text-sm text-grafit-600 hover:border-grafit-300';
 
   return (
     <div>
@@ -208,7 +208,7 @@ export default function SoftwareHistorik({
               </span>
             )}
           </div>
-          <div className="mt-3 divide-y divide-grafit-100 overflow-hidden rounded-xl border border-grafit-200 bg-white">
+          <div className="mt-3 divide-y divide-grafit-100 overflow-hidden rounded-xl border border-grafit-200 bg-flade">
             {m.opdateringer.map((u) => (
               <VersionBlok
                 key={`${m.slug}-${u.id}`}
