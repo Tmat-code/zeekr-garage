@@ -8,6 +8,8 @@ import '@fontsource/archivo/700.css';
 import '@fontsource/archivo/800.css';
 import './globals.css';
 import Header from '@/components/Header';
+import StiSporer from '@/components/StiSporer';
+import { Suspense } from 'react';
 import Footer from '@/components/Footer';
 import InstallerLytter from '@/components/InstallerLytter';
 import { SITE } from '@/lib/config';
@@ -80,6 +82,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SprogProvider sprog={sprog}>
           <Header />
           <InstallerLytter />
+          <Suspense fallback={null}>
+            <StiSporer />
+          </Suspense>
           <main className="flex-1 overflow-x-clip">{children}</main>
           <Footer />
         </SprogProvider>

@@ -6,12 +6,15 @@ import { usePathname } from 'next/navigation';
 import { useOrdbog } from '@/lib/i18n/klient';
 import { useForumNyt } from '@/components/useForumNyt';
 import { klokkeBadge, useKlokkeTal } from '@/lib/klokke-tal';
+import { erFanensForside } from '@/lib/tilbage-nav';
 
 // P100b (forslag C): fast bundmenu på telefon (under sm = 640 px), både i
 // Safari og fra hjemmeskærms-ikonet. Indlogget: Forside / Forum / Feedback /
 // Notifikationer (klokkens live-tal) / Min garage. Logget ud: Forside / Forum /
 // Feedback / Log ind. Skjules, mens et tekstfelt har fokus (tastaturet er
 // oppe). Under knapperne: iPhones hjem-streg (safe-area). Computer: skjult.
+// 12-12: tryk på fanen, man står på -> til toppen; står man dybere under
+// fanen (fx i en tråd under Forum) -> fanens forside.
 
 type Punkt = 'forside' | 'forum' | 'feedback' | 'notif' | 'garage' | 'login';
 
@@ -165,6 +168,14 @@ export default function BundMenu({
                 href={p.href}
                 aria-label={p.aria}
                 aria-current={aktiv ? 'page' : undefined}
+                onClick={(e) => {
+                  // 12-12: står man allerede på fanens forside, rul til toppen.
+                  if (erFanensForside(sti, p.href)) {
+                    e.preventDefault();
+                    const glat = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    window.scrollTo({ top: 0, behavior: glat ? 'smooth' : 'auto' });
+                  }
+                }}
                 className={`flex min-h-[56px] flex-col items-center justify-center gap-[3px] px-0.5 pt-1.5 text-[10px] leading-tight ${
                   aktiv ? 'font-bold text-kobber-700' : 'font-medium text-grafit-500 hover:text-grafit-800'
                 }`}
